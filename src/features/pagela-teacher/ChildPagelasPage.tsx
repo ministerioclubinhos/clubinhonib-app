@@ -131,6 +131,8 @@ export default function ChildPagelasPage() {
   }, [child?.name]);
 
   const canCreate = !childInactive && !launchClosed;
+  // Criança que não existe (ou que este usuário não alcança): nada para lançar.
+  const childMissing = !loadingChild && !child;
 
   return (
     <Box
@@ -222,7 +224,7 @@ export default function ChildPagelasPage() {
             </Stack>
           </Box>
 
-          {!isXs && (
+          {!isXs && !childMissing && (
             <Button
               variant="contained"
               startIcon={<Add />}
@@ -237,7 +239,7 @@ export default function ChildPagelasPage() {
         </Stack>
       </Paper>
 
-      {isXs && (
+      {isXs && !childMissing && (
         <Button
           fullWidth
           variant="contained"
@@ -255,6 +257,7 @@ export default function ChildPagelasPage() {
       {(list.error || cError) && (
         <Alert
           severity="error"
+          data-testid="child-pagelas-error"
           sx={{ mb: 2 }}
           onClose={() => {
             list.setError("");
