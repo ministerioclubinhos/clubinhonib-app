@@ -187,8 +187,8 @@ export default function ChildrenBrowserPage() {
               component="h1"
               variant="h5"
               fontWeight={900}
-              noWrap
-              sx={{ color: "#143a2b", fontSize: { xs: "1.1rem", md: "1.75rem" } }}
+              data-testid="children-browser-title"
+              sx={{ color: "#143a2b", fontSize: { xs: "1.1rem", md: "1.75rem" }, lineHeight: 1.2 }}
             >
               {CHILDREN_BROWSER_TEXTS.title}
             </Typography>

@@ -187,9 +187,14 @@ export default function ChildPagelasPage() {
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Typography
               variant="h6"
-              noWrap
               title={child?.name}
-              sx={{ color: "#143a2b", lineHeight: 1.2, fontWeight: 900 }}
+              data-testid="child-pagelas-child-name"
+              sx={{
+                color: "#143a2b",
+                lineHeight: 1.2,
+                fontWeight: 900,
+                overflowWrap: "anywhere",
+              }}
             >
               {child?.name || "Criança"}
             </Typography>
