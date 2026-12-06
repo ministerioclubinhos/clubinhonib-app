@@ -1,5 +1,8 @@
 import { MediaType, MediaPlatform, MediaUploadType } from '@/store/slices/types';
 import {
+  FEED_ZOOM_ACTIVE_EPSILON,
+  FEED_ZOOM_MAX_SCALE,
+  FEED_ZOOM_MIN_SCALE,
   FEED_INITIAL_PAGE,
   FEED_SECTION_ANCHOR_PREFIX,
   FEED_SECTIONS_PAGE_SIZE,
@@ -17,6 +20,9 @@ import {
   type FeedSectionViewModel,
   type MergedFeedData,
   type QueryClubinhoFeedSectionsParams,
+  type ZoomPoint,
+  type ZoomStageSize,
+  type ZoomTransform,
 } from './types';
 
 /** Monta exatamente os parâmetros aceitos por `GET /image-pages/:id/sections`. */
@@ -374,4 +380,54 @@ export function resolveBentoTileColSpan(index: number, total: number): number {
 /** Formata pluralização simples em português para contadores do cabeçalho e cartões. */
 export function formatCountLabel(count: number, singular: string, plural: string): string {
   return `${count} ${count === 1 ? singular : plural}`;
+}
+
+/** Distância euclidiana entre dois pontos. */
+export function getZoomDistance(a: ZoomPoint, b: ZoomPoint): number {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+/** Ponto médio entre dois pontos. */
+export function getZoomMidpoint(a: ZoomPoint, b: ZoomPoint): ZoomPoint {
+  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+}
+
+/** Indica se a escala atual é considerada "ampliada". */
+export function isZoomedScale(scale: number): boolean {
+  return scale > FEED_ZOOM_ACTIVE_EPSILON;
+}
+
+/** Limita escala e translação para que a imagem nunca saia totalmente do palco. */
+export function clampZoomTransform(transform: ZoomTransform, stage: ZoomStageSize): ZoomTransform {
+  const scale = Math.min(Math.max(transform.scale, FEED_ZOOM_MIN_SCALE), FEED_ZOOM_MAX_SCALE);
+  if (scale <= FEED_ZOOM_MIN_SCALE) return { scale: FEED_ZOOM_MIN_SCALE, x: 0, y: 0 };
+  const maxX = ((scale - 1) * stage.width) / 2;
+  const maxY = ((scale - 1) * stage.height) / 2;
+  return {
+    scale,
+    x: Math.min(Math.max(transform.x, -maxX), maxX),
+    y: Math.min(Math.max(transform.y, -maxY), maxY),
+  };
+}
+
+/**
+ * Altera a escala mantendo fixo o ponto sob o foco (relativo ao centro do palco),
+ * como em um pinch ou duplo toque.
+ */
+export function zoomTransformAt(
+  transform: ZoomTransform,
+  nextScale: number,
+  focal: ZoomPoint,
+  stage: ZoomStageSize
+): ZoomTransform {
+  const scale = Math.min(Math.max(nextScale, FEED_ZOOM_MIN_SCALE), FEED_ZOOM_MAX_SCALE);
+  const ratio = scale / transform.scale;
+  return clampZoomTransform(
+    {
+      scale,
+      x: focal.x - (focal.x - transform.x) * ratio,
+      y: focal.y - (focal.y - transform.y) * ratio,
+    },
+    stage
+  );
 }

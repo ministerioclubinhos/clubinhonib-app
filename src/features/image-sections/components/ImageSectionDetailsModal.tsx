@@ -23,7 +23,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import PlaylistAddCheckIcon from '@mui/icons-material/PlaylistAddCheck';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 
-import { formatDateTime, imageMedias, isPending } from '../utils';
+import { formatDateTime, imageMedias, isLoggedOnly, isPending } from '../utils';
 import type { ImageSectionResponse } from '../types';
 
 type Props = {
@@ -95,6 +95,9 @@ export default function ImageSectionDetailsModal({
                   label={pendente ? 'Aguardando aprovação' : 'No feed'}
                   color={pendente ? 'warning' : 'success'}
                 />
+                {isLoggedOnly(section) && (
+                  <Chip size="small" variant="outlined" color="info" label="Só para logados" />
+                )}
                 <Stack direction="row" spacing={0.5} alignItems="center">
                   <ScheduleIcon sx={{ fontSize: 16, color: 'text.secondary' }} />
                   <Typography variant="caption" color="text.secondary">

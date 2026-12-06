@@ -94,6 +94,12 @@ validation failures leave the selection intact. Blob preview URLs are revoked
 on removal or unmount. Upload requests allow five minutes and show an explicit
 pending state and a success confirmation before navigation.
 
+Review status: a submission is pending only while it has no `pageId` (not yet in
+the feed). `public` is visibility, not approval: `false` means approved but
+visible only to logged-in users, shown with a "Só logados" badge. The admin
+editor offers "Salvar sem publicar", "Aprovar para todos" and "Aprovar só para
+logados" (sent as `published` + `public`).
+
 The API records the sender from the authenticated session. Responses expose only
 `author: { name } | null`; clients never submit author identity. Feed cards,
 media views and moderation show the name, with `Autor não informado` for legacy

@@ -49,7 +49,7 @@ test.describe('Moderação: fotos e ideias', () => {
     await expect(editor).toBeVisible();
     await replaceText(editor.getByLabel('Título da publicação'), `E2E Fotos Aprovadas ${suffix}`);
     await replaceText(editor.getByLabel('Descrição'), 'Descrição revisada');
-    await page.getByRole('button', { name: 'Aprovar e publicar' }).click();
+    await page.getByRole('button', { name: 'Aprovar para todos' }).click();
 
     await expect.poll(async () => api.get<ImageSection>(`/image-sections/${photos.id}`)).toMatchObject({ caption: `E2E Fotos Aprovadas ${suffix}`, description: 'Descrição revisada', public: true });
   });

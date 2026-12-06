@@ -4,6 +4,8 @@ import { MediaItem } from '@/store/slices/types';
 export interface SectionData {
   id?: string;
   public: boolean;
+  /** Já está no feed (aprovada). Independe de `public`. */
+  published?: boolean;
   caption: string;
   description: string;
   mediaItems: MediaItem[];

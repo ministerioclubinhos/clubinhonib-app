@@ -25,7 +25,7 @@ export interface ImageSectionResponse {
   id: string;
   caption: string;
   description: string;
-  /** Visível no feed do clubinho. */
+  /** Visibilidade no feed: `true` para todos, `false` só para quem está logado. */
   public: boolean;
   /** Página do feed onde entrou; `null` enquanto aguarda aprovação. */
   pageId: string | null;
@@ -92,8 +92,10 @@ export interface ImageSectionMediaInput {
 export interface ImageSectionPayload {
   caption: string;
   description: string;
-  /** Só na edição; a criação não aceita este campo. */
+  /** Só na edição; a criação não aceita este campo. Visibilidade: todos ou só logados. */
   public?: boolean;
+  /** Só na edição: entra no feed (aprovada) ou volta à fila. */
+  published?: boolean;
   mediaItems: ImageSectionMediaInput[];
 }
 
@@ -130,4 +132,11 @@ export interface ClubinhoFileSelection {
   files: File[];
   mediaType: MediaType;
   currentCount: number;
+}
+
+/** Destino da revisão do admin: continua na fila ou entra no feed com uma visibilidade. */
+export enum ReviewDestination {
+  KEEP_PENDING = 'keep_pending',
+  PUBLISH_ALL = 'publish_all',
+  PUBLISH_LOGGED_ONLY = 'publish_logged_only',
 }

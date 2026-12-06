@@ -130,7 +130,7 @@ test('Clubinho: upload video, review, publish with author, and view on mobile', 
     await page.goto(`/adm/editar-imagens-clubinho/${created.id}`, {
       waitUntil: 'domcontentloaded',
     });
-    await page.getByRole('button', { name: 'Aprovar e publicar', exact: true }).click();
+    await page.getByRole('button', { name: 'Aprovar para todos', exact: true }).click();
     await expect
       .poll(
         async () => (await api.get<ImageSectionResponse>(`/image-sections/${created.id}`)).public

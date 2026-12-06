@@ -1,3 +1,4 @@
+import type { PointerEvent, RefObject } from 'react';
 import type { MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
 
 /** Modos de visualização disponíveis no mural do Feed Clubinho. */
@@ -286,4 +287,48 @@ export interface FeedEmptyStateProps {
   isRefreshing: boolean;
   onRefresh: () => void;
   onNavigateUpload: () => void;
+}
+
+/** Ponto em pixels (coordenadas de tela ou relativas ao centro do palco). */
+export interface ZoomPoint {
+  x: number;
+  y: number;
+}
+
+/** Dimensões do palco onde a imagem é ampliada. */
+export interface ZoomStageSize {
+  width: number;
+  height: number;
+}
+
+/** Estado de transformação da imagem ampliada (translação em px, origem no centro). */
+export interface ZoomTransform {
+  scale: number;
+  x: number;
+  y: number;
+}
+
+/** Props do componente `FeedZoomableImage`. */
+export interface FeedZoomableImageProps {
+  src: string;
+  alt: string;
+  testId: string;
+  onError: () => void;
+  onZoomChange: (isZoomed: boolean) => void;
+}
+
+/** Retorno de `useImageZoom`. */
+export interface UseImageZoomResult {
+  transform: ZoomTransform;
+  isZoomed: boolean;
+  stageRef: RefObject<HTMLDivElement | null>;
+  zoomIn: () => void;
+  zoomOut: () => void;
+  reset: () => void;
+  handlers: {
+    onPointerDown: (event: PointerEvent<HTMLDivElement>) => void;
+    onPointerMove: (event: PointerEvent<HTMLDivElement>) => void;
+    onPointerUp: (event: PointerEvent<HTMLDivElement>) => void;
+    onPointerCancel: (event: PointerEvent<HTMLDivElement>) => void;
+  };
 }

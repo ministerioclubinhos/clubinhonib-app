@@ -12,7 +12,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import { ListingCard } from '@/components/common/listing';
 
 import { CARD_THUMBNAIL_LIMIT } from '../constants';
-import { formatDateTime, imageMedias, isPending, mediaSummary } from '../utils';
+import { formatDateTime, imageMedias, isLoggedOnly, isPending, mediaSummary } from '../utils';
 import type { ImageSectionResponse } from '../types';
 
 type Props = {
@@ -130,6 +130,7 @@ export default function ImageSectionCard({ section, onView, onReview, onDelete, 
         pendente
           ? { label: 'Aguardando aprovação', color: 'warning' }
           : { label: 'No feed', color: 'success' },
+        ...(isLoggedOnly(section) ? [{ label: 'Só logados', color: 'info' as const }] : []),
         ...(section.mediaItems.length === 0
           ? [{ label: 'Sem arquivos', color: 'error' as const }]
           : []),

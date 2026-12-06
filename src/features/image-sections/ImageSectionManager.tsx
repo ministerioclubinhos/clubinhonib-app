@@ -96,6 +96,7 @@ export default function ImageSectionManager() {
       caption: section.caption,
       description: section.description,
       public: section.public,
+      published: section.pageId !== null,
       createdAt: section.createdAt,
       updatedAt: section.updatedAt,
       mediaItems: section.mediaItems.map((media) => ({

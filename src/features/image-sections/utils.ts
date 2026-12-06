@@ -45,7 +45,14 @@ export function formatDateTime(value?: string | null): string {
 
 /** A publicação ainda aguarda aprovação da administração. */
 export function isPending(section: ImageSectionResponse): boolean {
-  return !section.public;
+  // Pendente é só o que ainda não entrou na página do feed. `public` apenas diz
+  // quem enxerga (todos ou só logados): publicação privada continua aprovada.
+  return section.pageId === null;
+}
+
+/** Aprovada, mas visível apenas para quem está logado. */
+export function isLoggedOnly(section: ImageSectionResponse): boolean {
+  return !isPending(section) && !section.public;
 }
 
 /** Só as imagens, que é o que a grade de miniaturas mostra. */
@@ -115,6 +122,7 @@ export function buildSectionUpload(section: {
   caption: string;
   description: string;
   public?: boolean;
+  published?: boolean;
   mediaItems: Array<{
     id?: string;
     title?: string;
@@ -161,6 +169,7 @@ export function buildSectionUpload(section: {
   };
 
   if (section.public !== undefined) payload.public = section.public;
+  if (section.published !== undefined) payload.published = section.published;
 
   return { payload, uploads };
 }

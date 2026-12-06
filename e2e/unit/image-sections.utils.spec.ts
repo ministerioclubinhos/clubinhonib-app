@@ -6,6 +6,7 @@ import {
   buildSectionFormData,
   buildSectionUpload,
   imageMedias,
+  isLoggedOnly,
   isPending,
   mediaSummary,
   truncate,
@@ -97,6 +98,27 @@ test.describe('image-sections utils', () => {
   test('distingue a publicação pendente da já aprovada', () => {
     expect(isPending(section)).toBe(true);
     expect(isPending({ ...section, pageId: 'page-1', public: true })).toBe(false);
+  });
+
+  test('publicação só para logados já está aprovada, não pendente', () => {
+    // `public` é visibilidade: false significa "só logados", não "aguardando".
+    const logadosApenas = { ...section, pageId: 'page-1', public: false };
+    expect(isPending(logadosApenas)).toBe(false);
+    expect(isLoggedOnly(logadosApenas)).toBe(true);
+    expect(isLoggedOnly({ ...logadosApenas, public: true })).toBe(false);
+    expect(isLoggedOnly(section)).toBe(false);
+  });
+
+  test('o payload leva published separado de public', () => {
+    const { payload } = buildSectionUpload({
+      caption: 'a',
+      description: 'b',
+      public: false,
+      published: true,
+      mediaItems: [],
+    });
+    expect(payload.published).toBe(true);
+    expect(payload.public).toBe(false);
   });
 
   test('a grade mostra só as imagens', () => {

@@ -1,3 +1,4 @@
+import { FeedZoomableImage } from './FeedZoomableImage';
 import { MediaType } from '@/store/slices/types';
 import { ClubinhoVideoPlayer } from '@/features/image-sections';
 import { PhotoCommentsPanel } from '@/features/feed-photo-comments';
@@ -21,6 +22,7 @@ import type { FeedLightboxDialogProps } from '../types';
 export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [imageFailed, setImageFailed] = useState(false);
+  const [isZoomed, setIsZoomed] = useState(false);
   const touchStartXRef = useRef<number | null>(null);
   const activeThumbRef = useRef<HTMLButtonElement | null>(null);
 
@@ -41,6 +43,7 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
 
   useEffect(() => {
     setImageFailed(false);
+    setIsZoomed(false);
     activeThumbRef.current?.scrollIntoView({
       behavior: 'smooth',
       inline: 'center',
@@ -81,7 +84,7 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
   }, [open, handlePrev, handleNext]);
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-    if (event.touches.length !== 1) {
+    if (isZoomed || event.touches.length !== 1) {
       touchStartXRef.current = null;
       return;
     }
@@ -89,7 +92,7 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
   };
 
   const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    if (touchStartXRef.current === null || event.changedTouches.length !== 1) return;
+    if (isZoomed || touchStartXRef.current === null || event.changedTouches.length !== 1) return;
     const deltaX = event.changedTouches[0].clientX - touchStartXRef.current;
     touchStartXRef.current = null;
 
@@ -258,7 +261,7 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
                 minWidth: 0,
                 minHeight: 0,
                 height: {
-                  xs: currentMedia?.mediaType === MediaType.VIDEO ? 'auto' : '45dvh',
+                  xs: currentMedia?.mediaType === MediaType.VIDEO ? 'auto' : '70dvh',
                   md: '100%',
                 },
                 flex: { xs: '0 0 auto', md: 1 },
@@ -279,12 +282,12 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  px: { xs: 1.5, sm: 7, md: 9 },
-                  py: { xs: 1.5, sm: 2.5 },
+                  px: 0,
+                  py: { xs: 0.5, sm: 2 },
                   userSelect: 'none',
                 }}
               >
-                {mediaCount > 1 && (
+                {mediaCount > 1 && !isZoomed && (
                   <IconButton
                     data-testid={FEED_TEST_IDS.LIGHTBOX_PREV}
                     type="button"
@@ -292,22 +295,23 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
                     aria-label="Foto anterior"
                     sx={{
                       position: 'absolute',
-                      left: { xs: 8, sm: 18 },
+                      left: { xs: 6, sm: 12 },
                       top: '50%',
                       transform: 'translateY(-50%)',
                       zIndex: 4,
-                      width: 48,
-                      height: 48,
+                      width: FEED_TOUCH_TARGET_PX,
+                      height: FEED_TOUCH_TARGET_PX,
                       color: '#ffffff',
-                      bgcolor: 'rgba(15, 31, 21, 0.72)',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      backdropFilter: 'blur(8px)',
+                      bgcolor: 'rgba(15, 31, 21, 0.28)',
+                      border: '1px solid rgba(255, 255, 255, 0.35)',
+                      boxShadow: '0 2px 10px rgba(0, 0, 0, 0.35)',
+                      backdropFilter: 'blur(2px)',
                       '&:hover': {
-                        bgcolor: 'rgba(129, 215, 66, 0.35)',
+                        bgcolor: 'rgba(129, 215, 66, 0.45)',
                       },
                     }}
                   >
-                    <ChevronLeftRoundedIcon sx={{ fontSize: 30 }} />
+                    <ChevronLeftRoundedIcon sx={{ fontSize: 28, filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.6))' }} />
                   </IconButton>
                 )}
 
@@ -318,20 +322,13 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
                     title={currentMedia.title}
                   />
                 ) : currentMedia && !imageFailed ? (
-                  <Box
+                  <FeedZoomableImage
                     key={currentMedia.key}
-                    data-testid={FEED_TEST_IDS.LIGHTBOX_IMAGE}
-                    component="img"
+                    testId={FEED_TEST_IDS.LIGHTBOX_IMAGE}
                     src={currentMedia.previewUrl}
                     alt={currentMedia.title}
                     onError={() => setImageFailed(true)}
-                    sx={{
-                      maxWidth: '100%',
-                      maxHeight: '100%',
-                      objectFit: 'contain',
-                      borderRadius: 2,
-                      boxShadow: '0 24px 64px rgba(0, 0, 0, 0.65)',
-                    }}
+                    onZoomChange={setIsZoomed}
                   />
                 ) : (
                   <Stack
@@ -346,7 +343,7 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
                   </Stack>
                 )}
 
-                {mediaCount > 1 && (
+                {mediaCount > 1 && !isZoomed && (
                   <IconButton
                     data-testid={FEED_TEST_IDS.LIGHTBOX_NEXT}
                     type="button"
@@ -354,22 +351,23 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
                     aria-label="Próxima foto"
                     sx={{
                       position: 'absolute',
-                      right: { xs: 8, sm: 18 },
+                      right: { xs: 6, sm: 12 },
                       top: '50%',
                       transform: 'translateY(-50%)',
                       zIndex: 4,
-                      width: 48,
-                      height: 48,
+                      width: FEED_TOUCH_TARGET_PX,
+                      height: FEED_TOUCH_TARGET_PX,
                       color: '#ffffff',
-                      bgcolor: 'rgba(15, 31, 21, 0.72)',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      backdropFilter: 'blur(8px)',
+                      bgcolor: 'rgba(15, 31, 21, 0.28)',
+                      border: '1px solid rgba(255, 255, 255, 0.35)',
+                      boxShadow: '0 2px 10px rgba(0, 0, 0, 0.35)',
+                      backdropFilter: 'blur(2px)',
                       '&:hover': {
-                        bgcolor: 'rgba(129, 215, 66, 0.35)',
+                        bgcolor: 'rgba(129, 215, 66, 0.45)',
                       },
                     }}
                   >
-                    <ChevronRightRoundedIcon sx={{ fontSize: 30 }} />
+                    <ChevronRightRoundedIcon sx={{ fontSize: 28, filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.6))' }} />
                   </IconButton>
                 )}
               </Box>

@@ -23,6 +23,20 @@ export const FEED_SKELETON_CARD_COUNT = 2;
 /** Limiar horizontal mínimo (px) para gesto de deslize no Lightbox móvel. */
 export const FEED_LIGHTBOX_SWIPE_THRESHOLD_PX = 48;
 
+/** Zoom do lightbox: limites, passos e tolerâncias de gesto. */
+export const FEED_ZOOM_MIN_SCALE = 1;
+export const FEED_ZOOM_MAX_SCALE = 5;
+export const FEED_ZOOM_DOUBLE_TAP_SCALE = 2.5;
+export const FEED_ZOOM_BUTTON_FACTOR = 1.5;
+export const FEED_ZOOM_WHEEL_SENSITIVITY = 0.002;
+export const FEED_ZOOM_DOUBLE_TAP_WINDOW_MS = 300;
+export const FEED_ZOOM_DOUBLE_TAP_MAX_DISTANCE_PX = 28;
+export const FEED_ZOOM_TAP_MAX_MOVE_PX = 8;
+export const FEED_ZOOM_TAP_MAX_DURATION_MS = 300;
+/** Escala acima da qual a imagem é considerada ampliada (desativa o deslize entre fotos). */
+export const FEED_ZOOM_ACTIVE_EPSILON = 1.02;
+export const FEED_ZOOM_IDENTITY = { scale: 1, x: 0, y: 0 } as const;
+
 /** Tempo de exibição (ms) do aviso visual de link copiado. */
 export const FEED_COPY_FEEDBACK_DURATION_MS = 2400;
 
@@ -198,6 +212,10 @@ export const FEED_TEST_IDS = {
   LIGHTBOX_NEXT: 'clubinho-feed-lightbox-next',
   LIGHTBOX_CLOSE: 'clubinho-feed-lightbox-close',
   LIGHTBOX_THUMB_PREFIX: 'clubinho-feed-lightbox-thumb',
+  LIGHTBOX_STAGE: 'clubinho-feed-lightbox-stage',
+  LIGHTBOX_ZOOM_IN: 'clubinho-feed-lightbox-zoom-in',
+  LIGHTBOX_ZOOM_OUT: 'clubinho-feed-lightbox-zoom-out',
+  LIGHTBOX_ZOOM_RESET: 'clubinho-feed-lightbox-zoom-reset',
   LOADING_STATE: 'clubinho-feed-loading-state',
   ERROR_STATE: 'clubinho-feed-error-state',
   EMPTY_STATE: 'clubinho-feed-empty-state',

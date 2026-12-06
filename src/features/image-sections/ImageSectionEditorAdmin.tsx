@@ -15,6 +15,7 @@ import {
 import CollectionsIcon from '@mui/icons-material/Collections';
 import PublicIcon from '@mui/icons-material/Public';
 import SaveIcon from '@mui/icons-material/Save';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 
 import BackHeader from '@/components/common/header/BackHeader';
 import { RootState } from '@/store/slices';
@@ -30,7 +31,7 @@ import ImageSectionEditor from '@/pages/TeacherArea/ImageSection/ImageSectionEdi
 import { apiFetchImageSection, apiUpdateImageSection } from './api';
 import { validateClubinhoPublication } from './media-utils';
 import { buildSectionFormData, buildSectionUpload } from './utils';
-import type { ImageSectionResponse } from './types';
+import { ReviewDestination, type ImageSectionResponse } from './types';
 
 /** Para onde a revisão volta quando termina. */
 const LIST_ROUTE = '/adm/fotos-clubinhos';
@@ -48,6 +49,7 @@ function toSectionData(section: ImageSectionResponse): SectionData {
     caption: section.caption,
     description: section.description,
     public: section.public,
+    published: section.pageId !== null,
     createdAt: section.createdAt,
     updatedAt: section.updatedAt,
     mediaItems: section.mediaItems.map((media) => ({
@@ -148,10 +150,10 @@ export default function ImageSectionEditorAdmin() {
   /**
    * Grava a revisão.
    *
-   * `publicar` decide o destino: aprovada vai ao ar, guardada continua na fila
-   * com o texto e as fotos já ajustados.
+   * `destination` decide o destino: aprovada vai ao feed (para todos ou só para
+   * logados); guardada continua na fila com o texto e as fotos já ajustados.
    */
-  const salvar = async (publicar: boolean) => {
+  const salvar = async (destination: ReviewDestination) => {
     if (!validate()) return;
     if (!sectionId) {
       showError(FORM_VALIDATION_MESSAGES.SECTION_ID_NOT_FOUND);
@@ -163,7 +165,8 @@ export default function ImageSectionEditorAdmin() {
       const { payload, uploads } = buildSectionUpload({
         caption: sectionData!.caption,
         description: sectionData!.description,
-        public: publicar,
+        public: destination === ReviewDestination.PUBLISH_ALL,
+        published: destination !== ReviewDestination.KEEP_PENDING,
         mediaItems: sectionData!.mediaItems,
       });
 
@@ -216,7 +219,8 @@ export default function ImageSectionEditorAdmin() {
 
   if (!sectionData) return null;
 
-  const noAr = sectionData.public;
+  const noAr = sectionData.published ?? false;
+  const soLogados = noAr && !sectionData.public;
 
   return (
     <Box
@@ -254,6 +258,9 @@ export default function ImageSectionEditorAdmin() {
                 color={noAr ? 'success' : 'warning'}
                 label={noAr ? 'No feed' : 'Aguardando aprovação'}
               />
+              {soLogados && (
+                <Chip size="small" variant="outlined" color="info" label="Só para logados" />
+              )}
               <Chip
                 size="small"
                 variant="outlined"
@@ -273,7 +280,7 @@ export default function ImageSectionEditorAdmin() {
             >
               <Button
                 variant="outlined"
-                onClick={() => void salvar(false)}
+                onClick={() => void salvar(ReviewDestination.KEEP_PENDING)}
                 disabled={isSaving}
                 startIcon={<SaveIcon />}
                 fullWidth={false}
@@ -285,19 +292,30 @@ export default function ImageSectionEditorAdmin() {
               <Button
                 variant="contained"
                 color="success"
-                onClick={() => void salvar(true)}
+                onClick={() => void salvar(ReviewDestination.PUBLISH_ALL)}
                 disabled={isSaving}
                 startIcon={<PublicIcon />}
                 sx={{ minHeight: { xs: 44, sm: 'auto' } }}
               >
-                {noAr ? 'Salvar e manter no feed' : 'Aprovar e publicar'}
+                {noAr ? 'Salvar para todos' : 'Aprovar para todos'}
+              </Button>
+
+              <Button
+                variant="outlined"
+                color="success"
+                onClick={() => void salvar(ReviewDestination.PUBLISH_LOGGED_ONLY)}
+                disabled={isSaving}
+                startIcon={<LockOutlinedIcon />}
+                sx={{ minHeight: { xs: 44, sm: 'auto' } }}
+              >
+                {noAr ? 'Salvar só para logados' : 'Aprovar só para logados'}
               </Button>
             </Stack>
           </Stack>
 
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1.5 }}>
-            Confira o título, a descrição e as fotos ou o vídeo antes de decidir. Publicar leva o
-            registro para o feed do clubinho.
+            Confira o título, a descrição e as fotos ou o vídeo antes de decidir. Aprovar leva o
+            registro para o feed do clubinho: para todos, ou só para quem está logado.
           </Typography>
         </Paper>
 
