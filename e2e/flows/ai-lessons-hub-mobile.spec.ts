@@ -1,15 +1,17 @@
 import { expect, test } from '@playwright/test';
 
 import { ApiClient } from '../support/api';
+import { LessonStatus, type Lesson } from '@/features/ai-lessons/types';
+import { createStudioFixture, prepareStudioFixture, removeStudioLesson } from '../support/studio';
 
 /**
  * Painel do Estúdio (`/adm/estudio`), contra a API real.
  *
  * O painel é uma fila de trabalho: os números do topo abrem a lista que
- * contam, e cada lição em andamento mostra o próximo passo a um clique. Nada é
- * simulado nem criado aqui — criar uma lição dispara geração por IA, que custa
- * tokens —, então os testes leem o painel pela API e conferem que a tela diz a
- * mesma coisa.
+ * contam, e cada lição em andamento mostra o próximo passo a um clique. Os
+ * testes leem o painel pela API e conferem que a tela diz a mesma coisa; o de
+ * prioridade cria as próprias lições (sem IA: conteúdo salvo pela API), para
+ * não depender do que houver no banco.
  */
 interface Dashboard {
   total: number;
@@ -89,7 +91,28 @@ test.describe('Painel do Estúdio', () => {
   });
 
   test('o que é mais urgente vem primeiro na fila', async ({ page }) => {
-    test.skip(dashboard.active.length < 2, 'menos de duas lições em andamento neste banco');
+    // Duas lições próprias com próximos passos diferentes: revisar vem antes de continuar.
+    const created: Lesson[] = [];
+    try {
+      const continuing = await createStudioFixture(api);
+      created.push(continuing);
+      const reviewing = await createStudioFixture(api);
+      created.push(reviewing);
+      prepareStudioFixture(
+        reviewing,
+        [],
+        LessonStatus.IN_REVIEW,
+        Object.fromEntries(reviewing.stages.map((stage) => [stage.type, 'IN_REVIEW']))
+      );
+      const fresh = await api.get<Dashboard>('/api/v1/lessons/dashboard');
+      expect(fresh.active.length).toBeGreaterThanOrEqual(2);
+      await expectQueueOrdered(page);
+    } finally {
+      for (const lesson of created) await removeStudioLesson(api, lesson);
+    }
+  });
+
+  const expectQueueOrdered = async (page: import('@playwright/test').Page) => {
     await page.goto('/adm/estudio');
     const order = ['FIX_CHANGES', 'RETRY_FAILED', 'PUBLISH', 'REVIEW', 'CONTINUE', 'START', 'WAIT'];
     const items = page.locator('[data-testid^="ai-lessons-hub-queue-item-"]');
@@ -100,8 +123,9 @@ test.describe('Painel do Estúdio', () => {
       order,
     );
     expect(ranks.every((rank) => rank >= 0)).toBe(true);
+    expect(ranks.length).toBeGreaterThanOrEqual(2);
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
-  });
+  };
 
   test('o fluxo editorial fica recolhido e abre sob demanda', async ({ page }) => {
     await page.goto('/adm/estudio');

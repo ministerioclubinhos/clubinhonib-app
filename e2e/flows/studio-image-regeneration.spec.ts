@@ -1,15 +1,25 @@
 import { expect, test } from '@playwright/test';
 
 import { ApiClient } from '../support/api';
+import { LessonStageType, type Lesson } from '@/features/ai-lessons/types';
+import {
+  concludeStage,
+  createGeneratedLesson,
+  generationBody,
+  pollStage,
+  removeStudioLesson,
+} from '../support/studio';
 
 /**
  * Regerar só algumas imagens de um item (`/adm/estudio/licoes/:id`), contra a
  * API real.
  *
- * O pedido em si nunca é confirmado aqui: regerar imagem custa tokens de IA. O
- * teste abre o diálogo numa lição que já tem imagens, confere a seleção e
- * cancela; o que a API recusa sem gastar nada (escolha vazia, imagem
- * inexistente, versão antiga) é conferido direto na rota.
+ * A lição é do próprio teste: o item 1 e os visuais da história são gerados
+ * pela fila real com a IA simulada (`AI_PROVIDER_MODE=fake`, nenhum token), e
+ * as artes vão para o S3 do LocalStack. O pedido de regerar nunca é
+ * confirmado: o teste abre o diálogo, confere a seleção e cancela; o que a API
+ * recusa sem gerar nada (escolha vazia, imagem inexistente, versão antiga) é
+ * conferido direto na rota.
  */
 interface Asset {
   id?: string | number;
@@ -28,7 +38,6 @@ interface LessonItem {
   stages: Stage[];
 }
 
-const OPEN_LESSON_STATUSES = ['DRAFT', 'IN_PROGRESS', 'CHANGES_REQUESTED', 'PACKAGE_READY'];
 const EDITABLE_STAGE_STATUSES = ['DRAFT', 'PRODUCER_APPROVED', 'CHANGES_REQUESTED'];
 const ROUTE = (id: string) => `/api/v1/lessons/${id}/stages/regenerate-images`;
 
@@ -43,32 +52,33 @@ const assetsOf = (stage: Stage): Asset[] => {
   return Array.isArray(list) ? (list as Asset[]) : [];
 };
 
+let created: Lesson | null = null;
+
 test.beforeAll(async () => {
+  test.setTimeout(240_000);
   api = await ApiClient.login();
-  const page = await api.get<{ items: { id: string; status: string }[] }>('/api/v1/lessons', {
-    limit: 50,
-  });
-  for (const item of page.items.filter((entry) => OPEN_LESSON_STATUSES.includes(entry.status))) {
-    const lesson = await api.get<LessonItem>(`/api/v1/lessons/${item.id}`);
-    if (lesson.stages.some((stage) => stage.status === 'GENERATING')) continue;
-    const stage = lesson.stages.find((entry) => {
-      const assets = assetsOf(entry);
-      return (
-        entry.type !== 'MEDITATION_OLDER' &&
-        EDITABLE_STAGE_STATUSES.includes(entry.status) &&
-        assets.length > 1 &&
-        assets.every((asset) => Boolean(asset.url))
-      );
-    });
-    if (stage) {
-      target = { lesson, stage, assets: assetsOf(stage) };
-      break;
-    }
-  }
+  let lesson = await concludeStage(api, await createGeneratedLesson(api), LessonStageType.LESSON);
+  await api.post(
+    `/api/v1/lessons/${lesson.id}/stages/generate`,
+    generationBody(LessonStageType.LESSON_VISUALS)
+  );
+  lesson = await pollStage(api, lesson.id, LessonStageType.LESSON_VISUALS);
+  created = lesson;
+  const fresh = await api.get<LessonItem>(`/api/v1/lessons/${lesson.id}`);
+  const stage = fresh.stages.find((entry) => entry.type === LessonStageType.LESSON_VISUALS)!;
+  const assets = assetsOf(stage);
+  expect(EDITABLE_STAGE_STATUSES, 'visuais gerados fora de um estado editável').toContain(stage.status);
+  expect(assets.length, 'a geração simulada deveria produzir várias imagens').toBeGreaterThan(1);
+  expect(assets.every((asset) => Boolean(asset.url))).toBe(true);
+  target = { lesson: fresh, stage, assets };
+});
+
+test.afterAll(async () => {
+  if (created) await removeStudioLesson(api, created).catch(() => undefined);
+  await api?.dispose();
 });
 
 test('a API recusa, sem gerar nada, escolha vazia, imagem inexistente e versão antiga', async () => {
-  test.skip(!target, 'nenhuma lição em produção com imagens geradas no banco local');
   const { lesson, stage } = target!;
   const body = { stage: stage.type, lockVersion: stage.lockVersion };
 
@@ -93,7 +103,6 @@ test('a API recusa, sem gerar nada, escolha vazia, imagem inexistente e versão 
 test('o diálogo lista as imagens do item, conta a seleção e cancela sem enviar', async ({
   page,
 }) => {
-  test.skip(!target, 'nenhuma lição em produção com imagens geradas no banco local');
   const { lesson, stage, assets } = target!;
   let sent = false;
   page.on('request', (request) => {
@@ -130,7 +139,6 @@ test('o diálogo lista as imagens do item, conta a seleção e cancela sem envia
 test('no celular o diálogo ocupa a tela e o botão de confirmar fica sempre visível', async ({
   page,
 }) => {
-  test.skip(!target, 'nenhuma lição em produção com imagens geradas no banco local');
   const { lesson, stage, assets } = target!;
   const viewport = { width: 390, height: 844 };
   await page.setViewportSize(viewport);

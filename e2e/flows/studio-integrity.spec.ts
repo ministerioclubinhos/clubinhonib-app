@@ -139,7 +139,8 @@ for (const width of [360, 1440]) {
       await expect(editor).toContainText('Rascunho só da brincadeira');
       await expect(editor).not.toContainText('Conteúdo inicial LESSON');
 
-      await editor.press('End');
+      // Fim do documento, não da linha: em 360px o título quebra e `End` pararia no meio dele.
+      await editor.press('ControlOrMeta+End');
       await editor.pressSequentially(' completo');
       await page.getByTestId('ai-lesson-save-edit').click();
       await expect(page.getByTestId('ai-lesson-unsaved-notice')).toHaveCount(0);
