@@ -50,6 +50,7 @@ export const LessonDeleteDialog: React.FC<Props> = ({ lesson, pending, error, on
     </DialogContent>
     <DialogActions sx={{ px: 3, pb: 2 }}>
       <Button
+        data-testid="ai-lessons-delete-cancel"
         onClick={onCancel}
         disabled={pending}
         sx={{ borderRadius: 2, fontWeight: 600, textTransform: 'none', minHeight: 44 }}
@@ -57,6 +58,7 @@ export const LessonDeleteDialog: React.FC<Props> = ({ lesson, pending, error, on
         Cancelar
       </Button>
       <Button
+        data-testid="ai-lessons-delete-confirm"
         onClick={onConfirm}
         variant="contained"
         color="error"

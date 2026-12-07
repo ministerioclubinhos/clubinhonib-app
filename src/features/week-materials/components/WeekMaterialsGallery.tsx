@@ -85,7 +85,11 @@ export function WeekMaterialsGallery() {
             }}
           >
             {MATERIAL_GALLERY_SORT_OPTIONS.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
+              <MenuItem
+                data-testid={`week-material-gallery-sort-${option.value}`}
+                key={option.value}
+                value={option.value}
+              >
                 {option.label}
               </MenuItem>
             ))}

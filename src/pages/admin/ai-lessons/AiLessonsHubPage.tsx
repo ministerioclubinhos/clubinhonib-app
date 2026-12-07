@@ -136,6 +136,7 @@ export const AiLessonsHubPage: React.FC = () => {
 
           <Stack direction={{ xs: 'column', sm: 'row' }} gap={1}>
             <Button
+              data-testid="ai-lessons-hub-open-production"
               component={RouterLink}
               to={STUDIO_HUB_ROUTES.production}
               variant="contained"
@@ -154,10 +155,21 @@ export const AiLessonsHubPage: React.FC = () => {
             </Button>
             <Stack direction="row" gap={1}>
               {[
-                { label: 'Revisão', to: STUDIO_HUB_ROUTES.review, icon: <FactCheck /> },
-                { label: 'Orientações', to: STUDIO_HUB_ROUTES.guidelines, icon: <Settings /> },
+                {
+                  label: 'Revisão',
+                  to: STUDIO_HUB_ROUTES.review,
+                  icon: <FactCheck />,
+                  testId: 'review',
+                },
+                {
+                  label: 'Orientações',
+                  to: STUDIO_HUB_ROUTES.guidelines,
+                  icon: <Settings />,
+                  testId: 'guidelines',
+                },
               ].map((link) => (
                 <Button
+                  data-testid={`ai-lessons-hub-link-${link.testId}`}
                   key={link.to}
                   component={RouterLink}
                   to={link.to}
@@ -189,7 +201,12 @@ export const AiLessonsHubPage: React.FC = () => {
           severity="error"
           sx={{ borderRadius: 3 }}
           action={
-            <Button color="inherit" size="small" onClick={() => refetch()}>
+            <Button
+              data-testid="ai-lessons-hub-retry"
+              color="inherit"
+              size="small"
+              onClick={() => refetch()}
+            >
               Tentar novamente
             </Button>
           }
@@ -267,6 +284,7 @@ export const AiLessonsHubPage: React.FC = () => {
                   </Typography>
                 </Box>
                 <Button
+                  data-testid="ai-lessons-hub-queue-see-all"
                   component={RouterLink}
                   to={STUDIO_HUB_ROUTES.production}
                   size="small"
@@ -295,6 +313,7 @@ export const AiLessonsHubPage: React.FC = () => {
                     {STUDIO_HUB_TEXTS.queueEmptyText}
                   </Typography>
                   <Button
+                    data-testid="ai-lessons-hub-queue-empty-start"
                     component={RouterLink}
                     to={STUDIO_HUB_ROUTES.production}
                     variant="contained"
@@ -356,6 +375,7 @@ export const AiLessonsHubPage: React.FC = () => {
                     {published.map((lesson) => (
                       <Box component="li" key={lesson.id} sx={{ minWidth: 0 }}>
                         <Button
+                          data-testid={`ai-lessons-hub-published-${lesson.id}`}
                           component={RouterLink}
                           to={`${STUDIO_HUB_ROUTES.review}/${lesson.id}`}
                           fullWidth

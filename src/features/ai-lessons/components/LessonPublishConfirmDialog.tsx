@@ -117,6 +117,7 @@ export function LessonPublishConfirmDialog({
                 <Typography component="li" variant="body2" key={item.id}>
                   {path ? (
                     <Link
+                      data-testid={`ai-lesson-publish-duplicate-link-${item.id}`}
                       component={RouterLink}
                       to={path}
                       target="_blank"

@@ -98,6 +98,7 @@ export default function DownloadButton({
       whileTap={{ scale: disabled ? 1 : 0.98 }}
     >
       <Button
+        data-testid="page-view-week-material-view-page-download-button-action"
         variant="contained"
         color="primary"
         startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <DownloadIcon sx={{ fontSize: { xs: '1rem', md: '1.2rem' } }} />}

@@ -124,6 +124,7 @@ export default function WeekDocumentViewer({ document }: Props) {
         >
           {previewUrl ? (
             <Button
+              data-testid="page-view-week-material-view-page-week-document-viewer-open"
               fullWidth
               variant="contained"
               startIcon={<VisibilityIcon />}
@@ -148,6 +149,7 @@ export default function WeekDocumentViewer({ document }: Props) {
             </Button>
           ) : (
             <Button
+              data-testid="page-view-week-material-view-page-week-document-viewer-unavailable"
               fullWidth
               variant="outlined"
               disabled

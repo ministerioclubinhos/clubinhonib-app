@@ -93,7 +93,12 @@ export const LessonDraftDetailPage: React.FC = () => {
         <Alert severity="error" sx={{ borderRadius: 3 }}>
           {PRODUCTION_TEXTS.loadError}
         </Alert>
-        <Button startIcon={<ArrowBack />} onClick={backToList} sx={{ mt: 2, minHeight: 44 }}>
+        <Button
+          data-testid="ai-lessons-detail-error-back"
+          startIcon={<ArrowBack />}
+          onClick={backToList}
+          sx={{ mt: 2, minHeight: 44 }}
+        >
           {PRODUCTION_TEXTS.backFromError}
         </Button>
         <UnsavedChangesDialog {...leave.dialog} />

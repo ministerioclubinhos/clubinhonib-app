@@ -333,6 +333,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
       }}
     >
       <Button
+        data-testid="admin-prompts-back"
         startIcon={<ArrowBack />}
         onClick={leave}
         sx={{ mb: 1.5, fontWeight: 700, borderRadius: 2, textTransform: 'none', minHeight: 44 }}
@@ -433,7 +434,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
           severity="error"
           sx={{ borderRadius: 3 }}
           action={
-            <Button color="inherit" size="small" onClick={() => void query.refetch()}>
+            <Button data-testid="admin-prompts-retry" color="inherit" size="small" onClick={() => void query.refetch()}>
               Tentar novamente
             </Button>
           }
@@ -544,8 +545,9 @@ export const AdminPromptSettingsPage: React.FC = () => {
                   </Typography>
                 </Stack>
                 <Stack direction="row" flexWrap="wrap" gap={1}>
-                  {PROMPT_PRESETS.map((preset) => (
+                  {PROMPT_PRESETS.map((preset, index) => (
                     <Chip
+                      data-testid={`admin-prompts-preset-${index}`}
                       key={preset.label}
                       icon={<AddIcon fontSize="small" />}
                       label={preset.label}

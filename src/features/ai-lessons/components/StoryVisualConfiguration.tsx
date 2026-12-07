@@ -228,7 +228,7 @@ export const StoryVisualConfiguration = ({
                   <Paper key={option.value} variant="outlined" sx={{ px: 1.5, py: 1 }}>
                     <FormControlLabel
                       value={option.value}
-                      control={<Radio />}
+                      control={<Radio data-testid={`ai-story-visual-type-${option.value}`} />}
                       label={
                         <Box>
                           <Typography fontWeight={700}>{option.title}</Typography>
@@ -259,7 +259,7 @@ export const StoryVisualConfiguration = ({
                     <Paper key={option.value} variant="outlined" sx={{ px: 1.5, py: 1, flex: 1 }}>
                       <FormControlLabel
                         value={option.value}
-                        control={<Radio />}
+                        control={<Radio data-testid={`ai-story-visual-style-${option.value}`} />}
                         label={
                           <Box>
                             <Typography fontWeight={700}>{option.title}</Typography>
@@ -290,8 +290,18 @@ export const StoryVisualConfiguration = ({
                 onVisualOrientationChange(event.target.value as LessonVisualOrientation)
               }
             >
-              <MenuItem value={LessonVisualOrientation.LANDSCAPE}>Horizontal — paisagem</MenuItem>
-              <MenuItem value={LessonVisualOrientation.PORTRAIT}>Vertical — retrato</MenuItem>
+              <MenuItem
+                data-testid="ai-story-visual-orientation-landscape"
+                value={LessonVisualOrientation.LANDSCAPE}
+              >
+                Horizontal — paisagem
+              </MenuItem>
+              <MenuItem
+                data-testid="ai-story-visual-orientation-portrait"
+                value={LessonVisualOrientation.PORTRAIT}
+              >
+                Vertical — retrato
+              </MenuItem>
             </Select>
             {configurationComplete && (
               <Alert severity="success" sx={{ mt: 2 }}>
@@ -309,7 +319,9 @@ export const StoryVisualConfiguration = ({
               placeholder="Ex.: use cores mais suaves ou destaque um personagem."
               value={instructions}
               onChange={(event) => onInstructionsChange(event.target.value)}
-              slotProps={{ htmlInput: { maxLength: 1000 } }}
+              slotProps={{
+                htmlInput: { maxLength: 1000, 'data-testid': 'ai-story-visual-instructions' },
+              }}
               helperText={`${instructions.length}/1000 caracteres`}
               sx={{ mt: 2 }}
             />
@@ -319,6 +331,7 @@ export const StoryVisualConfiguration = ({
 
       <Stack direction="row" justifyContent="space-between" spacing={1} sx={{ mt: 2 }}>
         <Button
+          data-testid="ai-story-visual-back-button"
           sx={{ minHeight: 48 }}
           disabled={step === 0}
           onClick={() => setStep((current) => Math.max(0, current - 1))}
@@ -327,6 +340,7 @@ export const StoryVisualConfiguration = ({
         </Button>
         {step < STORY_VISUAL_SETUP_STEPS.length - 1 ? (
           <Button
+            data-testid="ai-story-visual-continue-button"
             variant="contained"
             sx={{ minHeight: 48, fontWeight: 700 }}
             disabled={!stepComplete}

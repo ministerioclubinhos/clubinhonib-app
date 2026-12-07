@@ -126,6 +126,7 @@ export function LessonCoverPreview({
                 : LESSON_COVER_TEXTS.empty}
           </Typography>
           <Button
+            data-testid="ai-lesson-cover-open"
             size="small"
             variant="outlined"
             startIcon={
@@ -150,6 +151,7 @@ export function LessonCoverPreview({
         <DialogTitle sx={{ pr: 6, fontWeight: 800 }}>
           {LESSON_COVER_TEXTS.title}
           <IconButton
+            data-testid="ai-lesson-cover-close-icon"
             aria-label={LESSON_COVER_TEXTS.close}
             onClick={close}
             sx={{ position: 'absolute', right: 8, top: 8 }}
@@ -217,6 +219,7 @@ export function LessonCoverPreview({
           </Typography>
           {coverImageUrl && (
             <Link
+              data-testid="ai-lesson-cover-open-original"
               href={coverImageUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -238,7 +241,12 @@ export function LessonCoverPreview({
           )}
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2, flexWrap: 'wrap', gap: 1 }}>
-          <Button onClick={close} color="inherit" sx={{ textTransform: 'none' }}>
+          <Button
+            data-testid="ai-lesson-cover-close"
+            onClick={close}
+            color="inherit"
+            sx={{ textTransform: 'none' }}
+          >
             {LESSON_COVER_TEXTS.close}
           </Button>
           <Button
