@@ -76,7 +76,7 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
   const reopen = useStageAction(LessonStageAction.REOPEN);
   const archive = useLessonArchive(LessonArchiveAction.ARCHIVE);
   const unarchive = useLessonArchive(LessonArchiveAction.UNARCHIVE);
-  const publishMutation = usePublishLesson();
+  const publishMutation = usePublishLesson(() => dispatch(fetchRoutes()));
   const submitReview = useSubmitLessonPackage();
 
   const [selectedType, selectStage] = useStageParam();
