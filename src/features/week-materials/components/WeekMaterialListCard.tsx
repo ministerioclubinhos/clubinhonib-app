@@ -89,6 +89,7 @@ export default function WeekMaterialListCard({
           <Tooltip title="Detalhes">
             <IconButton
               size="small"
+              data-testid={`week-materials-card-details-${material.id}`}
               aria-label="Detalhes"
               onClick={(event) => {
                 event.stopPropagation();
@@ -110,7 +111,8 @@ export default function WeekMaterialListCard({
             <span>
               <IconButton
                 size="small"
-                aria-label="Publicar como material da semana"
+                data-testid={`week-materials-card-set-current-${material.id}`}
+              aria-label="Publicar como material da semana"
                 color={material.currentWeek ? 'success' : 'default'}
                 disabled={material.currentWeek}
                 onClick={(event) => {
@@ -126,6 +128,7 @@ export default function WeekMaterialListCard({
           <Tooltip title="Editar">
             <IconButton
               size="small"
+              data-testid={`week-materials-card-edit-${material.id}`}
               aria-label="Editar"
               onClick={(event) => {
                 event.stopPropagation();
@@ -140,6 +143,7 @@ export default function WeekMaterialListCard({
             <IconButton
               size="small"
               color="error"
+              data-testid={`week-materials-card-delete-${material.id}`}
               aria-label="Excluir"
               onClick={(event) => {
                 event.stopPropagation();

@@ -95,6 +95,7 @@ export default function WeekMaterialsManager() {
 
   const createButton = (
     <Button
+      data-testid="week-materials-create-page"
       variant="contained"
       startIcon={<AddIcon />}
       onClick={() => navigate('/adm/criar-pagina')}

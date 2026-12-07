@@ -111,6 +111,7 @@ export default function DeleteConfirmDialog({
         {isMobile ? (
           <Stack spacing={1} width="100%">
             <Button
+              data-testid={`${dataTestId}-confirm`}
               onClick={onConfirm}
               color="error"
               variant="contained"
@@ -123,6 +124,7 @@ export default function DeleteConfirmDialog({
               {loading ? "Excluindo..." : "Excluir"}
             </Button>
             <Button
+              data-testid={`${dataTestId}-cancel`}
               onClick={onClose}
               disabled={loading}
               fullWidth
@@ -136,6 +138,7 @@ export default function DeleteConfirmDialog({
         ) : (
           <>
             <Button
+              data-testid={`${dataTestId}-cancel`}
               onClick={onClose}
               disabled={loading}
               sx={{ fontSize: fs.btn }}
@@ -143,6 +146,7 @@ export default function DeleteConfirmDialog({
               Cancelar
             </Button>
             <Button
+              data-testid={`${dataTestId}-confirm`}
               onClick={onConfirm}
               color="error"
               variant="contained"

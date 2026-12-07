@@ -114,6 +114,7 @@ export default function ConfirmDialog({
 
           {showCloseIcon && (
             <IconButton
+              data-testid={`${dataTestId}-close`}
               aria-label="Fechar"
               onClick={onClose}
               edge="end"
@@ -138,6 +139,7 @@ export default function ConfirmDialog({
 
       <DialogActions sx={{ justifyContent: "flex-end", gap: 1, ...actionsSx }}>
         <Button
+          data-testid={`${dataTestId}-cancel`}
           onClick={onClose}
           variant={cancelVariant}
           disabled={isLoading}
@@ -147,6 +149,7 @@ export default function ConfirmDialog({
         </Button>
 
         <Button
+          data-testid={`${dataTestId}-confirm`}
           onClick={handleConfirm}
           color={confirmColor}
           variant={confirmVariant}

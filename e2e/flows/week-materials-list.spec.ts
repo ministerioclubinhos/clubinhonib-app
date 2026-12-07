@@ -65,10 +65,10 @@ test.describe('Materiais semanais: listagem e API', () => {
     await expect(card).toBeVisible();
 
     const request = page.waitForRequest((req) => req.method() === 'POST' && req.url().endsWith(`/week-material-pages/current-week/${created.id}`));
-    await card.getByRole('button', { name: 'Publicar como material da semana' }).click();
+    await card.getByTestId(`week-materials-card-set-current-${created.id}`).click();
     const dialog = page.getByTestId('week-materials-set-current-week-confirm-dialog');
     await expect(dialog).toBeVisible();
-    await dialog.getByRole('button', { name: /^(Publicar|Confirmar)/ }).click();
+    await dialog.getByTestId('week-materials-set-current-week-confirm-dialog-confirm').click();
     await request;
 
     await expect.poll(async () => (await api.get<WeekPage>(`/week-material-pages/${created.id}`)).currentWeek).toBe(true);

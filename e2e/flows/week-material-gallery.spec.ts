@@ -45,7 +45,7 @@ test.describe('Galeria de materiais do professor', () => {
     await expect(
       page.getByRole('heading', { name: 'Materiais Semanais', exact: true })
     ).toBeVisible();
-    const search = page.getByRole('textbox', { name: 'Buscar materiais' });
+    const search = page.getByTestId('week-material-gallery-search').locator('input');
     await search.fill(suffix);
     const grid = page.getByTestId('week-material-gallery-grid');
     await expect(grid.getByRole('article')).toHaveCount(2);
@@ -55,14 +55,14 @@ test.describe('Galeria de materiais do professor', () => {
       '2 materiais encontrados'
     );
 
-    await page.getByRole('button', { name: 'Especiais', exact: true }).click();
+    await page.getByTestId('week-material-gallery-filter-special').click();
     await expect(grid.getByRole('article')).toHaveCount(1);
     await expect(grid).toContainText(special.title);
-    await page.getByRole('button', { name: 'Semanais', exact: true }).click();
+    await page.getByTestId('week-material-gallery-filter-weekly').click();
     await expect(grid.getByRole('article')).toHaveCount(1);
     await expect(grid).toContainText(weekly.title);
-    await page.getByRole('button', { name: 'Todos os materiais', exact: true }).click();
-    await page.getByRole('combobox', { name: 'Ordenar por' }).click();
+    await page.getByTestId('week-material-gallery-filter-all').click();
+    await page.getByTestId('week-material-gallery-sort').getByRole('combobox').click();
     await page.getByRole('option', { name: 'Título (A–Z)' }).click();
     await expect(grid.getByRole('article').first()).toContainText(weekly.title);
 
@@ -78,16 +78,16 @@ test.describe('Galeria de materiais do professor', () => {
 
   test('a busca sem resultados permite limpar os filtros', async ({ page }) => {
     await page.goto(GALLERY_URL);
-    await page.getByRole('button', { name: 'Especiais', exact: true }).click();
-    await page.getByRole('textbox', { name: 'Buscar materiais' }).fill(`sem-resultados-${suffix}`);
+    await page.getByTestId('week-material-gallery-filter-special').click();
+    await page.getByTestId('week-material-gallery-search').locator('input').fill(`sem-resultados-${suffix}`);
     await expect(page.getByTestId('week-material-gallery-empty')).toBeVisible();
     await expect(page.getByTestId('week-material-gallery-results')).toHaveText(
       '0 materiais encontrados'
     );
-    await page.getByRole('button', { name: 'Limpar filtros' }).click();
-    await expect(page.getByRole('textbox', { name: 'Buscar materiais' })).toHaveValue('');
+    await page.getByTestId('week-material-gallery-reset-filters').click();
+    await expect(page.getByTestId('week-material-gallery-search').locator('input')).toHaveValue('');
     await expect(
-      page.getByRole('button', { name: 'Todos os materiais', exact: true })
+      page.getByTestId('week-material-gallery-filter-all')
     ).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('week-material-gallery-grid')).toBeVisible();
   });
@@ -107,7 +107,7 @@ test.describe('Galeria de materiais do professor', () => {
     await page.route('**/card_materiais.png', (route) => route.abort());
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(GALLERY_URL);
-    await page.getByRole('textbox', { name: 'Buscar materiais' }).fill(suffix);
+    await page.getByTestId('week-material-gallery-search').locator('input').fill(suffix);
     const cards = page.getByTestId('week-material-gallery-grid').getByRole('article');
     await expect(cards).toHaveCount(2);
     await expect(cards.first().getByTestId('week-material-gallery-cover-fallback')).toBeVisible();
@@ -162,7 +162,7 @@ test.describe('Galeria de materiais do professor', () => {
     }
     await expect(page.getByTestId('week-material-gallery-error')).toBeVisible();
     fail = false;
-    await page.getByRole('button', { name: 'Tentar novamente', exact: true }).click();
+    await page.getByTestId('week-material-gallery-retry').click();
     await expect(page.getByTestId('week-material-gallery-grid')).toBeVisible();
     await expect(page.getByTestId('week-material-gallery-error')).toHaveCount(0);
   });

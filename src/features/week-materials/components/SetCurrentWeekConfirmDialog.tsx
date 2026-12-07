@@ -19,9 +19,10 @@ export default function SetCurrentWeekConfirmDialog({
       <DialogTitle sx={{ pr: 6 }}>
         Confirmar alteração
         <IconButton
+          data-testid="week-materials-set-current-week-confirm-dialog-close"
           aria-label="fechar"
           onClick={onClose}
-          sx={{ position: 'absolute', right: 8, top: 8 }}
+          sx={{ position: 'absolute', right: 8, top: 8, width: 44, height: 44 }}
         >
           <CloseIcon />
         </IconButton>
@@ -32,8 +33,20 @@ export default function SetCurrentWeekConfirmDialog({
         </DialogContentText>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose}>Cancelar</Button>
-        <Button onClick={onConfirm} variant="contained" color="primary">
+        <Button
+          data-testid="week-materials-set-current-week-confirm-dialog-cancel"
+          onClick={onClose}
+          sx={{ minHeight: 44 }}
+        >
+          Cancelar
+        </Button>
+        <Button
+          data-testid="week-materials-set-current-week-confirm-dialog-confirm"
+          onClick={onConfirm}
+          variant="contained"
+          color="primary"
+          sx={{ minHeight: 44 }}
+        >
           Confirmar
         </Button>
       </DialogActions>
