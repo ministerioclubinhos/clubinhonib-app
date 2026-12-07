@@ -402,7 +402,15 @@ function App() {
                       <Route path="informativos" element={<InformativesManager />} />
                       <Route path="feedbacks" element={<FeedbackManager />} />
                       <Route path="contatos" element={<ContactsManager />} />
-                      <Route path="paginas-materiais-semanais" element={<WeekMaterialsManager />} />
+                      {/*
+                        Materiais semanais: toda mutação da API é do administrador
+                        (criar, editar, excluir, definir a semana). O coordenador
+                        consulta os materiais pela galeria da Área do Professor.
+                      */}
+                      <Route element={<ProtectedRoute requiredRole={[UserRole.ADMIN]} />}>
+                        <Route path="paginas-materiais-semanais" element={<WeekMaterialsManager />} />
+                        <Route path="editar-pagina-semana/:id" element={<WeekMaterialPageForm fromTemplatePage={false} />} />
+                      </Route>
                       <Route path="paginas-fotos" element={<ImagePagesManager />} />
                       <Route element={<FeatureRoute flag={FEATURE.PHOTO_MODERATION} redirectTo="/adm" />}>
                         <Route path="fotos-clubinhos" element={<ImageSectionManager />} />
@@ -416,7 +424,10 @@ function App() {
                         <Route path="play/envios" element={<PlaySubmissionsAdminPage />} />
                       </Route>
                       <Route path="paginas-ideias" element={<IdeasPagesManager />} />
-                      <Route path="criar-pagina" element={<SelecPageTemplate />} />
+                      {/* Toda página criada aqui (POST de cada tipo) é exclusiva do administrador na API. */}
+                      <Route element={<ProtectedRoute requiredRole={[UserRole.ADMIN]} />}>
+                        <Route path="criar-pagina" element={<SelecPageTemplate />} />
+                      </Route>
                       <Route path="usuarios" element={<UsersManager />} />
                       <Route path="perfis" element={<ProfilesManager />} />
                       <Route path="coordenadores" element={<CoordinatorProfilesManager />} />
@@ -481,7 +492,6 @@ function App() {
                       <Route path="editar-meditacao/:id" element={<MeditationPageForm fromTemplatePage={false} />} />
                       <Route path="editar-pagina-imagens/:id" element={<ImagePageForm fromTemplatePage={false} />} />
                       <Route path="editar-pagina-videos/:id" element={<VideoPageForm fromTemplatePage={false} />} />
-                      <Route path="editar-pagina-semana/:id" element={<WeekMaterialPageForm fromTemplatePage={false} />} />
                       <Route path="editar-pagina-ideias/:id" element={<IdeasPageForm fromTemplatePage={false} />} />
                       {/* Com o id na rota, recarregar a página não perde a revisão. */}
                       {/* A revisão acompanha a fila que a originou. */}
