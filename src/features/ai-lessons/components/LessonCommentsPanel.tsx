@@ -43,7 +43,13 @@ export function LessonCommentsPanel({
             </Typography>
             <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
               {comment.createdAt && (
-                <Typography variant="caption" color="text.secondary">
+                <Typography
+                  data-testid={`${testId}-meta-${comment.id}`}
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ overflowWrap: 'anywhere' }}
+                >
+                  {comment.authorName ? `${comment.authorName} · ` : ''}
                   Registrado em {new Date(comment.createdAt).toLocaleString('pt-BR')}
                 </Typography>
               )}

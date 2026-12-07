@@ -9,6 +9,7 @@ import {
   useResolveLessonComment,
 } from '@/hooks/api/useAiLessons';
 import { LessonConnectionAlert } from '@/features/ai-lessons/components/LessonConnectionAlert';
+import { LessonReviewHistoryPanel } from '@/features/ai-lessons/components/LessonReviewHistoryPanel';
 import { ProductionConfirmDialog } from '@/features/ai-lessons/components/production/ProductionConfirmDialog';
 import { ProductionDetailSkeleton } from '@/features/ai-lessons/components/production/ProductionDetailSkeleton';
 import { ProductionHeader } from '@/features/ai-lessons/components/production/ProductionHeader';
@@ -242,6 +243,7 @@ export const LessonDraftDetailPage: React.FC = () => {
             onSave={workflow.requestSave}
             onDiscard={workflow.requestDiscard}
           />
+          <LessonReviewHistoryPanel lesson={lesson} data-testid="ai-lesson-draft-history" />
         </Box>
       </Box>
 
