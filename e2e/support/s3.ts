@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { S3_BUCKET, S3_ENDPOINT } from './env';
 
 /**
  * Conferência do arquivo no bucket, do lado de fora da aplicação.
@@ -13,6 +14,10 @@ import { expect } from '@playwright/test';
  * motivos: nada da sessão do administrador vai junto (senão o teste mediria a
  * API, e não o bucket) e nenhum contexto novo é aberto no meio do teste — o
  * que atropela os arquivos de trace da rodada.
+ *
+ * A stack local (`./run.sh local`) grava no S3 do LocalStack, nunca no bucket
+ * real: um arquivo enviado durante o teste tem de estar em
+ * `http://localhost:4566/<bucket>/...`. Uma URL `*.amazonaws.com` reprova.
  */
 
 /** Status que significam "o objeto não está mais no bucket". */
@@ -21,8 +26,13 @@ const GONE_STATUSES = [403, 404];
 /** Tempo de espera das verificações: a remoção no S3 vem depois da resposta. */
 const CHECK_TIMEOUT = 20_000;
 
-/** True quando a URL aponta para um objeto do S3, e não para um link externo. */
+/** True quando a URL aponta para um objeto do bucket no LocalStack. */
 export function isS3Url(url: string): boolean {
+  return url.startsWith(`${S3_ENDPOINT}/${S3_BUCKET}/`) && url.length > S3_ENDPOINT.length + S3_BUCKET.length + 2;
+}
+
+/** True quando a URL aponta para o S3 real da AWS (proibido na stack local). */
+export function isRealAwsS3Url(url: string): boolean {
   return /^https:\/\/[^/]+\.amazonaws\.com\/.+/.test(url);
 }
 
@@ -41,7 +51,8 @@ async function objectStatus(url: string): Promise<number> {
  * passaria verde sem ter provado nada.
  */
 export function expectUploadedToS3(url: string, hint: string): void {
-  expect(isS3Url(url), `${hint}: a mídia não é um arquivo no S3 — ${url}`).toBe(true);
+  expect(isRealAwsS3Url(url), `${hint}: a mídia foi gravada no S3 REAL da AWS, e não no LocalStack — ${url}`).toBe(false);
+  expect(isS3Url(url), `${hint}: a mídia não é um arquivo no S3 do LocalStack — ${url}`).toBe(true);
 }
 
 /** O arquivo saiu do bucket. */

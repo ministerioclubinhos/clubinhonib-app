@@ -75,9 +75,14 @@ URL do objeto (`support/s3.ts`): `expectS3ObjectGone` para o que saiu, `expectS3
 tinha de ficar. Os objetos são de leitura pública — é assim que o site mostra as fotos —, então `200` é
 arquivo no ar e `403`/`404` é arquivo removido.
 
-Os arquivos vão para o bucket real (`clubinho-nib-storage`), sob o prefixo do `ENVIRONMENT` da API local
-(`local/uploads/...`). Uma varredura do que sobrou de rodadas antigas está na API:
-`node scripts/s3/audit-orphans.js`.
+Os arquivos vão para o **S3 do LocalStack**, nunca para o bucket real da AWS. `./run.sh local` sobe o
+container `clubinho-localstack` (porta 4566, só o serviço S3), cria o bucket `clubinho-nib-storage` nele e
+passa `AWS_S3_ENDPOINT=http://localhost:4566` para a API, que então grava com credenciais fictícias e
+devolve URLs path-style: `http://localhost:4566/clubinho-nib-storage/local/uploads/...`.
+`expectUploadedToS3` (e com ele `expectS3ObjectGone`/`expectS3ObjectPresent`) **reprova** uma URL
+`*.amazonaws.com`: um upload que escapasse para a AWS quebra o teste. Endpoint e bucket podem ser trocados
+por `E2E_S3_ENDPOINT` e `E2E_S3_BUCKET`. Saúde do LocalStack: `curl localhost:4566/_localstack/health`.
+Na edição community os objetos não sobrevivem à recriação do container.
 
 Nem as seções nem as mídias vêm ordenadas pela API, e os botões de remover seção e remover foto são
 numerados pela posição na tela. Os testes por isso releem a página antes de clicar e calculam a posição do
