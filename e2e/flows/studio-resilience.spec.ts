@@ -6,8 +6,8 @@ import { ApiClient } from '../support/api';
 import { createStudioFixture, selectStudioStage } from '../support/studio';
 
 /**
- * A lição é real; só as falhas são injetadas (SSE recusado ou encerrado e PDF
- * recusado), porque não há como provocá-las no servidor sob demanda.
+ * A lição, o PDF e a rotação do stream vêm da API local. As respostas de
+ * erro são injetadas para provocar as recusas sob demanda.
  */
 let api: ApiClient;
 let lesson: Lesson;
@@ -38,50 +38,53 @@ test('SSE 403 para de reconectar; PDF 422 exibe mensagem segura e prévia tardia
   );
   await page.goto(`/adm/estudio/licoes/${lesson.id}`);
   await expect(page.getByTestId('ai-lesson-connection-status')).toContainText('Sem acesso');
-  await page.getByRole('button', { name: 'Visualizar PDF do item' }).click();
+  await page.getByTestId('ai-lesson-stage-pdf-preview').click();
   await expect(page.getByTestId('ai-lesson-pdf-error')).toContainText(
     'O conteúdo não cabe na folha.'
   );
-  await page
-    .getByTestId('ai-lesson-pdf-preview-dialog')
-    .getByRole('button', { name: 'Fechar' })
-    .click();
+  await page.getByTestId('ai-lesson-pdf-preview-close').click();
   await page.unroute(`**/api/v1/lessons/${lesson.id}/stages/LESSON/preview.pdf*`);
   let release: (() => void) | undefined;
+  let pdfStatus: number | undefined;
   const pending = new Promise<void>((resolve) => {
     release = resolve;
   });
   await page.route(
     `**/api/v1/lessons/${lesson.id}/stages/LESSON/preview.pdf*`,
     async (route) => {
+      const response = await route.fetch();
+      pdfStatus = response.status();
       await pending;
-      await route.fulfill({ contentType: 'application/pdf', body: '%PDF-1.4\n%%EOF' });
+      try {
+        await route.fulfill({ response });
+      } finally {
+        await response.dispose();
+      }
     }
   );
-  await page.getByRole('button', { name: 'Visualizar PDF do item' }).click();
-  await expect(page.getByTestId('ai-lesson-pdf-loading')).toBeVisible();
-  await page
-    .getByTestId('ai-lesson-pdf-preview-dialog')
-    .getByRole('button', { name: 'Fechar' })
-    .click();
-  await selectStudioStage(page, LessonStageType.STANDARD_GAME, 1280);
-  release?.();
+  await page.getByTestId('ai-lesson-stage-pdf-preview').click();
+  try {
+    await expect(page.getByTestId('ai-lesson-pdf-loading')).toBeVisible();
+    await expect.poll(() => pdfStatus).toBe(200);
+    await page.getByTestId('ai-lesson-pdf-preview-close').click();
+    await selectStudioStage(page, LessonStageType.STANDARD_GAME, 1280);
+  } finally {
+    release?.();
+  }
   await expect(page.getByTestId('ai-lesson-pdf-preview-dialog')).toBeHidden();
   await page.waitForTimeout(2300);
   expect(connections).toBe(1);
 });
 
-test('EOF reconecta e navegação por voltar/refresh preserva edição ao cancelar saída', async ({
+test('a rotação real do SSE reconecta e voltar/refresh preserva edição ao cancelar saída', async ({
   page,
 }) => {
+  // O servidor fecha a conexão depois de 90 ticks de 2 segundos.
+  test.setTimeout(240_000);
+  const eventsPath = `/api/v1/lessons/${lesson.id}/events`;
   let connections = 0;
-  await page.route(`**/api/v1/lessons/${lesson.id}/events*`, (route) => {
-    connections += 1;
-    return route.fulfill({
-      contentType: 'text/event-stream',
-      // O retrato real da lição, e o servidor "cai" em seguida (EOF).
-      body: `data: ${JSON.stringify(lesson)}\n\n`,
-    });
+  page.on('response', (response) => {
+    if (new URL(response.url()).pathname === eventsPath && response.ok()) connections += 1;
   });
   await page.goto('/adm/estudio/licoes');
   await page.getByPlaceholder(/Buscar/).fill(lesson.theme);
@@ -89,18 +92,18 @@ test('EOF reconecta e navegação por voltar/refresh preserva edição ao cancel
   await expect(page).toHaveURL(new RegExp(`/adm/estudio/licoes/${lesson.id}`));
   const editor = page.getByTestId('ai-lesson-document-editor').locator('[contenteditable="true"]');
   await editor.fill('Não perder este texto');
-  await expect.poll(() => connections).toBeGreaterThan(1);
+  await expect.poll(() => connections, { timeout: 195_000 }).toBeGreaterThan(1);
   await expect(editor).toContainText('Não perder este texto');
   await page.evaluate(() => window.history.back());
   // The in-app leave guard uses the shared dialog; staying keeps the route and the text.
-  await page.getByTestId('modal-unsaved-changes-dialog').getByRole('button', { name: 'Continuar editando' }).click();
+  await page.getByTestId('modal-unsaved-changes-dialog-cancel').click();
   await expect(page).toHaveURL(new RegExp(`${lesson.id}(\\?.*)?$`));
   await expect(editor).toContainText('Não perder este texto');
   page.once('dialog', (dialog) => dialog.dismiss());
   await page.evaluate(() => window.location.reload());
   await expect(editor).toContainText('Não perder este texto');
-  await page.getByRole('button', { name: 'Voltar para Produção de Lições' }).click();
-  await page.getByTestId('modal-unsaved-changes-dialog').getByRole('button', { name: 'Sair sem salvar' }).click();
+  await page.getByTestId('ai-lesson-back-to-production').click();
+  await page.getByTestId('modal-unsaved-changes-dialog-confirm').click();
   await expect(page).toHaveURL(/\/adm\/estudio\/licoes$/);
 });
 
