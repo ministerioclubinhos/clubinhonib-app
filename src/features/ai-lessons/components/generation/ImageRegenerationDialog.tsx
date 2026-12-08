@@ -81,6 +81,7 @@ export function ImageRegenerationDialog({
       fullScreen={mobile}
       maxWidth="md"
       aria-labelledby="image-regeneration-title"
+      slotProps={{ paper: () => ({ role: 'dialog', 'data-testid': 'ai-lesson-image-regeneration-paper' }) }}
     >
       <DialogTitle
         id="image-regeneration-title"
