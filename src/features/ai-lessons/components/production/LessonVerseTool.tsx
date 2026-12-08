@@ -201,7 +201,7 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
             aria-label={LESSON_VERSE_TEXTS.cancel}
             onClick={close}
             disabled={change.isPending}
-            sx={{ position: 'absolute', right: 8, top: 8 }}
+            sx={{ position: 'absolute', right: 8, top: 8, width: 44, height: 44 }}
           >
             <CloseIcon />
           </IconButton>
@@ -305,7 +305,7 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
             onClick={close}
             color="inherit"
             disabled={change.isPending}
-            sx={{ textTransform: 'none' }}
+            sx={{ minHeight: 44, textTransform: 'none' }}
           >
             {LESSON_VERSE_TEXTS.cancel}
           </Button>
