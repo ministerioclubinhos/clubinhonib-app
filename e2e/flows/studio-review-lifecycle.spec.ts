@@ -9,6 +9,7 @@ import {
   type LessonReviewEvent,
 } from '@/features/ai-lessons/types';
 import type { WeekMaterialResponse } from '@/features/week-materials/types';
+import { UserRole } from '@/types/shared';
 import { ApiClient } from '../support/api';
 import { assertLocalApi } from '../support/emailFlags';
 import { TEACHER_EMAIL, TEACHER_PASSWORD } from '../support/env';
@@ -72,6 +73,9 @@ async function expectNoteInTimeline(panel: Locator, event: LessonReviewEvent, ac
     event.note as string
   );
   await expect(panel.getByTestId(`ai-lesson-review-history-actor-${event.id}`)).toHaveText(actorName);
+  await expect(panel.getByTestId(`ai-lesson-review-history-actor-role-${event.id}`)).toHaveText(
+    'Administrador'
+  );
 }
 
 async function concludeInStudio(page: Page, lessonId: string, type: LessonStageType) {
@@ -108,7 +112,7 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
       email: secondAdminEmail,
       phone: '92999990001',
       password: secondAdminPassword,
-      role: 'admin',
+      role: UserRole.ADMIN,
       completed: true,
       active: true,
     });
@@ -281,6 +285,7 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
       LessonReviewAction.SUBMIT_PACKAGE,
       LessonReviewAction.REQUEST_CHANGES,
       LessonReviewAction.REQUEST_CHANGES,
+      LessonReviewAction.SAVE_CONTENT,
       LessonReviewAction.COMPLETE_STAGE,
       LessonReviewAction.COMPLETE_STAGE,
       LessonReviewAction.SUBMIT_PACKAGE,
@@ -291,17 +296,24 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
       .filter((event) => event.stageType === LessonStageType.LESSON && event.note)
       .map((event) => event.note);
     expect(lessonNotes).toEqual([NOTE_A1, NOTE_B2]);
-    expect(history[3]).toMatchObject({ stageType: LessonStageType.LESSON, actorName: adminName });
+    expect(history[3]).toMatchObject({
+      stageType: LessonStageType.LESSON,
+      fromStageStatus: LessonStageStatus.CHANGES_REQUESTED,
+      toStageStatus: LessonStageStatus.DRAFT,
+      actorName: adminName,
+      actorRole: UserRole.ADMIN,
+      versionId: history[4].versionId,
+    });
     expect(
       lesson.comments.filter((comment) => comment.sectionKey === LessonStageType.LESSON).map((c) => c.commentText)
     ).toEqual(expect.arrayContaining([NOTE_A1, NOTE_B2]));
 
-    // A tela mostra as sete entradas, em ordem, também depois de recarregar.
+    // A tela mostra os eventos em ordem, também depois de recarregar.
     await page.reload();
     const panel = page.getByTestId('ai-lesson-review-history');
     await expect.poll(() => timelineActions(panel)).toEqual(history.map((event) => event.action));
     await expectNoteInTimeline(panel, history[1], adminName);
-    await expectNoteInTimeline(panel, history[6], secondAdminName);
+    await expectNoteInTimeline(panel, history[7], secondAdminName);
   });
 
   test('ajuste final, aprovação dos 8 itens e publicação chegam ao professor com o histórico completo', async ({
@@ -353,6 +365,7 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
       LessonReviewAction.SUBMIT_PACKAGE,
       LessonReviewAction.REQUEST_CHANGES,
       LessonReviewAction.REQUEST_CHANGES,
+      LessonReviewAction.SAVE_CONTENT,
       LessonReviewAction.COMPLETE_STAGE,
       LessonReviewAction.COMPLETE_STAGE,
       LessonReviewAction.SUBMIT_PACKAGE,
@@ -369,6 +382,7 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
       toLessonStatus: LessonStatus.PUBLISHED,
       weekMaterialId: lesson.weekMaterialId,
       actorName: adminName,
+      actorRole: UserRole.ADMIN,
     });
     // O que entrou na primeira rodada continua lá, inteiro.
     expect(history.filter((event) => event.note).map((event) => event.note)).toEqual([
@@ -409,5 +423,28 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
     ]);
     expect(blocked.map((result) => result.status)).toEqual([409, 409, 409]);
     expect(historyOf(await api.get<Lesson>(base))).toHaveLength(history.length);
+
+    await openReview(page, lesson.id);
+    await page.getByTestId('ai-lesson-archive').click();
+    await page.getByTestId('ai-lesson-archive-confirm-dialog-confirm').click();
+    await expect(page.getByTestId('ai-lesson-archived-notice')).toBeVisible();
+    expect(await api.get<Lesson>(base)).toMatchObject({
+      status: LessonStatus.ARCHIVED,
+      weekMaterialId: material.id,
+    });
+    await page.reload();
+    await page.getByTestId('ai-lesson-unarchive').click();
+    await expect(page.getByTestId('ai-lesson-published-notice')).toBeVisible();
+    await expect(page.getByTestId('ai-lesson-archived-notice')).toBeHidden();
+    const restored = await api.get<Lesson>(base);
+    expect(restored.status).toBe(LessonStatus.PUBLISHED);
+    expect(historyOf(restored).map((event) => event.action)).toEqual([
+      ...actions,
+      LessonReviewAction.ARCHIVE,
+      LessonReviewAction.UNARCHIVE,
+    ]);
+    expect(await api.get<WeekMaterialResponse>(`/week-material-pages/${material.id}`)).toMatchObject({
+      id: material.id,
+    });
   });
 });

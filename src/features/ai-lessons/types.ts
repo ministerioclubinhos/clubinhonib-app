@@ -1,3 +1,5 @@
+import type { UserRole } from '@/types/shared';
+
 export enum LessonStatus {
   DRAFT = 'DRAFT',
   IN_PROGRESS = 'IN_PROGRESS',
@@ -207,6 +209,7 @@ export interface LessonComment {
 }
 /** Workflow actions recorded in the review history (API `LessonWorkflowAction`). */
 export enum LessonReviewAction {
+  SAVE_CONTENT = 'SAVE_CONTENT',
   SUBMIT_PACKAGE = 'SUBMIT_PACKAGE',
   APPROVE_STAGE = 'APPROVE_STAGE',
   REQUEST_CHANGES = 'REQUEST_CHANGES',
@@ -232,6 +235,7 @@ export interface LessonReviewEvent {
   weekMaterialId: string | null;
   actorId: string | null;
   actorName: string | null;
+  actorRole: UserRole | null;
   createdAt: string;
 }
 export interface LessonReviewHistoryPanelProps {

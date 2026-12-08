@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { UserRole } from '@/types/shared';
 
 import {
   reviewEventActor,
@@ -27,6 +28,7 @@ const event = (overrides: Partial<LessonReviewEvent>): LessonReviewEvent => ({
   weekMaterialId: null,
   actorId: 'admin-1',
   actorName: 'Ana',
+  actorRole: UserRole.ADMIN,
   createdAt: '2026-12-01T10:00:00.000Z',
   ...overrides,
 });

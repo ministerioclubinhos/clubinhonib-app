@@ -1,6 +1,7 @@
 import { LessonReviewAction } from './types';
 
 export const REVIEW_HISTORY_ACTION_LABELS: Record<LessonReviewAction, string> = {
+  [LessonReviewAction.SAVE_CONTENT]: 'Edição salva',
   [LessonReviewAction.SUBMIT_PACKAGE]: 'Enviado para revisão',
   [LessonReviewAction.APPROVE_STAGE]: 'Item aprovado',
   [LessonReviewAction.REQUEST_CHANGES]: 'Devolvido com ajustes',
@@ -16,6 +17,7 @@ export const REVIEW_HISTORY_ACTION_COLORS: Record<
   LessonReviewAction,
   'default' | 'primary' | 'success' | 'warning' | 'error' | 'info'
 > = {
+  [LessonReviewAction.SAVE_CONTENT]: 'info',
   [LessonReviewAction.SUBMIT_PACKAGE]: 'info',
   [LessonReviewAction.APPROVE_STAGE]: 'success',
   [LessonReviewAction.REQUEST_CHANGES]: 'error',

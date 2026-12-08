@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ExpandLess, ExpandMore, History } from '@mui/icons-material';
 import { Box, Button, Chip, Collapse, Paper, Stack, Typography } from '@mui/material';
+import { USER_ROLE_LABELS } from '@/features/users/constants';
 import { REVIEW_HISTORY_ACTION_COLORS, REVIEW_HISTORY_TEXTS } from '../review-history.constants';
 import {
   formatReviewEventDate,
@@ -127,6 +128,15 @@ export function LessonReviewHistoryPanel({
                     >
                       {reviewEventActor(event)}
                     </Typography>
+                    {event.actorRole && (
+                      <Typography
+                        data-testid={`${testId}-actor-role-${event.id}`}
+                        variant="caption"
+                        color="text.secondary"
+                      >
+                        {USER_ROLE_LABELS[event.actorRole]}
+                      </Typography>
+                    )}
                     <Typography
                       component="time"
                       dateTime={event.createdAt}
