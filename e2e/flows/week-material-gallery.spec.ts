@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 import type { WeekMaterialResponse } from '@/features/week-materials/types';
 import { ApiClient, uniqueSuffix } from '../support/api';
 import { assertLocalApi } from '../support/emailFlags';
+import { expectS3ObjectPresent } from '../support/s3';
 
 const GALLERY_URL = '/lista-materias-semanais';
 
@@ -170,9 +171,13 @@ test.describe('Galeria de materiais do professor', () => {
   test('exibe as capas reais no desktop e no celular', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(GALLERY_URL);
-    await expect(page.getByTestId('week-material-gallery-grid')).toBeVisible();
-    const firstCover = page.getByTestId('week-material-gallery-grid').getByRole('img').first();
+    await page.getByTestId('week-material-gallery-search').locator('input').fill(suffix);
+    const card = page.getByTestId(`week-material-gallery-card-${weekly.route.id}`);
+    const firstCover = card.getByTestId('week-material-gallery-cover');
     await expect(firstCover).toBeVisible();
+    const route = await api.get<{ image: string }>(`/routes/${weekly.route.id}`);
+    await expect(firstCover).toHaveAttribute('src', route.image);
+    await expectS3ObjectPresent(route.image, 'Capa padrão dos materiais semanais');
     await expect
       .poll(() =>
         firstCover.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)

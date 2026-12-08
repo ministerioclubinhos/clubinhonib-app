@@ -104,6 +104,7 @@ test.describe('Estúdio e materiais semanais: papéis', () => {
       browser,
     }) => {
       const page = role === 'administrador' ? adminPage : await openAs(browser, role);
+      await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(GALLERY_URL);
       await expect(page.getByTestId('week-materials-gallery')).toBeVisible();
       const search = page.getByTestId('week-material-gallery-search').locator('input');
@@ -115,6 +116,8 @@ test.describe('Estúdio e materiais semanais: papéis', () => {
       await page.reload();
       await page.getByTestId('week-material-gallery-search').locator('input').fill(suffix);
       await expect(page.getByTestId(`week-material-gallery-card-${material.route.id}`)).toBeVisible();
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await expect(card).toBeVisible();
       if (role !== 'administrador') await page.context().close();
     });
   }

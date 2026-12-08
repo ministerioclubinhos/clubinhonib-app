@@ -56,6 +56,7 @@ export function WeekMaterialGalleryCard({ material, href }: WeekMaterialGalleryC
           {material.image && failedImage !== material.image ? (
             <Box
               component="img"
+              data-testid="week-material-gallery-cover"
               src={material.image}
               alt={`Capa de ${material.title}`}
               loading="lazy"
