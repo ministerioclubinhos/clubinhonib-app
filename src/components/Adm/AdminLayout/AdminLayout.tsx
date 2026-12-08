@@ -22,6 +22,7 @@ import {
 } from "@mui/material";
 import {
   Menu as MenuIcon,
+  Close as CloseIcon,
   Assignment,
   Badge as BadgeIcon,
   ChildCare,
@@ -243,7 +244,8 @@ function AdminLayout() {
 
   const [expanded, setExpanded] = useState<SectionId | null>(sectionOfPath(location.pathname));
 
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [desktopSidebarCollapsed, setDesktopSidebarCollapsed] = useState(false);
+  const sidebarCollapsed = !isMobile && desktopSidebarCollapsed;
   /** Destino escolhido no menu enquanto havia edição pendente. */
   const [pendingPath, setPendingPath] = useState<string | null>(null);
 
@@ -296,27 +298,36 @@ function AdminLayout() {
   };
 
   const drawerContent = (
-    <Box data-testid="adm-admin-sidebar">
-      <Toolbar />
+    <Box id="adm-admin-sidebar" data-testid="adm-admin-sidebar">
+      {!isMobile && <Toolbar />}
       <Box sx={{ pb: 1, pt: 1, px: 2, display: 'flex', alignItems: 'center', justifyContent: sidebarCollapsed ? 'center' : 'space-between' }}>
         {!sidebarCollapsed && (
           <Typography variant="subtitle1" fontWeight="bold">
             Painel Admin
           </Typography>
         )}
-        <Tooltip title={sidebarCollapsed ? "Expandir menu" : "Recolher menu"}>
+        {isMobile ? (
           <IconButton
-            size="small"
-            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            sx={{ color: "text.secondary", "&:hover": { color: "primary.main" } }}
-           aria-label="Recolher menu">
-            {sidebarCollapsed ? (
-              <ChevronRight fontSize="small" />
-            ) : (
-              <ChevronLeft fontSize="small" />
-            )}
+            data-testid="adm-admin-sidebar-close"
+            aria-label="Fechar menu da administração"
+            onClick={() => setMobileOpen(false)}
+            sx={{ minWidth: 44, minHeight: 44 }}
+          >
+            <CloseIcon />
           </IconButton>
-        </Tooltip>
+        ) : (
+          <Tooltip title={sidebarCollapsed ? "Expandir menu" : "Recolher menu"}>
+            <IconButton
+              data-testid="adm-admin-sidebar-collapse"
+              size="small"
+              onClick={() => setDesktopSidebarCollapsed((collapsed) => !collapsed)}
+              sx={{ color: "text.secondary", "&:hover": { color: "primary.main" } }}
+              aria-label={sidebarCollapsed ? "Expandir menu" : "Recolher menu"}
+            >
+              {sidebarCollapsed ? <ChevronRight fontSize="small" /> : <ChevronLeft fontSize="small" />}
+            </IconButton>
+          </Tooltip>
+        )}
       </Box>
       <Divider />
 
@@ -332,6 +343,7 @@ function AdminLayout() {
             {(["tudo", "pessoas", "clubinhos", "conteudos", "midias", "materiais", "interacoes"] as MobileTab[]).map((tab) => (
               <Button
                 key={tab}
+                data-testid={`adm-admin-sidebar-filter-${tab}`}
                 size="small"
                 variant={mobileTab === tab ? "contained" : "outlined"}
                 onClick={() => setMobileTab(tab)}
@@ -344,6 +356,7 @@ function AdminLayout() {
                   fontSize: 12,
                   lineHeight: 1.2,
                   minWidth: 0,
+                  minHeight: 44,
                 }}
               >
                 {labelMap[tab]}
@@ -368,10 +381,12 @@ function AdminLayout() {
           }}
         >
           <AccordionSummary
+            data-testid={`adm-admin-sidebar-section-${sec.id.replaceAll('_', '-')}`}
             expandIcon={sidebarCollapsed ? null : <ExpandMore />}
             sx={{
               px: sidebarCollapsed ? 1 : 2,
               py: 1,
+              minHeight: isMobile ? 44 : undefined,
               justifyContent: sidebarCollapsed ? 'center' : 'flex-start',
               bgcolor: sidebarCollapsed && expanded === sec.id ? 'rgba(0,0,0,0.02)' : 'transparent',
               "& .MuiAccordionSummary-content": {
@@ -420,10 +435,12 @@ function AdminLayout() {
                 return (
                   <Tooltip key={item.to} title={sidebarCollapsed ? item.label : ""} placement="right">
                     <ListItemButton
+                      data-testid={`adm-admin-sidebar-link${item.to.replaceAll('/', '-')}`}
                       selected={selected}
                       onClick={() => handleNavigate(item.to)}
                       sx={{
                         py: 1,
+                        minHeight: isMobile ? 44 : undefined,
                         px: sidebarCollapsed ? 1 : 2,
                         justifyContent: sidebarCollapsed ? "center" : "flex-start",
                         borderRadius: sidebarCollapsed ? 1 : 0,
@@ -474,19 +491,6 @@ function AdminLayout() {
         p: 0,
       }}
     >
-      {isMobile && (
-        <AppBar position="fixed" color="inherit" sx={{ zIndex: theme.zIndex.drawer + 1 }}>
-          <Toolbar>
-            <IconButton color="inherit" edge="start" onClick={toggleDrawer} sx={{ mr: 2, width: 44, height: 44 }} aria-label="Abrir menu">
-              <MenuIcon />
-            </IconButton>
-            <Typography variant="h6" noWrap sx={{ fontSize: 18 }}>
-              Administração
-            </Typography>
-          </Toolbar>
-        </AppBar>
-      )}
-
       {/*
         A barra lateral ganha um seletor próprio: os rótulos do menu se repetem
         nos cards do painel (`AdminDashboardPage`), e um teste que buscasse o
@@ -498,6 +502,7 @@ function AdminLayout() {
         onClose={toggleDrawer}
         ModalProps={{ keepMounted: true }}
         sx={{
+          zIndex: isMobile ? theme.zIndex.modal : undefined,
           width: sidebarCollapsed ? 72 : drawerWidth,
           flexShrink: 0,
           whiteSpace: 'nowrap',
@@ -539,7 +544,27 @@ function AdminLayout() {
           pb: { xs: "var(--app-footer-h)", md: "var(--app-footer-h)" },
         }}
       >
-        {isMobile && <Toolbar sx={{ minHeight: 0, p: 0 }} />}
+        {isMobile && (
+          <AppBar data-testid="adm-admin-mobile-toolbar" position="static" color="inherit" elevation={0}>
+            <Toolbar variant="dense">
+              <IconButton
+                data-testid="adm-admin-sidebar-toggle"
+                color="inherit"
+                edge="start"
+                onClick={toggleDrawer}
+                sx={{ mr: 2, minWidth: 44, minHeight: 44, flexShrink: 0 }}
+                aria-controls="adm-admin-sidebar"
+                aria-expanded={mobileOpen}
+                aria-label="Abrir menu da administração"
+              >
+                <MenuIcon />
+              </IconButton>
+              <Typography variant="h6" noWrap sx={{ fontSize: 18 }}>
+                Administração
+              </Typography>
+            </Toolbar>
+          </AppBar>
+        )}
         <Outlet />
       </Box>
 

@@ -4,11 +4,13 @@ import path from 'node:path';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 
 import { LessonStageType, LessonStatus, type Lesson } from '@/features/ai-lessons/types';
+import { PageTemplateId } from '@/components/Adm/PageCreator/SelectPageTemplate/types';
 import type { WeekMaterialResponse } from '@/features/week-materials/types';
 import { ApiClient } from '../support/api';
 import { assertLocalApi } from '../support/emailFlags';
 import { TEACHER_EMAIL, TEACHER_PASSWORD } from '../support/env';
 import { loginAs } from '../support/session';
+import { expectNoHorizontalOverflow, expectTouchTarget } from '../support/responsive';
 import { STUDIO_STAGE_ORDER } from '@/features/ai-lessons/constants';
 import { createStudioReviewPackage, removeStudioLesson } from '../support/studio';
 import { cardOf, searchListing } from '../support/ui';
@@ -45,11 +47,11 @@ interface LayoutFinding {
 const findings: LayoutFinding[] = [];
 
 async function settle(page: Page): Promise<void> {
-  await page.waitForLoadState('networkidle').catch(() => undefined);
+  await page.waitForLoadState('networkidle', { timeout: 3_000 }).catch(() => undefined);
   await page.evaluate(() => document.fonts.ready);
   // A captura de página inteira não rola: elementos fixos (barra do app)
   // seriam pintados onde a página parou. Topo, sempre.
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
   // Entradas escalonadas (até ~1,2 s nos documentos) e abertura de modais.
   await page.waitForTimeout(1300);
 }
@@ -88,7 +90,12 @@ async function capture(page: Page, viewport: Viewport, screen: string): Promise<
   findings.push({ screen, viewport: viewport.name, ...measured });
   const dir = path.join(OUT, viewport.name);
   fs.mkdirSync(dir, { recursive: true });
-  await page.screenshot({ path: path.join(dir, `${screen}.png`), fullPage: true });
+  await page.screenshot({
+    path: path.join(dir, `${screen}.png`),
+    fullPage: true,
+    animations: 'disabled',
+  });
+  await expectNoHorizontalOverflow(page, page.locator('body'));
   expect.soft(measured.horizontalOverflow, `${screen} @ ${viewport.name}: rolagem horizontal`).toBe(0);
   expect.soft(measured.dialogOverflow, `${screen} @ ${viewport.name}: modal fora da tela`).toBe(false);
 }
@@ -112,7 +119,7 @@ async function teacherPage(browser: Browser, viewport: Viewport): Promise<Page> 
 }
 
 test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
-  test.describe.configure({ mode: 'serial' });
+  test.use({ actionTimeout: 15_000 });
 
   let api: ApiClient;
   let inReview: Lesson;
@@ -149,7 +156,16 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
 
   test.afterAll(async () => {
     test.setTimeout(240_000);
-    fs.writeFileSync(path.join(OUT, 'layout-report.json'), JSON.stringify(findings, null, 2));
+    if (findings.length) {
+      const reportPath = path.join(OUT, 'layout-report.json');
+      const previous = fs.existsSync(reportPath)
+        ? (JSON.parse(fs.readFileSync(reportPath, 'utf8')) as LayoutFinding[])
+        : [];
+      const byScreen = new Map(
+        [...previous, ...findings].map((finding) => [`${finding.viewport}/${finding.screen}`, finding])
+      );
+      fs.writeFileSync(reportPath, JSON.stringify([...byScreen.values()], null, 2));
+    }
     if (material) await api.delete(`/week-material-pages/${material.id}`).catch(() => undefined);
     for (const lesson of [inReview, ready, published])
       if (lesson) await removeStudioLesson(api, lesson).catch(() => undefined);
@@ -164,10 +180,28 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       // Hub
       await page.goto('/adm/estudio');
       await expect(page.getByTestId('ai-lessons-hub-page')).toBeVisible();
+      await expect(page.getByTestId('navbar-home-link')).toHaveCSS('color', 'rgb(255, 255, 255)');
+      await expect(page.getByTestId('footer')).toHaveCSS('color', 'rgb(255, 255, 255)');
       await capture(page, viewport, '01-hub');
+      if (viewport.mobile) {
+        const toggle = page.getByTestId('adm-admin-sidebar-toggle');
+        await expectTouchTarget(toggle);
+        await toggle.click();
+      }
+      await expect(page.getByTestId('adm-admin-sidebar')).toBeVisible();
+      await capture(page, viewport, '00-menu-administrativo');
+      if (viewport.mobile) {
+        const close = page.getByTestId('adm-admin-sidebar-close');
+        await expectTouchTarget(close);
+        await close.click();
+        await expect(page.getByTestId('adm-admin-sidebar')).toBeHidden();
+        await page.getByTestId('adm-admin-sidebar-toggle').click();
+      }
+      await page.getByTestId('adm-admin-sidebar-link-adm-estudio-licoes').click();
+      await expect(page).toHaveURL(/\/adm\/estudio\/licoes$/);
+      if (viewport.mobile) await expect(page.getByTestId('adm-admin-sidebar')).toBeHidden();
 
       // Lições: lista, nova lição, exclusão, estado vazio
-      await page.goto('/adm/estudio/licoes');
       await expect(page.getByTestId('ai-lessons-list-page')).toBeVisible();
       await capture(page, viewport, '02-licoes-lista');
       await page.getByTestId('ai-lessons-new-lesson').click();
@@ -205,6 +239,11 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       await page.goto(`/adm/estudio/revisao/${inReview.id}`);
       await expect(page.getByTestId('ai-lesson-review-history-list')).toBeVisible();
       await capture(page, viewport, '10-revisao-detalhe-historico');
+      await page.getByTestId('ai-lesson-review-pdf-preview').click();
+      await expect(page.getByTestId('ai-lesson-pdf-preview-download')).toBeVisible();
+      await expect(page.getByTestId('document-viewer-pdf')).toHaveAttribute('data-page-ready', 'true');
+      await capture(page, viewport, '24-revisao-previa-pdf');
+      await page.getByTestId('ai-lesson-pdf-preview-close').click();
       await page.getByTestId('ai-lesson-review-tab-standard-game').click();
       await expect(page.getByTestId('ai-lesson-review-tab-standard-game')).toHaveAttribute('aria-selected', 'true');
       const feedback = page.getByTestId('ai-lesson-review-feedback-input');
@@ -217,6 +256,9 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       await page.getByTestId('ai-lesson-review-publish').click();
       await expect(page.getByTestId('ai-lesson-publish-confirm-dialog')).toBeVisible();
       await expect(page.getByTestId('ai-lesson-publish-preview')).toBeVisible({ timeout: 60_000 });
+      if (viewport.mobile) {
+        await expectTouchTarget(page.getByTestId(`ai-lesson-publish-duplicate-link-${material.id}`));
+      }
       await capture(page, viewport, '12-revisao-publicar-modal');
       await page.getByTestId('ai-lesson-publish-confirm-dialog-cancel').click();
 
@@ -263,15 +305,18 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       await capture(page, viewport, '21-materiais-editar');
       await page.goto('/adm/paginas-materiais-semanais');
       await page.getByTestId('week-materials-create-page').click();
-      await settle(page);
+      await expect(page.getByTestId('adm-page-creator-select-page-template-selec-page-template')).toBeVisible();
       await capture(page, viewport, '22-materiais-criar');
+      await page.getByTestId(`page-template-${PageTemplateId.WEEK_MATERIALS.toLowerCase().replaceAll('_', '-')}`).click();
+      await expect(page.getByTestId('week-materials-week-material-page-form')).toBeVisible();
+      await capture(page, viewport, '23-materiais-formulario-criacao');
     });
 
     test(`telas do professor em ${viewport.name}`, async ({ browser }) => {
       test.setTimeout(300_000);
       const page = await teacherPage(browser, viewport);
       await page.goto('/lista-materias-semanais');
-      await expect(page.getByTestId('week-materials-gallery')).toBeVisible();
+      await expect(page.getByTestId(`week-material-gallery-card-${material.route.id}`)).toBeAttached();
       await capture(page, viewport, '30-galeria');
       await page.getByTestId('week-material-gallery-search').locator('input').fill(`sem-resultado-${Date.now()}`);
       await expect(page.getByTestId('week-material-gallery-empty')).toBeVisible();
@@ -282,6 +327,13 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       await page.goto('/adm/estudio');
       await expect(page).toHaveURL(/\/acesso-negado/);
       await capture(page, viewport, '33-acesso-negado');
+      await page.route('**/routes', (route) => route.abort('failed'));
+      await page.goto('/lista-materias-semanais');
+      await expect(page.getByTestId('week-material-gallery-error')).toBeVisible();
+      await capture(page, viewport, '34-galeria-erro');
+      await page.unroute('**/routes');
+      await page.getByTestId('week-material-gallery-retry').click();
+      await expect(page.getByTestId(`week-material-gallery-card-${material.route.id}`)).toBeAttached();
       await page.context().close();
     });
   }

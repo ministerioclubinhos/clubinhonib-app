@@ -525,13 +525,18 @@ export const AdminPromptSettingsPage: React.FC = () => {
                 fullWidth
                 error={Boolean(validationMessage)}
                 helperText={
-                  validationMessage ??
-                  (clearing
-                    ? 'Campo vazio: ao confirmar, esta etapa volta ao padrão oficial.'
-                    : `${value.length}/${PROMPT_MAX_LENGTH} caracteres · ${PROMPT_TEXTS.saveShortcut}`)
+                  <span data-testid="admin-prompts-editor-help">
+                    {validationMessage ??
+                      (clearing
+                        ? 'Campo vazio: ao confirmar, esta etapa volta ao padrão oficial.'
+                        : `${value.length}/${PROMPT_MAX_LENGTH} caracteres · ${PROMPT_TEXTS.saveShortcut}`)}
+                  </span>
                 }
                 slotProps={{
-                  htmlInput: { maxLength: PROMPT_MAX_LENGTH },
+                  htmlInput: {
+                    'data-testid': `admin-prompts-editor-${stage.toLowerCase().replaceAll('_', '-')}`,
+                    maxLength: PROMPT_MAX_LENGTH,
+                  },
                   inputLabel: { shrink: true },
                   input: { sx: { fontSize: '0.95rem', borderRadius: 3, lineHeight: 1.55 } },
                 }}

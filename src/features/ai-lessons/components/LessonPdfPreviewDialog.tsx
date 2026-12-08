@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { lazy, Suspense, useId, useState } from 'react';
 import {
   Alert,
   Box,
@@ -12,6 +12,8 @@ import {
 import { Download } from '@mui/icons-material';
 import type { LessonPdfPreviewDialogProps } from '../types';
 
+const PdfRenderer = lazy(() => import('@/core/document-viewer/renderers/PdfRenderer'));
+
 export function LessonPdfPreviewDialog({
   title,
   fileName,
@@ -22,6 +24,15 @@ export function LessonPdfPreviewDialog({
   'data-testid': testId = 'ai-lesson-pdf-preview-dialog',
 }: LessonPdfPreviewDialogProps) {
   const titleId = useId();
+  const [unreadableUrl, setUnreadableUrl] = useState<string | null>(null);
+  const previewError = error ?? (url && url === unreadableUrl
+    ? 'Não foi possível exibir o PDF. Você pode baixá-lo abaixo.'
+    : null);
+  const loadingIndicator = (
+    <Box data-testid="ai-lesson-pdf-loading" role="status" sx={{ p: 3 }}>
+      <CircularProgress aria-label="Carregando PDF" />
+    </Box>
+  );
   return (
     <Dialog
       data-testid={testId}
@@ -45,29 +56,18 @@ export function LessonPdfPreviewDialog({
       </DialogTitle>
       <DialogContent
         dividers
-        sx={{ p: { xs: 0.5, md: 1.5 }, display: 'flex', flexDirection: 'column' }}
+        sx={{ p: { xs: 0.5, md: 1.5 }, display: 'flex', flexDirection: 'column', minHeight: 0 }}
       >
         {loading ? (
-          <Box data-testid="ai-lesson-pdf-loading" role="status" sx={{ p: 3 }}>
-            <CircularProgress aria-label="Gerando PDF" />
-          </Box>
-        ) : error ? (
+          loadingIndicator
+        ) : previewError ? (
           <Alert data-testid="ai-lesson-pdf-error" severity="error">
-            {error}
+            {previewError}
           </Alert>
         ) : url ? (
-          <Box
-            component="iframe"
-            title="Preview do PDF do item"
-            src={url}
-            sx={{
-              border: 0,
-              width: '100%',
-              flex: 1,
-              minHeight: { xs: 520, md: 650 },
-              bgcolor: 'grey.100',
-            }}
-          />
+          <Suspense fallback={loadingIndicator}>
+            <PdfRenderer key={url} objectUrl={url} onError={() => setUnreadableUrl(url)} />
+          </Suspense>
         ) : null}
       </DialogContent>
       <DialogActions
