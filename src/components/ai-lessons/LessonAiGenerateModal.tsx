@@ -155,14 +155,14 @@ export const LessonAiGenerateModal: React.FC<LessonAiGenerateModalProps> = ({
           <ToggleButton
             value={LessonCategory.REGULAR}
             data-testid="ai-lessons-category-regular"
-            sx={{ textTransform: 'none', fontWeight: 700 }}
+            sx={{ textTransform: 'none', fontWeight: 700, minHeight: 44 }}
           >
             Material Semanal (8 itens)
           </ToggleButton>
           <ToggleButton
             value={LessonCategory.SPECIAL}
             data-testid="ai-lessons-category-special"
-            sx={{ textTransform: 'none', fontWeight: 700 }}
+            sx={{ textTransform: 'none', fontWeight: 700, minHeight: 44 }}
           >
             Material Especial (3 itens)
           </ToggleButton>
@@ -210,7 +210,11 @@ export const LessonAiGenerateModal: React.FC<LessonAiGenerateModalProps> = ({
           />
 
           {weekWarning && (
-            <Alert data-testid="ai-lessons-week-duplicate-warning" severity="warning" sx={{ borderRadius: 2 }}>
+            <Alert
+              data-testid="ai-lessons-week-duplicate-warning"
+              severity="warning"
+              sx={{ borderRadius: 2 }}
+            >
               {weekWarning}
             </Alert>
           )}
@@ -235,7 +239,6 @@ export const LessonAiGenerateModal: React.FC<LessonAiGenerateModalProps> = ({
             }
             InputProps={{ sx: { borderRadius: 2.5 } }}
           />
-
 
           <TextField
             label={
@@ -342,7 +345,7 @@ export const LessonAiGenerateModal: React.FC<LessonAiGenerateModalProps> = ({
         <Button
           onClick={() => handleCloseModal()}
           disabled={generateMutation.isPending}
-          sx={{ borderRadius: 2, textTransform: 'none' }}
+          sx={{ borderRadius: 2, textTransform: 'none', minHeight: 44 }}
         >
           Cancelar
         </Button>
@@ -351,7 +354,7 @@ export const LessonAiGenerateModal: React.FC<LessonAiGenerateModalProps> = ({
           startIcon={<AiIcon />}
           onClick={handleGenerate}
           disabled={!isFormValid || generateMutation.isPending}
-          sx={{ borderRadius: 2.5, px: 3, fontWeight: 700, textTransform: 'none' }}
+          sx={{ borderRadius: 2.5, px: 3, fontWeight: 700, textTransform: 'none', minHeight: 44 }}
         >
           {generateMutation.isPending ? 'Criando...' : 'Criar pacote da lição'}
         </Button>

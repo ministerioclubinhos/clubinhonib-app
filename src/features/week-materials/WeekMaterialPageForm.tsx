@@ -219,7 +219,13 @@ export default function WeekMaterialPageForm({
   }
 
   return (
-    <Box data-testid="week-materials-week-material-page-form" component="section" sx={{ pb: { xs: 2, md: 3 } }}>
+    <Box
+      data-testid="week-materials-week-material-page-form"
+      component="section"
+      // Mesma margem lateral das listagens do admin no celular; no criador de
+      // páginas o template já dá a margem.
+      sx={{ pb: { xs: 2, md: 3 }, px: fromTemplatePage ? 0 : { xs: 2, md: 0 } }}
+    >
       {!fromTemplatePage && (
         <Typography
           variant="h5"

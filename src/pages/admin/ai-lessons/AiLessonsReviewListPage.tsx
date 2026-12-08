@@ -143,7 +143,7 @@ export const AiLessonsReviewListPage: React.FC = () => {
                       setView(item.view);
                       setPage(1);
                     }}
-                    sx={{ fontWeight: 700, minHeight: 36, borderRadius: 2 }}
+                    sx={{ fontWeight: 700, minHeight: { xs: 44, md: 36 }, borderRadius: 2 }}
                   />
                 );
               })}

@@ -116,7 +116,20 @@ export const ProductionLessonCard: React.FC<Props> = ({
               '& .MuiButton-endIcon': { flexShrink: 0 },
             }}
           >
-            <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {/* O passo seguinte ("6. Meditação dos menores" × "maiores") é o que
+                diferencia os cards: quebra em até duas linhas, sem reticências no meio. */}
+            <Box
+              component="span"
+              sx={{
+                textAlign: 'left',
+                overflow: 'hidden',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                lineHeight: 1.3,
+                py: 0.5,
+              }}
+            >
               {item.actionLabel}
             </Box>
           </Button>

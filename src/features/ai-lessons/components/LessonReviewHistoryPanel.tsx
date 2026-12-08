@@ -36,7 +36,7 @@ export function LessonReviewHistoryPanel({
       >
         <Stack direction="row" alignItems="center" spacing={1} sx={{ minWidth: 0 }}>
           <History fontSize="small" color="action" />
-          <Typography variant="subtitle2" component="h3" fontWeight={800} noWrap>
+          <Typography variant="subtitle2" component="h3" fontWeight={800} sx={{ minWidth: 0 }}>
             {REVIEW_HISTORY_TEXTS.title} ({events.length})
           </Typography>
         </Stack>
@@ -44,6 +44,7 @@ export function LessonReviewHistoryPanel({
           data-testid={`${testId}-toggle`}
           size="small"
           aria-expanded={open}
+          aria-label={open ? REVIEW_HISTORY_TEXTS.hideLabel : REVIEW_HISTORY_TEXTS.showLabel}
           aria-controls={`${testId}-list`}
           endIcon={open ? <ExpandLess /> : <ExpandMore />}
           onClick={() => setOpen((value) => !value)}
@@ -103,20 +104,21 @@ export function LessonReviewHistoryPanel({
                       borderColor: 'primary.main',
                     }}
                   />
+                  <Chip
+                    size="small"
+                    color={REVIEW_HISTORY_ACTION_COLORS[event.action] ?? 'default'}
+                    label={reviewEventTitle(event)}
+                    sx={{ fontWeight: 700, maxWidth: '100%' }}
+                  />
+                  {/* Autor e data sempre na linha de baixo: o mesmo desenho em qualquer largura. */}
                   <Stack
                     direction="row"
                     spacing={1}
-                    alignItems="center"
+                    alignItems="baseline"
                     flexWrap="wrap"
                     useFlexGap
-                    sx={{ rowGap: 0.5 }}
+                    sx={{ rowGap: 0.25, mt: 0.5 }}
                   >
-                    <Chip
-                      size="small"
-                      color={REVIEW_HISTORY_ACTION_COLORS[event.action] ?? 'default'}
-                      label={reviewEventTitle(event)}
-                      sx={{ fontWeight: 700, maxWidth: '100%' }}
-                    />
                     <Typography
                       data-testid={`${testId}-actor-${event.id}`}
                       variant="body2"

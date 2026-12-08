@@ -156,6 +156,7 @@ export default function ListingToolbar({
                       aria-label="Limpar busca"
                       size="small"
                       onClick={() => onSearchChange("")}
+                      sx={{ width: 44, height: 44, mr: -1 }}
                     >
                       <ClearIcon fontSize="small" />
                     </IconButton>

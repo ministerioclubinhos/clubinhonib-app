@@ -66,6 +66,8 @@ const TeacherAreaHeader: React.FC = () => {
           flexDirection: { xs: 'column', lg: 'row' },
           alignItems: { xs: 'stretch', lg: 'center' },
           justifyContent: 'space-between',
+          // Com o menu lateral aberto o "lg" não cabe numa linha: quebra em vez de cortar.
+          flexWrap: 'wrap',
           gap: { xs: 1.25, lg: 3 },
           position: 'relative',
           zIndex: 1,
@@ -158,6 +160,8 @@ const TeacherAreaHeader: React.FC = () => {
             alignItems: { xs: 'stretch', sm: 'center' },
             gap: 1.25,
             width: { xs: '100%', lg: 'auto' },
+            flexWrap: 'wrap',
+            minWidth: 0,
             justifyContent: { xs: 'stretch', sm: 'space-between', lg: 'flex-end' },
           }}
         >
@@ -243,6 +247,8 @@ const TeacherAreaHeader: React.FC = () => {
           <Stack
             direction="row"
             spacing={1}
+            useFlexGap
+            flexWrap="wrap"
             sx={{ width: { xs: '100%', sm: 'auto' } }}
           >
             {flags[FEATURE.CHILDREN_AREA] && hasClub && (
@@ -260,7 +266,7 @@ const TeacherAreaHeader: React.FC = () => {
                   borderRadius: 2,
                   px: 2,
                   py: 0.9,
-                  flex: { xs: 1, sm: 'none' }, fontSize: { xs: '0.8rem', sm: '0.875rem' }, minHeight: 40,
+                  flex: { xs: 1, sm: 'none' }, fontSize: { xs: '0.8rem', sm: '0.875rem' }, minHeight: 44,
                   boxShadow: '0 4px 12px rgba(0,0,0,0.18)',
                   '&:hover': {
                     bgcolor: '#0f2942',
@@ -284,7 +290,7 @@ const TeacherAreaHeader: React.FC = () => {
                 borderRadius: 2,
                 px: 1.75,
                 py: 0.9,
-                flex: { xs: 1, sm: 'none' }, fontSize: { xs: '0.8rem', sm: '0.875rem' }, minHeight: 40,
+                flex: { xs: 1, sm: 'none' }, fontSize: { xs: '0.8rem', sm: '0.875rem' }, minHeight: 44,
                 '&:hover': {
                   borderColor: '#154c79',
                   bgcolor: 'rgba(21,76,121,0.06)',

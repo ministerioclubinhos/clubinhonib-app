@@ -357,7 +357,8 @@ export default function WeekMaterialDetailsModal({
                           underline="hover"
                           noWrap
                           title={pagePath}
-                          sx={{ flex: 1, minWidth: 0 }}
+                          // Alvo de toque de 44 px sem mudar a linha de texto.
+                          sx={{ flex: 1, minWidth: 0, display: 'block', lineHeight: '44px' }}
                         >
                           {pagePath}
                         </Link>
@@ -445,8 +446,12 @@ export default function WeekMaterialDetailsModal({
             </Button>
           )}
 
+          {/* No celular: Fechar e Editar lado a lado e Abrir página embaixo, para
+              sobrar altura para a lista de mídias do diálogo em tela cheia. */}
           <Stack
-            direction={{ xs: 'column', sm: 'row' }}
+            direction="row"
+            flexWrap="wrap"
+            useFlexGap
             spacing={1}
             sx={{ width: { xs: '100%', sm: 'auto' } }}
           >
@@ -455,7 +460,7 @@ export default function WeekMaterialDetailsModal({
               type="button"
               onClick={onClose}
               disabled={isDeleting}
-              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none' }}
+              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none', flex: { xs: '1 1 0', sm: 'none' } }}
             >
               Fechar
             </Button>
@@ -467,13 +472,13 @@ export default function WeekMaterialDetailsModal({
               startIcon={<EditOutlinedIcon />}
               onClick={() => material && navigate(weekMaterialEditPath(material.id))}
               disabled={!material || isDeleting}
-              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none' }}
+              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none', flex: { xs: '1 1 0', sm: 'none' } }}
             >
               Editar
             </Button>
 
             <Tooltip title={routePath ? '' : 'A página não tem rota'}>
-              <span>
+              <Box component="span" sx={{ flex: { xs: '1 1 100%', sm: 'none' } }}>
                 <Button
                   data-testid="week-materials-week-material-details-open-page"
                   type="button"
@@ -486,7 +491,7 @@ export default function WeekMaterialDetailsModal({
                 >
                   Abrir página
                 </Button>
-              </span>
+              </Box>
             </Tooltip>
           </Stack>
         </DialogActions>

@@ -119,7 +119,7 @@ export default function ConfirmDialog({
               onClick={onClose}
               edge="end"
               disabled={isLoading}
-              sx={{ position: "absolute", right: 8, top: 8 }}
+              sx={{ position: "absolute", right: 8, top: 8, width: 44, height: 44 }}
             >
               <CloseIcon />
             </IconButton>
@@ -137,13 +137,25 @@ export default function ConfirmDialog({
         </DialogContent>
       )}
 
-      <DialogActions sx={{ justifyContent: "flex-end", gap: 1, ...actionsSx }}>
+      {/* No celular os botões quebram de linha com margem, em vez de espremer
+          o rótulo em duas linhas ou encostar na borda do diálogo. */}
+      <DialogActions
+        sx={{
+          justifyContent: "flex-end",
+          flexWrap: "wrap",
+          gap: 1,
+          px: { xs: 2, sm: 3 },
+          pb: 2,
+          "& > :not(style) ~ :not(style)": { ml: 0 },
+          ...actionsSx,
+        }}
+      >
         <Button
           data-testid={`${dataTestId}-cancel`}
           onClick={onClose}
           variant={cancelVariant}
           disabled={isLoading}
-          sx={{ color: cancelVariant === "text" ? "#757575" : undefined }}
+          sx={{ color: cancelVariant === "text" ? "#757575" : undefined, minHeight: 44 }}
         >
           {cancelText}
         </Button>
@@ -155,6 +167,7 @@ export default function ConfirmDialog({
           variant={confirmVariant}
           disabled={isLoading}
           startIcon={isLoading ? <CircularProgress size={18} /> : null}
+          sx={{ minHeight: 44 }}
         >
           {confirmText}
         </Button>

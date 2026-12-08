@@ -133,7 +133,12 @@ export function LessonCoverPreview({
               coverImageUrl ? <ZoomIcon fontSize="small" /> : <GenerateIcon fontSize="small" />
             }
             onClick={() => setOpen(true)}
-            sx={{ textTransform: 'none', fontWeight: 700, minHeight: 36, whiteSpace: 'nowrap' }}
+            sx={{
+              textTransform: 'none',
+              fontWeight: 700,
+              minHeight: { xs: 44, md: 36 },
+              whiteSpace: 'nowrap',
+            }}
           >
             {coverImageUrl ? LESSON_COVER_TEXTS.view : LESSON_COVER_TEXTS.generate}
           </Button>

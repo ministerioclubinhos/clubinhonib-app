@@ -477,7 +477,7 @@ function AdminLayout() {
       {isMobile && (
         <AppBar position="fixed" color="inherit" sx={{ zIndex: theme.zIndex.drawer + 1 }}>
           <Toolbar>
-            <IconButton color="inherit" edge="start" onClick={toggleDrawer} sx={{ mr: 2 }} aria-label="Abrir menu">
+            <IconButton color="inherit" edge="start" onClick={toggleDrawer} sx={{ mr: 2, width: 44, height: 44 }} aria-label="Abrir menu">
               <MenuIcon />
             </IconButton>
             <Typography variant="h6" noWrap sx={{ fontSize: 18 }}>

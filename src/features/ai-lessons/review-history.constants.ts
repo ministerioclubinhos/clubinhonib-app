@@ -32,6 +32,9 @@ export const REVIEW_HISTORY_TEXTS = {
   empty: 'Nenhuma revisão registrada ainda. Envios, devoluções e aprovações aparecem aqui.',
   system: 'Sistema',
   unknownActor: 'Usuário removido',
-  show: 'Mostrar histórico',
-  hide: 'Ocultar histórico',
+  /** O título já diz "Histórico": o botão fica curto para caber em 320 px. */
+  show: 'Mostrar',
+  hide: 'Ocultar',
+  showLabel: 'Mostrar histórico de revisão',
+  hideLabel: 'Ocultar histórico de revisão',
 } as const;

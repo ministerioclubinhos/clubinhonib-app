@@ -44,7 +44,7 @@ export function LessonQualityWarnings({ document }: LessonQualityWarningsProps) 
           aria-label={`${summary}. ${open ? LESSON_QUALITY_TEXTS.hideDetails : LESSON_QUALITY_TEXTS.showDetails}`}
           sx={{
             width: '100%',
-            minHeight: 36,
+            minHeight: { xs: 44, md: 36 },
             px: 1.5,
             py: 0.5,
             gap: 1,

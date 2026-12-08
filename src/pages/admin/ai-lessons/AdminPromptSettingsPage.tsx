@@ -554,7 +554,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
                       onClick={() => handleInsertPreset(preset.text)}
                       variant="outlined"
                       disabled={reset.isPending}
-                      sx={{ fontWeight: 600, borderRadius: 2, minHeight: 36 }}
+                      sx={{ fontWeight: 600, borderRadius: 2, minHeight: { xs: 44, md: 36 } }}
                     />
                   ))}
                 </Stack>

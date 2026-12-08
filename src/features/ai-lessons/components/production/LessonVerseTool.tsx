@@ -179,7 +179,7 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
             aria-label={LESSON_VERSE_TEXTS.changeLabel}
             disabled={Boolean(blockedReason)}
             onClick={openDialog}
-            sx={{ textTransform: 'none', fontWeight: 700, minHeight: 36 }}
+            sx={{ textTransform: 'none', fontWeight: 700, minHeight: { xs: 44, md: 36 } }}
           >
             {LESSON_VERSE_TEXTS.change}
           </Button>
