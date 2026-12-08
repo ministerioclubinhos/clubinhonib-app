@@ -58,6 +58,21 @@ const ADMIN_ONLY: readonly [Method, string][] = [
   ['POST', '/api/v1/lessons/:id/stages/approve'],
   ['PATCH', '/api/v1/lessons/:id/stages/content'],
   ['POST', '/api/v1/lessons/:id/publish-week-material'],
+  // Estúdio: o restante do ciclo de vida da lição, também só do administrador.
+  ['POST', '/api/v1/lessons/prompt-preferences/me/reset'],
+  ['GET', '/api/v1/lessons/:id/events'],
+  ['POST', '/api/v1/lessons/:id/archive'],
+  ['POST', '/api/v1/lessons/:id/unarchive'],
+  ['POST', '/api/v1/lessons/:id/comments/:id/resolve'],
+  ['PATCH', '/api/v1/lessons/:id/memory-verse'],
+  ['POST', '/api/v1/lessons/:id/cover/regenerate'],
+  ['POST', '/api/v1/lessons/:id/stages/complete-production'],
+  ['POST', '/api/v1/lessons/:id/package/submit-review'],
+  ['POST', '/api/v1/lessons/:id/stages/request-changes'],
+  ['POST', '/api/v1/lessons/:id/stages/reopen'],
+  ['POST', '/api/v1/lessons/:id/export/pdf'],
+  ['GET', '/api/v1/lessons/:id/stages/LESSON/preview.pdf'],
+  ['GET', '/api/v1/lessons/:id/publication-preview'],
   ['GET', '/club-control/periods'],
   ['POST', '/club-control/periods'],
   ['PUT', '/club-control/periods/:id'],
@@ -157,7 +172,7 @@ const SESSION_ONLY: readonly [Method, string][] = [
   ['GET', '/play/home'],
 ];
 
-const pathOf = (route: string): string => route.replace(':id', UUID);
+const pathOf = (route: string): string => route.replaceAll(':id', UUID);
 
 interface UserRow {
   id: string;

@@ -73,7 +73,7 @@ export default function DownloadButton({
           py: { xs: 0.5, md: 0.75 },
           px: { xs: 1.5, md: 2 },
           fontSize: { xs: '0.75rem', md: '0.8rem' },
-          minHeight: { xs: 32, md: 36 },
+          minHeight: { xs: 44, md: 36 },
         };
       case 'large':
         return {
@@ -87,7 +87,7 @@ export default function DownloadButton({
           py: { xs: 1, md: 1.25 },
           px: { xs: 2, md: 2.5 },
           fontSize: { xs: '0.9rem', md: '1rem' },
-          minHeight: { xs: 40, md: 44 },
+          minHeight: 44,
         };
     }
   };
@@ -98,6 +98,7 @@ export default function DownloadButton({
       whileTap={{ scale: disabled ? 1 : 0.98 }}
     >
       <Button
+        data-testid="page-view-week-material-view-page-download-button-action"
         variant="contained"
         color="primary"
         startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <DownloadIcon sx={{ fontSize: { xs: '1rem', md: '1.2rem' } }} />}

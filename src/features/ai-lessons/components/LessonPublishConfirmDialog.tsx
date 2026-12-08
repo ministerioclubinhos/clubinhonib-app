@@ -117,12 +117,19 @@ export function LessonPublishConfirmDialog({
                 <Typography component="li" variant="body2" key={item.id}>
                   {path ? (
                     <Link
+                      data-testid={`ai-lesson-publish-duplicate-link-${item.id}`}
                       component={RouterLink}
                       to={path}
                       target="_blank"
                       rel="noopener noreferrer"
                       color="inherit"
-                      sx={{ overflowWrap: 'anywhere' }}
+                      sx={{
+                        display: { xs: 'inline-flex', md: 'inline' },
+                        alignItems: 'center',
+                        minHeight: { xs: 44, md: 'auto' },
+                        minWidth: { xs: 44, md: 'auto' },
+                        overflowWrap: 'anywhere',
+                      }}
                     >
                       {item.title}
                     </Link>

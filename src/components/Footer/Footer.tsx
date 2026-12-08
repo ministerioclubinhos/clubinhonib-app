@@ -43,6 +43,13 @@ const Footer: React.FC = () => {
         textAlign: "center",
         width: "100%",
         mt: "auto",
+        "& a": {
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          minWidth: { xs: 44, sm: 0 },
+          minHeight: { xs: 44, sm: 0 },
+        },
       }}
     >
       <Stack
@@ -53,7 +60,7 @@ const Footer: React.FC = () => {
         flexWrap="wrap"
         textAlign="center"
       >
-        <Stack direction="row" spacing={3} justifyContent="center" flexWrap="wrap">
+        <Stack direction="row" gap={{ xs: 1, sm: 3 }} justifyContent="center" flexWrap="wrap">
           <Link href="/" underline="hover" color="inherit" fontWeight="medium">Início</Link>
           <Link href="/sobre" underline="hover" color="inherit" fontWeight="medium">Sobre</Link>
           {flags[FEATURE.EVENTS_SECTION] && (
@@ -94,7 +101,7 @@ const Footer: React.FC = () => {
               justifyContent="center"
               flexWrap="wrap"
               useFlexGap
-              sx={{ mt: 0.5, opacity: 0.45, transition: "opacity 0.2s ease", "&:hover, &:focus-within": { opacity: 1 } }}
+              sx={{ mt: 0.5 }}
             >
               <Link
                 component={RouterLink}
@@ -107,7 +114,6 @@ const Footer: React.FC = () => {
                   alignItems: "center",
                   gap: 0.5,
                   minHeight: 44,
-                  color: "rgba(255, 255, 255, 0.9)",
                 }}
               >
                 <FlagIcon sx={{ fontSize: "0.85rem" }} />
@@ -125,7 +131,6 @@ const Footer: React.FC = () => {
                   alignItems: "center",
                   gap: 0.5,
                   minHeight: 44,
-                  color: "rgba(255, 255, 255, 0.9)",
                 }}
               >
                 <MonitorHeartIcon sx={{ fontSize: "0.85rem" }} />
@@ -142,7 +147,6 @@ const Footer: React.FC = () => {
                   alignItems: "center",
                   gap: 0.5,
                   minHeight: 44,
-                  color: "rgba(255, 255, 255, 0.9)",
                 }}
               >
                 <SettingsInputCompositeIcon sx={{ fontSize: "0.85rem" }} />

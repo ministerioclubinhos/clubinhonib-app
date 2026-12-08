@@ -44,6 +44,7 @@ export function WeekMaterialsGallery() {
       <Container data-testid="week-material-gallery-content" maxWidth={false} disableGutters>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 2.5 }}>
           <TextField
+            data-testid="week-material-gallery-search"
             label="Buscar materiais"
             placeholder="Busque por título, tema ou referência bíblica"
             value={gallery.search}
@@ -59,6 +60,7 @@ export function WeekMaterialsGallery() {
                 endAdornment: gallery.search && (
                   <InputAdornment position="end">
                     <IconButton
+                      data-testid="week-material-gallery-search-clear"
                       aria-label="Limpar busca"
                       onClick={() => gallery.setSearch('')}
                       sx={{ minWidth: 44, minHeight: 44 }}
@@ -72,6 +74,7 @@ export function WeekMaterialsGallery() {
             sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'background.paper', borderRadius: 2.5 } }}
           />
           <TextField
+            data-testid="week-material-gallery-sort"
             select
             label="Ordenar por"
             value={gallery.sort}
@@ -82,7 +85,11 @@ export function WeekMaterialsGallery() {
             }}
           >
             {MATERIAL_GALLERY_SORT_OPTIONS.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
+              <MenuItem
+                data-testid={`week-material-gallery-sort-${option.value}`}
+                key={option.value}
+                value={option.value}
+              >
                 {option.label}
               </MenuItem>
             ))}
@@ -165,7 +172,12 @@ export function WeekMaterialsGallery() {
             severity="error"
             data-testid="week-material-gallery-error"
             action={
-              <Button color="inherit" onClick={gallery.retry} sx={{ minHeight: 44 }}>
+              <Button
+                data-testid="week-material-gallery-retry"
+                color="inherit"
+                onClick={gallery.retry}
+                sx={{ minHeight: 44 }}
+              >
                 Tentar novamente
               </Button>
             }
@@ -227,6 +239,7 @@ export function WeekMaterialsGallery() {
                 </Typography>
                 {gallery.hasFilters && (
                   <Button
+                    data-testid="week-material-gallery-reset-filters"
                     onClick={gallery.resetFilters}
                     sx={{ minHeight: 44, textTransform: 'none' }}
                   >

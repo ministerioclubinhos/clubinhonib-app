@@ -63,7 +63,7 @@ export function assertLocalApi(): void {
  * assumir isso faria uma flag nova de e-mail passar despercebida — e é
  * exatamente a que estaria gastando cota.
  */
-async function listAllFlags(api: ApiClient): Promise<FeatureFlag[]> {
+async function listAllFlags(api: Pick<ApiClient, 'get'>): Promise<FeatureFlag[]> {
   const flags: FeatureFlag[] = [];
 
   for (let page = 1; ; page += 1) {
@@ -95,13 +95,18 @@ export function selectEmailFlagsToDisable(
 }
 
 /** Desliga todas as flags `email_*` ligadas e devolve o que desligou. */
-export async function disableEmailFlags(api: ApiClient): Promise<string[]> {
+export async function disableEmailFlags(api: Pick<ApiClient, 'get' | 'patch'>): Promise<string[]> {
   assertLocalApi();
 
   const chaves = selectEmailFlagsToDisable(await listAllFlags(api));
 
   for (const key of chaves) {
     await api.patch(`/feature-flags/${key}`, { enabled: false });
+  }
+
+  const remaining = selectEmailFlagsToDisable(await listAllFlags(api));
+  if (remaining.length > 0) {
+    throw new Error(`Ainda há flags de e-mail ligadas: ${remaining.join(', ')}`);
   }
 
   return chaves;

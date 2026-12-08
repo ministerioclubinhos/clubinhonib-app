@@ -335,6 +335,7 @@ export function MeditationToolbar({
         onClose={() => setTableAnchor(null)}
       >
         <MenuItem
+          data-testid="meditation-editor-table-insert"
           onClick={() => {
             editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
             setTableAnchor(null);
@@ -343,6 +344,7 @@ export function MeditationToolbar({
           Inserir Tabela 3x3
         </MenuItem>
         <MenuItem
+          data-testid="meditation-editor-table-add-row"
           disabled={!editor.isActive('table')}
           onClick={() => {
             editor.chain().focus().addRowAfter().run();
@@ -352,6 +354,7 @@ export function MeditationToolbar({
           Adicionar Linha Abaixo
         </MenuItem>
         <MenuItem
+          data-testid="meditation-editor-table-add-column"
           disabled={!editor.isActive('table')}
           onClick={() => {
             editor.chain().focus().addColumnAfter().run();
@@ -361,6 +364,7 @@ export function MeditationToolbar({
           Adicionar Coluna à Direita
         </MenuItem>
         <MenuItem
+          data-testid="meditation-editor-table-delete-row"
           disabled={!editor.isActive('table')}
           onClick={() => {
             editor.chain().focus().deleteRow().run();
@@ -370,6 +374,7 @@ export function MeditationToolbar({
           Excluir Linha Selecionada
         </MenuItem>
         <MenuItem
+          data-testid="meditation-editor-table-delete-column"
           disabled={!editor.isActive('table')}
           onClick={() => {
             editor.chain().focus().deleteColumn().run();
@@ -399,6 +404,7 @@ export function MeditationToolbar({
           Dividir célula mesclada
         </MenuItem>
         <MenuItem
+          data-testid="meditation-editor-table-delete"
           disabled={!editor.isActive('table')}
           onClick={() => {
             editor.chain().focus().deleteTable().run();

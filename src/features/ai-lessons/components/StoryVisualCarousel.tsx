@@ -37,11 +37,24 @@ export const StoryVisualCarousel = ({
       aria-label={ariaLabel}
       sx={{ mt: 4 }}
     >
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.5 }}>
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+        flexWrap="wrap"
+        useFlexGap
+        sx={{ mb: 1.5, columnGap: 1 }}
+      >
         <Typography variant="h6" fontWeight={800}>
           {title}
         </Typography>
-        <Typography aria-live="polite" variant="body2" color="text.secondary" fontWeight={700}>
+        <Typography
+          aria-live="polite"
+          variant="body2"
+          color="text.secondary"
+          fontWeight={700}
+          sx={{ whiteSpace: 'nowrap' }}
+        >
           {activeIndex + 1} de {assets.length}
         </Typography>
       </Stack>
@@ -93,7 +106,8 @@ export const StoryVisualCarousel = ({
               de aprovar.
             </Alert>
           )}
-          <CardContent>
+          {/* Textos longos sem espaço (URLs, nomes técnicos) quebram em vez de vazar do card. */}
+          <CardContent sx={{ overflowWrap: 'anywhere' }}>
             <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap" useFlexGap>
               <Typography variant="overline" color="primary.main" fontWeight={800}>
                 {asset.items?.length ? 'Prancha' : 'Visual'} {activeIndex + 1}

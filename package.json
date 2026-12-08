@@ -13,6 +13,7 @@
     "test": "playwright test",
     "test:unit": "playwright test --project=unit",
     "test:e2e": "playwright test --project=chromium",
+    "test:e2e:studio": "playwright test --project=chromium --workers=1 --trace off --retries=0 'e2e/(flows/(studio-|ai-lessons?-|week-material|.*-meditation-editor|ai-provider-settings|admin-sidebar|permissions|auth)|edit/(pages-|week-material))'",
     "test:e2e:headed": "playwright test --project=chromium --headed",
     "test:report": "playwright show-report e2e/report",
     "lint": "npm run check:test-ids && eslint .",

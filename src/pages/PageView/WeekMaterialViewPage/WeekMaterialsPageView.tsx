@@ -137,6 +137,7 @@ export default function WeekMaterialsPageView({
       >
         {mediaTabs.map((tab) => (
           <Tab
+            data-testid={`page-view-week-material-tab-${tab.mediaType}`}
             key={tab.mediaType}
             label={
               <Box

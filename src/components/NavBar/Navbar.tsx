@@ -13,8 +13,9 @@ const NavBar: React.FC = () => {
         <Typography
           variant="h6"
           component="a"
+          data-testid="navbar-home-link"
           href="/"
-          sx={{ color: 'white', textDecoration: 'none', fontWeight: 'bold' }}
+          sx={{ color: 'white', textDecoration: 'none', fontWeight: 'bold', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
         >
           Clubinhos NIB
         </Typography>

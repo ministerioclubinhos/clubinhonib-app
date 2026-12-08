@@ -301,7 +301,12 @@ export function useDeleteLessonDraft() {
     },
   });
 }
-export function usePublishLesson() {
+/**
+ * Publishes the lesson as a weekly material page. The page is born with a
+ * public route, so the public routes (Redux, read by the Teacher Area) are
+ * reloaded too; weekly materials keep no TanStack Query cache of their own.
+ */
+export function usePublishLesson(onRoutesChanged: () => unknown) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: aiLessonsService.publishToWeekMaterial,
@@ -311,8 +316,7 @@ export function usePublishLesson() {
         client.invalidateQueries({
           queryKey: aiLessonsKeys.publicationPreviews(result.lesson.id),
         }),
-        client.invalidateQueries({ queryKey: ['week-material-pages'] }),
-        client.invalidateQueries({ queryKey: ['week-materials'] }),
+        Promise.resolve(onRoutesChanged()),
       ]);
     },
   });

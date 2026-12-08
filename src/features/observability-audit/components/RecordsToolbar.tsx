@@ -210,6 +210,7 @@ export default function RecordsToolbar({
             {!wide && (
               <Badge badgeContent={activeFilters} color="primary" sx={{ display: 'flex', flex: '1 1 0', minWidth: 0 }}>
                 <Button
+                  data-testid={`${idPrefix}-records-filter-toggle`}
                   variant="outlined"
                   startIcon={<FilterListIcon />}
                   onClick={() => setExpanded((value) => !value)}
@@ -309,7 +310,11 @@ export default function RecordsToolbar({
                 fullWidth
                 size="small"
                 slotProps={{
-                  htmlInput: { 'aria-label': 'ID da requisição', spellCheck: false },
+                  htmlInput: {
+                    'aria-label': 'ID da requisição',
+                    'data-testid': `${idPrefix}-records-request-id`,
+                    spellCheck: false,
+                  },
                 }}
                 sx={TOOLBAR_FIELD_SX}
               />

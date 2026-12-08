@@ -179,7 +179,7 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
             aria-label={LESSON_VERSE_TEXTS.changeLabel}
             disabled={Boolean(blockedReason)}
             onClick={openDialog}
-            sx={{ textTransform: 'none', fontWeight: 700, minHeight: 36 }}
+            sx={{ textTransform: 'none', fontWeight: 700, minHeight: { xs: 44, md: 36 } }}
           >
             {LESSON_VERSE_TEXTS.change}
           </Button>
@@ -197,10 +197,11 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
         <DialogTitle sx={{ pr: 6, fontWeight: 800 }}>
           {LESSON_VERSE_TEXTS.dialogTitle}
           <IconButton
+            data-testid="ai-lesson-verse-close"
             aria-label={LESSON_VERSE_TEXTS.cancel}
             onClick={close}
             disabled={change.isPending}
-            sx={{ position: 'absolute', right: 8, top: 8 }}
+            sx={{ position: 'absolute', right: 8, top: 8, width: 44, height: 44 }}
           >
             <CloseIcon />
           </IconButton>
@@ -300,10 +301,11 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2, flexWrap: 'wrap', gap: 1 }}>
           <Button
+            data-testid="ai-lesson-verse-cancel"
             onClick={close}
             color="inherit"
             disabled={change.isPending}
-            sx={{ textTransform: 'none' }}
+            sx={{ minHeight: 44, textTransform: 'none' }}
           >
             {LESSON_VERSE_TEXTS.cancel}
           </Button>

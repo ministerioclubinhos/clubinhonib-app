@@ -1,15 +1,25 @@
 import { expect, test } from '@playwright/test';
 
 import { ApiClient } from '../support/api';
+import { LessonStageType, type Lesson } from '@/features/ai-lessons/types';
+import {
+  concludeStage,
+  createGeneratedLesson,
+  generationBody,
+  pollStage,
+  removeStudioLesson,
+} from '../support/studio';
 
 /**
  * Regerar só algumas imagens de um item (`/adm/estudio/licoes/:id`), contra a
  * API real.
  *
- * O pedido em si nunca é confirmado aqui: regerar imagem custa tokens de IA. O
- * teste abre o diálogo numa lição que já tem imagens, confere a seleção e
- * cancela; o que a API recusa sem gastar nada (escolha vazia, imagem
- * inexistente, versão antiga) é conferido direto na rota.
+ * A lição é do próprio teste: o item 1 e os visuais da história são gerados
+ * pela fila real com a IA simulada (`AI_PROVIDER_MODE=fake`, nenhum token), e
+ * as artes vão para o S3 do LocalStack. O pedido de regerar nunca é
+ * confirmado: o teste abre o diálogo, confere a seleção e cancela; o que a API
+ * recusa sem gerar nada (escolha vazia, imagem inexistente, versão antiga) é
+ * conferido direto na rota.
  */
 interface Asset {
   id?: string | number;
@@ -28,7 +38,6 @@ interface LessonItem {
   stages: Stage[];
 }
 
-const OPEN_LESSON_STATUSES = ['DRAFT', 'IN_PROGRESS', 'CHANGES_REQUESTED', 'PACKAGE_READY'];
 const EDITABLE_STAGE_STATUSES = ['DRAFT', 'PRODUCER_APPROVED', 'CHANGES_REQUESTED'];
 const ROUTE = (id: string) => `/api/v1/lessons/${id}/stages/regenerate-images`;
 
@@ -43,32 +52,33 @@ const assetsOf = (stage: Stage): Asset[] => {
   return Array.isArray(list) ? (list as Asset[]) : [];
 };
 
+let created: Lesson | null = null;
+
 test.beforeAll(async () => {
+  test.setTimeout(240_000);
   api = await ApiClient.login();
-  const page = await api.get<{ items: { id: string; status: string }[] }>('/api/v1/lessons', {
-    limit: 50,
-  });
-  for (const item of page.items.filter((entry) => OPEN_LESSON_STATUSES.includes(entry.status))) {
-    const lesson = await api.get<LessonItem>(`/api/v1/lessons/${item.id}`);
-    if (lesson.stages.some((stage) => stage.status === 'GENERATING')) continue;
-    const stage = lesson.stages.find((entry) => {
-      const assets = assetsOf(entry);
-      return (
-        entry.type !== 'MEDITATION_OLDER' &&
-        EDITABLE_STAGE_STATUSES.includes(entry.status) &&
-        assets.length > 1 &&
-        assets.every((asset) => Boolean(asset.url))
-      );
-    });
-    if (stage) {
-      target = { lesson, stage, assets: assetsOf(stage) };
-      break;
-    }
-  }
+  let lesson = await concludeStage(api, await createGeneratedLesson(api), LessonStageType.LESSON);
+  await api.post(
+    `/api/v1/lessons/${lesson.id}/stages/generate`,
+    generationBody(LessonStageType.LESSON_VISUALS)
+  );
+  lesson = await pollStage(api, lesson.id, LessonStageType.LESSON_VISUALS);
+  created = lesson;
+  const fresh = await api.get<LessonItem>(`/api/v1/lessons/${lesson.id}`);
+  const stage = fresh.stages.find((entry) => entry.type === LessonStageType.LESSON_VISUALS)!;
+  const assets = assetsOf(stage);
+  expect(EDITABLE_STAGE_STATUSES, 'visuais gerados fora de um estado editável').toContain(stage.status);
+  expect(assets.length, 'a geração simulada deveria produzir várias imagens').toBeGreaterThan(1);
+  expect(assets.every((asset) => Boolean(asset.url))).toBe(true);
+  target = { lesson: fresh, stage, assets };
+});
+
+test.afterAll(async () => {
+  if (created) await removeStudioLesson(api, created).catch(() => undefined);
+  await api?.dispose();
 });
 
 test('a API recusa, sem gerar nada, escolha vazia, imagem inexistente e versão antiga', async () => {
-  test.skip(!target, 'nenhuma lição em produção com imagens geradas no banco local');
   const { lesson, stage } = target!;
   const body = { stage: stage.type, lockVersion: stage.lockVersion };
 
@@ -92,23 +102,24 @@ test('a API recusa, sem gerar nada, escolha vazia, imagem inexistente e versão 
 
 test('o diálogo lista as imagens do item, conta a seleção e cancela sem enviar', async ({
   page,
-}) => {
-  test.skip(!target, 'nenhuma lição em produção com imagens geradas no banco local');
+}, testInfo) => {
   const { lesson, stage, assets } = target!;
   let sent = false;
   page.on('request', (request) => {
     if (request.url().includes('/stages/regenerate-images')) sent = true;
   });
 
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(`/adm/estudio/licoes/${lesson.id}?stage=${stage.type}`);
   // Regressão: os visuais da história mostravam dois botões para a mesma coisa.
-  const trigger = page.getByRole('button', { name: 'Regerar imagens', exact: true });
+  const trigger = page.getByTestId('ai-story-visual-regenerate-button')
+    .or(page.getByTestId('ai-lesson-regenerate-images-button'));
   await expect(trigger).toHaveCount(1);
   await trigger.click();
 
   const dialog = page.getByTestId('ai-lesson-image-regeneration-dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('checkbox')).toHaveCount(assets.length);
+  await expect(dialog.getByTestId(/^ai-lesson-image-regeneration-option-/)).toHaveCount(assets.length);
   const confirm = page.getByTestId('ai-lesson-image-regeneration-confirm');
   await expect(confirm).toBeDisabled();
 
@@ -121,27 +132,33 @@ test('o diálogo lista as imagens do item, conta a seleção e cancela sem envia
 
   await page.getByTestId('ai-lesson-image-regeneration-select-all').click();
   await expect(confirm).toHaveText(`Regerar ${assets.length} imagens`);
+  await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+  await page.screenshot({
+    path: testInfo.outputPath('studio-regeneracao-desktop.png'),
+    fullPage: true,
+    animations: 'disabled',
+  });
 
-  await dialog.getByRole('button', { name: 'Cancelar' }).click();
+  await dialog.getByTestId('ai-lesson-image-regeneration-cancel').click();
   await expect(dialog).toBeHidden();
   expect(sent).toBe(false);
 });
 
 test('no celular o diálogo ocupa a tela e o botão de confirmar fica sempre visível', async ({
   page,
-}) => {
-  test.skip(!target, 'nenhuma lição em produção com imagens geradas no banco local');
+}, testInfo) => {
   const { lesson, stage, assets } = target!;
   const viewport = { width: 390, height: 844 };
   await page.setViewportSize(viewport);
 
   await page.goto(`/adm/estudio/licoes/${lesson.id}?stage=${stage.type}`);
-  const trigger = page.getByRole('button', { name: 'Regerar imagens', exact: true });
+  const trigger = page.getByTestId('ai-story-visual-regenerate-button')
+    .or(page.getByTestId('ai-lesson-regenerate-images-button'));
   await expect(trigger).toHaveCount(1);
   await trigger.click();
 
   const dialog = page.getByTestId('ai-lesson-image-regeneration-dialog');
-  const paper = dialog.locator('.MuiDialog-paper');
+  const paper = dialog.getByTestId('ai-lesson-image-regeneration-paper');
   await expect(paper).toBeVisible();
   const box = await paper.boundingBox();
   expect(box?.width).toBe(viewport.width);
@@ -150,18 +167,23 @@ test('no celular o diálogo ocupa a tela e o botão de confirmar fica sempre vis
   // Nada estoura para os lados, e cada miniatura é um alvo de toque confortável.
   const overflow = await paper.evaluate((el) => el.scrollWidth - el.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
-  const option = await dialog.getByRole('checkbox').first().boundingBox();
+  const assetId = String(assets.at(-1)?.id);
+  const targetOption = dialog.getByTestId(`ai-lesson-image-regeneration-option-${assetId}`);
+  const option = await targetOption.boundingBox();
   expect(option?.width ?? 0).toBeGreaterThanOrEqual(140);
 
-  await dialog
-    .getByRole('checkbox')
-    .nth(assets.length - 1)
-    .click();
+  await targetOption.click();
   const confirm = page.getByTestId('ai-lesson-image-regeneration-confirm');
   await expect(confirm).toHaveText('Regerar 1 imagem');
   await expect(confirm).toBeInViewport({ ratio: 1 });
   expect((await confirm.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+  await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+  await page.screenshot({
+    path: testInfo.outputPath('studio-regeneracao-mobile.png'),
+    fullPage: true,
+    animations: 'disabled',
+  });
 
-  await dialog.getByRole('button', { name: 'Fechar' }).click();
+  await dialog.getByTestId('ai-lesson-image-regeneration-close').click();
   await expect(dialog).toBeHidden();
 });

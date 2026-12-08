@@ -180,6 +180,7 @@ export function LessonEditorAdvancedTools({
               <FormControl fullWidth>
                 <InputLabel id="lesson-editor-font-label">Fonte</InputLabel>
                 <Select
+                  data-testid="ai-lesson-editor-font-family"
                   labelId="lesson-editor-font-label"
                   label="Fonte"
                   value={
@@ -191,7 +192,11 @@ export function LessonEditorAdvancedTools({
                   onChange={(event) => editor.chain().setFontFamily(event.target.value).run()}
                 >
                   {LESSON_EDITOR_FONTS.map((font) => (
-                    <MenuItem key={font} value={font}>
+                    <MenuItem
+                      data-testid={`ai-lesson-editor-font-family-option-${font}`}
+                      key={font}
+                      value={font}
+                    >
                       {font}
                     </MenuItem>
                   ))}
@@ -200,6 +205,7 @@ export function LessonEditorAdvancedTools({
               <FormControl fullWidth>
                 <InputLabel id="lesson-editor-size-label">Tamanho da letra</InputLabel>
                 <Select
+                  data-testid="ai-lesson-editor-font-size"
                   labelId="lesson-editor-size-label"
                   label="Tamanho da letra"
                   value={
@@ -211,7 +217,11 @@ export function LessonEditorAdvancedTools({
                   onChange={(event) => editor.chain().setFontSize(event.target.value).run()}
                 >
                   {LESSON_EDITOR_FONT_SIZES_PT.map((size) => (
-                    <MenuItem key={size} value={`${size}pt`}>
+                    <MenuItem
+                      data-testid={`ai-lesson-editor-font-size-option-${size}`}
+                      key={size}
+                      value={`${size}pt`}
+                    >
                       {size} pt
                     </MenuItem>
                   ))}
@@ -220,6 +230,7 @@ export function LessonEditorAdvancedTools({
               <FormControl fullWidth>
                 <InputLabel id="lesson-editor-spacing-label">Espaçamento entre linhas</InputLabel>
                 <Select
+                  data-testid="ai-lesson-editor-line-height"
                   labelId="lesson-editor-spacing-label"
                   label="Espaçamento entre linhas"
                   value={
@@ -237,7 +248,11 @@ export function LessonEditorAdvancedTools({
                   }
                 >
                   {LESSON_EDITOR_LINE_HEIGHTS.map((height) => (
-                    <MenuItem key={height} value={height}>
+                    <MenuItem
+                      data-testid={`ai-lesson-editor-line-height-option-${height}`}
+                      key={height}
+                      value={height}
+                    >
                       {height.replace('.', ',')}
                     </MenuItem>
                   ))}
@@ -249,6 +264,7 @@ export function LessonEditorAdvancedTools({
             <Stack data-testid="ai-lesson-editor-link-options" spacing={2} sx={{ pt: 1 }}>
               <TextField
                 label="Endereço do link"
+                slotProps={{ htmlInput: { 'data-testid': 'ai-lesson-editor-link-url' } }}
                 value={url}
                 onChange={(event) => {
                   setUrl(event.target.value);
@@ -265,6 +281,7 @@ export function LessonEditorAdvancedTools({
               {!hasLinkSelection && (
                 <TextField
                   label="Texto do link"
+                  slotProps={{ htmlInput: { 'data-testid': 'ai-lesson-editor-link-text' } }}
                   value={linkText}
                   onChange={(event) => setLinkText(event.target.value)}
                   helperText="Se vazio, será exibido o endereço."
@@ -279,6 +296,7 @@ export function LessonEditorAdvancedTools({
                 Aplicar link
               </Button>
               <Button
+                data-testid="ai-lesson-editor-link-remove"
                 disabled={!editor.isActive('link')}
                 onClick={() => {
                   editor.chain().extendMarkRange('link').unsetLink().run();
@@ -293,6 +311,7 @@ export function LessonEditorAdvancedTools({
             <Stack data-testid="ai-lesson-editor-find-options" spacing={2} sx={{ pt: 1 }}>
               <TextField
                 label="Localizar"
+                slotProps={{ htmlInput: { 'data-testid': 'ai-lesson-editor-find-query' } }}
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);
@@ -302,6 +321,7 @@ export function LessonEditorAdvancedTools({
               />
               <TextField
                 label="Substituir por"
+                slotProps={{ htmlInput: { 'data-testid': 'ai-lesson-editor-replace-text' } }}
                 value={replacement}
                 onChange={(event) => setReplacement(event.target.value)}
                 fullWidth
@@ -309,6 +329,7 @@ export function LessonEditorAdvancedTools({
               <FormControlLabel
                 control={
                   <Checkbox
+                    data-testid="ai-lesson-editor-find-case-sensitive"
                     checked={caseSensitive}
                     onChange={(event) => setCaseSensitive(event.target.checked)}
                   />
@@ -323,7 +344,11 @@ export function LessonEditorAdvancedTools({
                   {feedback}
                 </Alert>
               )}
-              <Button disabled={!matches.length} onClick={findNext}>
+              <Button
+                data-testid="ai-lesson-editor-find-next"
+                disabled={!matches.length}
+                onClick={findNext}
+              >
                 Localizar próximo
               </Button>
               <Button
@@ -345,7 +370,11 @@ export function LessonEditorAdvancedTools({
           )}
         </DialogContent>
         <DialogActions>
-          <Button sx={{ minHeight: 44 }} onClick={close}>
+          <Button
+            data-testid="ai-lesson-editor-tool-dialog-done"
+            sx={{ minHeight: 44 }}
+            onClick={close}
+          >
             Concluído
           </Button>
         </DialogActions>

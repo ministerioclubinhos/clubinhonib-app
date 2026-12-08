@@ -9,6 +9,7 @@ import { LessonConnectionAlert } from '../LessonConnectionAlert';
 import { LessonPdfPreviewDialog } from '../LessonPdfPreviewDialog';
 import { LessonPublishConfirmDialog } from '../LessonPublishConfirmDialog';
 import { LessonPublishedPanel } from '../LessonPublishedPanel';
+import { LessonReviewHistoryPanel } from '../LessonReviewHistoryPanel';
 import { ReviewConfirmDialogs } from './ReviewConfirmDialogs';
 import { ReviewDecisionCard } from './ReviewDecisionCard';
 import { ReviewHeader } from './ReviewHeader';
@@ -191,6 +192,8 @@ export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: Lesson
           )}
         </Stack>
       </Box>
+
+      <LessonReviewHistoryPanel lesson={lesson} data-testid="ai-lesson-review-history" defaultOpen />
 
       {review.decisionOpen && (review.canApprove || review.canRequestChanges) && (
         <ReviewMobileBar

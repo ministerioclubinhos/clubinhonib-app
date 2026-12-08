@@ -156,7 +156,14 @@ export default function AuditRecordsTable({ items, onCopy, onSelect }: AuditReco
               <TableCell sx={{ whiteSpace: 'nowrap' }}>
                 {formatHttp(item.httpMethod, item.statusCode)}
                 {item.routeTemplate && (
-                  <Typography variant="caption" color="text.secondary" display="block" fontFamily="monospace">
+                  <Typography
+                    data-testid="audit-record-route-template"
+                    variant="caption"
+                    color="text.secondary"
+                    display="block"
+                    fontFamily="monospace"
+                    sx={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}
+                  >
                     {item.routeTemplate}
                   </Typography>
                 )}

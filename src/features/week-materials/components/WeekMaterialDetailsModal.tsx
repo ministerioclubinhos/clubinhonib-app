@@ -130,6 +130,7 @@ function MediaRow({
             {/* O `span` mantém a dica quando a mídia não tem endereço. */}
             <span>
               <IconButton
+                data-testid={`week-materials-week-material-media-open-${item.id}`}
                 aria-label={`Abrir ${title}`}
                 disabled={!item.url}
                 sx={{ width: TOUCH_TARGET, height: TOUCH_TARGET }}
@@ -143,6 +144,7 @@ function MediaRow({
           <Tooltip title="Copiar link">
             <span>
               <IconButton
+                data-testid={`week-materials-week-material-media-copy-${item.id}`}
                 aria-label={`Copiar link de ${title}`}
                 disabled={!item.url}
                 onClick={() => onCopy(item.url)}
@@ -297,6 +299,7 @@ export default function WeekMaterialDetailsModal({
             </Box>
 
             <IconButton
+              data-testid="week-materials-week-material-details-close-icon"
               onClick={onClose}
               disabled={isDeleting}
               aria-label="Fechar"
@@ -349,16 +352,19 @@ export default function WeekMaterialDetailsModal({
                         {/* O caminho é longo e não precisa ser lido inteiro: quem
                             quer o endereço usa o botão de copiar ao lado. */}
                         <Link
+                          data-testid="week-materials-week-material-details-page-link"
                           href={pagePath}
                           underline="hover"
                           noWrap
                           title={pagePath}
-                          sx={{ flex: 1, minWidth: 0 }}
+                          // Alvo de toque de 44 px sem mudar a linha de texto.
+                          sx={{ flex: 1, minWidth: 0, display: 'block', lineHeight: '44px' }}
                         >
                           {pagePath}
                         </Link>
                         <Tooltip title="Copiar endereço">
                           <IconButton
+                            data-testid="week-materials-week-material-details-copy-link"
                             aria-label="Copiar endereço público"
                             onClick={() => handleCopy(`${window.location.origin}${pagePath}`)}
                             sx={{ width: TOUCH_TARGET, height: TOUCH_TARGET, flexShrink: 0 }}
@@ -397,6 +403,7 @@ export default function WeekMaterialDetailsModal({
                   >
                     {groups.map((group) => (
                       <Tab
+                        data-testid={`week-materials-week-material-details-tab-${group.mediaType}`}
                         key={group.mediaType}
                         label={`${group.label}: ${group.items.length}`}
                         sx={{ minHeight: TOUCH_TARGET, textTransform: 'none' }}
@@ -425,6 +432,7 @@ export default function WeekMaterialDetailsModal({
         >
           {deletable && (
             <Button
+              data-testid="week-materials-week-material-details-delete"
               type="button"
               variant="outlined"
               color="error"
@@ -438,34 +446,41 @@ export default function WeekMaterialDetailsModal({
             </Button>
           )}
 
+          {/* No celular: Fechar e Editar lado a lado e Abrir página embaixo, para
+              sobrar altura para a lista de mídias do diálogo em tela cheia. */}
           <Stack
-            direction={{ xs: 'column', sm: 'row' }}
+            direction="row"
+            flexWrap="wrap"
+            useFlexGap
             spacing={1}
             sx={{ width: { xs: '100%', sm: 'auto' } }}
           >
             <Button
+              data-testid="week-materials-week-material-details-close"
               type="button"
               onClick={onClose}
               disabled={isDeleting}
-              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none' }}
+              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none', flex: { xs: '1 1 0', sm: 'none' } }}
             >
               Fechar
             </Button>
 
             <Button
+              data-testid="week-materials-week-material-details-edit"
               type="button"
               variant="outlined"
               startIcon={<EditOutlinedIcon />}
               onClick={() => material && navigate(weekMaterialEditPath(material.id))}
               disabled={!material || isDeleting}
-              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none' }}
+              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none', flex: { xs: '1 1 0', sm: 'none' } }}
             >
               Editar
             </Button>
 
             <Tooltip title={routePath ? '' : 'A página não tem rota'}>
-              <span>
+              <Box component="span" sx={{ flex: { xs: '1 1 100%', sm: 'none' } }}>
                 <Button
+                  data-testid="week-materials-week-material-details-open-page"
                   type="button"
                   variant="contained"
                   startIcon={<OpenInNewIcon />}
@@ -476,7 +491,7 @@ export default function WeekMaterialDetailsModal({
                 >
                   Abrir página
                 </Button>
-              </span>
+              </Box>
             </Tooltip>
           </Stack>
         </DialogActions>

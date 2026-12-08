@@ -11,9 +11,10 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url,
 ).toString();
 
-export default function PdfRenderer({ objectUrl, onError }: RendererProps) {
+export default function PdfRenderer({ objectUrl, onError }: Pick<RendererProps, 'objectUrl' | 'onError'>) {
   const [pages, setPages] = useState(0);
   const [page, setPage] = useState(1);
+  const [renderedPage, setRenderedPage] = useState(0);
   const [width, setWidth] = useState(MAX_PAGE_WIDTH);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
@@ -30,7 +31,11 @@ export default function PdfRenderer({ objectUrl, onError }: RendererProps) {
   }, []);
 
   return (
-    <Box data-testid="document-viewer-pdf" sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+    <Box
+      data-testid="document-viewer-pdf"
+      data-page-ready={renderedPage === page}
+      sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}
+    >
       <Box
         ref={wrapperRef}
         // scrollbarGutter reserva a calha da barra: sem isso a barra aparece/some, muda a
@@ -50,6 +55,7 @@ export default function PdfRenderer({ objectUrl, onError }: RendererProps) {
             renderAnnotationLayer={false}
             renderTextLayer={false}
             onRenderError={onError}
+            onRenderSuccess={() => setRenderedPage(page)}
             loading={<CircularProgress sx={{ m: 6 }} />}
           />
         </Document>
@@ -67,13 +73,13 @@ export default function PdfRenderer({ objectUrl, onError }: RendererProps) {
             bgcolor: 'background.paper',
           }}
         >
-          <IconButton aria-label="Página anterior" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
+          <IconButton data-testid="document-viewer-pdf-previous" aria-label="Página anterior" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} sx={{ minWidth: 44, minHeight: 44 }}>
             <ChevronLeftIcon />
           </IconButton>
           <Typography variant="body2" sx={{ minWidth: 96, textAlign: 'center' }}>
             Página {page} de {pages}
           </Typography>
-          <IconButton aria-label="Próxima página" disabled={page >= pages} onClick={() => setPage((p) => p + 1)}>
+          <IconButton data-testid="document-viewer-pdf-next" aria-label="Próxima página" disabled={page >= pages} onClick={() => setPage((p) => p + 1)} sx={{ minWidth: 44, minHeight: 44 }}>
             <ChevronRightIcon />
           </IconButton>
         </Box>

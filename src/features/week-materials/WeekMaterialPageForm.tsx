@@ -201,6 +201,7 @@ export default function WeekMaterialPageForm({
           severity="info"
           action={
             <Button
+              data-testid="week-materials-view-materials"
               color="inherit"
               size="small"
               type="button"
@@ -218,7 +219,13 @@ export default function WeekMaterialPageForm({
   }
 
   return (
-    <Box data-testid="week-materials-week-material-page-form" component="section" sx={{ pb: { xs: 2, md: 3 } }}>
+    <Box
+      data-testid="week-materials-week-material-page-form"
+      component="section"
+      // Mesma margem lateral das listagens do admin no celular; no criador de
+      // páginas o template já dá a margem.
+      sx={{ pb: { xs: 2, md: 3 }, px: fromTemplatePage ? 0 : { xs: 2, md: 0 } }}
+    >
       {!fromTemplatePage && (
         <Typography
           variant="h5"
@@ -255,10 +262,10 @@ export default function WeekMaterialPageForm({
           }}
           sx={{ mb: 2.5 }}
         >
-          <ToggleButton value={WeekMaterialType.WEEKLY} sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}>
+          <ToggleButton data-testid="week-materials-type-weekly" value={WeekMaterialType.WEEKLY} sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}>
             Material Semanal
           </ToggleButton>
-          <ToggleButton value={WeekMaterialType.SPECIAL} sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}>
+          <ToggleButton data-testid="week-materials-type-special" value={WeekMaterialType.SPECIAL} sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}>
             Material Especial
           </ToggleButton>
         </ToggleButtonGroup>
@@ -267,6 +274,7 @@ export default function WeekMaterialPageForm({
           <Grid2 size={{ xs: 12, md: 5 }}>
             <TextField
               label={isSpecial ? 'Identificação do Material Especial' : 'Semana'}
+              slotProps={{ htmlInput: { 'data-testid': 'week-materials-title-input' } }}
               fullWidth
               required
               value={values.pageTitle}
@@ -285,6 +293,7 @@ export default function WeekMaterialPageForm({
           <Grid2 size={{ xs: 12, md: 7 }}>
             <TextField
               label={isSpecial ? 'Tema do Material Especial' : 'Tema da Semana'}
+              slotProps={{ htmlInput: { 'data-testid': 'week-materials-subtitle-input' } }}
               fullWidth
               required
               value={values.pageSubtitle}
@@ -357,6 +366,7 @@ export default function WeekMaterialPageForm({
 
             return (
               <Tab
+                data-testid={`week-materials-media-tab-${mediaTab.mediaType}`}
                 key={mediaTab.mediaType}
                 aria-label={`${mediaTab.label}${count > 0 ? `: ${count}` : ''}`}
                 label={
@@ -435,6 +445,7 @@ export default function WeekMaterialPageForm({
         >
           {!fromTemplatePage && (
             <Button
+              data-testid="week-materials-back"
               variant="outlined"
               size="large"
               type="button"
@@ -449,6 +460,7 @@ export default function WeekMaterialPageForm({
           )}
 
           <Button
+            data-testid="week-materials-save"
             variant="contained"
             size="large"
             type="button"
@@ -485,10 +497,10 @@ export default function WeekMaterialPageForm({
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button type="button" onClick={() => setPendingTab(null)}>
+          <Button data-testid="week-materials-discard-draft-continue" type="button" onClick={() => setPendingTab(null)}>
             Continuar preenchendo
           </Button>
-          <Button type="button" color="error" onClick={confirmTabChange}>
+          <Button data-testid="week-materials-discard-draft-confirm" type="button" color="error" onClick={confirmTabChange}>
             Descartar
           </Button>
         </DialogActions>

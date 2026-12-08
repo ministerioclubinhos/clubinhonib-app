@@ -124,6 +124,7 @@ export default function WeekDocumentViewer({ document }: Props) {
         >
           {previewUrl ? (
             <Button
+              data-testid="page-view-week-material-view-page-week-document-viewer-open"
               fullWidth
               variant="contained"
               startIcon={<VisibilityIcon />}
@@ -136,7 +137,7 @@ export default function WeekDocumentViewer({ document }: Props) {
                 borderRadius: 3,
                 textTransform: 'none',
                 background: 'linear-gradient(135deg, #2196f3 0%, #1976d2 100%)',
-                minHeight: { xs: 36, md: 48 },
+                minHeight: { xs: 44, md: 48 },
                 '&:hover': {
                   background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
                   transform: 'translateY(-1px)',
@@ -148,6 +149,7 @@ export default function WeekDocumentViewer({ document }: Props) {
             </Button>
           ) : (
             <Button
+              data-testid="page-view-week-material-view-page-week-document-viewer-unavailable"
               fullWidth
               variant="outlined"
               disabled
@@ -160,7 +162,7 @@ export default function WeekDocumentViewer({ document }: Props) {
                 textTransform: 'none',
                 borderColor: 'grey.400',
                 color: 'grey.500',
-                minHeight: { xs: 36, md: 48 },
+                minHeight: { xs: 44, md: 48 },
               }}
             >
               Visualização não disponível

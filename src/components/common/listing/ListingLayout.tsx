@@ -114,6 +114,7 @@ export default function ListingLayout({
 
       {showEmpty ? (
         <Paper
+          data-testid={`${testId}-empty`}
           elevation={0}
           sx={{
             p: { xs: 4, md: 6 },

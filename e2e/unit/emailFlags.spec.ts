@@ -1,11 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 import {
+  disableEmailFlags,
   EMAIL_FLAG_PREFIX,
   selectEmailFlagsToDisable,
   shouldRestoreEmailFlags,
   type FeatureFlag,
 } from '../support/emailFlags';
+import type { ApiClient } from '../support/api';
 
 const flag = (key: string, enabled: boolean): FeatureFlag => ({
   key,
@@ -49,6 +51,28 @@ test.describe('selectEmailFlagsToDisable', () => {
   test('o prefixo é o mesmo que a API usa nas chaves de envio', () => {
     expect(EMAIL_FLAG_PREFIX).toBe('email_');
   });
+});
+
+test('o setup reprova se a flag da última página continuar ligada após o PATCH', async () => {
+  const requestedPages: number[] = [];
+  const patched: string[] = [];
+  const api: Pick<ApiClient, 'get' | 'patch'> = {
+    async get<T>(_path: string, params?: Record<string, string | number | boolean>): Promise<T> {
+      const page = Number(params?.page);
+      requestedPages.push(page);
+      const data = page === 1 ? [flag('statistics', true)] : [flag('email_last_page', true)];
+      return { data, total: 2, pageCount: 2 } as T;
+    },
+    async patch<T>(path: string, body: unknown): Promise<T> {
+      patched.push(path);
+      expect(body).toEqual({ enabled: false });
+      return { enabled: false } as T;
+    },
+  };
+
+  await expect(disableEmailFlags(api)).rejects.toThrow('Ainda há flags de e-mail ligadas: email_last_page');
+  expect(requestedPages).toEqual([1, 2, 1, 2]);
+  expect(patched).toEqual(['/feature-flags/email_last_page']);
 });
 
 test.describe('shouldRestoreEmailFlags', () => {

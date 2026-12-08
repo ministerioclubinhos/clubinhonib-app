@@ -70,7 +70,7 @@ export const PromptReference: React.FC<Props> = ({ basePrompt, effectivePreview,
         disableGutters
         sx={accordionSx}
       >
-        <AccordionSummary expandIcon={<ExpandMore />} sx={{ minHeight: 52 }}>
+        <AccordionSummary data-testid="admin-prompts-preview-toggle" expandIcon={<ExpandMore />} sx={{ minHeight: 52 }}>
           <Stack direction="row" spacing={1} alignItems="center">
             <Visibility color="primary" fontSize="small" />
             <Typography fontWeight={700} variant="subtitle2">
@@ -87,7 +87,10 @@ export const PromptReference: React.FC<Props> = ({ basePrompt, effectivePreview,
             maxRows={14}
             fullWidth
             helperText={PROMPT_TEXTS.previewHelper}
-            slotProps={{ input: { readOnly: true, sx: readOnlyInputSx } }}
+            slotProps={{
+              htmlInput: { 'data-testid': 'admin-prompts-effective-preview-text' },
+              input: { readOnly: true, sx: readOnlyInputSx },
+            }}
           />
         </AccordionDetails>
       </Accordion>
@@ -99,7 +102,7 @@ export const PromptReference: React.FC<Props> = ({ basePrompt, effectivePreview,
         disableGutters
         sx={accordionSx}
       >
-        <AccordionSummary expandIcon={<ExpandMore />} sx={{ minHeight: 52 }}>
+        <AccordionSummary data-testid="admin-prompts-base-toggle" expandIcon={<ExpandMore />} sx={{ minHeight: 52 }}>
           <Stack direction="row" spacing={1} alignItems="center">
             <Gavel color="action" fontSize="small" />
             <Typography fontWeight={700} variant="subtitle2">

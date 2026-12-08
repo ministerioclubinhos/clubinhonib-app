@@ -29,6 +29,7 @@ export function ReviewMobileBar({
       }}
     >
       <Button
+        data-testid="ai-lesson-review-mobile-request-changes"
         variant="outlined"
         color="error"
         disabled={requestChangesDisabled}
@@ -38,6 +39,7 @@ export function ReviewMobileBar({
         Pedir ajuste
       </Button>
       <Button
+        data-testid="ai-lesson-review-mobile-approve"
         variant="contained"
         color="success"
         startIcon={<ApproveIcon />}

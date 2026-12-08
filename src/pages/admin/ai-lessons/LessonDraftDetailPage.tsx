@@ -9,6 +9,7 @@ import {
   useResolveLessonComment,
 } from '@/hooks/api/useAiLessons';
 import { LessonConnectionAlert } from '@/features/ai-lessons/components/LessonConnectionAlert';
+import { LessonReviewHistoryPanel } from '@/features/ai-lessons/components/LessonReviewHistoryPanel';
 import { ProductionConfirmDialog } from '@/features/ai-lessons/components/production/ProductionConfirmDialog';
 import { ProductionDetailSkeleton } from '@/features/ai-lessons/components/production/ProductionDetailSkeleton';
 import { ProductionHeader } from '@/features/ai-lessons/components/production/ProductionHeader';
@@ -92,7 +93,12 @@ export const LessonDraftDetailPage: React.FC = () => {
         <Alert severity="error" sx={{ borderRadius: 3 }}>
           {PRODUCTION_TEXTS.loadError}
         </Alert>
-        <Button startIcon={<ArrowBack />} onClick={backToList} sx={{ mt: 2, minHeight: 44 }}>
+        <Button
+          data-testid="ai-lessons-detail-error-back"
+          startIcon={<ArrowBack />}
+          onClick={backToList}
+          sx={{ mt: 2, minHeight: 44 }}
+        >
           {PRODUCTION_TEXTS.backFromError}
         </Button>
         <UnsavedChangesDialog {...leave.dialog} />
@@ -242,6 +248,7 @@ export const LessonDraftDetailPage: React.FC = () => {
             onSave={workflow.requestSave}
             onDiscard={workflow.requestDiscard}
           />
+          <LessonReviewHistoryPanel lesson={lesson} data-testid="ai-lesson-draft-history" />
         </Box>
       </Box>
 

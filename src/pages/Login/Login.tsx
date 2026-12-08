@@ -225,6 +225,7 @@ const Login: React.FC = () => {
                 fullWidth
                 type="email"
                 label="Email"
+                inputProps={{ 'data-testid': 'login-email' }}
                 value={email}
                 onChange={handleEmailChange}
                 required
@@ -238,6 +239,7 @@ const Login: React.FC = () => {
                 fullWidth
                 type="password"
                 label="Senha"
+                inputProps={{ 'data-testid': 'login-password' }}
                 value={password}
                 onChange={handlePasswordChange}
                 required
@@ -251,6 +253,7 @@ const Login: React.FC = () => {
               {flags[FEATURE.PASSWORD_RECOVERY] && (
                 <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: -1 }}>
                   <Button
+                    data-testid="login-forgot-password"
                     onClick={() => navigate('/esqueci-senha')}
                     sx={{ textTransform: 'none', fontSize: '0.875rem' }}
                   >
@@ -260,6 +263,7 @@ const Login: React.FC = () => {
               )}
 
               <Button
+                data-testid="login-submit"
                 type="submit"
                 variant="contained"
                 fullWidth
@@ -279,6 +283,7 @@ const Login: React.FC = () => {
 
             {flags[FEATURE.PUBLIC_REGISTRATION] && (
               <Button
+                data-testid="login-register"
                 variant="outlined"
                 fullWidth
                 onClick={() => navigate('/cadastrar')}
@@ -295,6 +300,7 @@ const Login: React.FC = () => {
                     {verificationMessage}
                   </Typography>
                   <Button
+                    data-testid="login-verify-email"
                     variant="text"
                     color="inherit"
                     size="small"

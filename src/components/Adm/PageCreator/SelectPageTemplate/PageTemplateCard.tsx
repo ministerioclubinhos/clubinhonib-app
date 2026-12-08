@@ -29,6 +29,7 @@ export default function PageTemplateCard({
       }}
     >
       <CardActionArea
+        data-testid={`page-template-${template.id.toLowerCase().replaceAll('_', '-')}`}
         onClick={() => onSelect(template.id)}
         aria-label={`Criar ${template.title}`}
         sx={{

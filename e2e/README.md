@@ -5,7 +5,8 @@ Todos os testes do app rodam no Playwright. Configuração em `../playwright.con
 | Projeto    | Onde                      | O que cobre                                                                                  | Precisa de                    |
 | ---------- | ------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------- |
 | `unit`     | `unit/*.spec.ts`          | Regras puras de `src/` (utils, builders de query e payload). Sem navegador, sem API.         | Nada                          |
-| `setup`    | `support/*.setup.ts`      | Login do administrador pela tela (`.auth/admin.json`) e **desligamento dos envios de e-mail**. | App + API locais              |
+| `setup-safety` | `support/ai-provider.setup.ts`, `support/email-flags.setup.ts` | Confirma IA fake e desliga os envios de e-mail antes de abrir o navegador. | API local |
+| `setup`    | `support/auth.setup.ts`   | Login do administrador pela tela (`.auth/admin.json`). | App + API locais              |
 | `teardown` | `support/*.teardown.ts`   | Religa os envios, só com `E2E_RESTORE_EMAIL_FLAGS=1`.                                        | API local                     |
 | `chromium` | `edit/**`, `flows/**`     | Telas reais: `edit/` grava e relê pela API; `flows/` cobre listagens, diálogos e editores.    | App + API locais              |
 
@@ -20,9 +21,13 @@ npm run test:report     # relatório HTML da última rodada
 A rodada padrão é *headless*: o Chromium abre em segundo plano e nada aparece na tela. Use `test:e2e:headed`
 para vê-lo, `npm run test:e2e -- --ui` para o modo interativo com time-travel, ou `-- --debug` para o Inspector.
 
+## Estúdio e Materiais Semanais
+
+`npm run test:e2e:studio` seleciona o ciclo de revisão e as regressões do Estúdio, da publicação para professor e coordenador, de arquivos do LocalStack, de permissões e dos componentes compartilhados. Rode com a stack local em modo fake e dentro do limite de recursos descrito em `AGENTS.md`. O spec `studio-screens-prints` escreve os PNGs de página inteira e o relatório de layout em `../doc/e2e/estudio-materiais-semanais/prints/${PRINTS_ROUND:-atual}`.
+
 ## IA simulada: nenhum teste gasta tokens
 
-O projeto `setup` tem a trava `support/ai-provider.setup.ts`: antes de qualquer
+O projeto `setup-safety` tem a trava `support/ai-provider.setup.ts`: antes de qualquer
 teste de navegador ele lê `GET /health` da API e **aborta a rodada** se
 `aiProviderMode` não for `fake`. Suba a API assim:
 
@@ -32,9 +37,9 @@ AI_PROVIDER_MODE=fake ./run.sh local
 
 Nesse modo a API percorre o fluxo inteiro (fila, worker, guardas, banco), mas
 o transporte de IA devolve respostas simuladas e nunca chama OpenAI/Gemini.
-Testes de tela que precisam de um resultado específico de IA continuam podendo
-simular a resposta da API no navegador (`page.route`, ver `ideasMocks.ts`).
-Só para uma rodada intencional com IA real: `E2E_ALLOW_LIVE_AI=1`.
+Os testes do Estúdio usam dados preparados pela API para os fluxos de revisão
+e publicação. A simulação de falhas de rede pode ser usada para os cenários de
+recuperação. As respostas de sucesso vêm da API local.
 
 ## Envios de e-mail ficam desligados durante a rodada
 
@@ -42,8 +47,9 @@ A suíte cria usuário, publica informativo, material e evento — e cada uma de
 base ativa. Com as flags `email_*` ligadas (o padrão delas), uma rodada completa estourava a cota diária do provedor,
 e isso acontecia em **toda** rodada.
 
-Por isso o projeto `setup` desliga todas as flags `email_*` que estiverem ligadas antes de qualquer teste de
+Por isso o projeto `setup-safety` desliga todas as flags `email_*` que estiverem ligadas antes de qualquer teste de
 navegador (`support/email-flags.setup.ts`), registrando em `.auth/email-flags.json` só o que ele mesmo desligou.
+O setup relê todas as páginas de flags e interrompe a rodada se algum envio continuar habilitado.
 
 - **Elas continuam desligadas depois da rodada**, de propósito. É o lado seguro: um `Ctrl+C` no meio pula qualquer
   teardown, e aí a cota fica protegida em vez de exposta.
@@ -75,9 +81,16 @@ URL do objeto (`support/s3.ts`): `expectS3ObjectGone` para o que saiu, `expectS3
 tinha de ficar. Os objetos são de leitura pública — é assim que o site mostra as fotos —, então `200` é
 arquivo no ar e `403`/`404` é arquivo removido.
 
-Os arquivos vão para o bucket real (`clubinho-nib-storage`), sob o prefixo do `ENVIRONMENT` da API local
-(`local/uploads/...`). Uma varredura do que sobrou de rodadas antigas está na API:
-`node scripts/s3/audit-orphans.js`.
+Os arquivos vão para o **S3 do LocalStack**, nunca para o bucket real da AWS. `./run.sh local` sobe o
+container `clubinho-localstack` (porta 4566, só o serviço S3), cria o bucket `clubinho-nib-storage` nele e
+passa `AWS_S3_ENDPOINT=http://localhost:4566` para a API, que então grava com credenciais fictícias e
+devolve URLs path-style: `http://localhost:4566/clubinho-nib-storage/local/uploads/...`.
+`expectUploadedToS3` (e com ele `expectS3ObjectGone`/`expectS3ObjectPresent`) **reprova** uma URL
+`*.amazonaws.com`: um upload que escapasse para a AWS quebra o teste. Endpoint e bucket podem ser trocados
+por `E2E_S3_ENDPOINT` e `E2E_S3_BUCKET`. Saúde do LocalStack: `curl localhost:4566/_localstack/health`.
+O `run.sh` também prepara a capa padrão dos materiais no próprio bucket local. A galeria verifica essa capa,
+e a regressão de publicação confere a capa do Estúdio no LocalStack e na tela de professor e coordenador.
+Na edição community os objetos não sobrevivem à recriação do container.
 
 Nem as seções nem as mídias vêm ordenadas pela API, e os botões de remover seção e remover foto são
 numerados pela posição na tela. Os testes por isso releem a página antes de clicar e calculam a posição do

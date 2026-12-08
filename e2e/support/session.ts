@@ -15,9 +15,9 @@ export async function loginAs(browser: Browser, email: string, password: string)
   });
   const page = await context.newPage();
   await page.goto('/login');
-  await page.getByRole('textbox', { name: 'Email' }).fill(email);
-  await page.locator('input[type="password"]').fill(password);
-  await page.getByRole('main').getByRole('button', { name: 'Entrar' }).click();
+  await page.getByTestId('login-email').fill(email);
+  await page.getByTestId('login-password').fill(password);
+  await page.getByTestId('login-submit').click();
   await expect(page).not.toHaveURL(/\/login$/);
   return page;
 }

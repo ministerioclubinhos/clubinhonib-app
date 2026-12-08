@@ -1,3 +1,5 @@
+import type { UserRole } from '@/types/shared';
+
 export enum LessonStatus {
   DRAFT = 'DRAFT',
   IN_PROGRESS = 'IN_PROGRESS',
@@ -170,6 +172,8 @@ export interface Lesson {
   updatedAt: string;
   stages: LessonStage[];
   comments: LessonComment[];
+  /** Append-only review history, oldest first; absent in list views. */
+  reviewHistory?: LessonReviewEvent[];
   /** Live progress of the stage being generated; absent when none or unknown. */
   generation?: LessonGenerationProgress | null;
 }
@@ -199,7 +203,46 @@ export interface LessonComment {
   commentText: string;
   isResolved: boolean;
   authorId: string;
+  /** Reviewer's name when the note was written; null for older notes. */
+  authorName?: string | null;
   createdAt: string;
+}
+/** Workflow actions recorded in the review history (API `LessonWorkflowAction`). */
+export enum LessonReviewAction {
+  SAVE_CONTENT = 'SAVE_CONTENT',
+  SUBMIT_PACKAGE = 'SUBMIT_PACKAGE',
+  APPROVE_STAGE = 'APPROVE_STAGE',
+  REQUEST_CHANGES = 'REQUEST_CHANGES',
+  REOPEN_STAGE = 'REOPEN_STAGE',
+  COMPLETE_STAGE = 'COMPLETE_STAGE',
+  RESOLVE_COMMENT = 'RESOLVE_COMMENT',
+  PUBLISH = 'PUBLISH',
+  ARCHIVE = 'ARCHIVE',
+  UNARCHIVE = 'UNARCHIVE',
+}
+/** One fact of the review history: who did what, when, from which status to which. */
+export interface LessonReviewEvent {
+  id: string;
+  action: LessonReviewAction;
+  stageType: LessonStageType | null;
+  fromLessonStatus: LessonStatus | null;
+  toLessonStatus: LessonStatus | null;
+  fromStageStatus: LessonStageStatus | null;
+  toStageStatus: LessonStageStatus | null;
+  /** Full text of the reviewer's note, when the action has one. */
+  note: string | null;
+  versionId: string | null;
+  weekMaterialId: string | null;
+  actorId: string | null;
+  actorName: string | null;
+  actorRole: UserRole | null;
+  createdAt: string;
+}
+export interface LessonReviewHistoryPanelProps {
+  lesson: Pick<Lesson, 'category' | 'reviewHistory'>;
+  'data-testid': string;
+  /** Starts open (review screen) or collapsed (production screen). */
+  defaultOpen?: boolean;
 }
 export interface LessonDashboard {
   total: number;

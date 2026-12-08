@@ -62,6 +62,7 @@ export function StudioActiveGenerations() {
               />
             </Stack>
             <Button
+              data-testid={`studio-active-generation-follow-${item.lessonId}`}
               variant="outlined"
               color="info"
               onClick={() => navigate(`${STUDIO_ROUTES.production}/${item.lessonId}`)}

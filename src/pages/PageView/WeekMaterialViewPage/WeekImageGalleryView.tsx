@@ -250,6 +250,7 @@ export default function WeekImageGallery({ image }: Props) {
           }}
         >
           <IconButton
+            data-testid="page-view-week-material-view-page-week-image-gallery-close"
             onClick={() => setOpen(false)}
             sx={{
               position: 'absolute',

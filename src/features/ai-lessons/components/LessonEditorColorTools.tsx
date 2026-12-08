@@ -132,6 +132,7 @@ export function LessonEditorColorTools({
             Aplicar cor
           </Button>
           <Button
+            data-testid={`ai-lesson-editor-${mode}-reset`}
             sx={{ minHeight: 44 }}
             onClick={() => {
               if (highlight) editor.chain().focus().unsetHighlight().run();

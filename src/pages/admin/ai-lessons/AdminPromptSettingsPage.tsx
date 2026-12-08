@@ -333,6 +333,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
       }}
     >
       <Button
+        data-testid="admin-prompts-back"
         startIcon={<ArrowBack />}
         onClick={leave}
         sx={{ mb: 1.5, fontWeight: 700, borderRadius: 2, textTransform: 'none', minHeight: 44 }}
@@ -433,7 +434,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
           severity="error"
           sx={{ borderRadius: 3 }}
           action={
-            <Button color="inherit" size="small" onClick={() => void query.refetch()}>
+            <Button data-testid="admin-prompts-retry" color="inherit" size="small" onClick={() => void query.refetch()}>
               Tentar novamente
             </Button>
           }
@@ -524,13 +525,18 @@ export const AdminPromptSettingsPage: React.FC = () => {
                 fullWidth
                 error={Boolean(validationMessage)}
                 helperText={
-                  validationMessage ??
-                  (clearing
-                    ? 'Campo vazio: ao confirmar, esta etapa volta ao padrão oficial.'
-                    : `${value.length}/${PROMPT_MAX_LENGTH} caracteres · ${PROMPT_TEXTS.saveShortcut}`)
+                  <span data-testid="admin-prompts-editor-help">
+                    {validationMessage ??
+                      (clearing
+                        ? 'Campo vazio: ao confirmar, esta etapa volta ao padrão oficial.'
+                        : `${value.length}/${PROMPT_MAX_LENGTH} caracteres · ${PROMPT_TEXTS.saveShortcut}`)}
+                  </span>
                 }
                 slotProps={{
-                  htmlInput: { maxLength: PROMPT_MAX_LENGTH },
+                  htmlInput: {
+                    'data-testid': `admin-prompts-editor-${stage.toLowerCase().replaceAll('_', '-')}`,
+                    maxLength: PROMPT_MAX_LENGTH,
+                  },
                   inputLabel: { shrink: true },
                   input: { sx: { fontSize: '0.95rem', borderRadius: 3, lineHeight: 1.55 } },
                 }}
@@ -544,15 +550,16 @@ export const AdminPromptSettingsPage: React.FC = () => {
                   </Typography>
                 </Stack>
                 <Stack direction="row" flexWrap="wrap" gap={1}>
-                  {PROMPT_PRESETS.map((preset) => (
+                  {PROMPT_PRESETS.map((preset, index) => (
                     <Chip
+                      data-testid={`admin-prompts-preset-${index}`}
                       key={preset.label}
                       icon={<AddIcon fontSize="small" />}
                       label={preset.label}
                       onClick={() => handleInsertPreset(preset.text)}
                       variant="outlined"
                       disabled={reset.isPending}
-                      sx={{ fontWeight: 600, borderRadius: 2, minHeight: 36 }}
+                      sx={{ fontWeight: 600, borderRadius: 2, minHeight: { xs: 44, md: 36 } }}
                     />
                   ))}
                 </Stack>

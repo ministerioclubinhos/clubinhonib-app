@@ -11,6 +11,7 @@ import { defineConfig, devices } from '@playwright/test';
  * `e2e/support/emailFlags.ts`.
  */
 const APP_URL = process.env.E2E_APP_URL ?? 'http://localhost:5173';
+const SAFETY_SETUP = /support\/(ai-provider|email-flags)\.setup\.ts$/;
 
 /**
  * O projeto `unit` importa módulos de `src/` direto no Node. O build ESM do
@@ -49,12 +50,16 @@ export default defineConfig({
      */
     { name: 'unit', testMatch: /unit\/.*\.spec\.ts/, use: { trace: 'off', screenshot: 'off' } },
     /**
-     * Login do administrador e desligamento dos envios de e-mail. Os dois
-     * passos rodam antes de qualquer teste de navegador; o segundo existe
-     * porque a suíte inteira dispara avisos e estourava a cota diária do
-     * provedor a cada rodada.
+     * A trava de IA e a verificação de e-mail precedem a abertura do Chromium,
+     * inclusive o login que grava a sessão do administrador.
      */
-    { name: 'setup', testMatch: /support\/.*\.setup\.ts/, teardown: 'teardown' },
+    { name: 'setup-safety', testMatch: SAFETY_SETUP, teardown: 'teardown' },
+    {
+      name: 'setup',
+      testMatch: /support\/.*\.setup\.ts/,
+      testIgnore: SAFETY_SETUP,
+      dependencies: ['setup-safety'],
+    },
     /** Religa os envios, e só com `E2E_RESTORE_EMAIL_FLAGS=1`. */
     { name: 'teardown', testMatch: /support\/.*\.teardown\.ts/ },
     /** Fluxos reais do painel e das telas, logado como administrador. */

@@ -81,6 +81,7 @@ export function ImageRegenerationDialog({
       fullScreen={mobile}
       maxWidth="md"
       aria-labelledby="image-regeneration-title"
+      slotProps={{ paper: () => ({ role: 'dialog', 'data-testid': 'ai-lesson-image-regeneration-paper' }) }}
     >
       <DialogTitle
         id="image-regeneration-title"
@@ -102,6 +103,7 @@ export function ImageRegenerationDialog({
           </Typography>
         </Box>
         <IconButton
+          data-testid="ai-lesson-image-regeneration-close"
           aria-label={TEXTS.close}
           onClick={regeneration.close}
           disabled={pending}
@@ -413,6 +415,7 @@ export function ImageRegenerationDialog({
         {/* On a phone the close button of the title already cancels. */}
         {(!mobile || !selectable) && (
           <Button
+            data-testid="ai-lesson-image-regeneration-cancel"
             onClick={regeneration.close}
             disabled={pending}
             fullWidth={mobile}

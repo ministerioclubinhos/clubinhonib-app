@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ApiClient } from '../support/api';
+import { expectTouchTarget } from '../support/responsive';
 import {
   FAKE_VERSE,
   createGeneratedLesson,
@@ -142,11 +143,12 @@ test.describe('Estúdio: alterar o versículo', () => {
 
   test('item 1 concluído e itens 2 a 8 prontos: lista o impacto, exige confirmar e deixa todos desatualizados', async ({
     page,
-  }) => {
+  }, testInfo) => {
     const lesson = track(await createLessonWithDownstream(api));
     for (const type of AFTER_LESSON)
       expect(stageOfLesson(lesson, type).status).toBe('PRODUCER_APPROVED');
     await openLesson(page, lesson);
+    await page.setViewportSize({ width: 1440, height: 1000 });
 
     await page.getByTestId('ai-lesson-verse-change').click();
     const dialog = await fillVerseDialog(page, NEW_VERSE);
@@ -157,6 +159,12 @@ test.describe('Estúdio: alterar o versículo', () => {
     // Sem confirmar, não grava.
     await expect(dialog.getByTestId('ai-lesson-verse-confirm')).toBeDisabled();
     await dialog.getByTestId('ai-lesson-verse-acknowledge').check();
+    await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+    await page.screenshot({
+      path: testInfo.outputPath('studio-versiculo-desktop.png'),
+      fullPage: true,
+      animations: 'disabled',
+    });
     await dialog.getByTestId('ai-lesson-verse-confirm').click();
 
     await expect(page.getByTestId('ai-lesson-verse-changed-notice')).toContainText('Gerar de novo');
@@ -500,15 +508,25 @@ test.describe('Estúdio: alterar o versículo', () => {
     });
   });
 
-  test('no celular o diálogo cabe na tela e confirma', async ({ page }) => {
+  test('no celular o diálogo cabe na tela e confirma', async ({ page }, testInfo) => {
     const lesson = track(await createLessonWithDownstream(api));
     await openLesson(page, lesson, LessonStageType.LESSON, 390);
+    await page.setViewportSize({ width: 390, height: 844 });
 
     await page.getByTestId('ai-lesson-verse-change').click();
     const dialog = await fillVerseDialog(page, NEW_VERSE);
     await dialog.getByTestId('ai-lesson-verse-acknowledge').check();
+    await expectTouchTarget(dialog.getByTestId('ai-lesson-verse-close'));
+    await expectTouchTarget(dialog.getByTestId('ai-lesson-verse-cancel'));
+    await expectTouchTarget(dialog.getByTestId('ai-lesson-verse-confirm'));
     const box = await dialog.getByTestId('ai-lesson-verse-confirm').boundingBox();
     expect(box && box.x >= 0 && box.x + box.width <= 390).toBeTruthy();
+    await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+    await page.screenshot({
+      path: testInfo.outputPath('studio-versiculo-mobile.png'),
+      fullPage: true,
+      animations: 'disabled',
+    });
     await dialog.getByTestId('ai-lesson-verse-confirm').click();
 
     await expect(page.getByTestId('ai-lesson-verse-changed-notice')).toBeVisible();

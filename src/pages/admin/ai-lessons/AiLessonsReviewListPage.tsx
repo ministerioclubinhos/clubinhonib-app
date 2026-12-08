@@ -143,7 +143,7 @@ export const AiLessonsReviewListPage: React.FC = () => {
                       setView(item.view);
                       setPage(1);
                     }}
-                    sx={{ fontWeight: 700, minHeight: 36, borderRadius: 2 }}
+                    sx={{ fontWeight: 700, minHeight: { xs: 44, md: 36 }, borderRadius: 2 }}
                   />
                 );
               })}
@@ -159,6 +159,7 @@ export const AiLessonsReviewListPage: React.FC = () => {
               onRefresh={refresh}
               action={
                 <Button
+                  data-testid="ai-lessons-review-go-to-production"
                   variant="outlined"
                   startIcon={<AiIcon />}
                   onClick={() => navigate(STUDIO_ROUTES.production)}
@@ -230,6 +231,7 @@ export const AiLessonsReviewListPage: React.FC = () => {
                 }
                 actions={
                   <Button
+                    data-testid={`ai-lesson-review-card-open-${item.id}`}
                     fullWidth
                     variant={action.variant}
                     color={action.color}

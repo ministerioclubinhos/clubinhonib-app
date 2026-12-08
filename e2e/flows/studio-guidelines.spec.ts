@@ -1,7 +1,9 @@
 import { expect, Page, test } from '@playwright/test';
 
+import { UserRole } from '@/types/shared';
+
 import { ApiClient, uniqueSuffix } from '../support/api';
-import { COORDINATOR_EMAIL, COORDINATOR_PASSWORD } from '../support/env';
+import { loginAs } from '../support/session';
 
 /**
  * Orientações de criação (`/adm/estudio/orientacoes`), contra a API real.
@@ -58,7 +60,7 @@ async function restore(stage = STAGE) {
 async function openStage(page: Page) {
   await page.goto('/adm/estudio/orientacoes');
   await page.getByTestId(TAB).click();
-  const input = page.getByTestId(`admin-prompt-page-input-${STAGE}`).getByRole('textbox');
+  const input = page.getByTestId('admin-prompts-editor-verse-fixation');
   await expect(input).toBeVisible();
   return input;
 }
@@ -117,15 +119,15 @@ test.describe('Orientações de criação', () => {
     // O que a IA recebe é a regra oficial mais a orientação, e a tela mostra isso.
     expect(saved.effectivePrompt).toContain(saved.basePrompt);
     expect(saved.effectivePrompt).toContain(text);
-    await page.getByRole('button', { name: /Como a IA vai receber/ }).click();
-    await expect(page.getByTestId('admin-prompts-effective-preview').getByRole('textbox')).toHaveValue(
+    await page.getByTestId('admin-prompts-preview-toggle').click();
+    await expect(page.getByTestId('admin-prompts-effective-preview-text')).toHaveValue(
       saved.effectivePrompt,
     );
 
     // Recarregar mostra o que ficou gravado.
     await page.reload();
     await page.getByTestId(TAB).click();
-    await expect(page.getByTestId(`admin-prompt-page-input-${STAGE}`).getByRole('textbox')).toHaveValue(text);
+    await expect(input).toHaveValue(text);
   });
 
   test('Ctrl+S salva a etapa aberta', async ({ page }) => {
@@ -167,9 +169,9 @@ test.describe('Orientações de criação', () => {
 
     await input.fill('curto');
 
-    await expect(
-      page.getByTestId(`admin-prompt-page-input-${STAGE}`).getByText('Escreva pelo menos 10 caracteres.'),
-    ).toBeVisible();
+    await expect(page.getByTestId('admin-prompts-editor-help')).toHaveText(
+      'Escreva pelo menos 10 caracteres.'
+    );
     await expect(page.getByTestId('admin-prompts-save')).toBeDisabled();
     const refused = await api.send('PATCH', PATH, { stage: STAGE, prompt: 'curto' });
     expect(refused.status).toBe(400);
@@ -187,11 +189,11 @@ test.describe('Orientações de criação', () => {
       });
 
       await page.goto('/adm/estudio/orientacoes');
-      const lesson = page.getByTestId('admin-prompt-page-input-LESSON').getByRole('textbox');
+      const lesson = page.getByTestId('admin-prompts-editor-lesson');
       await expect(lesson).toHaveValue(text);
 
       await page.getByTestId('admin-prompts-category-special').click();
-      await expect(page.getByTestId('admin-prompts-stage-tabs').getByRole('tab')).toHaveCount(3);
+      await expect(page.getByTestId(/^admin-prompts-tab-/)).toHaveCount(3);
       await expect(lesson).not.toHaveValue(text);
       expect(stageOf(await current('SPECIAL'), 'LESSON').customPrompt ?? '').not.toBe(text);
     } finally {
@@ -199,7 +201,7 @@ test.describe('Orientações de criação', () => {
     }
   });
 
-  test('a orientação de um administrador não aparece para outro usuário', async ({ request }) => {
+  test('a orientação de um administrador não aparece para outro administrador', async ({ browser }) => {
     const text = `Orientação pessoal do administrador. ${uniqueSuffix()}`;
     // A gravação é versionada: quem já tem linha para a etapa manda a versão que leu.
     const before = stageOf(await current());
@@ -211,21 +213,41 @@ test.describe('Orientações de criação', () => {
     expect(saved.status).toBe(200);
     expect(stageOf(await current()).customPrompt).toBe(text);
 
-    const login = await request.post(`${process.env.E2E_API_URL ?? 'http://localhost:3000'}/auth/login`, {
-      data: { email: COORDINATOR_EMAIL, password: COORDINATOR_PASSWORD },
+    const email = `orientacoes.${uniqueSuffix()}@teste.clubinhonib.com`;
+    const password = 'Senha123@';
+    const otherUser = await api.post<{ id: string }>('/users', {
+      name: `E2E Orientações ${uniqueSuffix()}`,
+      email,
+      phone: '92999990001',
+      password,
+      role: UserRole.ADMIN,
+      completed: true,
+      active: true,
     });
-    test.skip(!login.ok(), 'usuário de automação (coordenador) não existe neste banco');
-    const other = await ApiClient.login(COORDINATOR_EMAIL, COORDINATOR_PASSWORD);
-    const seen = await other.send('GET', PATH);
-    await other.dispose();
 
-    // Ou o outro usuário nem acessa o Estúdio, ou vê as próprias orientações — nunca as do administrador.
-    if (seen.status === 200) {
-      const theirs = (seen.body as Preference[]).find((item) => item.stage === STAGE);
-      expect(theirs?.customPrompt ?? null).not.toBe(text);
-      expect(theirs?.effectivePrompt ?? '').not.toContain(text);
-    } else {
-      expect([401, 403]).toContain(seen.status);
+    try {
+      const other = await ApiClient.login(email, password);
+      try {
+        const theirs = stageOf(await other.get<Preference[]>(PATH));
+        expect(theirs.customPrompt).toBeNull();
+        expect(theirs.effectivePrompt).toBe(theirs.basePrompt);
+        expect(theirs.effectivePrompt).not.toContain(text);
+      } finally {
+        await other.dispose();
+      }
+
+      const otherPage = await loginAs(browser, email, password);
+      try {
+        await otherPage.goto('/adm/estudio/orientacoes');
+        await otherPage.getByTestId(TAB).click();
+        await expect(otherPage.getByTestId(TAB)).toHaveAttribute('data-state', 'official');
+        await otherPage.reload();
+        await expect(otherPage.getByTestId(TAB)).toHaveAttribute('data-state', 'official');
+      } finally {
+        await otherPage.context().close();
+      }
+    } finally {
+      await api.delete(`/users/${otherUser.id}`);
     }
   });
 });

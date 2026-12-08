@@ -73,7 +73,7 @@ export const PromptResetDialog: React.FC<Props> = ({
         '& .MuiButton-root': { width: { xs: '100%', sm: 'auto' }, minHeight: 44 },
       }}
     >
-      <Button disabled={pending} onClick={onCancel} sx={{ borderRadius: 2, fontWeight: 600, textTransform: 'none' }}>
+      <Button data-testid="admin-prompts-reset-cancel" disabled={pending} onClick={onCancel} sx={{ borderRadius: 2, fontWeight: 600, textTransform: 'none' }}>
         Cancelar
       </Button>
       <Button

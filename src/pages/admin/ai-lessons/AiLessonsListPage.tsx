@@ -180,6 +180,7 @@ export const AiLessonsListPage: React.FC = () => {
             {/* As ações ficam fora da barra de filtros: junto delas a busca ficava com 100 px. */}
             <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="flex-end" gap={1}>
               <Button
+                data-testid="ai-lessons-guidelines-link"
                 variant="outlined"
                 startIcon={<SettingsIcon />}
                 onClick={() => navigate(STUDIO_HUB_ROUTES.guidelines)}
