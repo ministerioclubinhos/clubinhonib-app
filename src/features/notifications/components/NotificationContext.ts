@@ -27,6 +27,7 @@ export const INERT_NOTIFICATION_CONTEXT: NotificationContextValue = {
   soundBlocked: false,
   setSoundEnabled: async () => undefined,
   unlockSound: async () => undefined,
+  testSound: async () => undefined,
   setBrowserEnabled: async () => BrowserPermissionState.UNSUPPORTED,
   testBrowser: async () => false,
 };

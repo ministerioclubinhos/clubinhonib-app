@@ -22,7 +22,12 @@ import { useNotificationSummary } from '../hooks/useNotificationSummary';
 import { browserNotificationService } from '../services/browserNotificationService';
 import { notificationAudioService } from '../services/notificationAudioService';
 import { clearProcessedMarks } from '../services/notificationTabCoordinator';
-import { BrowserPermissionState, type NotificationContextValue, type PendingItem } from '../types';
+import {
+  BrowserPermissionState,
+  SoundPlayResult,
+  type NotificationContextValue,
+  type PendingItem,
+} from '../types';
 import { isWorkerOpenMessage } from '../utils';
 import { NotificationContext } from './NotificationContext';
 
@@ -192,8 +197,20 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     [update, setDeliverySoundBlocked]
   );
 
+  // Preferência salva não libera o áudio após recarregar (nem nesta aba,
+  // quando o som foi ligado em outra): mostra o caminho de ativação.
+  useEffect(() => {
+    if (soundAllowed && !notificationAudioService.isUnlocked()) setDeliverySoundBlocked(true);
+  }, [soundAllowed, setDeliverySoundBlocked]);
+
   const unlockSound = useCallback(async () => {
     setDeliverySoundBlocked(!(await notificationAudioService.unlock()));
+  }, [setDeliverySoundBlocked]);
+
+  const testSound = useCallback(async () => {
+    // Amostra no gesto do clique, sem criar aviso nem alterar a preferência.
+    const result = await notificationAudioService.play(true);
+    setDeliverySoundBlocked(result !== SoundPlayResult.PLAYED);
   }, [setDeliverySoundBlocked]);
 
   const setBrowserEnabled = useCallback(
@@ -237,6 +254,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       soundBlocked: delivery.soundBlocked,
       setSoundEnabled,
       unlockSound,
+      testSound,
       setBrowserEnabled,
       testBrowser,
     }),
@@ -262,6 +280,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       delivery.soundBlocked,
       setSoundEnabled,
       unlockSound,
+      testSound,
       setBrowserEnabled,
       testBrowser,
     ]

@@ -234,6 +234,8 @@ export interface NotificationContextValue {
   soundBlocked: boolean;
   setSoundEnabled: (enabled: boolean) => Promise<void>;
   unlockSound: () => Promise<void>;
+  /** Toca uma amostra no clique; não cria aviso nem muda a preferência. */
+  testSound: () => Promise<void>;
   setBrowserEnabled: (enabled: boolean) => Promise<BrowserPermissionState>;
   testBrowser: () => Promise<boolean>;
 }

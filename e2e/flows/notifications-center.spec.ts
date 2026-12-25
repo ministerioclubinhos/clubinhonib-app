@@ -222,8 +222,17 @@ test.describe('Central de notificações (sininho)', () => {
         notificationPreferencesKey(user.id)
       );
       expect(JSON.parse(stored ?? '{}')).toMatchObject({ version: 1, soundEnabled: true });
-      // Sem botão de testar som.
-      await expect(page.getByTestId('notifications-sound-test')).toHaveCount(0);
+      // "Testar som" toca uma amostra no clique, sem mudar a preferência.
+      await page.getByTestId('notifications-sound-test').click();
+      await expect(toggle).toBeChecked();
+      const storedAfterTest = await page.evaluate(
+        (key) => window.localStorage.getItem(key),
+        notificationPreferencesKey(user.id)
+      );
+      expect(JSON.parse(storedAfterTest ?? '{}')).toMatchObject({
+        version: 1,
+        soundEnabled: true,
+      });
 
       // E-mail: a escolha vale para a conta, gravada na API (mesmo campo do descadastro).
       const email = page.getByTestId('notifications-email-toggle').locator('input');

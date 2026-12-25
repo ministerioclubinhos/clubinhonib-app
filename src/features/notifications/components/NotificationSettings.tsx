@@ -20,6 +20,7 @@ export function NotificationSettings() {
     soundBlocked,
     setSoundEnabled,
     unlockSound,
+    testSound,
   } = useNotificationCenter();
   const email = useEmailPreferences(userId);
   const emailLoading = email.query.isPending && email.query.fetchStatus !== 'idle';
@@ -110,7 +111,17 @@ export function NotificationSettings() {
                 />
               }
             >
-              {preferences.soundEnabled && soundBlocked && (
+              <Button
+                data-testid="notifications-sound-test"
+                size="small"
+                onClick={() => {
+                  void testSound();
+                }}
+                sx={{ mt: 1, minHeight: NOTIFICATIONS_TOUCH_TARGET }}
+              >
+                {NOTIFICATION_COPY.soundTest}
+              </Button>
+              {soundBlocked && (
                 <Alert
                   data-testid="notifications-sound-blocked"
                   severity="warning"

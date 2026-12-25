@@ -143,6 +143,7 @@ export const NOTIFICATION_COPY = {
   soundHelp: 'Um toque curto quando chega um aviso com o site aberto.',
   soundBlocked: 'O navegador bloqueou o som. Toque em “Ativar som”.',
   soundUnlock: 'Ativar som',
+  soundTest: 'Testar som',
   browserLabel: 'Alertas do navegador',
   browserHelp: 'Um alerta discreto quando o site está aberto em outra aba.',
   browserAllow: 'Permitir notificações',
