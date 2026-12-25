@@ -1,0 +1,9 @@
+# Generated output only — never hand-written source.
+# These paths are already outside the Prettier workflow globs
+# (src/, e2e/, scripts/) and gitignored; listing them here keeps a
+# future broader `prettier --check .` from flagging build artifacts.
+/build
+/dist
+/coverage
+/e2e/report
+/e2e/test-results

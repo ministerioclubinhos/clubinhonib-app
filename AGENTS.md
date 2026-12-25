@@ -77,7 +77,7 @@ npm run lint
 npx prettier --check "src/**/*.{ts,tsx,js,jsx,css,json}" "e2e/**/*.{ts,tsx,js}" "scripts/**/*.{js,mjs}"
 ```
 
-- **Prettier caveat:** the repository already has 675 pre-existing files that do not match the Prettier style, so the full `--check` above is expected to report those. The rule is: **do not introduce any new Prettier error in the files you changed** — verify your changed files are clean (e.g. run the same `--check` scoped to them, or format only them) and do not mass-reformat unrelated files.
+- **Prettier:** the repository is fully formatted (the 675 pre-existing unformatted files were formatted in the `style: format 675 files with Prettier` commit on the CI workflows branch), so the full `--check` above must pass with zero files reported. Format changed files with `prettier --write` before pushing; do not mass-reformat unrelated files.
 - **E2E is not required locally by default** (`npm run test:e2e` needs the app and the API running locally and is complicated in Actions); run it only when the change touches flows it covers or when explicitly requested.
 - Additional checks when relevant to the change: `npm run check:test-ids` and `npm run build`.
 
