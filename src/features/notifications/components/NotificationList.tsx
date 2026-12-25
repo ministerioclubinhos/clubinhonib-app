@@ -32,6 +32,7 @@ const sectionTitleSx = {
 
 export function NotificationList(props: NotificationListProps) {
   const {
+    idPrefix,
     filter,
     pendingItems,
     items,
@@ -73,8 +74,12 @@ export function NotificationList(props: NotificationListProps) {
       )}
 
       {showPending && (
-        <Box component="section" aria-labelledby="notifications-pending-title">
-          <Typography id="notifications-pending-title" component="h3" sx={sectionTitleSx}>
+        <Box component="section" aria-labelledby={`notifications-pending-title-${idPrefix}`}>
+          <Typography
+            id={`notifications-pending-title-${idPrefix}`}
+            component="h3"
+            sx={sectionTitleSx}
+          >
             {NOTIFICATION_COPY.pendingSection}
           </Typography>
           <Box component="ul" sx={{ m: 0, p: 0 }}>
@@ -115,9 +120,18 @@ export function NotificationList(props: NotificationListProps) {
       )}
 
       {noticesVisible && noticesHaveContent && (
-        <Box component="section" aria-labelledby="notifications-notices-title">
+        <Box
+          component="section"
+          aria-labelledby={
+            showPending || items.length > 0 ? `notifications-notices-title-${idPrefix}` : undefined
+          }
+        >
           {(showPending || items.length > 0) && (
-            <Typography id="notifications-notices-title" component="h3" sx={sectionTitleSx}>
+            <Typography
+              id={`notifications-notices-title-${idPrefix}`}
+              component="h3"
+              sx={sectionTitleSx}
+            >
               {NOTIFICATION_COPY.noticesSection}
             </Typography>
           )}

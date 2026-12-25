@@ -55,7 +55,8 @@ That is the rollout/rollback switch; history and read states are untouched.
   paused offline; refreshed on focus/reconnect. The list is fetched only with the
   center open and is invalidated when the summary revision changes.
 - **UI:** desktop `Popover` (420 px) anchored to the bell; below `md` a
-  full-screen `Dialog` with safe areas; route `/notificacoes` (protected,
+  bottom sheet (`Drawer`, content height up to 85dvh, safe-area padding);
+  route `/notificacoes` (protected,
   behind the flag) with `?notification=<uuid>` for the detail. Filters “Todas”,
   “Não lidas”, “Pendências”. Detail opens inside the center; opening/closing
   never marks as read — “Entendi” does. “Marcar avisos como lidos” asks for
@@ -71,7 +72,8 @@ That is the rollout/rollback switch; history and read states are untouched.
   ids from the summary with the ids already seen; the first response, long
   absences (> 5 min) and a fully new window are silent. A visible tab plays a
   short synthesized tone (Web Audio, no file) when `notification_sound` is on and
-  the person enabled it in Settings — off by default, 10 s cooldown, muted
+  the person enabled it in Settings — off by default, with a “Testar som”
+  sample button, 10 s cooldown, muted
   immediately and across tabs, no sound while the center is open. A hidden tab
   shows a generic browser notification (`browser_notifications` flag + preference
   + granted permission), without comment, reason or personal data; the click

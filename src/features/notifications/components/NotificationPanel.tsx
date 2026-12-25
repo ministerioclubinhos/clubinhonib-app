@@ -92,7 +92,7 @@ export function NotificationPanel({
   // O foco nunca fica solto quando um bloco some: sem ele, Escape e Tab
   // deixam de funcionar dentro do painel.
   const focusTitle = () =>
-    root.current?.querySelector<HTMLElement>('#notifications-center-title')?.focus();
+    root.current?.querySelector<HTMLElement>(`#notifications-center-title-${variant}`)?.focus();
 
   // Foco: ação "Voltar" ao abrir o detalhe; item de origem ao voltar (ou o
   // título, se o item saiu da lista filtrada).
@@ -121,8 +121,15 @@ export function NotificationPanel({
     if (currentId) select(null);
     else setSettingsOpen(false);
   };
+  const currentIdRef = useRef(currentId);
+  currentIdRef.current = currentId;
   const read = (id: string) => {
-    markRead.mutate(id, { onSuccess: () => select(null) });
+    // Se a pessoa voltou e abriu outro aviso enquanto salvava, não fecha o novo.
+    markRead.mutate(id, {
+      onSuccess: () => {
+        if (currentIdRef.current === id) select(null);
+      },
+    });
   };
   const readAll = () => {
     setBulkMessage(null);
@@ -183,7 +190,7 @@ export function NotificationPanel({
           </IconButton>
         )}
         <Typography
-          id="notifications-center-title"
+          id={`notifications-center-title-${variant}`}
           component="h2"
           tabIndex={-1}
           sx={{
@@ -259,12 +266,35 @@ export function NotificationPanel({
           flex: 1,
           minHeight: 0,
           overflowY: isPage ? 'visible' : 'auto',
+          pb:
+            !isPage && view !== NotificationCenterView.LIST
+              ? 'env(safe-area-inset-bottom)'
+              : undefined,
           overscrollBehavior: 'contain',
           WebkitOverflowScrolling: 'touch',
         }}
       >
+        {view === NotificationCenterView.LIST && center.summaryError && !query.isError && (
+          <Alert
+            data-testid="notifications-summary-error"
+            severity="error"
+            sx={{ m: 1.5 }}
+            action={
+              <Button
+                color="inherit"
+                onClick={center.refresh}
+                sx={{ minHeight: NOTIFICATIONS_TOUCH_TARGET }}
+              >
+                {NOTIFICATION_COPY.retry}
+              </Button>
+            }
+          >
+            {NOTIFICATION_COPY.error}
+          </Alert>
+        )}
         <Box sx={{ display: view === NotificationCenterView.LIST ? 'block' : 'none' }}>
           <NotificationList
+            idPrefix={variant}
             filter={filter}
             pendingItems={center.pendingItems}
             items={items}
@@ -287,6 +317,7 @@ export function NotificationPanel({
         </Box>
         {view === NotificationCenterView.DETAIL && (
           <NotificationDetail
+            idPrefix={variant}
             notification={detailUnavailable ? undefined : detail.data}
             loading={!detailUnavailable && detail.isPending && detail.fetchStatus !== 'idle'}
             unavailable={detailUnavailable}
@@ -304,7 +335,7 @@ export function NotificationPanel({
             onRead={read}
           />
         )}
-        {view === NotificationCenterView.SETTINGS && <NotificationSettings />}
+        {view === NotificationCenterView.SETTINGS && <NotificationSettings idPrefix={variant} />}
       </Box>
 
       {view === NotificationCenterView.LIST && (

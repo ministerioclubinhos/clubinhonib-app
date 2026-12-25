@@ -5,13 +5,14 @@ import { NOTIFICATION_COPY, NOTIFICATIONS_TOUCH_TARGET } from '../constants';
 import { useEmailPreferences } from '../hooks/useEmailPreferences';
 import { useNotificationCenter } from './NotificationContext';
 import { NotificationPermissionCard } from './NotificationPermissionCard';
+import type { NotificationSettingsProps } from './types';
 import { NotificationSettingRow, NotificationSettingsSection } from './NotificationSettingRow';
 
 /**
  * Configurações de notificação. "Por e-mail" vale para a conta (servidor);
  * "Neste aparelho" vale só para este navegador.
  */
-export function NotificationSettings() {
+export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
   const {
     userId,
     soundAvailable,
@@ -34,7 +35,7 @@ export function NotificationSettings() {
         <NotificationSettingRow
           data-testid="notifications-email-card"
           icon={<MailOutlineIcon />}
-          titleId="notifications-email-label"
+          titleId={`notifications-email-label-${idPrefix}`}
           title={NOTIFICATION_COPY.emailLabel}
           description={NOTIFICATION_COPY.emailHelp}
           control={
@@ -56,7 +57,9 @@ export function NotificationSettings() {
                 checked={email.query.data?.noticesEnabled ?? false}
                 disabled={!email.query.data || email.update.isPending}
                 onChange={(event) => email.update.mutate(event.target.checked)}
-                slotProps={{ input: { 'aria-labelledby': 'notifications-email-label' } }}
+                slotProps={{
+                  input: { 'aria-labelledby': `notifications-email-label-${idPrefix}` },
+                }}
               />
             )
           }
@@ -97,7 +100,7 @@ export function NotificationSettings() {
             <NotificationSettingRow
               data-testid="notifications-sound-card"
               icon={<VolumeUpOutlinedIcon />}
-              titleId="notifications-sound-label"
+              titleId={`notifications-sound-label-${idPrefix}`}
               title={NOTIFICATION_COPY.soundLabel}
               description={NOTIFICATION_COPY.soundHelp}
               control={
@@ -107,7 +110,9 @@ export function NotificationSettings() {
                   onChange={(event) => {
                     void setSoundEnabled(event.target.checked);
                   }}
-                  slotProps={{ input: { 'aria-labelledby': 'notifications-sound-label' } }}
+                  slotProps={{
+                    input: { 'aria-labelledby': `notifications-sound-label-${idPrefix}` },
+                  }}
                 />
               }
             >
@@ -144,7 +149,7 @@ export function NotificationSettings() {
               )}
             </NotificationSettingRow>
           )}
-          {browserAvailable && <NotificationPermissionCard />}
+          {browserAvailable && <NotificationPermissionCard idPrefix={idPrefix} />}
         </NotificationSettingsSection>
       )}
     </Box>

@@ -16,6 +16,8 @@ export interface NotificationPanelProps {
 }
 
 export interface NotificationListProps {
+  /** Prefixo dos IDs do DOM: painel e página podem coexistir na tela. */
+  idPrefix: string;
   filter: NotificationCenterFilter;
   pendingItems: PendingItem[];
   items: NotificationItemDto[];
@@ -39,6 +41,7 @@ export interface NotificationItemProps {
 }
 
 export interface NotificationDetailProps {
+  idPrefix: string;
   notification: NotificationDetailDto | undefined;
   loading: boolean;
   unavailable: boolean;
@@ -48,6 +51,14 @@ export interface NotificationDetailProps {
   onBack: () => void;
   onRetry: () => void;
   onRead: (id: string) => void;
+}
+
+export interface NotificationSettingsProps {
+  idPrefix: string;
+}
+
+export interface NotificationPermissionCardProps {
+  idPrefix: string;
 }
 
 export interface NotificationBellProps {

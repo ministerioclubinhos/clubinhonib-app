@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Badge, Box, IconButton, Tooltip } from '@mui/material';
 import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
 import NotificationsActiveOutlinedIcon from '@mui/icons-material/NotificationsActiveOutlined';
@@ -17,6 +18,14 @@ import type { NotificationBellProps } from './types';
  */
 export function NotificationBell({ color = '#fff' }: NotificationBellProps) {
   const center = useNotificationCenter();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const { centerOpen, openCenter } = center;
+  // Trocar de breakpoint (girar o aparelho, redimensionar) remonta o sino da
+  // navbar: com a central aberta, o painel precisa ancorar no sino novo, e
+  // não no elemento que saiu da tela.
+  useEffect(() => {
+    if (centerOpen && buttonRef.current) openCenter(buttonRef.current);
+  }, [centerOpen, openCenter]);
   if (!center.enabled) return null;
   const pending = center.pendingItems.length;
   const count = bellCount(center.unreadCount, pending);
@@ -24,6 +33,7 @@ export function NotificationBell({ color = '#fff' }: NotificationBellProps) {
     <Box data-testid="nav-bar-notifications" sx={{ display: 'flex', alignItems: 'center' }}>
       <Tooltip title={NOTIFICATION_COPY.title} arrow>
         <IconButton
+          ref={buttonRef}
           data-testid="nav-bar-notifications-bell"
           aria-label={NOTIFICATION_COPY.bellLabel(center.unreadCount, pending)}
           aria-haspopup="dialog"

@@ -294,7 +294,7 @@ test.describe('Central de notificações (sininho)', () => {
       await page.screenshot({ path: '/tmp/notifications-mobile.png' });
       // Mobile first: gaveta presa ao rodapé, sem vão branco e sem ocupar a tela toda.
       const sheet = await page
-        .locator('[role="dialog"][aria-labelledby="notifications-center-title"]')
+        .locator('[role="dialog"][aria-labelledby="notifications-center-title-dialog"]')
         .boundingBox();
       expect(Math.round((sheet?.y ?? 0) + (sheet?.height ?? 0))).toBe(844);
       expect(sheet?.height ?? 0).toBeLessThanOrEqual(844 * 0.85 + 1);
@@ -302,6 +302,17 @@ test.describe('Central de notificações (sininho)', () => {
         .getByTestId('notifications-body')
         .evaluate((el) => el.clientHeight - (el.firstElementChild?.scrollHeight ?? 0));
       expect(mobileGap).toBeLessThanOrEqual(1);
+      // Girar/redimensionar com a central aberta: o painel vira popover
+      // ancorado no sino novo (o da navbar desktop), sem fechar nem perder a lista.
+      await page.setViewportSize({ width: 1280, height: 800 });
+      const popover = page.getByTestId('notifications-center-popover');
+      await expect(popover).toBeVisible();
+      const popoverBox = await page
+        .locator('[role="dialog"][aria-labelledby="notifications-center-title-popover"]')
+        .boundingBox();
+      expect(popoverBox?.x ?? 0).toBeGreaterThan(600);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(dialog).toBeVisible();
       await page.getByTestId('notifications-see-all').click();
       await expect(page).toHaveURL(/\/notificacoes$/);
       // A gaveta fecha antes de a página assumir a lista.

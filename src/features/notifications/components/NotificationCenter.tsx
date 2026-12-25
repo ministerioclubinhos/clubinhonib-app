@@ -37,7 +37,7 @@ export function NotificationCenter() {
         PaperProps={{
           role: 'dialog',
           'aria-modal': true,
-          'aria-labelledby': 'notifications-center-title',
+          'aria-labelledby': `notifications-center-title-${NotificationPanelVariant.DIALOG}`,
           sx: {
             maxHeight: NOTIFICATIONS_SHEET_MAX_HEIGHT,
             borderTopLeftRadius: NOTIFICATIONS_SHEET_RADIUS,
@@ -79,7 +79,7 @@ export function NotificationCenter() {
       slotProps={{
         paper: {
           role: 'dialog',
-          'aria-labelledby': 'notifications-center-title',
+          'aria-labelledby': `notifications-center-title-${NotificationPanelVariant.POPOVER}`,
           sx: {
             mt: 1,
             width: NOTIFICATIONS_POPOVER_WIDTH,
