@@ -46,10 +46,7 @@ export const formatEventCardDate = (value: string): EventCardDateParts => {
 
   return {
     day: date.toLocaleDateString('pt-BR', { day: '2-digit' }),
-    month: date
-      .toLocaleDateString('pt-BR', { month: 'short' })
-      .replace('.', '')
-      .toUpperCase(),
+    month: date.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '').toUpperCase(),
     complement: `${date.toLocaleDateString('pt-BR', {
       weekday: 'long',
     })}, ${date.getFullYear()}`,
@@ -66,14 +63,10 @@ const calendarDayNumber = (date: Date): number =>
   Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
 
 /** Situação temporal de um evento em relação a uma data de referência. */
-export const getEventCardStatus = (
-  value: string,
-  referenceDate = new Date(),
-): EventCardStatus => {
+export const getEventCardStatus = (value: string, referenceDate = new Date()): EventCardStatus => {
   const eventDate = toEventDay(value);
   const differenceInDays = Math.round(
-    (calendarDayNumber(eventDate) - calendarDayNumber(referenceDate)) /
-      (24 * 60 * 60 * 1000),
+    (calendarDayNumber(eventDate) - calendarDayNumber(referenceDate)) / (24 * 60 * 60 * 1000)
   );
 
   if (differenceInDays < 0 || Number.isNaN(differenceInDays)) {
@@ -98,16 +91,14 @@ const eventTimestamp = (event: AppEvent): number => {
  */
 export const groupEventsForCards = (
   events: AppEvent[],
-  referenceDate = new Date(),
+  referenceDate = new Date()
 ): EventCardGroups => {
   const upcoming: AppEvent[] = [];
   const past: AppEvent[] = [];
 
   events.forEach((event) => {
     const target =
-      getEventCardStatus(event.date, referenceDate) === EventCardStatus.PAST
-        ? past
-        : upcoming;
+      getEventCardStatus(event.date, referenceDate) === EventCardStatus.PAST ? past : upcoming;
     target.push(event);
   });
 
@@ -125,24 +116,20 @@ export const groupEventsForCards = (
  */
 export const buildEventCardsQuery = (
   period: EventCardsPeriod,
-  referenceDate = new Date(),
+  referenceDate = new Date()
 ): EventListQuery => {
   if (period === EventCardsPeriod.ALL) return {};
 
   const start = new Date(
     referenceDate.getFullYear(),
     referenceDate.getMonth(),
-    referenceDate.getDate(),
+    referenceDate.getDate()
   );
 
   let end: Date;
   if (period === EventCardsPeriod.WEEK) {
     const daysUntilSunday = (7 - start.getDay()) % 7;
-    end = new Date(
-      start.getFullYear(),
-      start.getMonth(),
-      start.getDate() + daysUntilSunday,
-    );
+    end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + daysUntilSunday);
   } else {
     end = new Date(start.getFullYear(), start.getMonth() + 1, 0);
   }
@@ -165,8 +152,7 @@ export const formatEventCount = (count: number): string =>
   `${count} ${count === 1 ? 'evento' : 'eventos'}`;
 
 /** Valor aceito por um `<input type="date">`. */
-export const toDateInputValue = (value: string): string =>
-  value ? value.split('T')[0] : '';
+export const toDateInputValue = (value: string): string => (value ? value.split('T')[0] : '');
 
 /** True quando o evento é hoje ou ainda vai acontecer. */
 export const isUpcoming = (value: string): boolean => {
@@ -177,9 +163,7 @@ export const isUpcoming = (value: string): boolean => {
 
 /** Ordena por data, do mais próximo para o mais distante. */
 export const sortByDate = (events: EventResponse[]): EventResponse[] =>
-  [...events].sort(
-    (a, b) => toEventDay(a.date).getTime() - toEventDay(b.date).getTime(),
-  );
+  [...events].sort((a, b) => toEventDay(a.date).getTime() - toEventDay(b.date).getTime());
 
 /** Valores iniciais do formulário a partir do evento carregado. */
 export const toFormValues = (event: EventResponse | null): EventFormValues => ({
@@ -202,7 +186,7 @@ const toMediaRequest = (
   values: EventFormValues,
   file: File | null,
   stored: EventResponse['media'],
-  removeMedia: boolean,
+  removeMedia: boolean
 ): EventMediaRequest | undefined => {
   if (removeMedia) return undefined;
   if (!file && !stored) return undefined;
@@ -229,7 +213,7 @@ export const buildEventPayload = (
   values: EventFormValues,
   file: File | null,
   stored: EventResponse | null,
-  removeMedia = false,
+  removeMedia = false
 ): EventRequest => ({
   title: values.title.trim(),
   date: values.date,
@@ -248,7 +232,7 @@ export const buildEventFormData = (
   values: EventFormValues,
   file: File | null,
   stored: EventResponse | null = null,
-  removeMedia = false,
+  removeMedia = false
 ): FormData => {
   const formData = new FormData();
 
@@ -256,7 +240,7 @@ export const buildEventFormData = (
 
   formData.append(
     EVENT_PAYLOAD_FIELD,
-    JSON.stringify(buildEventPayload(values, file, stored, removeMedia)),
+    JSON.stringify(buildEventPayload(values, file, stored, removeMedia))
   );
 
   return formData;
@@ -284,10 +268,7 @@ export const formatEventTime = (time: string | null): string =>
  * Um evento comum pode trazer a hora dentro da própria data — essa continua
  * valendo quando não há `time`.
  */
-export const eventTimeLabel = (event: {
-  date: string;
-  time?: string | null;
-}): string => {
+export const eventTimeLabel = (event: { date: string; time?: string | null }): string => {
   if (event.time?.trim()) return event.time.slice(0, 5);
 
   const [, horaDaData] = event.date.split('T');
@@ -312,8 +293,7 @@ export const describeRecurrence = (event: EventResponse): string =>
  * Encontro de clubinho não se edita nem se exclui pela agenda: quem manda nele
  * é o cadastro do clubinho, e a API recusa as duas operações.
  */
-export const isClubMeeting = (event: { clubId?: string | null }): boolean =>
-  Boolean(event.clubId);
+export const isClubMeeting = (event: { clubId?: string | null }): boolean => Boolean(event.clubId);
 
 /** Meia-noite do dia informado, sem hora. */
 const atMidnight = (date: Date): Date =>
@@ -338,10 +318,7 @@ const toDayKey = (date: Date): string => {
  * haver período letivo cadastrado. Tratar as duas igual faria o calendário
  * inventar um encontro justamente onde a regra diz que não há.
  */
-const occurrencesOf = (event: {
-  date: string;
-  occurrences?: string[];
-}): string[] => {
+const occurrencesOf = (event: { date: string; occurrences?: string[] }): string[] => {
   const declaradas = event.occurrences;
   const validas = (declaradas ?? []).filter((date) => date.trim() !== '');
 
@@ -365,16 +342,12 @@ const occurrencesOf = (event: {
  */
 export const displayDate = (
   event: { date: string; occurrences?: string[] },
-  referenceDate = new Date(),
+  referenceDate = new Date()
 ): string => {
   const dates = occurrencesOf(event);
   const today = toDayKey(atMidnight(referenceDate));
 
-  return (
-    dates.find((date) => date >= today) ??
-    dates[dates.length - 1] ??
-    event.date
-  );
+  return dates.find((date) => date >= today) ?? dates[dates.length - 1] ?? event.date;
 };
 
 /**
@@ -388,7 +361,7 @@ export const displayDate = (
 export const expandOccurrences = <T extends OccurrenceSource>(
   event: T,
   rangeStart: Date,
-  rangeEnd: Date,
+  rangeEnd: Date
 ): EventOccurrence<T>[] => {
   const start = toDayKey(atMidnight(rangeStart));
   const end = toDayKey(atMidnight(rangeEnd));
@@ -406,7 +379,7 @@ export const expandOccurrences = <T extends OccurrenceSource>(
 export const expandAllOccurrences = <T extends OccurrenceSource>(
   events: T[],
   rangeStart: Date,
-  rangeEnd: Date,
+  rangeEnd: Date
 ): EventOccurrence<T>[] =>
   events
     .flatMap((event) => expandOccurrences(event, rangeStart, rangeEnd))

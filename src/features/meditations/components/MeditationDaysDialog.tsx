@@ -27,20 +27,20 @@ interface Props {
 }
 
 /** Dias da meditação, de segunda a sexta. */
-export default function MeditationDaysDialog({
-  meditation,
-  onSelectDay,
-  onEdit,
-  onClose,
-}: Props) {
+export default function MeditationDaysDialog({ meditation, onSelectDay, onEdit, onClose }: Props) {
   // A API não garante a ordem dos dias; a semana é lida de segunda a sexta.
   const days = [...(meditation?.days ?? [])].sort(
-    (a, b) =>
-      MEDITATION_WEEK_DAYS.indexOf(a.day) - MEDITATION_WEEK_DAYS.indexOf(b.day),
+    (a, b) => MEDITATION_WEEK_DAYS.indexOf(a.day) - MEDITATION_WEEK_DAYS.indexOf(b.day)
   );
 
   return (
-    <Dialog data-testid="meditations-meditation-days-dialog" open={Boolean(meditation)} onClose={onClose} fullWidth maxWidth="sm">
+    <Dialog
+      data-testid="meditations-meditation-days-dialog"
+      open={Boolean(meditation)}
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
+    >
       <DialogTitle
         sx={{
           display: 'flex',

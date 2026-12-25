@@ -20,7 +20,12 @@ interface PlayVideoCardProps {
 
 function MissingThumbnail() {
   return (
-    <Stack data-testid="play-thumbnail-placeholder" alignItems="center" justifyContent="center" sx={{ height: '100%' }}>
+    <Stack
+      data-testid="play-thumbnail-placeholder"
+      alignItems="center"
+      justifyContent="center"
+      sx={{ height: '100%' }}
+    >
       <PlayCircleOutlineIcon sx={{ fontSize: 44, color: 'rgba(255,255,255,0.85)' }} />
     </Stack>
   );
@@ -31,7 +36,8 @@ function Thumbnail({ video }: { video: PlayVideo }) {
   const duration = formatDuration(video.durationSeconds);
 
   return (
-    <Box data-testid="play-video-card-thumbnail"
+    <Box
+      data-testid="play-video-card-thumbnail"
       sx={{
         position: 'relative',
         aspectRatio: '16 / 9',

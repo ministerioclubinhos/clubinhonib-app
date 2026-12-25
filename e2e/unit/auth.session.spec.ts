@@ -23,7 +23,13 @@ const storage = new MemoryStorage();
 
 /** Só o que estes casos leem do usuário; o resto do perfil não entra na conta. */
 const userFor = (role: UserRole) =>
-  ({ id: `${role}-id`, email: `${role}@example.com`, name: role, role, active: true }) as unknown as User;
+  ({
+    id: `${role}-id`,
+    email: `${role}@example.com`,
+    name: role,
+    role,
+    active: true,
+  }) as unknown as User;
 
 const slice = () => import('@/store/slices/auth/authSlice');
 const routes = () => import('@/store/slices/auth/authRoutes');
@@ -42,7 +48,11 @@ test.describe('sessão de autenticação', () => {
 
       const state = reducer(
         undefined,
-        login({ accessToken: '"access-token"', refreshToken: '"refresh-token"', user: userFor(role) }),
+        login({
+          accessToken: '"access-token"',
+          refreshToken: '"refresh-token"',
+          user: userFor(role),
+        })
       );
 
       expect(state.user?.role).toBe(role);
@@ -58,10 +68,17 @@ test.describe('sessão de autenticação', () => {
     const { default: reducer, login, tokensRefreshed } = await slice();
     const loggedIn = reducer(
       undefined,
-      login({ accessToken: 'access-1', refreshToken: 'refresh-1', user: userFor(UserRole.COORDINATOR) }),
+      login({
+        accessToken: 'access-1',
+        refreshToken: 'refresh-1',
+        user: userFor(UserRole.COORDINATOR),
+      })
     );
 
-    const refreshed = reducer(loggedIn, tokensRefreshed({ accessToken: 'access-2', refreshToken: 'refresh-2' }));
+    const refreshed = reducer(
+      loggedIn,
+      tokensRefreshed({ accessToken: 'access-2', refreshToken: 'refresh-2' })
+    );
 
     expect(refreshed.user).toEqual(loggedIn.user);
     expect(refreshed.isAuthenticated).toBe(true);
@@ -74,7 +91,7 @@ test.describe('sessão de autenticação', () => {
     storage.setItem('persist:auth', 'legacy-session-data');
     const loggedIn = reducer(
       undefined,
-      login({ accessToken: 'access', refreshToken: 'refresh', user: userFor(UserRole.TEACHER) }),
+      login({ accessToken: 'access', refreshToken: 'refresh', user: userFor(UserRole.TEACHER) })
     );
 
     const signedOut = reducer(loggedIn, logout());

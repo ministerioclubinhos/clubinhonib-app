@@ -7,7 +7,8 @@ import banner from '@/assets/banner.jpg';
 
 const HeroSection: React.FC<HeroSectionProps> = ({ isAuthenticated }) => {
   return (
-    <Box data-testid="home-hero-section"
+    <Box
+      data-testid="home-hero-section"
       sx={{
         position: 'relative',
         width: '100%',
@@ -21,7 +22,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({ isAuthenticated }) => {
         mt: { xs: -2, sm: 0 },
       }}
     >
-
       <Box
         component="img"
         src={banner}
@@ -128,7 +128,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({ isAuthenticated }) => {
               letterSpacing: '0.02em',
             }}
           >
-            Ministério de evangelismo que leva a palavra de Deus para as crianças que precisam conhecer o amor de Jesus
+            Ministério de evangelismo que leva a palavra de Deus para as crianças que precisam
+            conhecer o amor de Jesus
           </Typography>
         </m.div>
 
@@ -139,10 +140,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ isAuthenticated }) => {
         >
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
             {isAuthenticated && (
-              <m.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
+              <m.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button
                   variant="contained"
                   component={Link}

@@ -22,7 +22,13 @@ interface MeditationApi {
   id: string;
   topic: string;
   days: { day: string; topic: string }[];
-  media: { id: string; url: string; uploadType: string; isLocalFile: boolean; originalName?: string } | null;
+  media: {
+    id: string;
+    url: string;
+    uploadType: string;
+    isLocalFile: boolean;
+    originalName?: string;
+  } | null;
 }
 
 const pdf = (name: string): SeedFile => ({
@@ -62,7 +68,13 @@ test.describe('Editor de meditação: cenários completos', () => {
     }));
     const media =
       kind === 'upload'
-        ? { title: topic, description: 'doc', uploadType: 'upload', mediaType: 'document', isLocalFile: true }
+        ? {
+            title: topic,
+            description: 'doc',
+            uploadType: 'upload',
+            mediaType: 'document',
+            isLocalFile: true,
+          }
         : {
             title: topic,
             description: 'link',
@@ -75,14 +87,23 @@ test.describe('Editor de meditação: cenários completos', () => {
     const files: Record<string, SeedFile> = kind === 'upload' ? { file: pdf(`${topic}.pdf`) } : {};
     const meditation = await api.postMultipart<{ id: string }>(
       ENDPOINT,
-      { meditationData: JSON.stringify({ topic, startDate: iso(monday), endDate: iso(friday), media, days }) },
-      files,
+      {
+        meditationData: JSON.stringify({
+          topic,
+          startDate: iso(monday),
+          endDate: iso(friday),
+          media,
+          days,
+        }),
+      },
+      files
     );
     created.push(meditation.id);
     return fetchOne(meditation.id);
   }
 
-  const fetchOne = (id: string): Promise<MeditationApi> => api.get<MeditationApi>(`${ENDPOINT}/${id}`);
+  const fetchOne = (id: string): Promise<MeditationApi> =>
+    api.get<MeditationApi>(`${ENDPOINT}/${id}`);
   const form = (page: Page): Locator => page.getByTestId('meditations-meditation-page-form');
 
   async function open(page: Page, id: string): Promise<void> {
@@ -93,7 +114,7 @@ test.describe('Editor de meditação: cenários completos', () => {
   async function save(page: Page, id: string): Promise<void> {
     const saved = page.waitForResponse(
       (r) => r.request().method() === 'PATCH' && r.url().includes(`${ENDPOINT}/${id}`),
-      { timeout: 90_000 },
+      { timeout: 90_000 }
     );
     await form(page).getByRole('button', { name: 'Salvar Meditação' }).click();
     expect((await saved).status()).toBeLessThan(300);
@@ -127,11 +148,13 @@ test.describe('Editor de meditação: cenários completos', () => {
     const oldUrl = before.media!.url;
 
     await open(page, before.id);
-    await form(page).locator('input[type="file"]').setInputFiles({
-      name: `novo-${suffix}.pdf`,
-      mimeType: 'application/pdf',
-      buffer: Buffer.from(`%PDF-1.4\n% novo ${suffix}\n%%EOF\n`),
-    });
+    await form(page)
+      .locator('input[type="file"]')
+      .setInputFiles({
+        name: `novo-${suffix}.pdf`,
+        mimeType: 'application/pdf',
+        buffer: Buffer.from(`%PDF-1.4\n% novo ${suffix}\n%%EOF\n`),
+      });
     await save(page, before.id);
 
     const after = await fetchOne(before.id);
@@ -162,11 +185,13 @@ test.describe('Editor de meditação: cenários completos', () => {
 
     await open(page, before.id);
     await chooseType(page, 'Upload');
-    await form(page).locator('input[type="file"]').setInputFiles({
-      name: `doc-${suffix}.pdf`,
-      mimeType: 'application/pdf',
-      buffer: Buffer.from(`%PDF-1.4\n% doc ${suffix}\n%%EOF\n`),
-    });
+    await form(page)
+      .locator('input[type="file"]')
+      .setInputFiles({
+        name: `doc-${suffix}.pdf`,
+        mimeType: 'application/pdf',
+        buffer: Buffer.from(`%PDF-1.4\n% doc ${suffix}\n%%EOF\n`),
+      });
     await save(page, before.id);
 
     const after = await fetchOne(before.id);
@@ -180,11 +205,13 @@ test.describe('Editor de meditação: cenários completos', () => {
     const url = before.media!.url;
 
     await open(page, before.id);
-    await form(page).locator('input[type="file"]').setInputFiles({
-      name: `nao-vai-${suffix}.pdf`,
-      mimeType: 'application/pdf',
-      buffer: Buffer.from(`%PDF-1.4\n% nao ${suffix}\n%%EOF\n`),
-    });
+    await form(page)
+      .locator('input[type="file"]')
+      .setInputFiles({
+        name: `nao-vai-${suffix}.pdf`,
+        mimeType: 'application/pdf',
+        buffer: Buffer.from(`%PDF-1.4\n% nao ${suffix}\n%%EOF\n`),
+      });
     await replaceText(form(page).getByLabel('Tema da Meditação'), '');
 
     let patched = false;
@@ -209,7 +236,9 @@ test.describe('Editor de meditação: cenários completos', () => {
     await replaceText(form(page).getByLabel('Link do documento'), '');
     await form(page).getByRole('button', { name: 'Salvar Meditação' }).click();
 
-    await expect(form(page).getByText('Informe um link válido ou envie um arquivo.').first()).toBeVisible();
+    await expect(
+      form(page).getByText('Informe um link válido ou envie um arquivo.').first()
+    ).toBeVisible();
     expect((await fetchOne(before.id)).media!.url).toBe(DRIVE);
   });
 
@@ -231,7 +260,9 @@ test.describe('Editor de meditação: cenários completos', () => {
     await expectS3ObjectPresent(url, 'arquivo com a semana incompleta');
   });
 
-  test('exclui pela listagem: cancelar mantém; confirmar apaga registro e arquivo', async ({ page }) => {
+  test('exclui pela listagem: cancelar mantém; confirmar apaga registro e arquivo', async ({
+    page,
+  }) => {
     const suffix = uniqueSuffix();
     const seeded = await seed(`E2E Med Excluir ${suffix}`, 'upload');
     const url = seeded.media!.url;
@@ -252,7 +283,7 @@ test.describe('Editor de meditação: cenários completos', () => {
     await card.getByRole('button', { name: 'Excluir', exact: true }).click();
     const deleted = page.waitForResponse(
       (r) => r.request().method() === 'DELETE' && r.url().endsWith(`${ENDPOINT}/${seeded.id}`),
-      { timeout: 90_000 },
+      { timeout: 90_000 }
     );
     await dialog.getByRole('button', { name: 'Excluir', exact: true }).click();
     expect((await deleted).status()).toBeLessThan(300);

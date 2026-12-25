@@ -23,7 +23,13 @@ interface Props {
 }
 
 /** Confirma a exclusão de uma lição; a recusa da API aparece aqui dentro. */
-export const LessonDeleteDialog: React.FC<Props> = ({ lesson, pending, error, onCancel, onConfirm }) => (
+export const LessonDeleteDialog: React.FC<Props> = ({
+  lesson,
+  pending,
+  error,
+  onCancel,
+  onConfirm,
+}) => (
   <Dialog
     data-testid="ai-lessons-delete-dialog"
     open={Boolean(lesson)}

@@ -9,11 +9,9 @@ test.describe('documentTitle utils', () => {
   test.describe('resolveDocumentTitle', () => {
     test('usa o título da página quando fornecido', () => {
       expect(resolveDocumentTitle(CHILDREN_BROWSER_PAGE_TITLE)).toBe(
-        'Lançar Pagela • Selecionar Criança',
+        'Lançar Pagela • Selecionar Criança'
       );
-      expect(resolveDocumentTitle(IDEAS_SECTION_PAGE_TITLE)).toBe(
-        'Compartilhar Ideia Incrível',
-      );
+      expect(resolveDocumentTitle(IDEAS_SECTION_PAGE_TITLE)).toBe('Compartilhar Ideia Incrível');
     });
 
     test('remove espaços em branco ao redor do título', () => {
@@ -34,17 +32,14 @@ test.describe('documentTitle utils', () => {
 
   test.describe('resolveRestoredTitle', () => {
     test('restaura o título anterior quando ele for diferente do atual', () => {
-      const restored = resolveRestoredTitle(
-        'Clubinhos NIB',
-        'Lançar Pagela • Selecionar Criança',
-      );
+      const restored = resolveRestoredTitle('Clubinhos NIB', 'Lançar Pagela • Selecionar Criança');
       expect(restored).toBe('Clubinhos NIB');
     });
 
     test('reverte para o padrão se o título anterior for igual ao atual', () => {
       const restored = resolveRestoredTitle(
         'Lançar Pagela • Selecionar Criança',
-        'Lançar Pagela • Selecionar Criança',
+        'Lançar Pagela • Selecionar Criança'
       );
       expect(restored).toBe(DEFAULT_APP_TITLE);
     });

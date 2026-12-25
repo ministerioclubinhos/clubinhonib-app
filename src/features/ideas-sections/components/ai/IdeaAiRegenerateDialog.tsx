@@ -101,7 +101,9 @@ export default function IdeaAiRegenerateDialog({
                   label={IDEA_AI_SCOPE_LABELS[option]}
                   sx={{ minHeight: 44 }}
                 />
-                <FormHelperText sx={{ mt: -0.5, ml: 4 }}>{IDEA_AI_SCOPE_HELP[option]}</FormHelperText>
+                <FormHelperText sx={{ mt: -0.5, ml: 4 }}>
+                  {IDEA_AI_SCOPE_HELP[option]}
+                </FormHelperText>
               </Box>
             ))}
           </RadioGroup>

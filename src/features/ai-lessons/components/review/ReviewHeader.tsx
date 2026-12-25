@@ -1,4 +1,13 @@
-import { Box, Button, Chip, CircularProgress, LinearProgress, Paper, Stack, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  LinearProgress,
+  Paper,
+  Stack,
+  Typography,
+} from '@mui/material';
 import { Download as DownloadIcon, Send as PublishIcon } from '@mui/icons-material';
 import type { ReviewHeaderProps } from '../../review.types';
 import { reviewProgressText } from '../../review.utils';
@@ -25,7 +34,8 @@ export function ReviewHeader({
   onArchive,
 }: ReviewHeaderProps) {
   return (
-    <Paper data-testid="ai-lessons-review-header"
+    <Paper
+      data-testid="ai-lessons-review-header"
       component="header"
       elevation={0}
       sx={{
@@ -62,11 +72,19 @@ export function ReviewHeader({
           component="h1"
           fontWeight={800}
           color="text.primary"
-          sx={{ fontSize: { xs: '1.2rem', md: '1.5rem' }, lineHeight: 1.25, overflowWrap: 'anywhere' }}
+          sx={{
+            fontSize: { xs: '1.2rem', md: '1.5rem' },
+            lineHeight: 1.25,
+            overflowWrap: 'anywhere',
+          }}
         >
           {lesson.theme}
         </Typography>
-        <Typography color="text.secondary" fontWeight={600} sx={{ mb: 1.25, overflowWrap: 'anywhere' }}>
+        <Typography
+          color="text.secondary"
+          fontWeight={600}
+          sx={{ mb: 1.25, overflowWrap: 'anywhere' }}
+        >
           {lesson.biblicalReference}
         </Typography>
 
@@ -132,7 +150,13 @@ export function ReviewHeader({
             disabled={archiveDisabled}
             onClick={onArchive}
             fullWidth
-            sx={{ borderRadius: 3, fontWeight: 600, minHeight: 44, textTransform: 'none', color: 'text.secondary' }}
+            sx={{
+              borderRadius: 3,
+              fontWeight: 600,
+              minHeight: 44,
+              textTransform: 'none',
+              color: 'text.secondary',
+            }}
           >
             {archiving ? 'Arquivando…' : 'Arquivar lição'}
           </Button>

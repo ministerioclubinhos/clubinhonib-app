@@ -12,7 +12,8 @@ test.describe('Descadastro de avisos', () => {
   test('não descadastra ao abrir: explica e pede confirmação', async ({ page }) => {
     const posts: string[] = [];
     page.on('request', (request) => {
-      if (request.method() === 'POST' && request.url().includes('/email-preferences/unsubscribe')) posts.push(request.url());
+      if (request.method() === 'POST' && request.url().includes('/email-preferences/unsubscribe'))
+        posts.push(request.url());
     });
 
     await page.goto('/descadastrar?token=abc.def');
@@ -25,7 +26,9 @@ test.describe('Descadastro de avisos', () => {
 
   test('descadastra com o token da URL quando a pessoa confirma', async ({ page }) => {
     await page.goto('/descadastrar?token=abc.def');
-    const request = page.waitForRequest((req) => req.method() === 'POST' && req.url().includes('/email-preferences/unsubscribe'));
+    const request = page.waitForRequest(
+      (req) => req.method() === 'POST' && req.url().includes('/email-preferences/unsubscribe')
+    );
     await page.getByRole('button', { name: /não quero mais receber/i }).click();
     const sent = await request;
     expect(sent.postDataJSON()).toEqual({ token: 'abc.def' });

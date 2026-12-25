@@ -46,7 +46,11 @@ test.describe('Controle: lista paginada e filtrada no back', () => {
     const statuses = [...new Set(full.clubs.map((club) => club.status))];
     for (const status of statuses) {
       const expected = full.clubs.filter((club) => club.status === status).length;
-      const filtered = await api.get<Week>('/club-control/check/week', { status, page: 1, limit: 1 });
+      const filtered = await api.get<Week>('/club-control/check/week', {
+        status,
+        page: 1,
+        limit: 1,
+      });
       expect(filtered.pagination.total).toBe(expected);
       expect(filtered.clubs.every((club) => club.status === status)).toBe(true);
     }
@@ -54,7 +58,11 @@ test.describe('Controle: lista paginada e filtrada no back', () => {
     const weekday = full.clubs.find((club) => club.weekday)?.weekday;
     test.skip(!weekday, 'nenhum clubinho com dia da semana');
     const expectedDay = full.clubs.filter((club) => club.weekday === weekday).length;
-    const byDay = await api.get<Week>('/club-control/check/week', { weekday: weekday as string, page: 1, limit: 100 });
+    const byDay = await api.get<Week>('/club-control/check/week', {
+      weekday: weekday as string,
+      page: 1,
+      limit: 100,
+    });
     expect(byDay.pagination.total).toBe(expectedDay);
     expect(byDay.summary.totalClubs).toBe(full.summary.totalClubs);
   });
@@ -74,7 +82,9 @@ test.describe('Controle: lista paginada e filtrada no back', () => {
     await expect(page.getByTestId('club-control-clubs-list-mobile-cards')).toBeVisible();
 
     expect(requests.some((url) => /limit=6(&|$)/.test(url))).toBe(true);
-    await expect(page.getByTestId('club-control-club-row')).toHaveCount(Math.min(6, full.pagination.total));
+    await expect(page.getByTestId('club-control-club-row')).toHaveCount(
+      Math.min(6, full.pagination.total)
+    );
 
     await page.getByTestId('club-control-filters-toggle').click();
     await page.getByTestId('club-control-filter-status').getByRole('combobox').click();

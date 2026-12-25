@@ -48,9 +48,7 @@ export default function InformativeFormDialog({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const [values, setValues] = useState<InformativeFormValues>(() =>
-    toFormValues(informative),
-  );
+  const [values, setValues] = useState<InformativeFormValues>(() => toFormValues(informative));
   const [errors, setErrors] = useState(NO_ERRORS);
 
   const isEditing = Boolean(informative?.id);
@@ -78,7 +76,7 @@ export default function InformativeFormDialog({
 
   const setValue = <K extends keyof InformativeFormValues>(
     key: K,
-    value: InformativeFormValues[K],
+    value: InformativeFormValues[K]
   ) => setValues((previous) => ({ ...previous, [key]: value }));
 
   const handleSubmit = async () => {
@@ -91,7 +89,8 @@ export default function InformativeFormDialog({
   };
 
   return (
-    <Dialog data-testid="informatives-informative-form-dialog"
+    <Dialog
+      data-testid="informatives-informative-form-dialog"
       open={open}
       onClose={saving ? undefined : onClose}
       maxWidth="sm"
@@ -145,9 +144,7 @@ export default function InformativeFormDialog({
           value={values.description}
           onChange={(event) => setValue('description', event.target.value)}
           error={errors.description}
-          helperText={
-            errors.description ? FORM_VALIDATION_MESSAGES.REQUIRED_FIELD : ' '
-          }
+          helperText={errors.description ? FORM_VALIDATION_MESSAGES.REQUIRED_FIELD : ' '}
           disabled={saving}
         />
 
@@ -160,9 +157,7 @@ export default function InformativeFormDialog({
             />
           }
           label={
-            values.public
-              ? 'Publicado — aparece para todos'
-              : 'Rascunho — visível apenas no painel'
+            values.public ? 'Publicado — aparece para todos' : 'Rascunho — visível apenas no painel'
           }
         />
       </DialogContent>
@@ -180,13 +175,7 @@ export default function InformativeFormDialog({
           variant="contained"
           onClick={() => void handleSubmit()}
           disabled={saving}
-          startIcon={
-            saving ? (
-              <CircularProgress size={18} color="inherit" />
-            ) : (
-              <SaveOutlinedIcon />
-            )
-          }
+          startIcon={saving ? <CircularProgress size={18} color="inherit" /> : <SaveOutlinedIcon />}
           fullWidth={isMobile}
           sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}
         >

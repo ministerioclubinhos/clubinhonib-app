@@ -13,7 +13,11 @@ import {
   useTheme,
 } from '@mui/material';
 
-import { AUDIT_TABLE_MIN_WIDTH, OBSERVABILITY_AUDIT_MESSAGES, OBSERVABILITY_AUDIT_TEST_IDS } from '../constants';
+import {
+  AUDIT_TABLE_MIN_WIDTH,
+  OBSERVABILITY_AUDIT_MESSAGES,
+  OBSERVABILITY_AUDIT_TEST_IDS,
+} from '../constants';
 import type { AuditRecordResponse } from '../types';
 import {
   actionTypeLabel,
@@ -36,7 +40,8 @@ interface AuditRecordsTableProps {
   onSelect: (item: AuditRecordResponse) => void;
 }
 
-const rowTestId = (item: AuditRecordResponse) => `${OBSERVABILITY_AUDIT_TEST_IDS.auditRow}-${item.eventId}`;
+const rowTestId = (item: AuditRecordResponse) =>
+  `${OBSERVABILITY_AUDIT_TEST_IDS.auditRow}-${item.eventId}`;
 const rowLabel = (item: AuditRecordResponse) =>
   `${OBSERVABILITY_AUDIT_MESSAGES.detailsOpenHint}: ${formatDateTime(item.occurredAt)}`;
 
@@ -47,7 +52,12 @@ export default function AuditRecordsTable({ items, onCopy, onSelect }: AuditReco
 
   if (mobile) {
     return (
-      <Stack data-testid={OBSERVABILITY_AUDIT_TEST_IDS.auditTable} spacing={1} role="list" aria-label="Eventos de auditoria">
+      <Stack
+        data-testid={OBSERVABILITY_AUDIT_TEST_IDS.auditTable}
+        spacing={1}
+        role="list"
+        aria-label="Eventos de auditoria"
+      >
         {items.map((item) => (
           <RecordCard
             key={item.eventId}
@@ -60,10 +70,15 @@ export default function AuditRecordsTable({ items, onCopy, onSelect }: AuditReco
               { label: 'Ator', value: describeActor(item.actorType, item.actorRole) },
               {
                 label: 'Recurso',
-                value: item.resourceType ? `${item.resourceType}${item.resourceId ? ` · ${item.resourceId}` : ''}` : valueOrPlaceholder(null),
+                value: item.resourceType
+                  ? `${item.resourceType}${item.resourceId ? ` · ${item.resourceId}` : ''}`
+                  : valueOrPlaceholder(null),
                 monospace: Boolean(item.resourceId),
               },
-              { label: 'HTTP', value: `${formatHttp(item.httpMethod, item.statusCode)} · ${formatDuration(item.durationMs)}` },
+              {
+                label: 'HTTP',
+                value: `${formatHttp(item.httpMethod, item.statusCode)} · ${formatDuration(item.durationMs)}`,
+              },
             ]}
             footer={
               <>
@@ -79,9 +94,20 @@ export default function AuditRecordsTable({ items, onCopy, onSelect }: AuditReco
   }
 
   return (
-    <TableContainer data-testid={OBSERVABILITY_AUDIT_TEST_IDS.auditTable} sx={{ overflowX: 'auto', maxWidth: '100%' }}>
+    <TableContainer
+      data-testid={OBSERVABILITY_AUDIT_TEST_IDS.auditTable}
+      sx={{ overflowX: 'auto', maxWidth: '100%' }}
+    >
       <Table size="small" stickyHeader sx={{ minWidth: AUDIT_TABLE_MIN_WIDTH }}>
-        <caption style={{ captionSide: 'top', textAlign: 'left', padding: 0, height: 0, overflow: 'hidden' }}>
+        <caption
+          style={{
+            captionSide: 'top',
+            textAlign: 'left',
+            padding: 0,
+            height: 0,
+            overflow: 'hidden',
+          }}
+        >
           Eventos de auditoria
         </caption>
         <TableHead>
@@ -112,7 +138,10 @@ export default function AuditRecordsTable({ items, onCopy, onSelect }: AuditReco
                   onSelect(item);
                 }
               }}
-              sx={{ cursor: 'pointer', '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main' } }}
+              sx={{
+                cursor: 'pointer',
+                '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main' },
+              }}
             >
               <TableCell sx={{ whiteSpace: 'nowrap' }}>
                 <time dateTime={item.occurredAt}>{formatDateTime(item.occurredAt)}</time>
@@ -125,7 +154,12 @@ export default function AuditRecordsTable({ items, onCopy, onSelect }: AuditReco
               </TableCell>
               <TableCell sx={{ minWidth: 240, maxWidth: 340 }}>
                 <Tooltip title={item.actionName}>
-                  <Typography variant="body2" component="span" fontFamily="monospace" sx={{ display: 'block', wordBreak: 'break-all' }}>
+                  <Typography
+                    variant="body2"
+                    component="span"
+                    fontFamily="monospace"
+                    sx={{ display: 'block', wordBreak: 'break-all' }}
+                  >
                     {truncateText(item.actionName, 72)}
                   </Typography>
                 </Tooltip>
@@ -141,9 +175,18 @@ export default function AuditRecordsTable({ items, onCopy, onSelect }: AuditReco
                 <TruncatedId value={item.resourceId} kind="recurso" onCopy={onCopy} />
               </TableCell>
               <TableCell>
-                <Chip size="small" label={outcomeLabel(item.outcome)} color={outcomeColor(item.outcome)} />
+                <Chip
+                  size="small"
+                  label={outcomeLabel(item.outcome)}
+                  color={outcomeColor(item.outcome)}
+                />
                 {item.errorCode && (
-                  <Typography variant="caption" color="text.secondary" display="block" fontFamily="monospace">
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    display="block"
+                    fontFamily="monospace"
+                  >
                     {item.errorCode}
                   </Typography>
                 )}

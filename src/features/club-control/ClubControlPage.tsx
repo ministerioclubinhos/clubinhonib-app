@@ -37,7 +37,11 @@ const ClubControlPageContent: React.FC = () => {
         }}
       >
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="h1" fontWeight={800} sx={{ fontSize: { xs: '1.25rem', sm: '1.75rem' } }}>
+          <Typography
+            variant="h1"
+            fontWeight={800}
+            sx={{ fontSize: { xs: '1.25rem', sm: '1.75rem' } }}
+          >
             {CLUB_CONTROL_TEXTS.title}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>

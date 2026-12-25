@@ -86,7 +86,10 @@ function onlyUploadedUrl(items: readonly SeedMediaItem[]): string {
  */
 function positionOf(labels: readonly string[], label: string): number {
   const index = labels.indexOf(label);
-  expect(index, `"${label}" não veio na resposta da API: ${labels.join(', ')}`).toBeGreaterThanOrEqual(0);
+  expect(
+    index,
+    `"${label}" não veio na resposta da API: ${labels.join(', ')}`
+  ).toBeGreaterThanOrEqual(0);
   return index + 1;
 }
 
@@ -116,7 +119,7 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
         videos: [linkMedia('Vídeo por link')],
         images: [uploadMedia('img_a', 'Imagem A'), uploadMedia('img_b', 'Imagem B')],
       },
-      { img_a: pngFile('a.png'), img_b: pngFile('b.png') },
+      { img_a: pngFile('a.png'), img_b: pngFile('b.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.weekMaterial, id: material.id });
     const mantida = mediaTitled(material.images, 'Imagem A');
@@ -136,7 +139,11 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
     await form.getByRole('button', { name: 'Salvar Página' }).click();
 
     await expect
-      .poll(async () => (await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).images.map((item) => item.title))
+      .poll(async () =>
+        (
+          await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)
+        ).images.map((item) => item.title)
+      )
       .toEqual(['Imagem A']);
     await expectS3ObjectGone(removida?.url ?? '', 'imagem removida do material da semana');
     await expectS3ObjectPresent(mantida?.url ?? '', 'imagem que continuou no material da semana');
@@ -148,7 +155,7 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
       api,
       `E2E Semana Texto ${suffix}`,
       { images: [uploadMedia('img_a', 'Imagem A'), uploadMedia('img_b', 'Imagem B')] },
-      { img_a: pngFile('a.png'), img_b: pngFile('b.png') },
+      { img_a: pngFile('a.png'), img_b: pngFile('b.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.weekMaterial, id: material.id });
     const arquivos = uploadedUrls(material.images);
@@ -157,17 +164,24 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
     await page.goto(`${EDIT_ROUTES.weekMaterial}/${material.id}`);
     const form = page.getByTestId('week-materials-week-material-page-form');
     await expect(form).toBeVisible();
-    await replaceText(form.getByRole('textbox', { name: /^Semana( \*)?$/ }), `E2E Semana Texto Editada ${suffix}`);
+    await replaceText(
+      form.getByRole('textbox', { name: /^Semana( \*)?$/ }),
+      `E2E Semana Texto Editada ${suffix}`
+    );
     await form.getByRole('button', { name: 'Salvar Página' }).click();
 
     await expect
-      .poll(async () => (await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).title)
+      .poll(
+        async () =>
+          (await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).title
+      )
       .toBe(`E2E Semana Texto Editada ${suffix}`);
     // As mesmas URLs de antes: uma reescrita da mídia trocaria o objeto e
     // deixaria o anterior para trás.
     const depois = await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`);
     expect(uploadedUrls(depois.images).sort()).toEqual([...arquivos].sort());
-    for (const url of arquivos) await expectS3ObjectPresent(url, 'arquivo de material só com texto editado');
+    for (const url of arquivos)
+      await expectS3ObjectPresent(url, 'arquivo de material só com texto editado');
   });
 
   test('materiais da semana: trocar o arquivo de uma imagem apaga o antigo', async ({ page }) => {
@@ -176,7 +190,7 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
       api,
       `E2E Semana Troca ${suffix}`,
       { images: [uploadMedia('img_a', 'Imagem A')] },
-      { img_a: pngFile('antiga.png') },
+      { img_a: pngFile('antiga.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.weekMaterial, id: material.id });
     const antigo = onlyUploadedUrl(material.images);
@@ -188,25 +202,35 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
 
     const editor = form.getByTestId('media-media-editor');
     await editor.getByRole('button', { name: 'Editar Imagem A' }).click();
-    await editor.locator('input[type="file"]').setInputFiles({ name: 'nova.png', mimeType: 'image/png', buffer: PNG_1X1 });
+    await editor
+      .locator('input[type="file"]')
+      .setInputFiles({ name: 'nova.png', mimeType: 'image/png', buffer: PNG_1X1 });
     await editor.getByRole('button', { name: 'Salvar Alterações' }).click();
     await form.getByRole('button', { name: 'Salvar Página' }).click();
 
     await expect
-      .poll(async () => onlyUploadedUrl((await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).images))
+      .poll(async () =>
+        onlyUploadedUrl(
+          (await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).images
+        )
+      )
       .not.toBe(antigo);
-    const novo = onlyUploadedUrl((await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).images);
+    const novo = onlyUploadedUrl(
+      (await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).images
+    );
     await expectS3ObjectPresent(novo, 'arquivo novo da imagem trocada');
     await expectS3ObjectGone(antigo, 'arquivo antigo da imagem trocada');
   });
 
-  test('galeria de vídeos: remover o vídeo enviado apaga o arquivo e mantém o link', async ({ page }) => {
+  test('galeria de vídeos: remover o vídeo enviado apaga o arquivo e mantém o link', async ({
+    page,
+  }) => {
     const suffix = uniqueSuffix();
     const gallery: VideoPageSeed = await seedVideoPage(
       api,
       `E2E Vídeos Mídia ${suffix}`,
       [uploadMedia('video_file', 'Vídeo enviado', MediaType.VIDEO), linkMedia('Vídeo por link')],
-      { video_file: pngFile('video.mp4') },
+      { video_file: pngFile('video.mp4') }
     );
     created.push({ path: PAGE_ENDPOINTS.videoPage, id: gallery.id });
     const arquivo = onlyUploadedUrl(gallery.videos);
@@ -221,7 +245,11 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
     await form.getByRole('button', { name: 'Salvar Galeria' }).click();
 
     await expect
-      .poll(async () => (await api.get<VideoPageSeed>(`${PAGE_ENDPOINTS.videoPage}/${gallery.id}`)).videos.map((item) => item.title))
+      .poll(async () =>
+        (await api.get<VideoPageSeed>(`${PAGE_ENDPOINTS.videoPage}/${gallery.id}`)).videos.map(
+          (item) => item.title
+        )
+      )
       .toEqual(['Vídeo por link']);
     await expectS3ObjectGone(arquivo, 'vídeo removido da galeria');
   });
@@ -231,8 +259,13 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
     const ideas: IdeasPageSeed = await seedIdeasPage(
       api,
       `E2E Ideias Mídia ${suffix}`,
-      [{ title: 'Seção única', medias: [uploadMedia('idea_a', 'Foto A'), uploadMedia('idea_b', 'Foto B')] }],
-      { idea_a: pngFile('a.png'), idea_b: pngFile('b.png') },
+      [
+        {
+          title: 'Seção única',
+          medias: [uploadMedia('idea_a', 'Foto A'), uploadMedia('idea_b', 'Foto B')],
+        },
+      ],
+      { idea_a: pngFile('a.png'), idea_b: pngFile('b.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.ideasPage, id: ideas.id });
     const medias = ideas.sections[0].medias;
@@ -253,7 +286,11 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
     await form.getByRole('button', { name: 'Salvar Página' }).click();
 
     await expect
-      .poll(async () => (await api.get<IdeasPageSeed>(`${PAGE_ENDPOINTS.ideasPage}/${ideas.id}`)).sections[0].medias.map((item) => item.title))
+      .poll(async () =>
+        (
+          await api.get<IdeasPageSeed>(`${PAGE_ENDPOINTS.ideasPage}/${ideas.id}`)
+        ).sections[0].medias.map((item) => item.title)
+      )
       .toEqual(['Foto A']);
     await expectS3ObjectGone(removida?.url ?? '', 'foto removida da seção de ideias');
     await expectS3ObjectPresent(mantida?.url ?? '', 'foto que continuou na seção de ideias');
@@ -268,16 +305,25 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
         { title: 'Seção que fica', medias: [uploadMedia('idea_a', 'Foto que fica')] },
         { title: 'Seção que sai', medias: [uploadMedia('idea_b', 'Foto que sai')] },
       ],
-      { idea_a: pngFile('fica.png'), idea_b: pngFile('sai.png') },
+      { idea_a: pngFile('fica.png'), idea_b: pngFile('sai.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.ideasPage, id: ideas.id });
 
     // A tela renderiza as seções na ordem em que a API as devolve, e não na
     // ordem em que foram criadas.
     const antes = await api.get<IdeasPageSeed>(`${PAGE_ENDPOINTS.ideasPage}/${ideas.id}`);
-    const posicao = positionOf(antes.sections.map((section) => section.title), 'Seção que sai');
-    const mantida = onlyUploadedUrl(antes.sections.flatMap((section) => (section.title === 'Seção que fica' ? section.medias : [])));
-    const removida = onlyUploadedUrl(antes.sections.flatMap((section) => (section.title === 'Seção que sai' ? section.medias : [])));
+    const posicao = positionOf(
+      antes.sections.map((section) => section.title),
+      'Seção que sai'
+    );
+    const mantida = onlyUploadedUrl(
+      antes.sections.flatMap((section) =>
+        section.title === 'Seção que fica' ? section.medias : []
+      )
+    );
+    const removida = onlyUploadedUrl(
+      antes.sections.flatMap((section) => (section.title === 'Seção que sai' ? section.medias : []))
+    );
 
     await page.goto(`${EDIT_ROUTES.ideasPage}/${ideas.id}`);
     const form = page.getByTestId('ideas-pages-ideas-page-form');
@@ -290,7 +336,11 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
     await form.getByRole('button', { name: 'Salvar Página' }).click();
 
     await expect
-      .poll(async () => (await api.get<IdeasPageSeed>(`${PAGE_ENDPOINTS.ideasPage}/${ideas.id}`)).sections.map((section) => section.title))
+      .poll(async () =>
+        (await api.get<IdeasPageSeed>(`${PAGE_ENDPOINTS.ideasPage}/${ideas.id}`)).sections.map(
+          (section) => section.title
+        )
+      )
       .toEqual(['Seção que fica']);
     await expectS3ObjectGone(removida, 'foto da seção de ideias removida');
     await expectS3ObjectPresent(mantida, 'foto da seção de ideias preservada');
@@ -301,15 +351,23 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
     const gallery: ImagePageSeed = await seedImagePage(
       api,
       `E2E Galeria Foto ${suffix}`,
-      [{ caption: 'Seção única', mediaItems: [uploadMedia('gal_a', 'Foto A'), uploadMedia('gal_b', 'Foto B')] }],
-      { gal_a: pngFile('a.png'), gal_b: pngFile('b.png') },
+      [
+        {
+          caption: 'Seção única',
+          mediaItems: [uploadMedia('gal_a', 'Foto A'), uploadMedia('gal_b', 'Foto B')],
+        },
+      ],
+      { gal_a: pngFile('a.png'), gal_b: pngFile('b.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.imagePage, id: gallery.id });
 
     // O botão de remover é numerado pela posição na tela, que é a da resposta.
     const antes = await api.get<ImagePageSeed>(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`);
     const fotos = antes.sections[0].mediaItems;
-    const posicao = positionOf(fotos.map((item) => item.title), 'Foto B');
+    const posicao = positionOf(
+      fotos.map((item) => item.title),
+      'Foto B'
+    );
     const mantida = mediaTitled(fotos, 'Foto A');
     const removida = mediaTitled(fotos, 'Foto B');
     expect(mantida?.url && removida?.url, 'o seed precisava ter as duas fotos').toBeTruthy();
@@ -326,7 +384,11 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
     await form.getByRole('button', { name: 'Salvar Galeria' }).click();
 
     await expect
-      .poll(async () => (await api.get<ImagePageSeed>(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`)).sections[0].mediaItems.map((item) => item.title))
+      .poll(async () =>
+        (
+          await api.get<ImagePageSeed>(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`)
+        ).sections[0].mediaItems.map((item) => item.title)
+      )
       .toEqual(['Foto A']);
     await expectS3ObjectGone(removida?.url ?? '', 'foto removida da galeria');
     await expectS3ObjectPresent(mantida?.url ?? '', 'foto que continuou na galeria');
@@ -341,14 +403,25 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
         { caption: 'Seção que fica', mediaItems: [uploadMedia('gal_a', 'Foto que fica')] },
         { caption: 'Seção que sai', mediaItems: [uploadMedia('gal_b', 'Foto que sai')] },
       ],
-      { gal_a: pngFile('fica.png'), gal_b: pngFile('sai.png') },
+      { gal_a: pngFile('fica.png'), gal_b: pngFile('sai.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.imagePage, id: gallery.id });
 
     const antes = await api.get<ImagePageSeed>(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`);
-    const posicao = positionOf(antes.sections.map((section) => section.caption), 'Seção que sai');
-    const mantida = onlyUploadedUrl(antes.sections.flatMap((section) => (section.caption === 'Seção que fica' ? section.mediaItems : [])));
-    const removida = onlyUploadedUrl(antes.sections.flatMap((section) => (section.caption === 'Seção que sai' ? section.mediaItems : [])));
+    const posicao = positionOf(
+      antes.sections.map((section) => section.caption),
+      'Seção que sai'
+    );
+    const mantida = onlyUploadedUrl(
+      antes.sections.flatMap((section) =>
+        section.caption === 'Seção que fica' ? section.mediaItems : []
+      )
+    );
+    const removida = onlyUploadedUrl(
+      antes.sections.flatMap((section) =>
+        section.caption === 'Seção que sai' ? section.mediaItems : []
+      )
+    );
 
     await page.goto(`${EDIT_ROUTES.imagePage}/${gallery.id}`);
     await expandImageSections(page);
@@ -362,7 +435,11 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
     await form.getByRole('button', { name: 'Salvar Galeria' }).click();
 
     await expect
-      .poll(async () => (await api.get<ImagePageSeed>(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`)).sections.map((section) => section.caption))
+      .poll(async () =>
+        (await api.get<ImagePageSeed>(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`)).sections.map(
+          (section) => section.caption
+        )
+      )
       .toEqual(['Seção que fica']);
     await expectS3ObjectGone(removida, 'foto da seção removida da galeria');
     await expectS3ObjectPresent(mantida, 'foto da seção preservada da galeria');
@@ -374,7 +451,7 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
       api,
       `E2E Galeria Nova Foto ${suffix}`,
       [{ caption: 'Seção única', mediaItems: [uploadMedia('gal_a', 'Foto antiga')] }],
-      { gal_a: pngFile('antiga.png') },
+      { gal_a: pngFile('antiga.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.imagePage, id: gallery.id });
     const antiga = onlyUploadedUrl(gallery.sections[0].mediaItems);
@@ -387,18 +464,27 @@ test.describe('Edição de páginas: só o arquivo removido sai do S3', () => {
 
     const dialog = page.getByTestId('image-pages-add-images-dialog');
     await expect(dialog).toBeVisible();
-    await dialog.locator('input[type="file"]').setInputFiles({ name: 'nova.png', mimeType: 'image/png', buffer: PNG_1X1 });
+    await dialog
+      .locator('input[type="file"]')
+      .setInputFiles({ name: 'nova.png', mimeType: 'image/png', buffer: PNG_1X1 });
     await dialog.getByRole('button', { name: /^Adicionar/ }).click();
     await expect(dialog).toBeHidden();
 
     await form.getByRole('button', { name: 'Salvar Galeria' }).click();
 
     await expect
-      .poll(async () => (await api.get<ImagePageSeed>(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`)).sections[0].mediaItems.length)
+      .poll(
+        async () =>
+          (await api.get<ImagePageSeed>(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`)).sections[0]
+            .mediaItems.length
+      )
       .toBe(2);
     const depois = await api.get<ImagePageSeed>(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`);
     const urls = uploadedUrls(depois.sections[0].mediaItems);
-    expect(urls, 'a foto que já estava precisa continuar apontando para o mesmo objeto').toContain(antiga);
-    for (const url of urls) await expectS3ObjectPresent(url, 'foto da galeria depois de acrescentar outra');
+    expect(urls, 'a foto que já estava precisa continuar apontando para o mesmo objeto').toContain(
+      antiga
+    );
+    for (const url of urls)
+      await expectS3ObjectPresent(url, 'foto da galeria depois de acrescentar outra');
   });
 });

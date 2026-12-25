@@ -50,8 +50,17 @@ export default function ResendVerificationForm() {
         required
         fullWidth
       />
-      <Button type="submit" variant="outlined" disabled={sending || !email.trim()} sx={{ minHeight: 44 }}>
-        {sending ? <CircularProgress size={22} aria-label="Enviando" /> : 'Reenviar link de confirmação'}
+      <Button
+        type="submit"
+        variant="outlined"
+        disabled={sending || !email.trim()}
+        sx={{ minHeight: 44 }}
+      >
+        {sending ? (
+          <CircularProgress size={22} aria-label="Enviando" />
+        ) : (
+          'Reenviar link de confirmação'
+        )}
       </Button>
     </Box>
   );

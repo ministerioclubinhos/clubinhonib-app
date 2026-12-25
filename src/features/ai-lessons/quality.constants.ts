@@ -37,16 +37,21 @@ export const LESSON_QUALITY_PATTERNS: Record<
 export const LESSON_QUALITY_TEXTS = {
   title: 'Pontos para conferir antes de aprovar',
   summary: (count: number) =>
-    count === 1 ? '1 ponto para conferir antes de aprovar' : `${count} pontos para conferir antes de aprovar`,
+    count === 1
+      ? '1 ponto para conferir antes de aprovar'
+      : `${count} pontos para conferir antes de aprovar`,
   showDetails: 'Ver detalhes',
   hideDetails: 'Ocultar detalhes',
   hint: 'Checagem automática e aproximada: não bloqueia nada e não gera nada de novo. Corrija na edição ou gere novamente se preferir.',
   labels: {
     [LessonQualityIssueKind.SHORT_STORY]: (words: number) =>
       `A história tem cerca de ${words} palavras; as lições manuais costumam ter de 900 a 1.250.`,
-    [LessonQualityIssueKind.SOURCE_COMMENTARY]: 'O texto comenta o que cada evangelista registra; a aula deveria contar a história direto às crianças.',
-    [LessonQualityIssueKind.PROMPT_LEAK]: 'Há instruções para quem escreve no meio do texto da aula.',
+    [LessonQualityIssueKind.SOURCE_COMMENTARY]:
+      'O texto comenta o que cada evangelista registra; a aula deveria contar a história direto às crianças.',
+    [LessonQualityIssueKind.PROMPT_LEAK]:
+      'Há instruções para quem escreve no meio do texto da aula.',
     [LessonQualityIssueKind.REPEATED_DISCLAIMER]: 'A mesma ressalva aparece várias vezes.',
-    [LessonQualityIssueKind.MARKDOWN]: 'Há marcas de formatação (asteriscos ou cerquilhas) no texto.',
+    [LessonQualityIssueKind.MARKDOWN]:
+      'Há marcas de formatação (asteriscos ou cerquilhas) no texto.',
   },
 } as const;

@@ -8,9 +8,7 @@ import type { Theme } from '@mui/material';
  */
 
 /** Cor do selo de desempenho, no vocabulário do MUI. */
-export function performanceColor(
-  score: number,
-): 'success' | 'info' | 'warning' | 'default' {
+export function performanceColor(score: number): 'success' | 'info' | 'warning' | 'default' {
   if (score >= 85) return 'success';
   if (score >= 70) return 'info';
   if (score >= 60) return 'warning';
@@ -24,9 +22,7 @@ export function performanceColor(
  * As faixas são mais exigentes que as de desempenho de clubinho: a criança é
  * medida pelo próprio histórico, não pela média da turma.
  */
-export function engagementColor(
-  score: number,
-): 'success' | 'info' | 'warning' | 'default' {
+export function engagementColor(score: number): 'success' | 'info' | 'warning' | 'default' {
   if (score >= 90) return 'success';
   if (score >= 75) return 'info';
   if (score >= 60) return 'warning';

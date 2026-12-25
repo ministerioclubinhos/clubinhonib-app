@@ -1,4 +1,8 @@
-import { BrowserPermissionState, NotificationCenterFilter, NotificationStatusFilter } from './types';
+import {
+  BrowserPermissionState,
+  NotificationCenterFilter,
+  NotificationStatusFilter,
+} from './types';
 
 export const NOTIFICATIONS_ENDPOINT = '/notifications/me';
 /** Preferência de avisos por e-mail da pessoa logada (mesma do link de descadastro). */
@@ -51,7 +55,8 @@ export const NOTIFICATIONS_SW_MESSAGE_OPEN = 'clubinho-notification-open';
 export const NOTIFICATIONS_SW_MESSAGE_VERSION = 1;
 export const NOTIFICATIONS_EXTERNAL_TITLE = 'Clubinhos NIB';
 export const NOTIFICATIONS_EXTERNAL_BODY = 'Você tem um novo aviso. Abra para consultar.';
-export const NOTIFICATIONS_EXTERNAL_TEST_BODY = 'As notificações deste navegador estão funcionando.';
+export const NOTIFICATIONS_EXTERNAL_TEST_BODY =
+  'As notificações deste navegador estão funcionando.';
 export const NOTIFICATIONS_EXTERNAL_TEST_TAG = 'clubinho-notification-test';
 export const NOTIFICATIONS_ICON = '/logo192.png';
 

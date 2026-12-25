@@ -127,7 +127,10 @@ test.describe('Comentários das fotos: aprovação e acesso', () => {
       await expect(page.getByTestId('feed-photo-comments-manager')).toBeVisible();
       await page.getByTestId(`feed-photo-comment-review-${comment.id}`).click();
       await expect(page.getByTestId('feed-photo-comment-review-text')).toHaveText(text);
-      await page.screenshot({ path: testInfo.outputPath('feed-comments-admin.png'), animations: 'disabled' });
+      await page.screenshot({
+        path: testInfo.outputPath('feed-comments-admin.png'),
+        animations: 'disabled',
+      });
       await page.getByTestId('feed-photo-comment-approve').click();
       await expect(page.getByTestId('feed-photo-comment-review-dialog')).toBeHidden();
 

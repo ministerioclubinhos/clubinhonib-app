@@ -120,7 +120,10 @@ const CommentsSection: React.FC = () => {
       autoplaySpeed: 5000,
       pauseOnHover: true,
       responsive: [
-        { breakpoint: 960, settings: { slidesToShow: Math.min(2, slidesToShow), infinite: comments.length > 2 } },
+        {
+          breakpoint: 960,
+          settings: { slidesToShow: Math.min(2, slidesToShow), infinite: comments.length > 2 },
+        },
         { breakpoint: 600, settings: { slidesToShow: 1, infinite: comments.length > 1 } },
       ],
       arrows: true,
@@ -254,12 +257,7 @@ const CommentsSection: React.FC = () => {
             }}
           >
             <CardContent sx={{ p: { xs: 2, md: 3 } }}>
-              <Typography
-                variant="subtitle1"
-                fontWeight={800}
-                color="#0f172a"
-                sx={{ mb: 2 }}
-              >
+              <Typography variant="subtitle1" fontWeight={800} color="#0f172a" sx={{ mb: 2 }}>
                 📝 Compartilhe sua experiência no Clubinho
               </Typography>
 
@@ -276,9 +274,7 @@ const CommentsSection: React.FC = () => {
                       multiline={field === 'comment'}
                       rows={field === 'comment' ? 3 : 1}
                       value={formData[field as keyof typeof formData]}
-                      onChange={(e) =>
-                        setFormData({ ...formData, [field]: e.target.value })
-                      }
+                      onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
                       error={errors[field as keyof typeof errors]}
                       helperText={
                         errors[field as keyof typeof errors]
@@ -381,7 +377,9 @@ const CommentsSection: React.FC = () => {
                       },
                     }}
                   >
-                    <CardContent sx={{ p: 2.5, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                    <CardContent
+                      sx={{ p: 2.5, height: '100%', display: 'flex', flexDirection: 'column' }}
+                    >
                       <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5 }}>
                         <Avatar
                           sx={{
@@ -451,7 +449,13 @@ const CommentsSection: React.FC = () => {
                         )}
                       </Box>
 
-                      <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap sx={{ mt: 'auto' }}>
+                      <Stack
+                        direction="row"
+                        spacing={0.75}
+                        flexWrap="wrap"
+                        useFlexGap
+                        sx={{ mt: 'auto' }}
+                      >
                         <Chip
                           icon={<HomeIcon />}
                           label={comment.clubinho}
@@ -505,10 +509,7 @@ const CommentsSection: React.FC = () => {
         )}
       </Paper>
 
-      <CommentDetailDialog
-        comment={selectedComment}
-        onClose={() => setSelectedComment(null)}
-      />
+      <CommentDetailDialog comment={selectedComment} onClose={() => setSelectedComment(null)} />
 
       <Snackbar
         open={successSnackbarOpen}

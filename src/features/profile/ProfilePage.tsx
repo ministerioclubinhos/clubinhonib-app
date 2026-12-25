@@ -61,7 +61,9 @@ const menuItems = PROFILE_TABS.map((tab, index) => ({
 const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
-  const { isAuthenticated, initialized, user, loadingUser } = useSelector((state: RootState) => state.auth);
+  const { isAuthenticated, initialized, user, loadingUser } = useSelector(
+    (state: RootState) => state.auth
+  );
   const [error, setError] = useState<string | null>(null);
   const [linkClubOpen, setLinkClubOpen] = useState(false);
   const { flags } = useFeatureFlags();
@@ -87,7 +89,6 @@ const ProfilePage: React.FC = () => {
 
   useEffect(() => {
     if (isAuthenticated && !user) {
-
       dispatch(fetchCurrentUser());
     }
   }, [isAuthenticated, user, dispatch]);
@@ -116,11 +117,7 @@ const ProfilePage: React.FC = () => {
     switch (selectedMenu) {
       case 0:
         return (
-          <ProfileEditForm
-            profile={profile}
-            onUpdate={handleProfileUpdate}
-            onError={setError}
-          />
+          <ProfileEditForm profile={profile} onUpdate={handleProfileUpdate} onError={setError} />
         );
       case 1:
         return (
@@ -139,9 +136,7 @@ const ProfilePage: React.FC = () => {
           />
         );
       case 3:
-        return (
-          <PasswordChangeForm onError={setError} isCommonUser={profile?.commonUser ?? true} />
-        );
+        return <PasswordChangeForm onError={setError} isCommonUser={profile?.commonUser ?? true} />;
       case 4:
         return (
           <ProfileImageUpload
@@ -159,7 +154,8 @@ const ProfilePage: React.FC = () => {
 
   if (!initialized || isLoading) {
     return (
-      <Box data-testid="profile-profile-page"
+      <Box
+        data-testid="profile-profile-page"
         sx={{
           minHeight: '100vh',
           display: 'flex',
@@ -184,7 +180,8 @@ const ProfilePage: React.FC = () => {
   }
 
   return (
-    <Box data-testid="profile-profile-page"
+    <Box
+      data-testid="profile-profile-page"
       sx={{
         minHeight: '100vh',
         background: 'linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 50%, #ffffff 100%)',
@@ -216,7 +213,8 @@ const ProfilePage: React.FC = () => {
               width: { xs: '100%', md: 240, lg: 260 },
               borderRadius: 3,
               overflow: 'hidden',
-              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 249, 255, 0.98) 100%)',
+              background:
+                'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 249, 255, 0.98) 100%)',
               border: '1px solid rgba(25, 118, 210, 0.1)',
               flexShrink: 0,
             }}
@@ -284,18 +282,41 @@ const ProfilePage: React.FC = () => {
                 minHeight: 48,
                 borderBottom: '1px solid',
                 borderColor: 'divider',
-                '& .MuiTab-root': { minHeight: 48, minWidth: 0, px: 1.75, textTransform: 'none', fontWeight: 700, fontSize: '0.8rem' },
+                '& .MuiTab-root': {
+                  minHeight: 48,
+                  minWidth: 0,
+                  px: 1.75,
+                  textTransform: 'none',
+                  fontWeight: 700,
+                  fontSize: '0.8rem',
+                },
               }}
             >
               {menuItems.map((item) => (
-                <Tab key={item.label} icon={item.icon} iconPosition="start" label={item.shortLabel} />
+                <Tab
+                  key={item.label}
+                  icon={item.icon}
+                  iconPosition="start"
+                  label={item.shortLabel}
+                />
               ))}
             </Tabs>
 
             {/* Se for Professor e tiver clubinho vinculado */}
             {user?.teacherProfile?.club && (
               <Box sx={{ px: 2, py: 1.5, bgcolor: 'rgba(25, 118, 210, 0.03)' }}>
-                <Typography variant="overline" sx={{ display: 'block', mb: 1, color: 'text.secondary', fontWeight: 700, lineHeight: 1, fontSize: '0.65rem', letterSpacing: 0.5 }}>
+                <Typography
+                  variant="overline"
+                  sx={{
+                    display: 'block',
+                    mb: 1,
+                    color: 'text.secondary',
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    fontSize: '0.65rem',
+                    letterSpacing: 0.5,
+                  }}
+                >
                   MEU CLUBINHO
                 </Typography>
                 <ProfileClubCard club={user.teacherProfile.club} />
@@ -306,47 +327,74 @@ const ProfilePage: React.FC = () => {
             {flags[FEATURE.CLUB_LINK_REQUEST] &&
               user?.role === 'teacher' &&
               !user?.teacherProfile?.club && (
-              <Box sx={{ px: 2, py: 1.5, bgcolor: 'rgba(129, 215, 66, 0.05)' }}>
-                <Typography variant="overline" sx={{ display: 'block', mb: 1, color: 'text.secondary', fontWeight: 700, lineHeight: 1, fontSize: '0.65rem', letterSpacing: 0.5 }}>
-                  MEU CLUBINHO
-                </Typography>
-                <Paper
-                  elevation={0}
-                  sx={{
-                    p: 1.5,
-                    bgcolor: 'white',
-                    border: '1px dashed',
-                    borderColor: '#81d742',
-                    borderRadius: 2,
-                    textAlign: 'center',
-                  }}
-                >
-                  <SchoolIcon sx={{ color: '#81d742', mb: 0.5, fontSize: 28 }} />
-                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1 }}>
-                    De qual clubinho você faz parte?
-                  </Typography>
-                  <Button
-                    size="small"
-                    variant="contained"
-                    onClick={() => setLinkClubOpen(true)}
+                <Box sx={{ px: 2, py: 1.5, bgcolor: 'rgba(129, 215, 66, 0.05)' }}>
+                  <Typography
+                    variant="overline"
                     sx={{
-                      bgcolor: '#81d742',
-                      color: 'white',
+                      display: 'block',
+                      mb: 1,
+                      color: 'text.secondary',
                       fontWeight: 700,
-                      fontSize: '0.7rem',
-                      '&:hover': { bgcolor: '#6bb83a' },
+                      lineHeight: 1,
+                      fontSize: '0.65rem',
+                      letterSpacing: 0.5,
                     }}
                   >
-                    Informar meu clubinho
-                  </Button>
-                </Paper>
-              </Box>
-            )}
+                    MEU CLUBINHO
+                  </Typography>
+                  <Paper
+                    elevation={0}
+                    sx={{
+                      p: 1.5,
+                      bgcolor: 'white',
+                      border: '1px dashed',
+                      borderColor: '#81d742',
+                      borderRadius: 2,
+                      textAlign: 'center',
+                    }}
+                  >
+                    <SchoolIcon sx={{ color: '#81d742', mb: 0.5, fontSize: 28 }} />
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      display="block"
+                      sx={{ mb: 1 }}
+                    >
+                      De qual clubinho você faz parte?
+                    </Typography>
+                    <Button
+                      size="small"
+                      variant="contained"
+                      onClick={() => setLinkClubOpen(true)}
+                      sx={{
+                        bgcolor: '#81d742',
+                        color: 'white',
+                        fontWeight: 700,
+                        fontSize: '0.7rem',
+                        '&:hover': { bgcolor: '#6bb83a' },
+                      }}
+                    >
+                      Informar meu clubinho
+                    </Button>
+                  </Paper>
+                </Box>
+              )}
 
             {/* Se for Coordenador e tiver clubinhos vinculados */}
             {user?.coordinatorProfile?.clubs && user.coordinatorProfile.clubs.length > 0 && (
               <Box sx={{ px: 2, py: 1.5, bgcolor: 'rgba(25, 118, 210, 0.03)' }}>
-                <Typography variant="overline" sx={{ display: 'block', mb: 1, color: 'text.secondary', fontWeight: 700, lineHeight: 1, fontSize: '0.65rem', letterSpacing: 0.5 }}>
+                <Typography
+                  variant="overline"
+                  sx={{
+                    display: 'block',
+                    mb: 1,
+                    color: 'text.secondary',
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    fontSize: '0.65rem',
+                    letterSpacing: 0.5,
+                  }}
+                >
                   COORDENAÇÃO
                 </Typography>
                 <ProfileCoordinatorClubs clubs={user.coordinatorProfile.clubs} />
@@ -412,7 +460,8 @@ const ProfilePage: React.FC = () => {
             sx={{
               borderRadius: 3,
               p: { xs: 2, sm: 2.5 },
-              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 249, 255, 0.98) 100%)',
+              background:
+                'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 249, 255, 0.98) 100%)',
               border: '1px solid rgba(25, 118, 210, 0.1)',
             }}
           >
@@ -443,9 +492,7 @@ const ProfilePage: React.FC = () => {
               </Alert>
             )}
 
-            <Box>
-              {renderContent()}
-            </Box>
+            <Box>{renderContent()}</Box>
           </Paper>
         </motion.div>
       </Box>

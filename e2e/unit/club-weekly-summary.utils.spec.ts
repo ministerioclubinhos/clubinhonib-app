@@ -48,9 +48,7 @@ const cell = (status: ClubWeekStatus): ClubWeeklySummaryCell => ({
   },
 });
 
-const week = (
-  overrides: Partial<ClubWeeklySummaryWeek> = {},
-): ClubWeeklySummaryWeek => ({
+const week = (overrides: Partial<ClubWeeklySummaryWeek> = {}): ClubWeeklySummaryWeek => ({
   week: 1,
   startDate: '2026-03-02',
   endDate: '2026-03-07',
@@ -110,9 +108,7 @@ test.describe('pendência', () => {
 
   test('a semana herda a pendência de qualquer clubinho', () => {
     expect(weekHasPendency(week())).toBe(true);
-    expect(weekHasPendency(week({ clubs: [cell(ClubWeekStatus.Ok)] }))).toBe(
-      false,
-    );
+    expect(weekHasPendency(week({ clubs: [cell(ClubWeekStatus.Ok)] }))).toBe(false);
   });
 });
 
@@ -124,15 +120,11 @@ test.describe('visibleWeeks', () => {
   ];
 
   test('esconde as semanas futuras por padrão', () => {
-    expect(visibleWeeks(semanas, false).map((item) => item.week)).toEqual([
-      1, 2,
-    ]);
+    expect(visibleWeeks(semanas, false).map((item) => item.week)).toEqual([1, 2]);
   });
 
   test('mostra o calendário completo quando pedido', () => {
-    expect(visibleWeeks(semanas, true).map((item) => item.week)).toEqual([
-      1, 2, 3,
-    ]);
+    expect(visibleWeeks(semanas, true).map((item) => item.week)).toEqual([1, 2, 3]);
   });
 });
 
@@ -199,11 +191,7 @@ test.describe('weekOverallStatus', () => {
   test('a semana herda a situação mais grave entre os clubinhos', () => {
     // Uma semana com um clubinho sem pagela nenhuma não pode aparecer verde.
     const semana = week({
-      clubs: [
-        cell(ClubWeekStatus.Ok),
-        cell(ClubWeekStatus.Missing),
-        cell(ClubWeekStatus.Partial),
-      ],
+      clubs: [cell(ClubWeekStatus.Ok), cell(ClubWeekStatus.Missing), cell(ClubWeekStatus.Partial)],
     });
 
     expect(weekOverallStatus(semana)).toBe(ClubWeekStatus.Missing);
@@ -212,8 +200,8 @@ test.describe('weekOverallStatus', () => {
   test('parcial pesa mais que aguardando', () => {
     expect(
       weekOverallStatus(
-        week({ clubs: [cell(ClubWeekStatus.Pending), cell(ClubWeekStatus.Partial)] }),
-      ),
+        week({ clubs: [cell(ClubWeekStatus.Pending), cell(ClubWeekStatus.Partial)] })
+      )
     ).toBe(ClubWeekStatus.Partial);
   });
 
@@ -233,17 +221,14 @@ test.describe('weekPendencyCount', () => {
             cell(ClubWeekStatus.Ok),
             cell(ClubWeekStatus.Pending),
           ],
-        }),
-      ),
+        })
+      )
     ).toBe(2);
   });
 });
 
 test.describe('clubinhos visíveis', () => {
-  const club = (
-    clubId: string,
-    isActive: boolean,
-  ): ClubWeeklySummaryClub => ({
+  const club = (clubId: string, isActive: boolean): ClubWeeklySummaryClub => ({
     clubId,
     clubNumber: 12,
     weekday: ClubWeekday.Wednesday,
@@ -314,10 +299,7 @@ test.describe('buildRanges', () => {
     // fatiar por dia partiria uma semana letiva ao meio.
     const ranges = buildRanges(semanas, RangeGranularity.Month, 2026);
 
-    expect(ranges.map((range) => range.label)).toEqual([
-      'Março de 2026',
-      'Abril de 2026',
-    ]);
+    expect(ranges.map((range) => range.label)).toEqual(['Março de 2026', 'Abril de 2026']);
     expect(ranges[0].weeks.map((item) => item.week)).toEqual([1, 5]);
     expect(ranges[0].caption).toBe('Semanas 1 a 5');
   });
@@ -348,7 +330,7 @@ test.describe('currentRangeIndex', () => {
   const ranges = buildRanges(
     [week({ week: 1 }), week({ week: 2 }), week({ week: 3 })],
     RangeGranularity.Week,
-    2026,
+    2026
   );
 
   test('abre no recorte que contém a semana corrente', () => {
@@ -423,8 +405,12 @@ test.describe('aggregateByClub', () => {
 
   test('com uma semana só, a situação do clubinho vem inteira', () => {
     const [resumo] = aggregateByClub(
-      [week({ clubs: [{ ...cell(ClubWeekStatus.Partial), clubId: 'a', counts: counts(4, 1, 1) }] })],
-      [clubinho('a')],
+      [
+        week({
+          clubs: [{ ...cell(ClubWeekStatus.Partial), clubId: 'a', counts: counts(4, 1, 1) }],
+        }),
+      ],
+      [clubinho('a')]
     );
 
     expect(resumo.status).toBe(ClubWeekStatus.Partial);
@@ -436,10 +422,16 @@ test.describe('aggregateByClub', () => {
     // Resumir treze semanas numa só esconderia justamente a que interessa.
     const [resumo] = aggregateByClub(
       [
-        week({ week: 1, clubs: [{ ...cell(ClubWeekStatus.Ok), clubId: 'a', counts: counts(4, 4, 4) }] }),
-        week({ week: 2, clubs: [{ ...cell(ClubWeekStatus.Missing), clubId: 'a', counts: counts(4, 0, 0) }] }),
+        week({
+          week: 1,
+          clubs: [{ ...cell(ClubWeekStatus.Ok), clubId: 'a', counts: counts(4, 4, 4) }],
+        }),
+        week({
+          week: 2,
+          clubs: [{ ...cell(ClubWeekStatus.Missing), clubId: 'a', counts: counts(4, 0, 0) }],
+        }),
       ],
-      [clubinho('a')],
+      [clubinho('a')]
     );
 
     expect(resumo.status).toBeNull();

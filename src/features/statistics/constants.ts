@@ -22,7 +22,6 @@ export const STATISTICS_STALE_TIME_MS = 5 * 60 * 1000;
 /** Listagens paginadas mudam mais: meio tempo do agregado. */
 export const STATISTICS_LIST_STALE_TIME_MS = 2 * 60 * 1000;
 
-
 /**
  * Rótulo de cada atalho de período.
  *

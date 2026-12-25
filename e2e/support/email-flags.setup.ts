@@ -24,7 +24,7 @@ setup('desliga os envios de e-mail', async () => {
     console.log(
       desligadas.length > 0
         ? `[e2e] ${desligadas.length} flag(s) de e-mail desligada(s): ${desligadas.join(', ')}`
-        : '[e2e] nenhuma flag de e-mail estava ligada.',
+        : '[e2e] nenhuma flag de e-mail estava ligada.'
     );
     console.log('[e2e] Todas as páginas de flags foram relidas. Nenhuma email_* ligada.');
   } finally {

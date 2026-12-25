@@ -1,6 +1,17 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Alert, AlertTitle, Box, Button, Chip, Collapse, Paper, Skeleton, Stack, Typography } from '@mui/material';
+import {
+  Alert,
+  AlertTitle,
+  Box,
+  Button,
+  Chip,
+  Collapse,
+  Paper,
+  Skeleton,
+  Stack,
+  Typography,
+} from '@mui/material';
 
 import { OBSERVABILITY_AUDIT_MESSAGES } from '../constants';
 
@@ -78,7 +89,13 @@ export default function RecordsTableShell({
     >
       <Stack spacing={0.5} sx={{ mb: 2 }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={1}>
-          <Typography id={headingId} variant="h6" component="h2" fontWeight={700} sx={{ minWidth: 0 }}>
+          <Typography
+            id={headingId}
+            variant="h6"
+            component="h2"
+            fontWeight={700}
+            sx={{ minWidth: 0 }}
+          >
             {title}
           </Typography>
           {!initialLoading && !unavailable && (
@@ -103,10 +120,17 @@ export default function RecordsTableShell({
             aria-controls={rulesId}
             sx={{ minHeight: 44, px: 0, textTransform: 'none', fontWeight: 600 }}
           >
-            {rulesOpen ? OBSERVABILITY_AUDIT_MESSAGES.rulesHide : OBSERVABILITY_AUDIT_MESSAGES.rulesShow}
+            {rulesOpen
+              ? OBSERVABILITY_AUDIT_MESSAGES.rulesHide
+              : OBSERVABILITY_AUDIT_MESSAGES.rulesShow}
           </Button>
           <Collapse in={rulesOpen} id={rulesId}>
-            <Typography data-testid={`${testIds.panel}-rules`} variant="body2" color="text.secondary" sx={{ pb: 1 }}>
+            <Typography
+              data-testid={`${testIds.panel}-rules`}
+              variant="body2"
+              color="text.secondary"
+              sx={{ pb: 1 }}
+            >
               {rules}
             </Typography>
           </Collapse>
@@ -135,7 +159,13 @@ export default function RecordsTableShell({
           role="alert"
           sx={{ mb: 2, alignItems: 'center' }}
           action={
-            <Button color="inherit" size="small" onClick={onRetry} disabled={loading} sx={{ minHeight: 44 }}>
+            <Button
+              color="inherit"
+              size="small"
+              onClick={onRetry}
+              disabled={loading}
+              sx={{ minHeight: 44 }}
+            >
               {OBSERVABILITY_AUDIT_MESSAGES.retry}
             </Button>
           }
@@ -145,7 +175,12 @@ export default function RecordsTableShell({
       )}
 
       {initialLoading && (
-        <Stack data-testid={testIds.loading} spacing={1} role="status" aria-label={`Carregando ${title.toLowerCase()}`}>
+        <Stack
+          data-testid={testIds.loading}
+          spacing={1}
+          role="status"
+          aria-label={`Carregando ${title.toLowerCase()}`}
+        >
           {Array.from({ length: SKELETON_ROWS }, (_, index) => (
             <Skeleton key={index} variant="rectangular" height={40} sx={{ borderRadius: 1 }} />
           ))}

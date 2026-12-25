@@ -1,4 +1,4 @@
-import type { PagelaResponse } from "@/features/pagelas/types";
+import type { PagelaResponse } from '@/features/pagelas/types';
 
 /**
  * Tipos da área do professor.
@@ -12,12 +12,12 @@ export type {
   UpdatePagelaRequest as UpdatePagelaPayload,
   Paginated as PageDto,
   PagelaLaunchWindow,
-} from "@/features/pagelas/types";
+} from '@/features/pagelas/types';
 
 /** Modos do editor de pagela: lançar uma nova ou corrigir uma existente. */
 export enum PagelaEditorMode {
-  CREATE = "create",
-  EDIT = "edit",
+  CREATE = 'create',
+  EDIT = 'edit',
 }
 
 /** O que o editor está fazendo agora; `null` quando está fechado. */

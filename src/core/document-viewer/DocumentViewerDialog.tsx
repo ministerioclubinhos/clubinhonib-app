@@ -32,7 +32,9 @@ export default function DocumentViewerDialog({ open, onClose, media, title }: Pr
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const onCloseRef = useRef(onClose);
-  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   const target = media ? getDocumentViewTarget(media) : null;
   const isUpload = isUploadedMedia(media);
@@ -73,7 +75,8 @@ export default function DocumentViewerDialog({ open, onClose, media, title }: Pr
   const displayTitle = title || media.title || 'Visualizar documento';
 
   return (
-    <Dialog data-testid="utils-media-document-preview-modal"
+    <Dialog
+      data-testid="utils-media-document-preview-modal"
       open={open}
       onClose={onClose}
       fullWidth
@@ -110,7 +113,7 @@ export default function DocumentViewerDialog({ open, onClose, media, title }: Pr
       </DialogTitle>
 
       <DialogContent sx={{ p: 0, bgcolor: 'grey.100', minHeight: 480 }}>
-        {popupBlocked || (target?.mode === 'newTab') ? (
+        {popupBlocked || target?.mode === 'newTab' ? (
           <Box
             sx={{
               display: 'flex',
@@ -129,7 +132,8 @@ export default function DocumentViewerDialog({ open, onClose, media, title }: Pr
               Este documento abre na plataforma de origem
             </Typography>
             <Typography variant="body2" sx={{ maxWidth: 420 }}>
-              Esse site não permite exibir o arquivo aqui dentro. Abra em uma nova aba para ver o documento.
+              Esse site não permite exibir o arquivo aqui dentro. Abra em uma nova aba para ver o
+              documento.
             </Typography>
             <Button
               component="a"
@@ -138,7 +142,13 @@ export default function DocumentViewerDialog({ open, onClose, media, title }: Pr
               rel="noopener noreferrer"
               variant="contained"
               startIcon={<OpenInNewIcon />}
-              sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 700, bgcolor: '#81d742', '&:hover': { bgcolor: '#6bb83a' } }}
+              sx={{
+                borderRadius: 2,
+                textTransform: 'none',
+                fontWeight: 700,
+                bgcolor: '#81d742',
+                '&:hover': { bgcolor: '#6bb83a' },
+              }}
             >
               Abrir em nova aba
             </Button>
@@ -216,7 +226,17 @@ export default function DocumentViewerDialog({ open, onClose, media, title }: Pr
             Abrir em nova aba
           </Button>
         )}
-        <Button onClick={onClose} variant="contained" sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 700, bgcolor: '#81d742', '&:hover': { bgcolor: '#6bb83a' } }}>
+        <Button
+          onClick={onClose}
+          variant="contained"
+          sx={{
+            borderRadius: 2,
+            textTransform: 'none',
+            fontWeight: 700,
+            bgcolor: '#81d742',
+            '&:hover': { bgcolor: '#6bb83a' },
+          }}
+        >
           Fechar
         </Button>
       </DialogActions>

@@ -15,13 +15,13 @@ const Home: React.FC = () => {
   // O `id` é opcional em `CommentData`; o depoimento precisa dele para a
   // chave da lista. O filtro com guarda diz isso ao compilador.
   const depoimentos = (comments ?? []).filter(
-    (comentario): comentario is CommentData & { id: string } =>
-      Boolean(comentario.id),
+    (comentario): comentario is CommentData & { id: string } => Boolean(comentario.id)
   );
   const showTestimonials = useFeatureEnabled(FEATURE.HOME_COMMENTS);
 
   return (
-    <Box data-testid="home"
+    <Box
+      data-testid="home"
       sx={{
         minHeight: '100vh',
         display: 'flex',
@@ -32,7 +32,7 @@ const Home: React.FC = () => {
       <HeroSection isAuthenticated={isAuthenticated} />
 
       {isAuthenticated && <WeekMaterialsBanner />}
-      
+
       <MediaShowcaseSection />
 
       <FeaturesSection features={FEATURES} />
@@ -40,12 +40,10 @@ const Home: React.FC = () => {
       {showTestimonials && depoimentos.length > 0 && (
         <TestimonialsSection testimonials={depoimentos} />
       )}
-      
+
       <CTASection isAuthenticated={isAuthenticated} />
     </Box>
   );
 };
 
 export default Home;
-
-;

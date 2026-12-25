@@ -23,7 +23,8 @@ const lesson = (story: string[], extra: string[] = []): TiptapDocument => ({
   ],
 });
 const words = (count: number) => Array.from({ length: count }, () => 'palavra').join(' ');
-const kinds = (document: TiptapDocument) => lessonQualityIssues(document).map((issue) => issue.kind);
+const kinds = (document: TiptapDocument) =>
+  lessonQualityIssues(document).map((issue) => issue.kind);
 
 test.describe('lessonQualityIssues', () => {
   test('lição limpa e com história no tamanho do acervo não gera aviso', () => {
@@ -39,7 +40,10 @@ test.describe('lessonQualityIssues', () => {
 
   test('aponta comentário sobre evangelistas com o trecho', () => {
     const issues = lessonQualityIssues(
-      lesson([words(950), 'Mateus conta que eram dois; Marcos e Lucas acompanham mais de perto um deles.'])
+      lesson([
+        words(950),
+        'Mateus conta que eram dois; Marcos e Lucas acompanham mais de perto um deles.',
+      ])
     );
     const source = issues.find((issue) => issue.kind === LessonQualityIssueKind.SOURCE_COMMENTARY);
     expect(source?.excerpts[0]).toContain('Mateus conta que eram dois');
@@ -47,7 +51,12 @@ test.describe('lessonQualityIssues', () => {
 
   test('aponta instruções que vazaram para o texto e Markdown', () => {
     expect(
-      kinds(lesson([words(950), 'Narre esse acontecimento sem detalhes assustadores.'], ['**Para quem já crê:** confie.']))
+      kinds(
+        lesson(
+          [words(950), 'Narre esse acontecimento sem detalhes assustadores.'],
+          ['**Para quem já crê:** confie.']
+        )
+      )
     ).toEqual([LessonQualityIssueKind.PROMPT_LEAK, LessonQualityIssueKind.MARKDOWN]);
   });
 
@@ -55,7 +64,14 @@ test.describe('lessonQualityIssues', () => {
     const once = 'Confiar em Jesus não significa que nunca teremos problemas.';
     expect(kinds(lesson([words(950), once]))).toEqual([]);
     expect(
-      kinds(lesson([words(950), once], ['A Bíblia não ensina que toda doença vem de demônios. Também não quer dizer que sofrer é castigo.']))
+      kinds(
+        lesson(
+          [words(950), once],
+          [
+            'A Bíblia não ensina que toda doença vem de demônios. Também não quer dizer que sofrer é castigo.',
+          ]
+        )
+      )
     ).toEqual([LessonQualityIssueKind.REPEATED_DISCLAIMER]);
   });
 

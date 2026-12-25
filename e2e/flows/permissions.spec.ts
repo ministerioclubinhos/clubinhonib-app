@@ -203,7 +203,12 @@ test.describe('Permissões da API', () => {
   });
 
   test.afterAll(async () => {
-    await Promise.all([admin?.dispose(), teacher?.dispose(), coordinator?.dispose(), visitor?.dispose()]);
+    await Promise.all([
+      admin?.dispose(),
+      teacher?.dispose(),
+      coordinator?.dispose(),
+      visitor?.dispose(),
+    ]);
   });
 
   test('visitante recebe 401 em tudo o que exige sessão', async () => {
@@ -221,14 +226,17 @@ test.describe('Permissões da API', () => {
       const wrong: string[] = [];
       for (const [method, route] of ADMIN_ONLY) {
         const result = await client.send(method, pathOf(route));
-        if (result.status !== 403) wrong.push(`${method} ${route} -> ${result.status} ${result.message}`);
+        if (result.status !== 403)
+          wrong.push(`${method} ${route} -> ${result.status} ${result.message}`);
       }
       expect(wrong).toEqual([]);
     });
   }
 
   test('professor não administra clubinhos, vínculos nem perfis alheios, e nada muda', async () => {
-    const clubs = rowsOf(await admin.get<Paged<{ id: string; time: string | null }>>('/clubs', { page: 1, limit: 1 }));
+    const clubs = rowsOf(
+      await admin.get<Paged<{ id: string; time: string | null }>>('/clubs', { page: 1, limit: 1 })
+    );
     expect(clubs.length, 'o ambiente local precisa de um clubinho').toBeGreaterThan(0);
     const club = clubs[0];
     const before = await admin.get(`/clubs/${club.id}`);
@@ -246,7 +254,9 @@ test.describe('Permissões da API', () => {
     ];
     for (const [method, route, body] of attempts) {
       const result = await teacher.send(method, route, body);
-      expect.soft([403, 404], `${method} ${route} -> ${result.status} ${result.message}`).toContain(result.status);
+      expect
+        .soft([403, 404], `${method} ${route} -> ${result.status} ${result.message}`)
+        .toContain(result.status);
     }
 
     expect(await admin.get(`/clubs/${club.id}`)).toEqual(before);

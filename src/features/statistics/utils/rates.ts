@@ -16,7 +16,7 @@
  */
 export function weightedAverageRate<T extends { total: number }>(
   rows: readonly T[],
-  pickRate: (row: T) => number,
+  pickRate: (row: T) => number
 ): number | null {
   let weightSum = 0;
   let weighted = 0;

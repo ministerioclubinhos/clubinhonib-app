@@ -1,5 +1,14 @@
 import React from 'react';
-import { Box, Button, Paper, Tab, Tabs, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Paper,
+  Tab,
+  Tabs,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from '@mui/material';
 import { Refresh } from '@mui/icons-material';
 import { useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
@@ -52,7 +61,7 @@ const StatisticsPage: React.FC = () => {
         next.set(key, value);
         return next;
       },
-      { replace: true },
+      { replace: true }
     );
 
   const renderView = () => {
@@ -67,12 +76,17 @@ const StatisticsPage: React.FC = () => {
         return <CoordinatorsView period={period} />;
       case StatisticsTab.Summary:
       default:
-        return <SummaryView period={period} onGoToTab={(next) => update(STATISTICS_TAB_PARAM, next)} />;
+        return (
+          <SummaryView period={period} onGoToTab={(next) => update(STATISTICS_TAB_PARAM, next)} />
+        );
     }
   };
 
   return (
-    <Box data-testid="statistics-page" sx={{ width: PAGE_WIDTH, mx: 'auto', py: { xs: 2, md: 4 }, pb: 6 }}>
+    <Box
+      data-testid="statistics-page"
+      sx={{ width: PAGE_WIDTH, mx: 'auto', py: { xs: 2, md: 4 }, pb: 6 }}
+    >
       <Paper
         data-testid="statistics-header"
         elevation={0}
@@ -81,7 +95,8 @@ const StatisticsPage: React.FC = () => {
           mb: 2,
           borderRadius: 3,
           color: '#fff',
-          background: (theme) => `linear-gradient(135deg, ${theme.palette.primary.dark}, ${theme.palette.primary.main})`,
+          background: (theme) =>
+            `linear-gradient(135deg, ${theme.palette.primary.dark}, ${theme.palette.primary.main})`,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'flex-start',
@@ -89,7 +104,14 @@ const StatisticsPage: React.FC = () => {
         }}
       >
         <Box sx={{ minWidth: 0 }}>
-          <Typography component="h1" sx={{ fontSize: { xs: '1.5rem', md: '2rem' }, fontWeight: 900, color: '#fff !important' }}>
+          <Typography
+            component="h1"
+            sx={{
+              fontSize: { xs: '1.5rem', md: '2rem' },
+              fontWeight: 900,
+              color: '#fff !important',
+            }}
+          >
             {STATISTICS_TEXTS.title}
           </Typography>
           <Typography sx={{ opacity: 0.92 }}>{STATISTICS_TEXTS.subtitle}</Typography>
@@ -98,7 +120,13 @@ const StatisticsPage: React.FC = () => {
           data-testid="statistics-refresh"
           onClick={() => void queryClient.invalidateQueries({ queryKey: [STATISTICS_QUERY_KEY] })}
           startIcon={<Refresh />}
-          sx={{ minHeight: 44, flexShrink: 0, color: '#fff', bgcolor: 'rgba(255,255,255,0.16)', '&:hover': { bgcolor: 'rgba(255,255,255,0.28)' } }}
+          sx={{
+            minHeight: 44,
+            flexShrink: 0,
+            color: '#fff',
+            bgcolor: 'rgba(255,255,255,0.16)',
+            '&:hover': { bgcolor: 'rgba(255,255,255,0.28)' },
+          }}
         >
           {STATISTICS_TEXTS.refresh}
         </Button>
@@ -118,7 +146,11 @@ const StatisticsPage: React.FC = () => {
           color="primary"
         >
           {PLAIN_PERIOD_OPTIONS.map((option) => (
-            <ToggleButton key={option} value={option} sx={{ minHeight: 44, px: 2, textTransform: 'none' }}>
+            <ToggleButton
+              key={option}
+              value={option}
+              sx={{ minHeight: 44, px: 2, textTransform: 'none' }}
+            >
               {PLAIN_PERIOD_LABELS[option]}
             </ToggleButton>
           ))}
@@ -133,7 +165,12 @@ const StatisticsPage: React.FC = () => {
         scrollButtons="auto"
         allowScrollButtonsMobile
         aria-label="Visões das estatísticas"
-        sx={{ borderBottom: 1, borderColor: 'divider', mb: 1.5, '& .MuiTabs-indicator': { height: 4, borderRadius: '4px 4px 0 0' } }}
+        sx={{
+          borderBottom: 1,
+          borderColor: 'divider',
+          mb: 1.5,
+          '& .MuiTabs-indicator': { height: 4, borderRadius: '4px 4px 0 0' },
+        }}
       >
         {TAB_ORDER.map((value) => (
           <Tab
@@ -141,7 +178,14 @@ const StatisticsPage: React.FC = () => {
             value={value}
             label={STATISTICS_TAB_LABELS[value]}
             data-testid={`statistics-tab-${value}`}
-            sx={{ minHeight: 48, minWidth: 0, px: 2, fontWeight: 800, textTransform: 'none', '&.Mui-selected': { bgcolor: 'action.hover', borderRadius: '8px 8px 0 0' } }}
+            sx={{
+              minHeight: 48,
+              minWidth: 0,
+              px: 2,
+              fontWeight: 800,
+              textTransform: 'none',
+              '&.Mui-selected': { bgcolor: 'action.hover', borderRadius: '8px 8px 0 0' },
+            }}
           />
         ))}
       </Tabs>

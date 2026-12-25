@@ -13,12 +13,7 @@ import {
 
 import { COVERAGE_CHART_HEIGHT } from '../constants';
 import type { ClubWeeklySummaryWeek, WeekCoveragePoint } from '../types';
-import {
-  buildCoverageSeries,
-  formatRate,
-  weekRangeLabel,
-  weekShortLabel,
-} from '../utils';
+import { buildCoverageSeries, formatRate, weekRangeLabel, weekShortLabel } from '../utils';
 
 interface CoverageTimelineChartProps {
   /** Todas as semanas visíveis do ano; a linha sempre mostra o ano inteiro. */
@@ -125,8 +120,8 @@ export function CoverageTimelineChart({
           Cobertura de pagelas por semana
         </Typography>
         <Typography variant="caption" color="text.secondary">
-          Percentual das crianças com pagela lançada em cada semana letiva. O
-          trecho realçado é o período escolhido acima.
+          Percentual das crianças com pagela lançada em cada semana letiva. O trecho realçado é o
+          período escolhido acima.
         </Typography>
       </Stack>
 
@@ -138,23 +133,11 @@ export function CoverageTimelineChart({
           >
             <defs>
               <linearGradient id="coverageFill" x1="0" y1="0" x2="0" y2="1">
-                <stop
-                  offset="0%"
-                  stopColor={theme.palette.primary.main}
-                  stopOpacity={0.35}
-                />
-                <stop
-                  offset="100%"
-                  stopColor={theme.palette.primary.main}
-                  stopOpacity={0.02}
-                />
+                <stop offset="0%" stopColor={theme.palette.primary.main} stopOpacity={0.35} />
+                <stop offset="100%" stopColor={theme.palette.primary.main} stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid
-              strokeDasharray="3 3"
-              vertical={false}
-              stroke={theme.palette.divider}
-            />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={theme.palette.divider} />
             <XAxis
               dataKey="label"
               tick={{ fontSize: isMobile ? 10 : 11, fill: theme.palette.text.secondary }}

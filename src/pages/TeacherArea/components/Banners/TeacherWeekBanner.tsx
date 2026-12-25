@@ -49,11 +49,16 @@ const TeacherWeekBanner: React.FC = () => {
               mb: 1.5,
             }}
           />
-          <Typography variant="h5" fontWeight={800} sx={{ mb: 0.75, fontSize: { xs: '1.2rem', md: '1.4rem' } }}>
+          <Typography
+            variant="h5"
+            fontWeight={800}
+            sx={{ mb: 0.75, fontSize: { xs: '1.2rem', md: '1.4rem' } }}
+          >
             Acervo de Aulas do Clubinho
           </Typography>
           <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.88)', maxWidth: 520 }}>
-            Nenhum material está marcado como semana atual no momento, mas você pode consultar todas as lições bíblicas disponíveis.
+            Nenhum material está marcado como semana atual no momento, mas você pode consultar todas
+            as lições bíblicas disponíveis.
           </Typography>
         </Box>
 
@@ -175,7 +180,8 @@ const TeacherWeekBanner: React.FC = () => {
             color: 'rgba(255,255,255,0.9)',
           }}
         >
-          {firstName}, o roteiro, visuais e atividades desta semana já estão prontos para você preparar sua aula! 📖
+          {firstName}, o roteiro, visuais e atividades desta semana já estão prontos para você
+          preparar sua aula! 📖
         </Typography>
       </Box>
 

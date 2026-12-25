@@ -1,4 +1,12 @@
-import { Box, Button, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Checkbox,
+  FormControlLabel,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 import ImageIcon from '@mui/icons-material/Image';
 
 import { PLAY_MAX_POSITION, PLAY_SCOPE } from '@/features/play/constants';

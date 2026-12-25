@@ -208,7 +208,7 @@ export function buildSectionShareUrl(origin: string, pathname: string, sectionId
 export function toFeedSectionViewModel(
   dto: ClubinhoFeedSectionDto,
   referenceDate: Date = new Date(),
-  currentUserId?: string | null,
+  currentUserId?: string | null
 ): FeedSectionViewModel {
   const caption = dto.caption?.trim() || 'Momento no Clubinho';
   const description = dto.description?.trim() || '';

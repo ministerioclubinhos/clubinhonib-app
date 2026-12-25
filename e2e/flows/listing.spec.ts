@@ -37,7 +37,9 @@ test.describe('Listagens: layout, barra e card', () => {
     await api.dispose();
   });
 
-  test('a raiz leva o seletor de domínio e o resumo conta o que a busca trouxe', async ({ page }) => {
+  test('a raiz leva o seletor de domínio e o resumo conta o que a busca trouxe', async ({
+    page,
+  }) => {
     await page.goto('/adm/usuarios');
     const layout = page.getByTestId('users-users-manager');
     await expect(layout).toBeVisible();
@@ -52,7 +54,9 @@ test.describe('Listagens: layout, barra e card', () => {
     await expect(card).toContainText(user.email);
   });
 
-  test('o card expõe as ações com nome acessível e a ação não abre os detalhes', async ({ page }) => {
+  test('o card expõe as ações com nome acessível e a ação não abre os detalhes', async ({
+    page,
+  }) => {
     await page.goto('/adm/usuarios');
     await searchListing(page, user.email);
     const card = cardOf(page, 'users', 'user-card', user.id);
@@ -74,7 +78,9 @@ test.describe('Listagens: layout, barra e card', () => {
     await expect(page.getByText('Nenhum usuário encontrado')).toBeVisible();
   });
 
-  test('no celular, a ação principal fica à mão e os filtros ficam recolhidos', async ({ page }) => {
+  test('no celular, a ação principal fica à mão e os filtros ficam recolhidos', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/adm/usuarios');
     const layout = page.getByTestId('users-users-manager');
@@ -89,7 +95,12 @@ test.describe('Listagens: layout, barra e card', () => {
   test('no desktop, busca e filtros já aparecem abertos', async ({ page }) => {
     await page.goto('/adm/usuarios');
     const layout = page.getByTestId('users-users-manager');
-    await expect(layout.getByRole('textbox', { name: /buscar/i }).or(layout.getByPlaceholder(/buscar/i)).first()).toBeVisible();
+    await expect(
+      layout
+        .getByRole('textbox', { name: /buscar/i })
+        .or(layout.getByPlaceholder(/buscar/i))
+        .first()
+    ).toBeVisible();
     await expect(layout.getByRole('combobox', { name: 'Papel' })).toBeVisible();
   });
 });

@@ -88,10 +88,22 @@ export function LessonPublishConfirmDialog({
               src={preview.coverImageUrl}
               alt="Imagem de apresentação que a rota vai usar"
               data-testid="ai-lesson-publish-cover"
-              sx={{ mt: 1, width: 140, maxWidth: '100%', aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 1.5, display: 'block' }}
+              sx={{
+                mt: 1,
+                width: 140,
+                maxWidth: '100%',
+                aspectRatio: '3 / 2',
+                objectFit: 'cover',
+                borderRadius: 1.5,
+                display: 'block',
+              }}
             />
           ) : (
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: 'block', mt: 0.75 }}
+            >
               Esta lição não tem imagem de apresentação: a rota usará o card padrão.
             </Typography>
           )}

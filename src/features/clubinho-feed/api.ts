@@ -2,10 +2,7 @@ import type { AxiosRequestConfig } from 'axios';
 
 import api from '@/config/axiosConfig';
 import { FEED_IMAGE_PAGES_ENDPOINT } from './constants';
-import type {
-  ClubinhoFeedPageDto,
-  QueryClubinhoFeedSectionsParams,
-} from './types';
+import type { ClubinhoFeedPageDto, QueryClubinhoFeedSectionsParams } from './types';
 import { buildFeedSectionsQuery } from './utils';
 
 /**
@@ -19,7 +16,7 @@ import { buildFeedSectionsQuery } from './utils';
 export async function apiGetClubinhoFeedSections(
   pageId: string,
   params: QueryClubinhoFeedSectionsParams,
-  config?: AxiosRequestConfig,
+  config?: AxiosRequestConfig
 ): Promise<ClubinhoFeedPageDto> {
   const safeParams = buildFeedSectionsQuery(params.page, params.limit);
 
@@ -29,15 +26,18 @@ export async function apiGetClubinhoFeedSections(
       skipGlobalError: true,
       ...config,
       params: safeParams,
-    },
+    }
   );
 
   return data;
 }
 
 export async function apiToggleFeedCelebration(pageId: string, sectionId: string) {
-  const { data } = await api.post<{ celebrated: boolean; celebrationCount: number; celebrators: string[]; ownPublication?: boolean }>(
-    `${FEED_IMAGE_PAGES_ENDPOINT}/${pageId}/sections/${sectionId}/celebrations/toggle`,
-  );
+  const { data } = await api.post<{
+    celebrated: boolean;
+    celebrationCount: number;
+    celebrators: string[];
+    ownPublication?: boolean;
+  }>(`${FEED_IMAGE_PAGES_ENDPOINT}/${pageId}/sections/${sectionId}/celebrations/toggle`);
   return data;
 }

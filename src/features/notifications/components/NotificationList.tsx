@@ -122,7 +122,11 @@ export function NotificationList(props: NotificationListProps) {
             </Typography>
           )}
           {loading && (
-            <Box data-testid="notifications-loading" role="status" aria-label={NOTIFICATION_COPY.loading}>
+            <Box
+              data-testid="notifications-loading"
+              role="status"
+              aria-label={NOTIFICATION_COPY.loading}
+            >
               {Array.from({ length: NOTIFICATIONS_SKELETON_ROWS }, (_, index) => (
                 <Box key={index} sx={{ px: 2, py: 1.5 }}>
                   <Skeleton width="70%" />

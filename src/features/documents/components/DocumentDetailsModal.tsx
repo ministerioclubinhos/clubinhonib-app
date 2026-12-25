@@ -35,10 +35,20 @@ interface Props {
 
 const DetailField = ({ label, value }: { label: string; value?: string | number | null }) => (
   <Box data-testid="documents-document-details-modal-detail-field" sx={{ py: 1.5 }}>
-    <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ display: 'block', mb: 0.25 }}>
+    <Typography
+      variant="caption"
+      fontWeight={700}
+      color="text.secondary"
+      sx={{ display: 'block', mb: 0.25 }}
+    >
       {label}
     </Typography>
-    <Typography variant="body2" fontWeight={500} color="text.primary" sx={{ wordBreak: 'break-word' }}>
+    <Typography
+      variant="body2"
+      fontWeight={500}
+      color="text.primary"
+      sx={{ wordBreak: 'break-word' }}
+    >
       {value ?? '—'}
     </Typography>
   </Box>
@@ -52,7 +62,8 @@ const DocumentDetailsModal: React.FC<Props> = ({ open, onClose, document, onEdit
   };
 
   return (
-    <Dialog data-testid="documents-document-details-modal"
+    <Dialog
+      data-testid="documents-document-details-modal"
       open={open}
       onClose={onClose}
       maxWidth="sm"
@@ -90,42 +101,57 @@ const DocumentDetailsModal: React.FC<Props> = ({ open, onClose, document, onEdit
             <DetailField label="Nome" value={document?.name} />
             <DetailField label="Descrição" value={document?.description} />
             <DetailField label="Criado em" value={formatDate(document?.createdAt)} />
-            <DetailField
-              label="Atualizado em"
-              value={formatDate(document?.updatedAt)}
-            />
+            <DetailField label="Atualizado em" value={formatDate(document?.updatedAt)} />
           </Paper>
         </Box>
 
         <Box sx={{ px: 3, pt: 3, pb: 3 }}>
-          <Typography variant="overline" color="primary.main" fontWeight={700} sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          <Typography
+            variant="overline"
+            color="primary.main"
+            fontWeight={700}
+            sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
+          >
             <LinkIcon fontSize="small" /> Mídia vinculada
           </Typography>
           <Paper variant="outlined" sx={{ p: 2, mt: 1, borderRadius: 2, borderColor: 'divider' }}>
             <DetailField label="Título da mídia" value={document?.media?.title} />
             <DetailField label="Descrição da mídia" value={document?.media?.description} />
             <DetailField label="Plataforma" value={platformLabel(document?.media?.platformType)} />
-            <DetailField label="Tipo de upload" value={uploadTypeLabel(document?.media?.uploadType)} />
+            <DetailField
+              label="Tipo de upload"
+              value={uploadTypeLabel(document?.media?.uploadType)}
+            />
             <DetailField label="Tipo de mídia" value={mediaTypeLabel(document?.media?.mediaType)} />
-            <DetailField
-              label="Arquivo"
-              value={document?.media?.originalName ?? '—'}
-            />
-            <DetailField
-              label="Tamanho"
-              value={formatFileSize(document?.media?.size)}
-            />
+            <DetailField label="Arquivo" value={document?.media?.originalName ?? '—'} />
+            <DetailField label="Tamanho" value={formatFileSize(document?.media?.size)} />
             <Box sx={{ py: 1.5 }}>
-              <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ display: 'block', mb: 0.25 }}>
+              <Typography
+                variant="caption"
+                fontWeight={700}
+                color="text.secondary"
+                sx={{ display: 'block', mb: 0.25 }}
+              >
                 URL
               </Typography>
               <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
-                <Typography variant="body2" fontWeight={500} color="text.primary" sx={{ wordBreak: 'break-all', flex: 1 }}>
+                <Typography
+                  variant="body2"
+                  fontWeight={500}
+                  color="text.primary"
+                  sx={{ wordBreak: 'break-all', flex: 1 }}
+                >
                   {url || '—'}
                 </Typography>
                 {url && (
                   <Tooltip title="Copiar URL">
-                    <IconButton onClick={handleCopyUrl} size="small" color="primary" sx={{ flexShrink: 0 }} aria-label="Copiar URL">
+                    <IconButton
+                      onClick={handleCopyUrl}
+                      size="small"
+                      color="primary"
+                      sx={{ flexShrink: 0 }}
+                      aria-label="Copiar URL"
+                    >
                       <ContentCopyRoundedIcon fontSize="small" />
                     </IconButton>
                   </Tooltip>
@@ -149,7 +175,17 @@ const DocumentDetailsModal: React.FC<Props> = ({ open, onClose, document, onEdit
             Editar documento
           </Button>
         )}
-        <Button onClick={onClose} variant="contained" sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 700, bgcolor: '#81d742', '&:hover': { bgcolor: '#6bb83a' } }}>
+        <Button
+          onClick={onClose}
+          variant="contained"
+          sx={{
+            borderRadius: 2,
+            textTransform: 'none',
+            fontWeight: 700,
+            bgcolor: '#81d742',
+            '&:hover': { bgcolor: '#6bb83a' },
+          }}
+        >
           Fechar
         </Button>
       </DialogActions>

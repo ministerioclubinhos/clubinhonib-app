@@ -99,7 +99,9 @@ export const ChildPagelasPage = lazyWithRetry(
 
 // Painel admin
 export const AdminLayout = lazyWithRetry(() => import('@/components/Adm/AdminLayout/AdminLayout'));
-export const AdminDashboardPage = lazyWithRetry(() => import('@/components/Adm/AdminDashboardPage'));
+export const AdminDashboardPage = lazyWithRetry(
+  () => import('@/components/Adm/AdminDashboardPage')
+);
 export const SelecPageTemplate = lazyWithRetry(
   () => import('@/components/Adm/PageCreator/SelectPageTemplate/SelecPageTemplate')
 );
@@ -109,7 +111,9 @@ export const MeditationsManager = lazyWithRetry(
 export const CommentModerationPage = lazyWithRetry(
   () => import('@/features/comments/CommentModerationPage')
 );
-export const DocumentsManager = lazyWithRetry(() => import('@/features/documents/DocumentsManager'));
+export const DocumentsManager = lazyWithRetry(
+  () => import('@/features/documents/DocumentsManager')
+);
 export const InformativesManager = lazyWithRetry(
   () => import('@/features/informatives/InformativesManager')
 );

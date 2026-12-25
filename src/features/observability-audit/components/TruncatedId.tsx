@@ -21,9 +21,20 @@ export default function TruncatedId({ value, kind, onCopy }: TruncatedIdProps) {
   }
 
   return (
-    <Stack data-testid="truncated-id" direction="row" alignItems="center" spacing={0.25} sx={{ whiteSpace: 'nowrap' }}>
+    <Stack
+      data-testid="truncated-id"
+      direction="row"
+      alignItems="center"
+      spacing={0.25}
+      sx={{ whiteSpace: 'nowrap' }}
+    >
       <Tooltip title={value}>
-        <Typography component="span" variant="body2" fontFamily="monospace" aria-label={`${kind} ${value}`}>
+        <Typography
+          component="span"
+          variant="body2"
+          fontFamily="monospace"
+          aria-label={`${kind} ${value}`}
+        >
           {truncateId(value)}
         </Typography>
       </Tooltip>

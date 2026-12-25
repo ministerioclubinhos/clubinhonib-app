@@ -157,7 +157,12 @@ export const STUDIO_HUB_FLOW_STEPS: readonly { name: string; description: string
   },
 ];
 
-export const STUDIO_HUB_STANDARDS = ['5 a 11 anos', 'Bíblia NVI', 'A4 Paisagem', 'A4 Retrato'] as const;
+export const STUDIO_HUB_STANDARDS = [
+  '5 a 11 anos',
+  'Bíblia NVI',
+  'A4 Paisagem',
+  'A4 Retrato',
+] as const;
 
 /** Steps of "há quanto tempo", from the largest unit down. */
 export const STUDIO_HUB_TIME_UNITS: readonly { unit: Intl.RelativeTimeFormatUnit; ms: number }[] = [

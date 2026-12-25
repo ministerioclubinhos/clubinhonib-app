@@ -217,7 +217,11 @@ export default function IdeasPageForm({ fromTemplatePage = false }: IdeasPageFor
           <Button
             type="button"
             component="a"
-            href={getRoutePagePath({ entityType: MediaTargetType.IdeasPage, path: loadedPage.route.path, idToFetch: loadedPage.route.idToFetch })}
+            href={getRoutePagePath({
+              entityType: MediaTargetType.IdeasPage,
+              path: loadedPage.route.path,
+              idToFetch: loadedPage.route.idToFetch,
+            })}
             target="_blank"
             rel="noopener noreferrer"
             endIcon={<OpenInNew />}

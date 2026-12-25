@@ -8,11 +8,14 @@ import { expect, type Locator, type Page } from '@playwright/test';
  */
 
 /** O botão de nova pagela: no computador é botão, no celular é o flutuante. */
-export const createButton = (page: Page): Locator => page.getByTestId(/^pagela-create-(button|fab)$/);
+export const createButton = (page: Page): Locator =>
+  page.getByTestId(/^pagela-create-(button|fab)$/);
 
-export const editorDialog = (page: Page): Locator => page.getByTestId('pagela-teacher-editor-dialog');
+export const editorDialog = (page: Page): Locator =>
+  page.getByTestId('pagela-teacher-editor-dialog');
 
-export const pagelaForm = (page: Page): Locator => page.getByTestId('pagela-teacher-pagela-quick-form');
+export const pagelaForm = (page: Page): Locator =>
+  page.getByTestId('pagela-teacher-pagela-quick-form');
 
 export const pagelaCards = (page: Page): Locator => page.getByTestId('pagela-teacher-pagela-card');
 

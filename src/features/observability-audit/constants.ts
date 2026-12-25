@@ -21,7 +21,8 @@ export const LOG_QUERY_UNAVAILABLE_CODE = 'LOG_9101';
 export const OBSERVABILITY_AUDIT_ROUTE = '/adm/observabilidade-auditoria';
 
 /** Mesmos formatos que a API valida; valor incompleto não vira request. */
-export const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+export const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export const ERROR_CODE_PATTERN = /^[A-Z][A-Z0-9_]*$/;
 export const ACTION_NAME_PATTERN = /^[A-Za-z0-9_.:/ -]+$/;
 /** Mesmos limites do filtro `actorName` da API. */
@@ -167,8 +168,10 @@ export const OBSERVABILITY_AUDIT_MESSAGES = {
   deleteRecord: 'Excluir registro',
   deleteRange: 'Excluir período',
   deleteRecordTitle: 'este registro',
-  deleteRangeTitle: (from: string, to: string) => `todos os registros desta aba entre ${from} e ${to}`,
-  deleted: (count: number) => (count === 1 ? '1 registro excluído.' : `${count.toLocaleString('pt-BR')} registros excluídos.`),
+  deleteRangeTitle: (from: string, to: string) =>
+    `todos os registros desta aba entre ${from} e ${to}`,
+  deleted: (count: number) =>
+    count === 1 ? '1 registro excluído.' : `${count.toLocaleString('pt-BR')} registros excluídos.`,
   deleteFailed: 'Não foi possível excluir',
   unavailableTitle: 'Consulta indisponível neste ambiente',
   unavailableBody:

@@ -61,7 +61,9 @@ async function capture(page: Page, viewport: Viewport, screen: string): Promise<
   const measured = await page.evaluate((mobile) => {
     const width = window.innerWidth;
     const horizontalOverflow = Math.max(0, document.documentElement.scrollWidth - width);
-    const dialogs = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"], [role="menu"]'));
+    const dialogs = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="dialog"], [role="menu"]')
+    );
     const dialogOverflow = dialogs.some((dialog) => {
       const rect = dialog.getBoundingClientRect();
       return rect.width > 0 && (rect.left < -1 || rect.right > width + 1);
@@ -78,7 +80,9 @@ async function capture(page: Page, viewport: Viewport, screen: string): Promise<
         // Inputs nativos de checkbox/radio ficam invisíveis dentro do alvo do MUI.
         if (target instanceof HTMLInputElement && style.opacity === '0') return;
         if (rect.height < 44 || rect.width < 44) {
-          const id = target.getAttribute('data-testid') ?? target.closest('[data-testid]')?.getAttribute('data-testid');
+          const id =
+            target.getAttribute('data-testid') ??
+            target.closest('[data-testid]')?.getAttribute('data-testid');
           smallTargets.push(
             `${id ?? target.tagName.toLowerCase()} (${Math.round(rect.width)}×${Math.round(rect.height)}) "${(target.innerText || target.getAttribute('aria-label') || '').trim().slice(0, 40)}"`
           );
@@ -96,8 +100,12 @@ async function capture(page: Page, viewport: Viewport, screen: string): Promise<
     animations: 'disabled',
   });
   await expectNoHorizontalOverflow(page, page.locator('body'));
-  expect.soft(measured.horizontalOverflow, `${screen} @ ${viewport.name}: rolagem horizontal`).toBe(0);
-  expect.soft(measured.dialogOverflow, `${screen} @ ${viewport.name}: modal fora da tela`).toBe(false);
+  expect
+    .soft(measured.horizontalOverflow, `${screen} @ ${viewport.name}: rolagem horizontal`)
+    .toBe(0);
+  expect
+    .soft(measured.dialogOverflow, `${screen} @ ${viewport.name}: modal fora da tela`)
+    .toBe(false);
 }
 
 async function approveAll(api: ApiClient, lessonId: string): Promise<Lesson> {
@@ -162,7 +170,10 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
         ? (JSON.parse(fs.readFileSync(reportPath, 'utf8')) as LayoutFinding[])
         : [];
       const byScreen = new Map(
-        [...previous, ...findings].map((finding) => [`${finding.viewport}/${finding.screen}`, finding])
+        [...previous, ...findings].map((finding) => [
+          `${finding.viewport}/${finding.screen}`,
+          finding,
+        ])
       );
       fs.writeFileSync(reportPath, JSON.stringify([...byScreen.values()], null, 2));
     }
@@ -241,11 +252,17 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       await capture(page, viewport, '10-revisao-detalhe-historico');
       await page.getByTestId('ai-lesson-review-pdf-preview').click();
       await expect(page.getByTestId('ai-lesson-pdf-preview-download')).toBeVisible();
-      await expect(page.getByTestId('document-viewer-pdf')).toHaveAttribute('data-page-ready', 'true');
+      await expect(page.getByTestId('document-viewer-pdf')).toHaveAttribute(
+        'data-page-ready',
+        'true'
+      );
       await capture(page, viewport, '24-revisao-previa-pdf');
       await page.getByTestId('ai-lesson-pdf-preview-close').click();
       await page.getByTestId('ai-lesson-review-tab-standard-game').click();
-      await expect(page.getByTestId('ai-lesson-review-tab-standard-game')).toHaveAttribute('aria-selected', 'true');
+      await expect(page.getByTestId('ai-lesson-review-tab-standard-game')).toHaveAttribute(
+        'aria-selected',
+        'true'
+      );
       const feedback = page.getByTestId('ai-lesson-review-feedback-input');
       await feedback.fill('Nota em rascunho para o print do campo preenchido.');
       await expect(feedback).toHaveValue('Nota em rascunho para o print do campo preenchido.');
@@ -257,7 +274,9 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       await expect(page.getByTestId('ai-lesson-publish-confirm-dialog')).toBeVisible();
       await expect(page.getByTestId('ai-lesson-publish-preview')).toBeVisible({ timeout: 60_000 });
       if (viewport.mobile) {
-        await expectTouchTarget(page.getByTestId(`ai-lesson-publish-duplicate-link-${material.id}`));
+        await expectTouchTarget(
+          page.getByTestId(`ai-lesson-publish-duplicate-link-${material.id}`)
+        );
       }
       await capture(page, viewport, '12-revisao-publicar-modal');
       await page.getByTestId('ai-lesson-publish-confirm-dialog-cancel').click();
@@ -286,14 +305,18 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       const card = cardOf(page, 'week-materials', 'week-material-list-card', material.id);
       await expect(card).toBeVisible();
       // A busca filtra depois de uma pausa: a captura espera a lista já filtrada.
-      await expect(page.locator('[data-testid^="week-materials-week-material-list-card-"]')).toHaveCount(1);
+      await expect(
+        page.locator('[data-testid^="week-materials-week-material-list-card-"]')
+      ).toHaveCount(1);
       await capture(page, viewport, '17-materiais-lista');
       await card.getByTestId(`week-materials-card-details-${material.id}`).click();
       await expect(page.getByTestId('week-materials-week-material-details-modal')).toBeVisible();
       await capture(page, viewport, '18-materiais-detalhes-modal');
       await page.keyboard.press('Escape');
       await card.getByTestId(`week-materials-card-set-current-${material.id}`).click();
-      await expect(page.getByTestId('week-materials-set-current-week-confirm-dialog')).toBeVisible();
+      await expect(
+        page.getByTestId('week-materials-set-current-week-confirm-dialog')
+      ).toBeVisible();
       await capture(page, viewport, '19-materiais-semana-atual-modal');
       await page.getByTestId('week-materials-set-current-week-confirm-dialog-cancel').click();
       await card.getByTestId(`week-materials-card-delete-${material.id}`).click();
@@ -305,9 +328,15 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       await capture(page, viewport, '21-materiais-editar');
       await page.goto('/adm/paginas-materiais-semanais');
       await page.getByTestId('week-materials-create-page').click();
-      await expect(page.getByTestId('adm-page-creator-select-page-template-selec-page-template')).toBeVisible();
+      await expect(
+        page.getByTestId('adm-page-creator-select-page-template-selec-page-template')
+      ).toBeVisible();
       await capture(page, viewport, '22-materiais-criar');
-      await page.getByTestId(`page-template-${PageTemplateId.WEEK_MATERIALS.toLowerCase().replaceAll('_', '-')}`).click();
+      await page
+        .getByTestId(
+          `page-template-${PageTemplateId.WEEK_MATERIALS.toLowerCase().replaceAll('_', '-')}`
+        )
+        .click();
       await expect(page.getByTestId('week-materials-week-material-page-form')).toBeVisible();
       await capture(page, viewport, '23-materiais-formulario-criacao');
     });
@@ -316,9 +345,14 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       test.setTimeout(300_000);
       const page = await teacherPage(browser, viewport);
       await page.goto('/lista-materias-semanais');
-      await expect(page.getByTestId(`week-material-gallery-card-${material.route.id}`)).toBeAttached();
+      await expect(
+        page.getByTestId(`week-material-gallery-card-${material.route.id}`)
+      ).toBeAttached();
       await capture(page, viewport, '30-galeria');
-      await page.getByTestId('week-material-gallery-search').locator('input').fill(`sem-resultado-${Date.now()}`);
+      await page
+        .getByTestId('week-material-gallery-search')
+        .locator('input')
+        .fill(`sem-resultado-${Date.now()}`);
       await expect(page.getByTestId('week-material-gallery-empty')).toBeVisible();
       await capture(page, viewport, '31-galeria-vazia');
       await page.goto(`/materiais-semanais/${material.id}`);
@@ -333,7 +367,9 @@ test.describe('Prints do Estúdio e dos Materiais Semanais', () => {
       await capture(page, viewport, '34-galeria-erro');
       await page.unroute('**/routes');
       await page.getByTestId('week-material-gallery-retry').click();
-      await expect(page.getByTestId(`week-material-gallery-card-${material.route.id}`)).toBeAttached();
+      await expect(
+        page.getByTestId(`week-material-gallery-card-${material.route.id}`)
+      ).toBeAttached();
       await page.context().close();
     });
   }

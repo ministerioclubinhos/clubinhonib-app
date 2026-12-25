@@ -85,7 +85,8 @@ const IdeasSharingBanner: React.FC<IdeasSharingBannerProps> = ({ variant = 'full
             lineHeight: 1.5,
           }}
         >
-          Compartilhe fotos, vídeos ou PDFs da sua ideia para inspirar outros professores nos Clubinhos.
+          Compartilhe fotos, vídeos ou PDFs da sua ideia para inspirar outros professores nos
+          Clubinhos.
         </Typography>
       </Box>
 

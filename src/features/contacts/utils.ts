@@ -1,29 +1,25 @@
-import {
-  CONTACTS_DEFAULT_ORDER,
-  CONTACTS_DEFAULT_SORT,
-  EMPTY_VALUE,
-} from "./constants";
+import { CONTACTS_DEFAULT_ORDER, CONTACTS_DEFAULT_SORT, EMPTY_VALUE } from './constants';
 import type {
   ContactFilters,
   ContactSortField,
   ContactSortOrder,
   ContactsQueryParams,
-} from "./types";
+} from './types';
 
 /** Iniciais de quem escreveu, para o avatar do card. */
 export function contactInitials(name?: string | null): string {
   const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
-  if (!parts.length) return "?";
+  if (!parts.length) return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 
-  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
 }
 
 /** Telefone em `(00) 00000-0000`, ou como veio quando não dá para formatar. */
 export function formatPhone(phone?: string | null): string {
   if (!phone) return EMPTY_VALUE;
 
-  const digits = phone.replace(/\D/g, "");
+  const digits = phone.replace(/\D/g, '');
   if (digits.length >= 11) {
     return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7, 11)}`;
   }
@@ -41,18 +37,18 @@ export function formatDateTime(value?: string | null): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
-  return date.toLocaleString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
+  return date.toLocaleString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
   });
 }
 
 /** Só os dígitos, como o WhatsApp espera na URL. */
 export function whatsappHref(phone?: string | null): string | null {
-  const digits = phone?.replace(/\D/g, "") ?? "";
+  const digits = phone?.replace(/\D/g, '') ?? '';
   if (digits.length < 10) return null;
 
   // Sem o código do país o link abre vazio; 55 é o padrão local.

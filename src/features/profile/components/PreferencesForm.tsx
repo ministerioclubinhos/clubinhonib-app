@@ -35,12 +35,7 @@ const LOVE_LANGUAGES_OPTIONS = [
   'Atos de serviço',
 ];
 
-const TEMPERAMENTS_OPTIONS = [
-  'Colérico',
-  'Sanguíneo',
-  'Melancólico',
-  'Fleumático',
-];
+const TEMPERAMENTS_OPTIONS = ['Colérico', 'Sanguíneo', 'Melancólico', 'Fleumático'];
 
 const PreferencesForm: React.FC<PreferencesFormProps> = ({
   preferences,
@@ -155,7 +150,8 @@ const PreferencesForm: React.FC<PreferencesFormProps> = ({
   };
 
   return (
-    <motion.div data-testid="profile-preferences-form"
+    <motion.div
+      data-testid="profile-preferences-form"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
@@ -207,10 +203,7 @@ const PreferencesForm: React.FC<PreferencesFormProps> = ({
                   )}
                 >
                   {TEMPERAMENTS_OPTIONS.map((option) => (
-                    <MenuItem
-                      key={option}
-                      value={option}
-                    >
+                    <MenuItem key={option} value={option}>
                       {option}
                     </MenuItem>
                   ))}
@@ -289,7 +282,9 @@ const PreferencesForm: React.FC<PreferencesFormProps> = ({
                   variant="contained"
                   disabled={isSubmitting}
                   size="small"
-                  startIcon={isSubmitting ? <CircularProgress size={16} /> : <SaveIcon fontSize="small" />}
+                  startIcon={
+                    isSubmitting ? <CircularProgress size={16} /> : <SaveIcon fontSize="small" />
+                  }
                   sx={{
                     width: { xs: '100%', sm: 'auto' },
                     minHeight: 48,

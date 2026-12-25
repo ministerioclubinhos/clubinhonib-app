@@ -94,7 +94,14 @@ const TeacherAreaHeader: React.FC = () => {
           </Avatar>
 
           <Box sx={{ minWidth: 0 }}>
-            <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mb: 0.5 }}>
+            <Stack
+              direction="row"
+              spacing={0.75}
+              alignItems="center"
+              flexWrap="wrap"
+              useFlexGap
+              sx={{ mb: 0.5 }}
+            >
               <Chip
                 icon={<SchoolIcon sx={{ color: '#0369a1 !important', fontSize: '0.9rem' }} />}
                 label="Área do Professor"
@@ -207,7 +214,11 @@ const TeacherAreaHeader: React.FC = () => {
                 >
                   Meu Clubinho
                 </Typography>
-                <Typography variant="subtitle2" fontWeight={800} sx={{ color: '#0f2942', lineHeight: 1.25 }}>
+                <Typography
+                  variant="subtitle2"
+                  fontWeight={800}
+                  sx={{ color: '#0f2942', lineHeight: 1.25 }}
+                >
                   {formatTeacherClubLabel(club)}
                 </Typography>
                 <Stack direction="row" spacing={0.5} alignItems="center">
@@ -234,7 +245,10 @@ const TeacherAreaHeader: React.FC = () => {
             >
               <HomeOutlinedIcon sx={{ fontSize: 20, color: '#0369a1' }} />
               <Box>
-                <Typography variant="caption" sx={{ color: '#64748b', display: 'block', lineHeight: 1.1 }}>
+                <Typography
+                  variant="caption"
+                  sx={{ color: '#64748b', display: 'block', lineHeight: 1.1 }}
+                >
                   Coordenação
                 </Typography>
                 <Typography variant="subtitle2" fontWeight={800} sx={{ color: '#0f2942' }}>
@@ -266,7 +280,9 @@ const TeacherAreaHeader: React.FC = () => {
                   borderRadius: 2,
                   px: 2,
                   py: 0.9,
-                  flex: { xs: 1, sm: 'none' }, fontSize: { xs: '0.8rem', sm: '0.875rem' }, minHeight: 44,
+                  flex: { xs: 1, sm: 'none' },
+                  fontSize: { xs: '0.8rem', sm: '0.875rem' },
+                  minHeight: 44,
                   boxShadow: '0 4px 12px rgba(0,0,0,0.18)',
                   '&:hover': {
                     bgcolor: '#0f2942',
@@ -290,7 +306,9 @@ const TeacherAreaHeader: React.FC = () => {
                 borderRadius: 2,
                 px: 1.75,
                 py: 0.9,
-                flex: { xs: 1, sm: 'none' }, fontSize: { xs: '0.8rem', sm: '0.875rem' }, minHeight: 44,
+                flex: { xs: 1, sm: 'none' },
+                fontSize: { xs: '0.8rem', sm: '0.875rem' },
+                minHeight: 44,
                 '&:hover': {
                   borderColor: '#154c79',
                   bgcolor: 'rgba(21,76,121,0.06)',

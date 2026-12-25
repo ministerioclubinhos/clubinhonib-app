@@ -1,5 +1,13 @@
 import React from 'react';
-import { Box, Button, CircularProgress, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  CircularProgress,
+  IconButton,
+  Stack,
+  Tooltip,
+  Typography,
+} from '@mui/material';
 import {
   ArrowForward,
   AutoAwesome as AiIcon,
@@ -93,7 +101,12 @@ export const ProductionLessonCard: React.FC<Props> = ({
         </Box>
       }
       actions={
-        <Stack direction="row" alignItems="center" gap={0.5} sx={{ flex: 1, width: '100%', minWidth: 0 }}>
+        <Stack
+          direction="row"
+          alignItems="center"
+          gap={0.5}
+          sx={{ flex: 1, width: '100%', minWidth: 0 }}
+        >
           <Button
             variant="contained"
             color={actionColor === 'default' ? 'primary' : actionColor}
@@ -149,7 +162,11 @@ export const ProductionLessonCard: React.FC<Props> = ({
                   }}
                 >
                   {downloadingId === lesson.id ? (
-                    <CircularProgress data-testid="ai-lesson-download-loading" size={20} aria-label="Baixando PDF" />
+                    <CircularProgress
+                      data-testid="ai-lesson-download-loading"
+                      size={20}
+                      aria-label="Baixando PDF"
+                    />
                   ) : (
                     <PdfIcon fontSize="small" />
                   )}
@@ -160,7 +177,11 @@ export const ProductionLessonCard: React.FC<Props> = ({
 
           {canDeleteLesson(lesson) && (
             <Tooltip
-              title={generating ? PRODUCTION_LIST_TEXTS.deleteBlockedTooltip : PRODUCTION_LIST_TEXTS.deleteTooltip}
+              title={
+                generating
+                  ? PRODUCTION_LIST_TEXTS.deleteBlockedTooltip
+                  : PRODUCTION_LIST_TEXTS.deleteTooltip
+              }
             >
               <span>
                 <IconButton

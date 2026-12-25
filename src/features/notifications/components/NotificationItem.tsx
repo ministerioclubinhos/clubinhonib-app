@@ -25,7 +25,11 @@ export function NotificationItem({ item, now, onOpen }: NotificationItemProps) {
           borderColor: 'divider',
           bgcolor: unread ? 'action.selected' : 'transparent',
           '&:hover': { bgcolor: 'action.hover' },
-          '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 },
+          '&.Mui-focusVisible': {
+            outline: '2px solid',
+            outlineColor: 'primary.main',
+            outlineOffset: -2,
+          },
         }}
       >
         <FeedbackOutlinedIcon
@@ -50,7 +54,13 @@ export function NotificationItem({ item, now, onOpen }: NotificationItemProps) {
                 component="span"
                 data-testid={`notifications-item-unread-${item.id}`}
                 aria-hidden
-                sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: 'success.main', flexShrink: 0 }}
+                sx={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: '50%',
+                  bgcolor: 'success.main',
+                  flexShrink: 0,
+                }}
               />
             )}
             {item.title}

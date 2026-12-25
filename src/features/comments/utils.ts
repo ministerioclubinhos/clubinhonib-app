@@ -1,8 +1,4 @@
-import {
-  COMMENTS_DEFAULT_ORDER,
-  COMMENTS_DEFAULT_SORT,
-  EMPTY_VALUE,
-} from "./constants";
+import { COMMENTS_DEFAULT_ORDER, COMMENTS_DEFAULT_SORT, EMPTY_VALUE } from './constants';
 import type {
   CommentFilters,
   CommentFormErrors,
@@ -12,15 +8,15 @@ import type {
   CommentSortOrder,
   CommentsQueryParams,
   UpdateCommentRequest,
-} from "./types";
+} from './types';
 
 /** Iniciais de quem comentou, para o avatar do card. */
 export function commentInitials(name?: string | null): string {
   const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
-  if (!parts.length) return "?";
+  if (!parts.length) return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 
-  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
 }
 
 /** Data e hora no formato do país. */
@@ -30,12 +26,12 @@ export function formatDateTime(value?: string | null): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
-  return date.toLocaleString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
+  return date.toLocaleString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
   });
 }
 
@@ -62,9 +58,7 @@ export function buildCommentsQuery(args: {
 }
 
 /** Formulário preenchido a partir de um comentário existente. */
-export function toCommentFormValues(
-  comment: CommentResponse,
-): CommentFormValues {
+export function toCommentFormValues(comment: CommentResponse): CommentFormValues {
   return {
     name: comment.name,
     comment: comment.comment,
@@ -74,14 +68,12 @@ export function toCommentFormValues(
 }
 
 /** Quais campos obrigatórios ficaram pendentes. */
-export function validateCommentForm(
-  values: CommentFormValues,
-): CommentFormErrors {
+export function validateCommentForm(values: CommentFormValues): CommentFormErrors {
   return {
-    name: values.name.trim() === "",
-    comment: values.comment.trim() === "",
-    clubinho: values.clubinho.trim() === "",
-    neighborhood: values.neighborhood.trim() === "",
+    name: values.name.trim() === '',
+    comment: values.comment.trim() === '',
+    clubinho: values.clubinho.trim() === '',
+    neighborhood: values.neighborhood.trim() === '',
   };
 }
 
@@ -94,7 +86,7 @@ export function validateCommentForm(
  */
 export function buildUpdateCommentRequest(
   values: CommentFormValues,
-  current: CommentResponse,
+  current: CommentResponse
 ): UpdateCommentRequest {
   const request: UpdateCommentRequest = {};
 

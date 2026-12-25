@@ -143,10 +143,17 @@ export default function RecordsToolbar({
             <TuneIcon sx={{ fontSize: 18 }} />
           </Box>
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 800, color: 'text.primary', lineHeight: 1.2 }}>
+            <Typography
+              variant="subtitle2"
+              sx={{ fontWeight: 800, color: 'text.primary', lineHeight: 1.2 }}
+            >
               Filtros e Período
             </Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', overflowWrap: 'anywhere' }}>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: 'block', overflowWrap: 'anywhere' }}
+            >
               {OBSERVABILITY_AUDIT_MESSAGES.timezoneNote} ({timeZone})
             </Typography>
           </Box>
@@ -208,7 +215,11 @@ export default function RecordsToolbar({
             sx={{ width: '100%', flexWrap: { xs: 'wrap', sm: 'nowrap' } }}
           >
             {!wide && (
-              <Badge badgeContent={activeFilters} color="primary" sx={{ display: 'flex', flex: '1 1 0', minWidth: 0 }}>
+              <Badge
+                badgeContent={activeFilters}
+                color="primary"
+                sx={{ display: 'flex', flex: '1 1 0', minWidth: 0 }}
+              >
                 <Button
                   data-testid={`${idPrefix}-records-filter-toggle`}
                   variant="outlined"
@@ -224,7 +235,9 @@ export default function RecordsToolbar({
                     textTransform: 'none',
                   }}
                 >
-                  {expanded ? OBSERVABILITY_AUDIT_MESSAGES.lessFilters : OBSERVABILITY_AUDIT_MESSAGES.moreFilters}
+                  {expanded
+                    ? OBSERVABILITY_AUDIT_MESSAGES.lessFilters
+                    : OBSERVABILITY_AUDIT_MESSAGES.moreFilters}
                 </Button>
               </Badge>
             )}
@@ -257,7 +270,9 @@ export default function RecordsToolbar({
               data-testid={testIds.refresh}
               type="submit"
               variant="contained"
-              startIcon={refreshing ? <CircularProgress size={18} color="inherit" /> : <RefreshIcon />}
+              startIcon={
+                refreshing ? <CircularProgress size={18} color="inherit" /> : <RefreshIcon />
+              }
               disabled={refreshing || !period.ok}
               sx={{
                 minHeight: 44,
@@ -282,7 +297,12 @@ export default function RecordsToolbar({
 
         {periodError ? (
           <Grid2 size={12}>
-            <FormHelperText data-testid={testIds.periodError} error role="alert" sx={{ mx: 0, fontWeight: 600 }}>
+            <FormHelperText
+              data-testid={testIds.periodError}
+              error
+              role="alert"
+              sx={{ mx: 0, fontWeight: 600 }}
+            >
               {periodError}
             </FormHelperText>
           </Grid2>
@@ -305,8 +325,20 @@ export default function RecordsToolbar({
                 value={base.requestId}
                 onChange={(event) => onBaseChange({ ...base, requestId: event.target.value })}
                 placeholder="UUID do cabeçalho X-Request-Id"
-                error={Boolean(filterFieldError(base.requestId, validUuid(base.requestId), OBSERVABILITY_AUDIT_MESSAGES.incompleteUuid))}
-                helperText={filterFieldError(base.requestId, validUuid(base.requestId), OBSERVABILITY_AUDIT_MESSAGES.incompleteUuid) || undefined}
+                error={Boolean(
+                  filterFieldError(
+                    base.requestId,
+                    validUuid(base.requestId),
+                    OBSERVABILITY_AUDIT_MESSAGES.incompleteUuid
+                  )
+                )}
+                helperText={
+                  filterFieldError(
+                    base.requestId,
+                    validUuid(base.requestId),
+                    OBSERVABILITY_AUDIT_MESSAGES.incompleteUuid
+                  ) || undefined
+                }
                 fullWidth
                 size="small"
                 slotProps={{
@@ -352,7 +384,10 @@ export default function RecordsToolbar({
         open={confirmingRange}
         title={
           period.ok
-            ? OBSERVABILITY_AUDIT_MESSAGES.deleteRangeTitle(formatDateTime(period.from), formatDateTime(period.to))
+            ? OBSERVABILITY_AUDIT_MESSAGES.deleteRangeTitle(
+                formatDateTime(period.from),
+                formatDateTime(period.to)
+              )
             : OBSERVABILITY_AUDIT_MESSAGES.deleteRange
         }
         loading={deleting}

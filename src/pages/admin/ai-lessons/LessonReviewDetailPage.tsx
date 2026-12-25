@@ -31,9 +31,17 @@ export const LessonReviewDetailPage: React.FC = () => {
     );
   } else if (error || !lesson) {
     content = (
-      <Box data-testid="ai-lesson-review-error" sx={{ width: { xs: '98%', md: '95%' }, mx: 'auto', py: 4 }}>
+      <Box
+        data-testid="ai-lesson-review-error"
+        sx={{ width: { xs: '98%', md: '95%' }, mx: 'auto', py: 4 }}
+      >
         <Alert severity="error">Não foi possível carregar a lição para revisão.</Alert>
-        <Button data-testid="ai-lesson-review-error-back" startIcon={<ArrowBack />} onClick={backToList} sx={{ mt: 2, minHeight: 44 }}>
+        <Button
+          data-testid="ai-lesson-review-error-back"
+          startIcon={<ArrowBack />}
+          onClick={backToList}
+          sx={{ mt: 2, minHeight: 44 }}
+        >
           Voltar para Revisão
         </Button>
       </Box>

@@ -22,7 +22,11 @@ export function NotificationDetail({
   return (
     <Box data-testid="notifications-detail" sx={{ p: 2 }}>
       {loading && (
-        <Box role="status" data-testid="notifications-detail-loading" sx={{ display: 'flex', gap: 1 }}>
+        <Box
+          role="status"
+          data-testid="notifications-detail-loading"
+          sx={{ display: 'flex', gap: 1 }}
+        >
           <CircularProgress size={20} />
           {NOTIFICATION_COPY.loading}
         </Box>
@@ -37,7 +41,11 @@ export function NotificationDetail({
           data-testid="notifications-detail-error"
           severity="error"
           action={
-            <Button color="inherit" onClick={onRetry} sx={{ minHeight: NOTIFICATIONS_TOUCH_TARGET }}>
+            <Button
+              color="inherit"
+              onClick={onRetry}
+              sx={{ minHeight: NOTIFICATIONS_TOUCH_TARGET }}
+            >
               {NOTIFICATION_COPY.retry}
             </Button>
           }
@@ -66,7 +74,9 @@ export function NotificationDetail({
           </Typography>
           {notification.details.type === NotificationType.FEED_COMMENT_REJECTED && (
             <>
-              <Typography sx={{ mt: 2, fontWeight: 700 }}>{NOTIFICATION_COPY.commentLabel}</Typography>
+              <Typography sx={{ mt: 2, fontWeight: 700 }}>
+                {NOTIFICATION_COPY.commentLabel}
+              </Typography>
               <Typography
                 data-testid="notifications-detail-comment"
                 sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', my: 1 }}

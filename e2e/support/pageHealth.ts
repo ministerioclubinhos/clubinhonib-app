@@ -28,7 +28,11 @@ async function findOverflow(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const limit = document.documentElement.clientWidth;
     const clipped = (element: Element): boolean => {
-      for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+      for (
+        let node = element.parentElement;
+        node && node !== document.body;
+        node = node.parentElement
+      ) {
         const { overflowX } = getComputedStyle(node);
         if (overflowX !== 'visible') return true;
       }
@@ -40,7 +44,8 @@ async function findOverflow(page: Page): Promise<string[]> {
       if (box.width === 0 || box.height === 0) continue;
       const style = getComputedStyle(element);
       // A calha do Grid do MUI é uma margem negativa que os itens compensam.
-      if (element.classList.contains('MuiGrid-container') && parseFloat(style.marginLeft) < 0) continue;
+      if (element.classList.contains('MuiGrid-container') && parseFloat(style.marginLeft) < 0)
+        continue;
       // Mede o conteúdo: a margem negativa do Grid do MUI é compensada pelo padding.
       const left = box.left + parseFloat(style.paddingLeft);
       const right = box.right - parseFloat(style.paddingRight);
@@ -48,17 +53,26 @@ async function findOverflow(page: Page): Promise<string[]> {
       if (style.position === 'fixed' || style.visibility === 'hidden') continue;
       if (clipped(element)) continue;
       const id = element.getAttribute('data-testid') ?? element.className.toString().slice(0, 60);
-      found.push(`${element.tagName.toLowerCase()}[${id}] ${Math.round(box.left)}..${Math.round(box.right)} de ${limit}`);
+      found.push(
+        `${element.tagName.toLowerCase()}[${id}] ${Math.round(box.left)}..${Math.round(box.right)} de ${limit}`
+      );
     }
     if (document.documentElement.scrollWidth > limit + 1) {
-      found.unshift(`documento rola para o lado: ${document.documentElement.scrollWidth}px em ${limit}px`);
+      found.unshift(
+        `documento rola para o lado: ${document.documentElement.scrollWidth}px em ${limit}px`
+      );
     }
     // Botões fora da tela são defeito mesmo dentro de um contêiner que os
     // esconde; só uma área com rolagem horizontal os alcança.
     const scrollable = (element: Element): boolean => {
-      for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+      for (
+        let node = element.parentElement;
+        node && node !== document.body;
+        node = node.parentElement
+      ) {
         const { overflowX } = getComputedStyle(node);
-        if ((overflowX === 'auto' || overflowX === 'scroll') && node.scrollWidth > node.clientWidth) return true;
+        if ((overflowX === 'auto' || overflowX === 'scroll') && node.scrollWidth > node.clientWidth)
+          return true;
         if (node.getAttribute('aria-hidden') === 'true') return true;
       }
       return false;
@@ -66,11 +80,15 @@ async function findOverflow(page: Page): Promise<string[]> {
     for (const button of Array.from(document.querySelectorAll('main button, main a[href]'))) {
       const box = button.getBoundingClientRect();
       const style = getComputedStyle(button);
-      if (!box.width || !box.height || style.visibility === 'hidden' || style.opacity === '0') continue;
+      if (!box.width || !box.height || style.visibility === 'hidden' || style.opacity === '0')
+        continue;
       if (box.left >= -1 && box.right <= limit + 1) continue;
       if (scrollable(button) || button.closest('.slick-slider, .MuiTabs-root')) continue;
-      const label = button.getAttribute('aria-label') ?? button.textContent?.trim().slice(0, 40) ?? '';
-      found.push(`botão fora da tela "${label}" ${Math.round(box.left)}..${Math.round(box.right)} de ${limit}`);
+      const label =
+        button.getAttribute('aria-label') ?? button.textContent?.trim().slice(0, 40) ?? '';
+      found.push(
+        `botão fora da tela "${label}" ${Math.round(box.left)}..${Math.round(box.right)} de ${limit}`
+      );
     }
     return found.slice(0, 8);
   });
@@ -81,7 +99,11 @@ async function findOverflow(page: Page): Promise<string[]> {
  * indica defeito: exceções, erros de console, respostas de erro da API,
  * requisições repetidas e conteúdo vazando da largura da janela.
  */
-export async function inspectPage(page: Page, route: string, screenshotName: string): Promise<PageProblems> {
+export async function inspectPage(
+  page: Page,
+  route: string,
+  screenshotName: string
+): Promise<PageProblems> {
   const problems: PageProblems = {
     pageErrors: [],
     consoleErrors: [],
@@ -96,13 +118,16 @@ export async function inspectPage(page: Page, route: string, screenshotName: str
   page.on('console', (message) => {
     if (message.type() !== 'error') return;
     const text = message.text();
-    if (!IGNORED_CONSOLE.some((pattern) => pattern.test(text))) problems.consoleErrors.push(text.slice(0, 400));
+    if (!IGNORED_CONSOLE.some((pattern) => pattern.test(text)))
+      problems.consoleErrors.push(text.slice(0, 400));
   });
   page.on('response', (response) => {
     const url = response.url();
     if (!url.startsWith(API_URL)) return;
     if (response.status() >= 400) {
-      problems.apiFailures.push(`${response.request().method()} ${url.slice(API_URL.length)} -> ${response.status()}`);
+      problems.apiFailures.push(
+        `${response.request().method()} ${url.slice(API_URL.length)} -> ${response.status()}`
+      );
     }
   });
   page.on('request', (request) => {
@@ -115,16 +140,20 @@ export async function inspectPage(page: Page, route: string, screenshotName: str
   await page.waitForLoadState('networkidle', { timeout: 20_000 });
   await expect(page.locator('main').first(), `${route}: conteúdo principal`).toBeVisible();
   await expect(page.getByText('Verificando autenticação...')).toHaveCount(0);
-  await expect(page.locator('main .MuiCircularProgress-indeterminate:visible'), `${route}: carregamento preso`).toHaveCount(
-    0,
-    { timeout: 20_000 },
-  );
+  await expect(
+    page.locator('main .MuiCircularProgress-indeterminate:visible'),
+    `${route}: carregamento preso`
+  ).toHaveCount(0, { timeout: 20_000 });
 
-  await expect(page.locator('main').getByText(/^Carregando[^]{0,40}(…|\.\.\.)$/), `${route}: texto de carregamento preso`).toHaveCount(0, {
+  await expect(
+    page.locator('main').getByText(/^Carregando[^]{0,40}(…|\.\.\.)$/),
+    `${route}: texto de carregamento preso`
+  ).toHaveCount(0, {
     timeout: 20_000,
   });
 
-  for (const [key, count] of gets) if (count > 1) problems.duplicateRequests.push(`${count}x ${key}`);
+  for (const [key, count] of gets)
+    if (count > 1) problems.duplicateRequests.push(`${count}x ${key}`);
   // Animações de entrada (JS) terminam antes da leitura e da captura.
   await page.waitForTimeout(800);
   problems.overflow = await findOverflow(page);

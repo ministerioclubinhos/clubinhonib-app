@@ -57,7 +57,13 @@ const TITLE_ID = 'record-details-title';
  * Mostra apenas os campos do DTO público da API — nada é buscado a mais, e
  * stack, metadata ou corpo não existem no contrato. No celular ocupa a tela.
  */
-export default function RecordDetailsDialog({ selected, onClose, onCopy, onDelete, deleting }: RecordDetailsDialogProps) {
+export default function RecordDetailsDialog({
+  selected,
+  onClose,
+  onCopy,
+  onDelete,
+  deleting,
+}: RecordDetailsDialogProps) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('sm'));
   const [confirming, setConfirming] = useState(false);
@@ -83,8 +89,15 @@ export default function RecordDetailsDialog({ selected, onClose, onCopy, onDelet
       : { label: outcomeLabel(selected.item.outcome), color: outcomeColor(selected.item.outcome) }
     : null;
 
-  const accent = chip && chip.color !== 'default' ? theme.palette[chip.color].main : theme.palette.text.secondary;
-  const headline = selected ? (isObservability ? selected.item.message : selected.item.actionName) : '';
+  const accent =
+    chip && chip.color !== 'default'
+      ? theme.palette[chip.color].main
+      : theme.palette.text.secondary;
+  const headline = selected
+    ? isObservability
+      ? selected.item.message
+      : selected.item.actionName
+    : '';
   const actorName = selected && !isObservability ? selected.item.actorName : null;
   // O destaque já mostra a mensagem/ação; não repete o mesmo texto logo abaixo.
   const headlineKey = isObservability ? 'message' : 'action-name';
@@ -99,14 +112,23 @@ export default function RecordDetailsDialog({ selected, onClose, onCopy, onDelet
       maxWidth="md"
       aria-labelledby={TITLE_ID}
       scroll="paper"
-      slotProps={{ paper: { sx: { borderRadius: { xs: 0, sm: 3 }, borderTop: `4px solid ${accent}` } } }}
+      slotProps={{
+        paper: { sx: { borderRadius: { xs: 0, sm: 3 }, borderTop: `4px solid ${accent}` } },
+      }}
     >
       <DialogTitle id={TITLE_ID} sx={{ pr: 7, pb: 1.5, px: { xs: 2, sm: 3 } }}>
         <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-          <Typography component="span" variant="h6" fontWeight={800} sx={{ fontSize: { xs: '1.05rem', sm: '1.25rem' } }}>
+          <Typography
+            component="span"
+            variant="h6"
+            fontWeight={800}
+            sx={{ fontSize: { xs: '1.05rem', sm: '1.25rem' } }}
+          >
             {title}
           </Typography>
-          {chip && <Chip size="small" label={chip.label} color={chip.color} sx={{ fontWeight: 700 }} />}
+          {chip && (
+            <Chip size="small" label={chip.label} color={chip.color} sx={{ fontWeight: 700 }} />
+          )}
         </Stack>
         {selected && (
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.25 }}>
@@ -123,7 +145,10 @@ export default function RecordDetailsDialog({ selected, onClose, onCopy, onDelet
           <CloseIcon />
         </IconButton>
       </DialogTitle>
-      <DialogContent dividers sx={{ p: { xs: 1.5, sm: 3 }, bgcolor: alpha(theme.palette.action.hover, 0.35) }}>
+      <DialogContent
+        dividers
+        sx={{ p: { xs: 1.5, sm: 3 }, bgcolor: alpha(theme.palette.action.hover, 0.35) }}
+      >
         <Stack spacing={1.5}>
           {DETAIL_SECTION_ORDER.map((section) => {
             const items = detailFieldsOf(fields, section);
@@ -145,7 +170,14 @@ export default function RecordDetailsDialog({ selected, onClose, onCopy, onDelet
                 <Typography
                   component="h3"
                   variant="overline"
-                  sx={{ display: 'block', fontWeight: 800, letterSpacing: 0.6, color: 'text.secondary', lineHeight: 1.6, mb: 1 }}
+                  sx={{
+                    display: 'block',
+                    fontWeight: 800,
+                    letterSpacing: 0.6,
+                    color: 'text.secondary',
+                    lineHeight: 1.6,
+                    mb: 1,
+                  }}
                 >
                   {DETAIL_SECTION_TITLES[section]}
                 </Typography>
@@ -168,20 +200,41 @@ export default function RecordDetailsDialog({ selected, onClose, onCopy, onDelet
                           minWidth: 0,
                           gridColumn: item.wide ? '1 / -1' : undefined,
                           ...(isHeadline
-                            ? { p: 1.25, borderRadius: 2, bgcolor: alpha(accent, 0.08), borderLeft: `3px solid ${accent}` }
+                            ? {
+                                p: 1.25,
+                                borderRadius: 2,
+                                bgcolor: alpha(accent, 0.08),
+                                borderLeft: `3px solid ${accent}`,
+                              }
                             : {}),
                         }}
                       >
-                        <Typography component="dt" variant="caption" color="text.secondary" sx={{ display: 'block', fontWeight: 600 }}>
+                        <Typography
+                          component="dt"
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', fontWeight: 600 }}
+                        >
                           {item.label}
                         </Typography>
-                        <Stack component="dd" direction="row" alignItems="center" spacing={0.5} sx={{ m: 0, minWidth: 0 }}>
+                        <Stack
+                          component="dd"
+                          direction="row"
+                          alignItems="center"
+                          spacing={0.5}
+                          sx={{ m: 0, minWidth: 0 }}
+                        >
                           <Typography
                             component="span"
                             variant="body2"
                             fontFamily={item.monospace ? 'monospace' : undefined}
                             fontWeight={isHeadline ? 700 : undefined}
-                            sx={{ wordBreak: 'break-word', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap', minWidth: 0 }}
+                            sx={{
+                              wordBreak: 'break-word',
+                              overflowWrap: 'anywhere',
+                              whiteSpace: 'pre-wrap',
+                              minWidth: 0,
+                            }}
                           >
                             {isHeadline ? headline : item.value}
                           </Typography>

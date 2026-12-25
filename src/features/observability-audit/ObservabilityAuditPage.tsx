@@ -10,7 +10,11 @@ import { AuditRecordFilters, ObservabilityRecordFilters } from './components/Rec
 import RecordsPagination from './components/RecordsPagination';
 import RecordsTableShell from './components/RecordsTableShell';
 import RecordsToolbar from './components/RecordsToolbar';
-import { OBSERVABILITY_AUDIT_MESSAGES, OBSERVABILITY_AUDIT_TEST_IDS, RecordsTab } from './constants';
+import {
+  OBSERVABILITY_AUDIT_MESSAGES,
+  OBSERVABILITY_AUDIT_TEST_IDS,
+  RecordsTab,
+} from './constants';
 import { useAuditPanel, useObservabilityPanel } from './hooks';
 import { RecordType } from './types';
 import type { AuditRecordResponse, ObservabilityRecordResponse, SelectedRecord } from './types';
@@ -32,7 +36,9 @@ export default function ObservabilityAuditPage() {
   const timeZone = useMemo(() => browserTimeZone(), []);
   const [tab, setTab] = useState<RecordsTab>(RecordsTab.Observability);
   const [selected, setSelected] = useState<SelectedRecord | null>(null);
-  const [notice, setNotice] = useState<{ message: string; severity: 'success' | 'error' } | null>(null);
+  const [notice, setNotice] = useState<{ message: string; severity: 'success' | 'error' } | null>(
+    null
+  );
 
   const observability = useObservabilityPanel();
   const audit = useAuditPanel();
@@ -41,14 +47,19 @@ export default function ObservabilityAuditPage() {
     void navigator.clipboard
       .writeText(value)
       .then(() => setNotice({ message: OBSERVABILITY_AUDIT_MESSAGES.copied, severity: 'success' }))
-      .catch(() => setNotice({ message: OBSERVABILITY_AUDIT_MESSAGES.copyFailed, severity: 'error' }));
+      .catch(() =>
+        setNotice({ message: OBSERVABILITY_AUDIT_MESSAGES.copyFailed, severity: 'error' })
+      );
   }, []);
 
   const selectObservability = useCallback(
     (item: ObservabilityRecordResponse) => setSelected({ kind: RecordType.Observability, item }),
-    [],
+    []
   );
-  const selectAudit = useCallback((item: AuditRecordResponse) => setSelected({ kind: RecordType.Audit, item }), []);
+  const selectAudit = useCallback(
+    (item: AuditRecordResponse) => setSelected({ kind: RecordType.Audit, item }),
+    []
+  );
   const closeDetails = useCallback(() => setSelected(null), []);
 
   const announceDeleted = useCallback((count: number | null) => {
@@ -67,7 +78,7 @@ export default function ObservabilityAuditPage() {
         setSelected(null);
       }
     },
-    [observability, audit, announceDeleted],
+    [observability, audit, announceDeleted]
   );
 
   const deleteObservabilityRange = useCallback(async () => {
@@ -78,7 +89,16 @@ export default function ObservabilityAuditPage() {
   }, [audit, announceDeleted]);
 
   return (
-    <Box data-testid={OBSERVABILITY_AUDIT_TEST_IDS.page} sx={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden', px: { xs: 1, sm: 0 }, boxSizing: 'border-box' }}>
+    <Box
+      data-testid={OBSERVABILITY_AUDIT_TEST_IDS.page}
+      sx={{
+        minWidth: 0,
+        maxWidth: '100%',
+        overflowX: 'hidden',
+        px: { xs: 1, sm: 0 },
+        boxSizing: 'border-box',
+      }}
+    >
       <BackHeader title={OBSERVABILITY_AUDIT_MESSAGES.pageTitle} />
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
         {OBSERVABILITY_AUDIT_MESSAGES.pageDescription}
@@ -158,7 +178,10 @@ export default function ObservabilityAuditPage() {
               deleting={observability.deleting}
               canDelete={!observability.unavailable}
             >
-              <ObservabilityRecordFilters filters={observability.specific} onChange={observability.setSpecific} />
+              <ObservabilityRecordFilters
+                filters={observability.specific}
+                onChange={observability.setSpecific}
+              />
             </RecordsToolbar>
           }
           pagination={
@@ -176,7 +199,11 @@ export default function ObservabilityAuditPage() {
             />
           }
         >
-          <ObservabilityRecordsTable items={observability.items} onCopy={copyId} onSelect={selectObservability} />
+          <ObservabilityRecordsTable
+            items={observability.items}
+            onCopy={copyId}
+            onSelect={selectObservability}
+          />
         </RecordsTableShell>
       </Box>
 
@@ -264,7 +291,11 @@ export default function ObservabilityAuditPage() {
         onClose={() => setNotice(null)}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
-        <Alert severity={notice?.severity ?? 'success'} onClose={() => setNotice(null)} variant="filled">
+        <Alert
+          severity={notice?.severity ?? 'success'}
+          onClose={() => setNotice(null)}
+          variant="filled"
+        >
           {notice?.message}
         </Alert>
       </Snackbar>

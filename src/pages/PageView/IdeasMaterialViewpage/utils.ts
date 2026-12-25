@@ -13,7 +13,7 @@ interface CountableSection {
 /** As mídias de um tipo, na ordem em que a API as devolveu. */
 export function mediasOfType<T extends TypedMedia>(
   medias: readonly T[],
-  mediaType: MediaType,
+  mediaType: MediaType
 ): T[] {
   return medias.filter((media) => media.mediaType === mediaType);
 }

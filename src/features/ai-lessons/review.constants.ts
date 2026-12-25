@@ -61,8 +61,7 @@ export const REVIEW_DECISION_STATUSES: readonly LessonStatus[] = [
 export const REVIEW_EMPTY_TEXTS: Record<ReviewQueueView, { title: string; subtitle: string }> = {
   [ReviewQueueView.ALL]: {
     title: 'Nenhuma lição pronta para revisão',
-    subtitle:
-      'As lições aparecem aqui quando a produção conclui todos os itens do pacote.',
+    subtitle: 'As lições aparecem aqui quando a produção conclui todos os itens do pacote.',
   },
   [ReviewQueueView.TO_REVIEW]: {
     title: 'Nada aguardando revisão',

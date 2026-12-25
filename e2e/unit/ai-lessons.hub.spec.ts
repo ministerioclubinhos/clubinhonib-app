@@ -115,7 +115,9 @@ test.describe('painel do estúdio: próximo passo', () => {
   });
 
   test('material especial usa os nomes das próprias etapas', () => {
-    const next = hubNextStep(lesson({ category: LessonCategory.SPECIAL, status: LessonStatus.DRAFT }));
+    const next = hubNextStep(
+      lesson({ category: LessonCategory.SPECIAL, status: LessonStatus.DRAFT })
+    );
 
     expect(next.actionLabel).toBe('Começar: 1. Lição Especial + Versículo');
     expect(hubStageDots(lesson({ category: LessonCategory.SPECIAL }))).toHaveLength(3);
@@ -127,8 +129,16 @@ test.describe('painel do estúdio: fila e números', () => {
     const queue = buildHubQueue([
       lesson({ id: 'producao', updatedAt: '2026-11-11T00:00:00.000Z' }),
       lesson({ id: 'publicar', status: LessonStatus.READY_FOR_PUBLICATION }),
-      lesson({ id: 'ajuste-antigo', status: LessonStatus.CHANGES_REQUESTED, updatedAt: '2026-11-01T00:00:00.000Z' }),
-      lesson({ id: 'ajuste-novo', status: LessonStatus.CHANGES_REQUESTED, updatedAt: '2026-11-09T00:00:00.000Z' }),
+      lesson({
+        id: 'ajuste-antigo',
+        status: LessonStatus.CHANGES_REQUESTED,
+        updatedAt: '2026-11-01T00:00:00.000Z',
+      }),
+      lesson({
+        id: 'ajuste-novo',
+        status: LessonStatus.CHANGES_REQUESTED,
+        updatedAt: '2026-11-09T00:00:00.000Z',
+      }),
       lesson({ id: 'revisar', status: LessonStatus.PACKAGE_READY }),
     ]);
 
@@ -164,7 +174,14 @@ test.describe('painel do estúdio: fila e números', () => {
 
   test('os números somam os status de cada grupo e dizem para onde o clique vai', () => {
     const metrics = hubMetrics({
-      byStatus: { DRAFT: 2, IN_PROGRESS: 3, CHANGES_REQUESTED: 1, PACKAGE_READY: 1, IN_REVIEW: 1, PUBLISHED: 4 },
+      byStatus: {
+        DRAFT: 2,
+        IN_PROGRESS: 3,
+        CHANGES_REQUESTED: 1,
+        PACKAGE_READY: 1,
+        IN_REVIEW: 1,
+        PUBLISHED: 4,
+      },
     });
     const by = Object.fromEntries(metrics.map((metric) => [metric.key, metric]));
 

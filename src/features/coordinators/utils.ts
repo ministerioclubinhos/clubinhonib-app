@@ -1,11 +1,7 @@
-import { WEEKDAY_LABELS } from "@/features/clubs/constants";
-import { formatPhone } from "@/utils/phone";
+import { WEEKDAY_LABELS } from '@/features/clubs/constants';
+import { formatPhone } from '@/utils/phone';
 
-import {
-  COORDINATORS_DEFAULT_ORDER,
-  COORDINATORS_DEFAULT_SORT,
-  EMPTY_VALUE,
-} from "./constants";
+import { COORDINATORS_DEFAULT_ORDER, COORDINATORS_DEFAULT_SORT, EMPTY_VALUE } from './constants';
 import type {
   CoordinatorClub,
   CoordinatorFilters,
@@ -13,7 +9,7 @@ import type {
   CoordinatorSortField,
   CoordinatorSortOrder,
   CoordinatorsQueryParams,
-} from "./types";
+} from './types';
 
 /** Nome de exibição do coordenador; sem nome, vale o e-mail. */
 export function coordinatorName(coordinator: CoordinatorResponse): string {
@@ -23,17 +19,15 @@ export function coordinatorName(coordinator: CoordinatorResponse): string {
 /** Iniciais do nome, para o avatar do card. */
 export function coordinatorInitials(name?: string | null): string {
   const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
-  if (!parts.length) return "?";
+  if (!parts.length) return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 
-  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
 }
 
 /** Todos os professores dos clubinhos do coordenador, sem repetição. */
-export function coordinatorTeachers(
-  coordinator: CoordinatorResponse,
-): CoordinatorClub["teachers"] {
-  const byId = new Map<string, CoordinatorClub["teachers"][number]>();
+export function coordinatorTeachers(coordinator: CoordinatorResponse): CoordinatorClub['teachers'] {
+  const byId = new Map<string, CoordinatorClub['teachers'][number]>();
 
   for (const club of coordinator.clubs ?? []) {
     for (const teacher of club.teachers ?? []) {
@@ -57,10 +51,10 @@ export function formatDate(value?: string | null): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
-  return date.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
+  return date.toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
   });
 }
 

@@ -11,7 +11,8 @@ const CTASection: React.FC<CTASectionProps> = ({ isAuthenticated }) => {
   const showContact = useFeatureEnabled(FEATURE.CONTACT_FORM);
 
   return (
-    <Box data-testid="home-ctasection"
+    <Box
+      data-testid="home-ctasection"
       sx={{
         py: { xs: 6, md: 10 },
         background: '#ffffff',
@@ -67,7 +68,9 @@ const CTASection: React.FC<CTASectionProps> = ({ isAuthenticated }) => {
               lineHeight: 1.6,
             }}
           >
-            Junte-se a mais de 20 anos de experiência evangelística. Seja um servo comprometido em levar a Palavra de Deus às crianças de forma alegre e criativa, criando ambientes acolhedores com princípios bíblicos.
+            Junte-se a mais de 20 anos de experiência evangelística. Seja um servo comprometido em
+            levar a Palavra de Deus às crianças de forma alegre e criativa, criando ambientes
+            acolhedores com princípios bíblicos.
           </Typography>
         </m.div>
 
@@ -79,10 +82,7 @@ const CTASection: React.FC<CTASectionProps> = ({ isAuthenticated }) => {
         >
           <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2 }}>
             {isAuthenticated ? (
-              <m.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
+              <m.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button
                   variant="contained"
                   component={Link}
@@ -109,10 +109,7 @@ const CTASection: React.FC<CTASectionProps> = ({ isAuthenticated }) => {
                 </Button>
               </m.div>
             ) : showContact ? (
-              <m.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
+              <m.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button
                   variant="contained"
                   component={Link}

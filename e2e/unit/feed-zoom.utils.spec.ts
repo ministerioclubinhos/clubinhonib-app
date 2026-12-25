@@ -1,8 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {
-  FEED_ZOOM_MAX_SCALE,
-  FEED_ZOOM_MIN_SCALE,
-} from '@/features/clubinho-feed/constants';
+import { FEED_ZOOM_MAX_SCALE, FEED_ZOOM_MIN_SCALE } from '@/features/clubinho-feed/constants';
 import {
   clampZoomTransform,
   getZoomDistance,

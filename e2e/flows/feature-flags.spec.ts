@@ -21,7 +21,9 @@ test.describe('Feature flags', () => {
     await api.dispose();
   });
 
-  test('no celular mantém a ação principal, a listagem, o interruptor e a conferência do catálogo', async ({ page }) => {
+  test('no celular mantém a ação principal, a listagem, o interruptor e a conferência do catálogo', async ({
+    page,
+  }) => {
     const stats = await api.get<Stats>('/feature-flags/stats');
     const first = (await api.get<Paged>('/feature-flags', { page: 1, limit: 1 })).data[0];
 
@@ -57,7 +59,9 @@ test.describe('Feature flags', () => {
     expect(mapRequests).toHaveLength(1);
   });
 
-  test('flag desligada esconde o item do menu e redireciona a rota; ligada de novo, tudo volta', async ({ page }) => {
+  test('flag desligada esconde o item do menu e redireciona a rota; ligada de novo, tudo volta', async ({
+    page,
+  }) => {
     const flag = await api.get<Flag>('/feature-flags/club_control');
     test.skip(!flag.enabled, 'a flag club_control já está desligada neste ambiente');
 
@@ -75,6 +79,8 @@ test.describe('Feature flags', () => {
 
     await page.goto('/adm/controle-clubinhos');
     await expect(page).toHaveURL(/\/adm\/controle-clubinhos$/);
-    await expect(page.getByTestId('adm-admin-layout').getByText('Controle de Clubinhos', { exact: true })).toBeVisible();
+    await expect(
+      page.getByTestId('adm-admin-layout').getByText('Controle de Clubinhos', { exact: true })
+    ).toBeVisible();
   });
 });

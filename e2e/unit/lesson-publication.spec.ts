@@ -41,7 +41,11 @@ const version = (id: string): LessonVersion => ({
   changeSummary: '',
   createdAt: '2026-11-01T10:00:00Z',
 });
-const stage = (type: LessonStageType, status: LessonStageStatus, hasVersion = true): LessonStage => ({
+const stage = (
+  type: LessonStageType,
+  status: LessonStageStatus,
+  hasVersion = true
+): LessonStage => ({
   id: `stage-${type}`,
   type,
   status,
@@ -153,7 +157,11 @@ test.describe('ciclo de revisão', () => {
 
   test('na produção inicial a regra antiga continua valendo para os itens seguintes', () => {
     const current = special(
-      [LessonStageStatus.PRODUCER_APPROVED, LessonStageStatus.PRODUCER_APPROVED, LessonStageStatus.DRAFT],
+      [
+        LessonStageStatus.PRODUCER_APPROVED,
+        LessonStageStatus.PRODUCER_APPROVED,
+        LessonStageStatus.DRAFT,
+      ],
       LessonStatus.IN_PROGRESS
     );
     expect(isReviewCycleActive(current)).toBe(false);
@@ -165,7 +173,11 @@ test.describe('ciclo de revisão', () => {
 
   test('item aprovado ou com o revisor não pode ser regenerado e explica o motivo', () => {
     const current = special(
-      [LessonStageStatus.APPROVED, LessonStageStatus.IN_REVIEW, LessonStageStatus.CHANGES_REQUESTED],
+      [
+        LessonStageStatus.APPROVED,
+        LessonStageStatus.IN_REVIEW,
+        LessonStageStatus.CHANGES_REQUESTED,
+      ],
       LessonStatus.CHANGES_REQUESTED
     );
     const [approved, inReview, returned] = current.stages;
@@ -198,7 +210,12 @@ test.describe('publicação', () => {
       weekMaterial: { id: 'm1', exists: false, routePath: null, currentWeek: false },
     });
     const alive = preview({
-      weekMaterial: { id: 'm1', exists: true, routePath: 'materiais_semana_12', currentWeek: false },
+      weekMaterial: {
+        id: 'm1',
+        exists: true,
+        routePath: 'materiais_semana_12',
+        currentWeek: false,
+      },
     });
     expect(isPublishedMaterialMissing(published, gone)).toBe(true);
     expect(canRepublishLesson(published, gone)).toBe(true);
@@ -222,7 +239,10 @@ test.describe('publicação', () => {
       )
     ).toBe(false);
     expect(
-      canSetMaterialAsCurrentWeek(published, preview({ weekMaterial: { ...material, exists: false } }))
+      canSetMaterialAsCurrentWeek(
+        published,
+        preview({ weekMaterial: { ...material, exists: false } })
+      )
     ).toBe(false);
     expect(canSetMaterialAsCurrentWeek(published, undefined)).toBe(false);
   });
@@ -252,7 +272,11 @@ test.describe('publicação', () => {
     expect(publicationMaterialPath(null)).toBeNull();
     expect(lessonPackageFileName(lesson([]))).toBe('licao-semana-12-o-bom-pastor-joao.pdf');
     expect(
-      lessonPackageFileName({ category: LessonCategory.SPECIAL, weekNumber: null, theme: 'Páscoa!' })
+      lessonPackageFileName({
+        category: LessonCategory.SPECIAL,
+        weekNumber: null,
+        theme: 'Páscoa!',
+      })
     ).toBe('material-especial-pascoa.pdf');
     const notice = publicationFailureNotice('Brincadeira: o PDF não pôde ser gerado. ');
     expect(notice).toContain('Brincadeira: o PDF não pôde ser gerado. Os itens');
@@ -260,7 +284,9 @@ test.describe('publicação', () => {
   });
 
   test('pacote completo só pode ser baixado com todos os itens aprovados', () => {
-    expect(canDownloadLessonPackage(special(approved, LessonStatus.READY_FOR_PUBLICATION))).toBe(true);
+    expect(canDownloadLessonPackage(special(approved, LessonStatus.READY_FOR_PUBLICATION))).toBe(
+      true
+    );
     expect(canDownloadLessonPackage(special(approved, LessonStatus.PUBLISHED))).toBe(true);
     expect(canDownloadLessonPackage(special(approved, LessonStatus.ARCHIVED))).toBe(true);
     expect(

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   Alert,
   Avatar,
@@ -18,22 +18,22 @@ import {
   alpha,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
-import FavoriteIcon from "@mui/icons-material/Favorite";
-import PersonIcon from "@mui/icons-material/Person";
+} from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import PersonIcon from '@mui/icons-material/Person';
 
-import { extractErrorMessage } from "@/utils/apiError";
+import { extractErrorMessage } from '@/utils/apiError';
 
-import { apiDeleteProfile } from "../api";
-import type { CompleteProfile } from "../types";
-import { getInitials } from "../utils";
-import PersonalDataForm from "./PersonalDataForm";
-import PreferencesForm from "./PreferencesForm";
-import { getGenderStyle, roleConfig } from "./profileStyles";
+import { apiDeleteProfile } from '../api';
+import type { CompleteProfile } from '../types';
+import { getInitials } from '../utils';
+import PersonalDataForm from './PersonalDataForm';
+import PreferencesForm from './PreferencesForm';
+import { getGenderStyle, roleConfig } from './profileStyles';
 
-export type ProfileNoticeSeverity = "success" | "error";
+export type ProfileNoticeSeverity = 'success' | 'error';
 
 interface ProfileAdminEditDialogProps {
   open: boolean;
@@ -45,8 +45,8 @@ interface ProfileAdminEditDialogProps {
   onNotify?: (message: string, severity: ProfileNoticeSeverity) => void;
 }
 
-const SAVED_MESSAGE = "Perfil atualizado com sucesso.";
-const CLEARED_MESSAGE = "Dados do perfil removidos.";
+const SAVED_MESSAGE = 'Perfil atualizado com sucesso.';
+const CLEARED_MESSAGE = 'Dados do perfil removidos.';
 
 const ProfileAdminEditDialog: React.FC<ProfileAdminEditDialogProps> = ({
   open,
@@ -56,9 +56,9 @@ const ProfileAdminEditDialog: React.FC<ProfileAdminEditDialogProps> = ({
   onNotify,
 }) => {
   const theme = useTheme();
-  const fullScreen = useMediaQuery(theme.breakpoints.down("md"));
+  const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const [tab, setTab] = useState(0);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [clearing, setClearing] = useState(false);
 
@@ -66,7 +66,7 @@ const ProfileAdminEditDialog: React.FC<ProfileAdminEditDialogProps> = ({
   useEffect(() => {
     if (open) {
       setTab(0);
-      setError("");
+      setError('');
       setConfirmingClear(false);
     }
   }, [open, profile?.id]);
@@ -77,7 +77,7 @@ const ProfileAdminEditDialog: React.FC<ProfileAdminEditDialogProps> = ({
   const genderStyle = getGenderStyle(profile.personalData?.gender);
 
   const handleSaved = () => {
-    onNotify?.(SAVED_MESSAGE, "success");
+    onNotify?.(SAVED_MESSAGE, 'success');
     onUpdate();
   };
 
@@ -86,12 +86,12 @@ const ProfileAdminEditDialog: React.FC<ProfileAdminEditDialogProps> = ({
     try {
       await apiDeleteProfile(profile.id);
       setConfirmingClear(false);
-      onNotify?.(CLEARED_MESSAGE, "success");
+      onNotify?.(CLEARED_MESSAGE, 'success');
       onUpdate();
       onClose();
     } catch (err: unknown) {
       setConfirmingClear(false);
-      setError(extractErrorMessage(err, "Não foi possível remover os dados do perfil"));
+      setError(extractErrorMessage(err, 'Não foi possível remover os dados do perfil'));
     } finally {
       setClearing(false);
     }
@@ -106,44 +106,75 @@ const ProfileAdminEditDialog: React.FC<ProfileAdminEditDialogProps> = ({
         fullScreen={fullScreen}
         maxWidth="md"
         fullWidth
-        slotProps={{ paper: { sx: { borderRadius: fullScreen ? 0 : 4, overflow: "hidden" } } }}
+        slotProps={{ paper: { sx: { borderRadius: fullScreen ? 0 : 4, overflow: 'hidden' } } }}
       >
         <DialogTitle component="div" sx={{ p: 0 }}>
           <Stack
             direction="row"
             spacing={1.5}
             alignItems="center"
-            sx={{ p: 2, background: genderStyle.gradient, color: "common.white" }}
+            sx={{ p: 2, background: genderStyle.gradient, color: 'common.white' }}
           >
             <Avatar
               src={profile.image?.url}
               alt={profile.name}
-              sx={{ width: 48, height: 48, fontWeight: 800, border: "2px solid rgba(255,255,255,.7)", bgcolor: alpha("#fff", 0.25) }}
+              sx={{
+                width: 48,
+                height: 48,
+                fontWeight: 800,
+                border: '2px solid rgba(255,255,255,.7)',
+                bgcolor: alpha('#fff', 0.25),
+              }}
             >
               {!profile.image?.url && getInitials(profile.name)}
             </Avatar>
             <Box sx={{ flex: 1, minWidth: 0 }}>
-              <Typography variant="overline" sx={{ color: "common.white", opacity: 0.85, lineHeight: 1.2 }}>
+              <Typography
+                variant="overline"
+                sx={{ color: 'common.white', opacity: 0.85, lineHeight: 1.2 }}
+              >
                 Editar perfil · {roleStyle.label}
               </Typography>
-              <Typography component="h2" variant="h6" fontWeight={800} noWrap sx={{ color: "common.white" }}>
+              <Typography
+                component="h2"
+                variant="h6"
+                fontWeight={800}
+                noWrap
+                sx={{ color: 'common.white' }}
+              >
                 {profile.name}
               </Typography>
             </Box>
-            <IconButton aria-label="Fechar" onClick={onClose} sx={{ color: "inherit", bgcolor: alpha("#fff", 0.2), "&:hover": { bgcolor: alpha("#fff", 0.32) } }}>
+            <IconButton
+              aria-label="Fechar"
+              onClick={onClose}
+              sx={{
+                color: 'inherit',
+                bgcolor: alpha('#fff', 0.2),
+                '&:hover': { bgcolor: alpha('#fff', 0.32) },
+              }}
+            >
               <CloseIcon />
             </IconButton>
           </Stack>
         </DialogTitle>
 
         <DialogContent dividers sx={{ p: 0 }}>
-          <Tabs value={tab} onChange={(_, value: number) => { setTab(value); setError(""); }} variant="fullWidth" sx={{ borderBottom: 1, borderColor: "divider" }}>
+          <Tabs
+            value={tab}
+            onChange={(_, value: number) => {
+              setTab(value);
+              setError('');
+            }}
+            variant="fullWidth"
+            sx={{ borderBottom: 1, borderColor: 'divider' }}
+          >
             <Tab icon={<PersonIcon />} label="Dados Pessoais" iconPosition="start" />
             <Tab icon={<FavoriteIcon />} label="Preferências" iconPosition="start" />
           </Tabs>
 
           {error ? (
-            <Alert severity="error" onClose={() => setError("")} sx={{ m: 2, mb: 0 }}>
+            <Alert severity="error" onClose={() => setError('')} sx={{ m: 2, mb: 0 }}>
               {error}
             </Alert>
           ) : null}
@@ -155,37 +186,65 @@ const ProfileAdminEditDialog: React.FC<ProfileAdminEditDialogProps> = ({
             sx={{ p: { xs: 2, sm: 3 } }}
           >
             {tab === 0 ? (
-              <PersonalDataForm userId={profile.id} personalData={profile.personalData} onUpdate={handleSaved} onError={setError} />
+              <PersonalDataForm
+                userId={profile.id}
+                personalData={profile.personalData}
+                onUpdate={handleSaved}
+                onError={setError}
+              />
             ) : (
-              <PreferencesForm userId={profile.id} preferences={profile.preferences} onUpdate={handleSaved} onError={setError} />
+              <PreferencesForm
+                userId={profile.id}
+                preferences={profile.preferences}
+                onUpdate={handleSaved}
+                onError={setError}
+              />
             )}
           </Box>
         </DialogContent>
 
-        <DialogActions sx={{ px: 2, py: 1.25, justifyContent: "space-between" }}>
-          <Button color="error" size="small" startIcon={<DeleteSweepIcon />} onClick={() => setConfirmingClear(true)} sx={{ textTransform: "none" }}>
+        <DialogActions sx={{ px: 2, py: 1.25, justifyContent: 'space-between' }}>
+          <Button
+            color="error"
+            size="small"
+            startIcon={<DeleteSweepIcon />}
+            onClick={() => setConfirmingClear(true)}
+            sx={{ textTransform: 'none' }}
+          >
             Limpar dados do perfil
           </Button>
-          <Button onClick={onClose} sx={{ textTransform: "none" }}>
+          <Button onClick={onClose} sx={{ textTransform: 'none' }}>
             Fechar
           </Button>
         </DialogActions>
       </Dialog>
 
-      <Dialog data-testid="profile-admin-clear-confirm" open={open && confirmingClear} onClose={() => !clearing && setConfirmingClear(false)} maxWidth="xs" fullWidth>
+      <Dialog
+        data-testid="profile-admin-clear-confirm"
+        open={open && confirmingClear}
+        onClose={() => !clearing && setConfirmingClear(false)}
+        maxWidth="xs"
+        fullWidth
+      >
         <DialogTitle>Limpar dados de {profile.name}?</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Isso apaga a data de nascimento, o gênero, o líder de GA e todas as preferências desta pessoa.
-            A conta e o acesso dela continuam como estão. Não dá para desfazer.
+            Isso apaga a data de nascimento, o gênero, o líder de GA e todas as preferências desta
+            pessoa. A conta e o acesso dela continuam como estão. Não dá para desfazer.
           </DialogContentText>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
           <Button disabled={clearing} onClick={() => setConfirmingClear(false)}>
             Cancelar
           </Button>
-          <Button color="error" variant="contained" disabled={clearing} onClick={() => void handleClear()} startIcon={clearing ? <CircularProgress size={16} color="inherit" /> : undefined}>
-            {clearing ? "Removendo…" : "Limpar dados"}
+          <Button
+            color="error"
+            variant="contained"
+            disabled={clearing}
+            onClick={() => void handleClear()}
+            startIcon={clearing ? <CircularProgress size={16} color="inherit" /> : undefined}
+          >
+            {clearing ? 'Removendo…' : 'Limpar dados'}
           </Button>
         </DialogActions>
       </Dialog>

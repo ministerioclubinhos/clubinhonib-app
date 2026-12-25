@@ -32,14 +32,27 @@ const all = (status: LessonStageStatus) => STUDIO_STAGE_ORDER.map((type) => stag
 
 test.describe('lista de produção: ações do cartão', () => {
   test('o PDF do pacote só existe com todas as etapas aprovadas', () => {
-    expect(canExportLessonPdf({ stages: all(LessonStageStatus.APPROVED), category: LessonCategory.REGULAR })).toBe(true);
-    const oneMissing = [...all(LessonStageStatus.APPROVED).slice(1), stage(LessonStageType.LESSON, LessonStageStatus.IN_REVIEW)];
-    expect(canExportLessonPdf({ stages: oneMissing, category: LessonCategory.REGULAR })).toBe(false);
+    expect(
+      canExportLessonPdf({
+        stages: all(LessonStageStatus.APPROVED),
+        category: LessonCategory.REGULAR,
+      })
+    ).toBe(true);
+    const oneMissing = [
+      ...all(LessonStageStatus.APPROVED).slice(1),
+      stage(LessonStageType.LESSON, LessonStageStatus.IN_REVIEW),
+    ];
+    expect(canExportLessonPdf({ stages: oneMissing, category: LessonCategory.REGULAR })).toBe(
+      false
+    );
     expect(canExportLessonPdf({ stages: [], category: LessonCategory.REGULAR })).toBe(false);
   });
 
   test('reconhece geração em andamento e etapa que falhou', () => {
-    const stages = [stage(LessonStageType.LESSON, LessonStageStatus.GENERATING), stage(LessonStageType.LESSON_VISUALS, LessonStageStatus.FAILED)];
+    const stages = [
+      stage(LessonStageType.LESSON, LessonStageStatus.GENERATING),
+      stage(LessonStageType.LESSON_VISUALS, LessonStageStatus.FAILED),
+    ];
 
     expect(isLessonGenerating({ stages })).toBe(true);
     expect(hasFailedStage({ stages })).toBe(true);
@@ -64,7 +77,9 @@ test.describe('lista de produção: filtros', () => {
       page: 2,
     });
 
-    expect(written.toString()).toBe('status=PUBLISHED&tipo=SPECIAL&ordem=weekNumber%3AASC&busca=jesus&pagina=2');
+    expect(written.toString()).toBe(
+      'status=PUBLISHED&tipo=SPECIAL&ordem=weekNumber%3AASC&busca=jesus&pagina=2'
+    );
     expect(readProductionListState(written)).toEqual({
       status: LessonStatus.PUBLISHED,
       category: LessonCategory.SPECIAL,
@@ -96,9 +111,24 @@ test.describe('lista de produção: filtros', () => {
 
 test.describe('nova lição: semana repetida', () => {
   const lessons = [
-    { theme: 'Deus prova Abraão', weekNumber: 2, category: LessonCategory.REGULAR, status: LessonStatus.IN_PROGRESS },
-    { theme: 'Antiga', weekNumber: 3, category: LessonCategory.REGULAR, status: LessonStatus.ARCHIVED },
-    { theme: 'Especial', weekNumber: 4, category: LessonCategory.SPECIAL, status: LessonStatus.DRAFT },
+    {
+      theme: 'Deus prova Abraão',
+      weekNumber: 2,
+      category: LessonCategory.REGULAR,
+      status: LessonStatus.IN_PROGRESS,
+    },
+    {
+      theme: 'Antiga',
+      weekNumber: 3,
+      category: LessonCategory.REGULAR,
+      status: LessonStatus.ARCHIVED,
+    },
+    {
+      theme: 'Especial',
+      weekNumber: 4,
+      category: LessonCategory.SPECIAL,
+      status: LessonStatus.DRAFT,
+    },
   ];
 
   test('avisa quando já existe lição do mesmo tipo para a semana', () => {

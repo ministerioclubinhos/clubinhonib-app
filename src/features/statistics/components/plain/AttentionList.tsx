@@ -1,5 +1,14 @@
 import React from 'react';
-import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Chip, Typography } from '@mui/material';
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Alert,
+  Box,
+  Button,
+  Chip,
+  Typography,
+} from '@mui/material';
 import ErrorIcon from '@mui/icons-material/Error';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import InfoIcon from '@mui/icons-material/Info';
@@ -46,7 +55,11 @@ const AttentionRow: React.FC<{ item: AttentionItem }> = ({ item }) => {
     >
       <AccordionSummary
         expandIcon={<ExpandMoreIcon sx={{ color: color.text }} />}
-        sx={{ minHeight: 48, px: 1.5, '& .MuiAccordionSummary-content': { alignItems: 'center', gap: 1, my: 1 } }}
+        sx={{
+          minHeight: 48,
+          px: 1.5,
+          '& .MuiAccordionSummary-content': { alignItems: 'center', gap: 1, my: 1 },
+        }}
       >
         <Icon sx={{ color: color.main, fontSize: 22, flexShrink: 0 }} aria-hidden />
         <Typography variant="body2" fontWeight={800} sx={{ color: color.text, minWidth: 0 }}>
@@ -62,9 +75,17 @@ const AttentionRow: React.FC<{ item: AttentionItem }> = ({ item }) => {
         {shown.length > 0 && (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
             {shown.map((name) => (
-              <Chip key={name} size="small" color={severity} label={name} sx={{ fontWeight: 700 }} />
+              <Chip
+                key={name}
+                size="small"
+                color={severity}
+                label={name}
+                sx={{ fontWeight: 700 }}
+              />
             ))}
-            {hidden > 0 && <Chip size="small" variant="outlined" color={severity} label={`e mais ${hidden}`} />}
+            {hidden > 0 && (
+              <Chip size="small" variant="outlined" color={severity} label={`e mais ${hidden}`} />
+            )}
           </Box>
         )}
         {item.onAction && item.actionLabel && (

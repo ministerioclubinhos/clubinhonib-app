@@ -119,21 +119,11 @@ test.describe('utils de eventos', () => {
     const referenceDate = new Date(2026, 3, 12);
 
     test('classifica hoje, amanhã, breve, distante e passado', () => {
-      expect(getEventCardStatus('2026-04-11', referenceDate)).toBe(
-        EventCardStatus.PAST,
-      );
-      expect(getEventCardStatus('2026-04-12', referenceDate)).toBe(
-        EventCardStatus.TODAY,
-      );
-      expect(getEventCardStatus('2026-04-13', referenceDate)).toBe(
-        EventCardStatus.TOMORROW,
-      );
-      expect(getEventCardStatus('2026-04-19', referenceDate)).toBe(
-        EventCardStatus.SOON,
-      );
-      expect(getEventCardStatus('2026-04-20', referenceDate)).toBe(
-        EventCardStatus.LATER,
-      );
+      expect(getEventCardStatus('2026-04-11', referenceDate)).toBe(EventCardStatus.PAST);
+      expect(getEventCardStatus('2026-04-12', referenceDate)).toBe(EventCardStatus.TODAY);
+      expect(getEventCardStatus('2026-04-13', referenceDate)).toBe(EventCardStatus.TOMORROW);
+      expect(getEventCardStatus('2026-04-19', referenceDate)).toBe(EventCardStatus.SOON);
+      expect(getEventCardStatus('2026-04-20', referenceDate)).toBe(EventCardStatus.LATER);
     });
 
     test('separa e ordena próximos e anteriores sem alterar a entrada', () => {
@@ -148,12 +138,7 @@ test.describe('utils de eventos', () => {
 
       expect(groups.upcoming.map((item) => item.id)).toEqual(['hoje', 'futuro']);
       expect(groups.past.map((item) => item.id)).toEqual(['recente', 'antigo']);
-      expect(input.map((item) => item.id)).toEqual([
-        'futuro',
-        'antigo',
-        'hoje',
-        'recente',
-      ]);
+      expect(input.map((item) => item.id)).toEqual(['futuro', 'antigo', 'hoje', 'recente']);
     });
 
     test('formata a contagem no singular e no plural', () => {
@@ -299,7 +284,7 @@ test.describe('utils de eventos', () => {
           date: '',
           location: '',
           description: '  ',
-        }),
+        })
       ).toEqual({
         title: true,
         date: true,
@@ -341,43 +326,25 @@ test.describe('encontros de clubinho', () => {
   } as EventResponse;
 
   test('desenha as datas que a API mandou, sem inventar semana', () => {
-    const occurrences = expandOccurrences(
-      clubMeeting,
-      new Date(2026, 3, 1),
-      new Date(2026, 3, 30),
-    );
+    const occurrences = expandOccurrences(clubMeeting, new Date(2026, 3, 1), new Date(2026, 3, 30));
 
-    expect(occurrences.map((item) => item.date.getDate())).toEqual([
-      1, 8, 22, 29,
-    ]);
+    expect(occurrences.map((item) => item.date.getDate())).toEqual([1, 8, 22, 29]);
   });
 
   test('não repõe o dia de exceção que a API tirou', () => {
-    const occurrences = expandOccurrences(
-      clubMeeting,
-      new Date(2026, 3, 1),
-      new Date(2026, 3, 30),
-    );
+    const occurrences = expandOccurrences(clubMeeting, new Date(2026, 3, 1), new Date(2026, 3, 30));
 
     expect(occurrences.map((item) => item.date.getDate())).not.toContain(15);
   });
 
   test('mostra só o que cai no intervalo pedido', () => {
-    const occurrences = expandOccurrences(
-      clubMeeting,
-      new Date(2026, 3, 1),
-      new Date(2026, 3, 8),
-    );
+    const occurrences = expandOccurrences(clubMeeting, new Date(2026, 3, 1), new Date(2026, 3, 8));
 
     expect(occurrences.map((item) => item.date.getDate())).toEqual([1, 8]);
   });
 
   test('dá uma chave diferente para cada semana', () => {
-    const occurrences = expandOccurrences(
-      clubMeeting,
-      new Date(2026, 3, 1),
-      new Date(2026, 3, 30),
-    );
+    const occurrences = expandOccurrences(clubMeeting, new Date(2026, 3, 1), new Date(2026, 3, 30));
     const keys = occurrences.map((item) => item.key);
 
     expect(new Set(keys).size).toBe(keys.length);
@@ -388,9 +355,9 @@ test.describe('encontros de clubinho', () => {
     // existe como cadastro, mas não acontece em dia nenhum.
     const semPeriodo = { ...clubMeeting, occurrences: [] } as EventResponse;
 
-    expect(
-      expandOccurrences(semPeriodo, new Date(2026, 3, 1), new Date(2026, 3, 30)),
-    ).toHaveLength(0);
+    expect(expandOccurrences(semPeriodo, new Date(2026, 3, 1), new Date(2026, 3, 30))).toHaveLength(
+      0
+    );
   });
 
   test('evento comum aparece uma vez, e só se cair no intervalo', () => {
@@ -400,21 +367,15 @@ test.describe('encontros de clubinho', () => {
       occurrences: ['2026-04-12'],
     } as EventResponse;
 
-    expect(
-      expandOccurrences(single, new Date(2026, 3, 1), new Date(2026, 3, 30)),
-    ).toHaveLength(1);
-    expect(
-      expandOccurrences(single, new Date(2026, 4, 1), new Date(2026, 4, 30)),
-    ).toHaveLength(0);
+    expect(expandOccurrences(single, new Date(2026, 3, 1), new Date(2026, 3, 30))).toHaveLength(1);
+    expect(expandOccurrences(single, new Date(2026, 4, 1), new Date(2026, 4, 30))).toHaveLength(0);
   });
 
   test('evento antigo, sem o campo, cai para a própria data', () => {
     const legado = { ...storedEvent, date: '2026-04-12' } as EventResponse;
     delete (legado as { occurrences?: string[] }).occurrences;
 
-    expect(
-      expandOccurrences(legado, new Date(2026, 3, 1), new Date(2026, 3, 30)),
-    ).toHaveLength(1);
+    expect(expandOccurrences(legado, new Date(2026, 3, 1), new Date(2026, 3, 30))).toHaveLength(1);
   });
 
   test('junta tudo em ordem de data', () => {
@@ -428,7 +389,7 @@ test.describe('encontros de clubinho', () => {
     const all = expandAllOccurrences(
       [clubMeeting, single],
       new Date(2026, 3, 1),
-      new Date(2026, 3, 16),
+      new Date(2026, 3, 16)
     );
 
     expect(all.map((item) => item.date.getDate())).toEqual([1, 8, 10]);
@@ -464,11 +425,7 @@ test.describe('encontros de clubinho', () => {
 
       expect(displayDate(semDia, new Date(2026, 3, 1))).toBe('2026-04-12');
       expect(
-        expandOccurrences(
-          { ...semDia, id: 'x' },
-          new Date(2026, 3, 1),
-          new Date(2026, 3, 30),
-        ),
+        expandOccurrences({ ...semDia, id: 'x' }, new Date(2026, 3, 1), new Date(2026, 3, 30))
       ).toHaveLength(0);
     });
   });
@@ -479,9 +436,9 @@ test.describe('encontros de clubinho', () => {
 
   test('usa o texto de reserva quando não há horário', () => {
     expect(formatEventTime(null)).toBe('Horário a definir');
-    expect(
-      describeRecurrence({ ...clubMeeting, time: null } as EventResponse),
-    ).toBe('Quarta-feira · Horário a definir');
+    expect(describeRecurrence({ ...clubMeeting, time: null } as EventResponse)).toBe(
+      'Quarta-feira · Horário a definir'
+    );
   });
 });
 
@@ -504,9 +461,7 @@ test.describe('eventTimeLabel', () => {
   });
 
   test('corta os segundos que a API manda na coluna de hora', () => {
-    expect(eventTimeLabel({ date: '2026-04-01', time: '18:00:00' })).toBe(
-      '18:00',
-    );
+    expect(eventTimeLabel({ date: '2026-04-01', time: '18:00:00' })).toBe('18:00');
   });
 
   test('cai para a hora da própria data quando não há horário', () => {
@@ -515,14 +470,10 @@ test.describe('eventTimeLabel', () => {
 
   test('meia-noite da data não conta como horário', () => {
     expect(eventTimeLabel({ date: '2026-04-01' })).toBe('Horário a definir');
-    expect(eventTimeLabel({ date: '2026-04-01T00:00:00' })).toBe(
-      'Horário a definir',
-    );
+    expect(eventTimeLabel({ date: '2026-04-01T00:00:00' })).toBe('Horário a definir');
   });
 
   test('horário em branco cai para o texto de reserva', () => {
-    expect(eventTimeLabel({ date: '2026-04-01', time: '  ' })).toBe(
-      'Horário a definir',
-    );
+    expect(eventTimeLabel({ date: '2026-04-01', time: '  ' })).toBe('Horário a definir');
   });
 });

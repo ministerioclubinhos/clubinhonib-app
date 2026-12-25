@@ -44,7 +44,13 @@ export default function ConfirmEmailPage() {
       <Container maxWidth="sm" disableGutters>
         <Paper
           elevation={3}
-          sx={{ p: { xs: 3, md: 4 }, borderRadius: 2, display: 'flex', flexDirection: 'column', gap: 2.5 }}
+          sx={{
+            p: { xs: 3, md: 4 },
+            borderRadius: 2,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2.5,
+          }}
         >
           <Typography variant="h5" component="h1" align="center" fontWeight="bold">
             Confirmação de e-mail
@@ -53,7 +59,9 @@ export default function ConfirmEmailPage() {
           {status === EmailConfirmationStatus.Confirming && (
             <Box sx={{ display: 'grid', placeItems: 'center', gap: 2 }} role="status">
               <CircularProgress aria-label={EMAIL_CONFIRMATION_MESSAGES.CONFIRMING} />
-              <Typography color="text.secondary">{EMAIL_CONFIRMATION_MESSAGES.CONFIRMING}</Typography>
+              <Typography color="text.secondary">
+                {EMAIL_CONFIRMATION_MESSAGES.CONFIRMING}
+              </Typography>
             </Box>
           )}
 

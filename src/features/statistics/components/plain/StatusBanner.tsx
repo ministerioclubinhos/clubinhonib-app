@@ -27,7 +27,16 @@ export const StatusBanner: React.FC<StatusBannerProps> = ({ tone, title, detail 
       data-testid="statistics-plain-status-banner"
       data-tone={tone}
       elevation={0}
-      sx={{ px: 1.5, py: 1, borderRadius: 2, bgcolor: color.main, color: '#fff', display: 'flex', gap: 1, alignItems: 'center' }}
+      sx={{
+        px: 1.5,
+        py: 1,
+        borderRadius: 2,
+        bgcolor: color.main,
+        color: '#fff',
+        display: 'flex',
+        gap: 1,
+        alignItems: 'center',
+      }}
     >
       <Box aria-hidden sx={{ fontSize: 24, display: 'flex', flexShrink: 0 }}>
         {ICONS[tone]}

@@ -4,7 +4,7 @@ import {
   PAGELA_MAX_YEAR,
   PAGELA_MIN_WEEK,
   PAGELA_MIN_YEAR,
-} from "./constants";
+} from './constants';
 import type {
   CreatePagelaRequest,
   PagelaFilters,
@@ -12,7 +12,7 @@ import type {
   PagelaStatus,
   PagelasQueryParams,
   UpdatePagelaRequest,
-} from "./types";
+} from './types';
 
 /**
  * Data `YYYY-MM-DD` em `dd/mm/aaaa`.
@@ -24,15 +24,15 @@ export function formatReferenceDate(value?: string | null): string {
   const raw = value?.trim();
   if (!raw) return EMPTY_VALUE;
 
-  const [year, month, day] = raw.slice(0, 10).split("-").map(Number);
+  const [year, month, day] = raw.slice(0, 10).split('-').map(Number);
   if (!year || !month || !day) return raw;
 
-  return `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`;
+  return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
 }
 
 /** Rótulo da semana letiva. */
 export function formatWeekLabel(year: number, week: number): string {
-  return `Semana ${String(week).padStart(2, "0")} · ${year}`;
+  return `Semana ${String(week).padStart(2, '0')} · ${year}`;
 }
 
 /**
@@ -42,21 +42,17 @@ export function formatWeekLabel(year: number, week: number): string {
  * completa; o resto é parcial.
  */
 export function pagelaStatus(pagela: PagelaResponse): PagelaStatus {
-  if (!pagela.present) return "absent";
-  if (pagela.didMeditation && pagela.recitedVerse) return "complete";
-  return "partial";
+  if (!pagela.present) return 'absent';
+  if (pagela.didMeditation && pagela.recitedVerse) return 'complete';
+  return 'partial';
 }
 
 function isYear(value: number): boolean {
-  return (
-    Number.isInteger(value) && value >= PAGELA_MIN_YEAR && value <= PAGELA_MAX_YEAR
-  );
+  return Number.isInteger(value) && value >= PAGELA_MIN_YEAR && value <= PAGELA_MAX_YEAR;
 }
 
 function isWeek(value: number): boolean {
-  return (
-    Number.isInteger(value) && value >= PAGELA_MIN_WEEK && value <= PAGELA_MAX_WEEK
-  );
+  return Number.isInteger(value) && value >= PAGELA_MIN_WEEK && value <= PAGELA_MAX_WEEK;
 }
 
 /**
@@ -69,7 +65,7 @@ export function weekSearchIsMeaningful(searchString?: string): boolean {
   const raw = searchString?.trim();
   if (!raw) return true;
 
-  const parts = raw.split("-");
+  const parts = raw.split('-');
   if (parts.length === 2) {
     return isYear(Number(parts[0])) || isWeek(Number(parts[1]));
   }
@@ -141,9 +137,7 @@ export function buildCreatePagelaRequest(values: {
  * Aqui `null` é informação: limpa a observação e desvincula o professor. O que
  * for `undefined` fica como está.
  */
-export function buildUpdatePagelaRequest(
-  changes: UpdatePagelaRequest,
-): UpdatePagelaRequest {
+export function buildUpdatePagelaRequest(changes: UpdatePagelaRequest): UpdatePagelaRequest {
   const request: UpdatePagelaRequest = {};
 
   if (changes.referenceDate !== undefined) {

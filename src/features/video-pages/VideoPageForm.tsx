@@ -148,7 +148,11 @@ export default function VideoPageForm({ fromTemplatePage = false }: VideoPageFor
           <Button
             type="button"
             component="a"
-            href={getRoutePagePath({ entityType: MediaTargetType.VideosPage, path: loadedPage.route.path, idToFetch: loadedPage.route.idToFetch })}
+            href={getRoutePagePath({
+              entityType: MediaTargetType.VideosPage,
+              path: loadedPage.route.path,
+              idToFetch: loadedPage.route.idToFetch,
+            })}
             target="_blank"
             rel="noopener noreferrer"
             endIcon={<OpenInNew />}

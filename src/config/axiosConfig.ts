@@ -1,12 +1,7 @@
 import axios from 'axios';
 import type { InternalAxiosRequestConfig, AxiosError, AxiosResponse } from 'axios';
 import { eventBus, EventTypes, ToastEvent, ApiErrorEvent, ToastVariant } from '@/utils/eventBus';
-import {
-  analyzeError,
-  logApiError,
-  isRequestCanceled,
-  AnalyzedError,
-} from '@/utils/apiError';
+import { analyzeError, logApiError, isRequestCanceled, AnalyzedError } from '@/utils/apiError';
 import { AuthErrorCode } from '@/types/api-error';
 
 // `?.` porque os testes de regra importam este módulo no Node, onde o Vite

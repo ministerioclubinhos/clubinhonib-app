@@ -11,9 +11,7 @@ import {
   validateForm,
 } from '@/features/informatives/utils';
 
-const buildResponse = (
-  overrides: Partial<InformativeResponse> = {},
-): InformativeResponse => ({
+const buildResponse = (overrides: Partial<InformativeResponse> = {}): InformativeResponse => ({
   id: 'informative-1',
   title: 'Retiro de julho',
   description: 'Inscrições abertas.',
@@ -59,11 +57,7 @@ test.describe('contrato de /informatives', () => {
       public: false,
     });
 
-    expect(Object.keys(payload).sort()).toEqual([
-      'description',
-      'public',
-      'title',
-    ]);
+    expect(Object.keys(payload).sort()).toEqual(['description', 'public', 'title']);
     expect(payload.title).toBe('Retiro');
     expect(payload.description).toBe('Vagas');
   });

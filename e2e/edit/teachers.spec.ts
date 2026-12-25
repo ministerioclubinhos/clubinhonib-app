@@ -18,9 +18,25 @@ test.describe('Professores: vínculo com clubinho', () => {
 
   test.beforeAll(async () => {
     api = await ApiClient.login();
-    user = await api.post<User>('/users', { name: `E2E Prof ${suffix}`, email: `e2e.prof.${suffix}@teste.clubinhonib.com`, password: 'Senha123@', phone: '11999990000', role: 'teacher', active: true, completed: true });
-    club = await api.post<Club>('/clubs', { number: 7000 + Math.floor(Math.random() * 999), weekday: 'monday', address: { district: 'Centro', city: 'Campinas', state: 'SP' } });
-    const page = await api.get<Page>('/teacher-profiles', { searchString: user.email, page: 1, limit: 20 });
+    user = await api.post<User>('/users', {
+      name: `E2E Prof ${suffix}`,
+      email: `e2e.prof.${suffix}@teste.clubinhonib.com`,
+      password: 'Senha123@',
+      phone: '11999990000',
+      role: 'teacher',
+      active: true,
+      completed: true,
+    });
+    club = await api.post<Club>('/clubs', {
+      number: 7000 + Math.floor(Math.random() * 999),
+      weekday: 'monday',
+      address: { district: 'Centro', city: 'Campinas', state: 'SP' },
+    });
+    const page = await api.get<Page>('/teacher-profiles', {
+      searchString: user.email,
+      page: 1,
+      limit: 20,
+    });
     teacher = page.items.find((t) => t.user.id === user.id) as Teacher;
     expect(teacher, 'perfil de professor não encontrado').toBeTruthy();
   });
@@ -45,12 +61,16 @@ test.describe('Professores: vínculo com clubinho', () => {
     await page.getByRole('option', { name: new RegExp(`Clubinho ${club.number}`) }).click();
     await dialog.getByRole('button', { name: 'Vincular' }).click();
 
-    await expect.poll(async () => (await api.get<Teacher>(`/teacher-profiles/${teacher.id}`)).club?.id).toBe(club.id);
+    await expect
+      .poll(async () => (await api.get<Teacher>(`/teacher-profiles/${teacher.id}`)).club?.id)
+      .toBe(club.id);
 
     // O diálogo fecha ao vincular; o desvínculo é uma ação do card, com confirmação.
     await expect(dialog).toBeHidden();
     await card.getByRole('button', { name: 'Desvincular clubinho', exact: true }).click();
     await confirmDialog(page, 'Desvincular');
-    await expect.poll(async () => (await api.get<Teacher>(`/teacher-profiles/${teacher.id}`)).club).toBeNull();
+    await expect
+      .poll(async () => (await api.get<Teacher>(`/teacher-profiles/${teacher.id}`)).club)
+      .toBeNull();
   });
 });

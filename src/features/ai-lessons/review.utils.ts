@@ -28,7 +28,9 @@ export function reviewViewStatuses(view: ReviewQueueView): readonly LessonStatus
  * O painel do Estúdio abre a fila já filtrada; um status que não é da revisão
  * cai em "Todas".
  */
-export function reviewViewFromStatus(status: LessonStatus | '' | null | undefined): ReviewQueueView {
+export function reviewViewFromStatus(
+  status: LessonStatus | '' | null | undefined
+): ReviewQueueView {
   if (!status) return ReviewQueueView.ALL;
   return (
     REVIEW_QUEUE_VIEWS.find(
@@ -50,7 +52,9 @@ export function reviewQueueCounts(
 }
 
 /** Onde a lição está na revisão: aprovados, aguardando decisão e devolvidos. */
-export function reviewLessonSummary(lesson: Pick<Lesson, 'stages' | 'category'>): ReviewLessonSummary {
+export function reviewLessonSummary(
+  lesson: Pick<Lesson, 'stages' | 'category'>
+): ReviewLessonSummary {
   const stages = lesson.stages ?? [];
   const count = (status: LessonStageStatus) =>
     stages.filter((stage) => stage.status === status).length;
@@ -70,7 +74,9 @@ export function reviewLessonSummary(lesson: Pick<Lesson, 'stages' | 'category'>)
 export function reviewProgressText(summary: ReviewLessonSummary): string {
   const parts = [`${summary.approved} de ${summary.total} itens aprovados`];
   if (summary.awaiting > 0) {
-    parts.push(`${summary.awaiting} ${summary.awaiting === 1 ? 'aguarda' : 'aguardam'} sua decisão`);
+    parts.push(
+      `${summary.awaiting} ${summary.awaiting === 1 ? 'aguarda' : 'aguardam'} sua decisão`
+    );
   }
   if (summary.returned > 0) {
     parts.push(`${summary.returned} ${summary.returned === 1 ? 'devolvido' : 'devolvidos'}`);
@@ -116,7 +122,9 @@ export function isReviewDecisionOpen(status: LessonStatus): boolean {
 }
 
 /** Itens que esperam a decisão do revisor, na ordem do pacote. */
-export function pendingReviewStages(lesson: Pick<Lesson, 'stages' | 'category'>): LessonStageType[] {
+export function pendingReviewStages(
+  lesson: Pick<Lesson, 'stages' | 'category'>
+): LessonStageType[] {
   return getStudioStageOrder(lesson.category).filter(
     (type) =>
       lesson.stages.find((stage) => stage.type === type)?.status === LessonStageStatus.IN_REVIEW

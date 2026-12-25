@@ -11,7 +11,10 @@ type Listener = () => void;
  */
 class NotificationPreferencesStore {
   private readonly memory = new Map<string, string>();
-  private readonly snapshots = new Map<string, { raw: string | null; value: NotificationPreferences }>();
+  private readonly snapshots = new Map<
+    string,
+    { raw: string | null; value: NotificationPreferences }
+  >();
   private readonly listeners = new Set<Listener>();
   private readonly defaults: NotificationPreferences = { ...DEFAULT_NOTIFICATION_PREFERENCES };
 

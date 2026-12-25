@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Box,
   Button,
@@ -14,19 +14,19 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import DeleteIcon from "@mui/icons-material/Delete";
-import EmailIcon from "@mui/icons-material/Email";
-import MarkEmailReadIcon from "@mui/icons-material/MarkEmailRead";
-import MarkEmailUnreadIcon from "@mui/icons-material/MarkEmailUnread";
-import PersonIcon from "@mui/icons-material/Person";
-import PhoneIcon from "@mui/icons-material/Phone";
-import ScheduleIcon from "@mui/icons-material/Schedule";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+} from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EmailIcon from '@mui/icons-material/Email';
+import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
+import MarkEmailUnreadIcon from '@mui/icons-material/MarkEmailUnread';
+import PersonIcon from '@mui/icons-material/Person';
+import PhoneIcon from '@mui/icons-material/Phone';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 
-import { formatDateTime, formatPhone, whatsappHref } from "../utils";
-import type { ContactResponse } from "../types";
+import { formatDateTime, formatPhone, whatsappHref } from '../utils';
+import type { ContactResponse } from '../types';
 
 type Props = {
   contact: ContactResponse | null;
@@ -46,33 +46,34 @@ function DetailRow({
   children: React.ReactNode;
 }) {
   return (
-    <Stack data-testid="contacts-contact-details-modal-detail-row" direction="row" spacing={1.25} alignItems="flex-start">
-      <Box sx={{ color: "text.secondary", mt: 0.25 }}>{icon}</Box>
+    <Stack
+      data-testid="contacts-contact-details-modal-detail-row"
+      direction="row"
+      spacing={1.25}
+      alignItems="flex-start"
+    >
+      <Box sx={{ color: 'text.secondary', mt: 0.25 }}>{icon}</Box>
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="caption" color="text.secondary">
           {label}
         </Typography>
-        <Box sx={{ wordBreak: "break-word" }}>{children}</Box>
+        <Box sx={{ wordBreak: 'break-word' }}>{children}</Box>
       </Box>
     </Stack>
   );
 }
 
-export default function ContactDetailsModal({
-  contact,
-  onClose,
-  onToggleRead,
-  onDelete,
-}: Props) {
+export default function ContactDetailsModal({ contact, onClose, onToggleRead, onDelete }: Props) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   if (!contact) return null;
 
   const whatsapp = whatsappHref(contact.phone);
 
   return (
-    <Dialog data-testid="contacts-contact-details-modal"
+    <Dialog
+      data-testid="contacts-contact-details-modal"
       open
       onClose={onClose}
       maxWidth="sm"
@@ -86,7 +87,7 @@ export default function ContactDetailsModal({
         justifyContent="space-between"
         sx={{ p: 2, pb: 1 }}
       >
-        <DialogTitle sx={{ p: 0, fontSize: { xs: "1rem", md: "1.15rem" } }}>
+        <DialogTitle sx={{ p: 0, fontSize: { xs: '1rem', md: '1.15rem' } }}>
           Detalhes do contato
         </DialogTitle>
         <IconButton onClick={onClose} aria-label="Fechar">
@@ -117,7 +118,7 @@ export default function ContactDetailsModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   underline="hover"
-                  sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}
+                  sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
                 >
                   <WhatsAppIcon fontSize="small" />
                   WhatsApp
@@ -132,9 +133,9 @@ export default function ContactDetailsModal({
 
           <Chip
             size="small"
-            label={contact.read ? "Lido" : "Não lido"}
-            color={contact.read ? "success" : "warning"}
-            sx={{ alignSelf: "flex-start" }}
+            label={contact.read ? 'Lido' : 'Não lido'}
+            color={contact.read ? 'success' : 'warning'}
+            sx={{ alignSelf: 'flex-start' }}
           />
 
           <Divider />
@@ -143,7 +144,7 @@ export default function ContactDetailsModal({
             <Typography variant="caption" color="text.secondary">
               Mensagem
             </Typography>
-            <Typography sx={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
+            <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
               {contact.message}
             </Typography>
           </Box>
@@ -154,8 +155,8 @@ export default function ContactDetailsModal({
         sx={{
           p: 2,
           gap: 1,
-          flexDirection: { xs: "column-reverse", sm: "row" },
-          alignItems: { xs: "stretch", sm: "center" },
+          flexDirection: { xs: 'column-reverse', sm: 'row' },
+          alignItems: { xs: 'stretch', sm: 'center' },
         }}
       >
         <Button onClick={onClose} fullWidth={isMobile}>
@@ -166,11 +167,9 @@ export default function ContactDetailsModal({
           onClick={onToggleRead}
           variant="outlined"
           fullWidth={isMobile}
-          startIcon={
-            contact.read ? <MarkEmailUnreadIcon /> : <MarkEmailReadIcon />
-          }
+          startIcon={contact.read ? <MarkEmailUnreadIcon /> : <MarkEmailReadIcon />}
         >
-          {contact.read ? "Marcar como não lido" : "Marcar como lido"}
+          {contact.read ? 'Marcar como não lido' : 'Marcar como lido'}
         </Button>
 
         <Button

@@ -1,13 +1,8 @@
-import { 
-  Box, 
-  Alert,
-  Paper,
-} from "@mui/material";
-import { MediaItem, MediaUploadType, MediaPlatform } from "@/store/slices/types";
-import { getYouTubeId } from "@/utils/video";
+import { Box, Alert, Paper } from '@mui/material';
+import { MediaItem, MediaUploadType, MediaPlatform } from '@/store/slices/types';
+import { getYouTubeId } from '@/utils/video';
 
 const VideoPlayer = ({ video }: { video: MediaItem }) => {
-
   const renderUploadVideo = () => (
     <Paper
       elevation={6}
@@ -42,7 +37,9 @@ const VideoPlayer = ({ video }: { video: MediaItem }) => {
     switch (video.platformType) {
       case MediaPlatform.YOUTUBE: {
         const id = getYouTubeId(video.url);
-        embedUrl = id ? `https://www.youtube.com/embed/${id}?autoplay=0&mute=0&rel=0&modestbranding=1` : '';
+        embedUrl = id
+          ? `https://www.youtube.com/embed/${id}?autoplay=0&mute=0&rel=0&modestbranding=1`
+          : '';
         break;
       }
       case MediaPlatform.GOOGLE_DRIVE: {
@@ -62,9 +59,9 @@ const VideoPlayer = ({ video }: { video: MediaItem }) => {
 
     if (!embedUrl) {
       return (
-        <Alert 
-          severity="error" 
-          sx={{ 
+        <Alert
+          severity="error"
+          sx={{
             borderRadius: { xs: 3, md: 4 },
             fontSize: { xs: '0.9rem', md: '1rem' },
           }}
@@ -109,9 +106,10 @@ const VideoPlayer = ({ video }: { video: MediaItem }) => {
   }
 
   return (
-    <Alert data-testid="page-view-video-view-page-video-player"
-      severity="warning" 
-      sx={{ 
+    <Alert
+      data-testid="page-view-video-view-page-video-player"
+      severity="warning"
+      sx={{
         borderRadius: { xs: 3, md: 4 },
         fontSize: { xs: '0.9rem', md: '1rem' },
       }}

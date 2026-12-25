@@ -26,7 +26,7 @@ export interface WeekdayException {
   type: 'holiday' | 'event' | 'maintenance' | 'vacation' | 'other';
   notes?: string;
   isActive: boolean;
-  isRecurrent: boolean; 
+  isRecurrent: boolean;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -119,17 +119,17 @@ export interface ClubCheckResult {
       childId: string;
       childName: string;
     }>;
-    
-    activeCount?: number; 
-    inactiveCount?: number; 
-    
-    notAttendingCount?: number; 
+
+    activeCount?: number;
+    inactiveCount?: number;
+
+    notAttendingCount?: number;
     notAttendingList?: Array<{
       childId: string;
       childName: string;
       isActive: boolean;
     }>;
-    note?: string; 
+    note?: string;
   };
   status: ClubCheckStatus;
   alerts?: Array<{
@@ -137,9 +137,18 @@ export interface ClubCheckResult {
     severity: 'critical' | 'warning' | 'info' | 'success';
     message: string;
   }>;
-  
+
   indicators?: Array<{
-    type: 'all_ok' | 'some_missing' | 'no_pagela' | 'no_children' | 'exception' | 'no_weekday' | 'out_of_period' | 'club_inactive' | 'children_not_attending';
+    type:
+      | 'all_ok'
+      | 'some_missing'
+      | 'no_pagela'
+      | 'no_children'
+      | 'exception'
+      | 'no_weekday'
+      | 'out_of_period'
+      | 'club_inactive'
+      | 'children_not_attending';
     severity: 'success' | 'warning' | 'critical' | 'info';
     message: string;
     details?: {
@@ -151,14 +160,14 @@ export interface ClubCheckResult {
       isPerfect: boolean;
       needsAttention: boolean;
       urgency?: 'low' | 'medium' | 'high' | 'critical';
-      
+
       childrenList?: Array<{
         childId: string;
         childName: string;
         isActive: boolean;
         reason?: string;
       }>;
-      
+
       childrenNotAttending?: number;
       note?: string;
     };
@@ -172,7 +181,7 @@ export interface ClubCheckResult {
     startDate: string;
     endDate: string;
   };
-  note?: string; 
+  note?: string;
 }
 
 export interface PaginationMeta {
@@ -216,7 +225,7 @@ export interface DetailedIndicatorsResponse {
       clubsOutOfPeriod?: number;
       clubsWithProblems?: number;
       clubsWarning?: number;
-      
+
       totalClubsInactive?: number;
     };
     children: {
@@ -225,7 +234,7 @@ export interface DetailedIndicatorsResponse {
       missing: number;
       completionRate: number;
       missingRate: number;
-      
+
       notAttending?: {
         total: number;
         fromInactiveClubs: number;
@@ -261,16 +270,16 @@ export interface DetailedIndicatorsResponse {
         isPerfect: boolean;
         needsAttention?: boolean;
         urgency?: 'low' | 'medium' | 'high' | 'critical';
-        
+
         childrenList?: Array<{
           childId: string;
           childName: string;
           isActive: boolean;
           reason?: string;
         }>;
-        
+
         childrenNotAttending?: number;
-        
+
         lastPagelaDate?: string | null;
         note?: string;
       };
@@ -290,16 +299,16 @@ export interface DetailedIndicatorsResponse {
         isPerfect: boolean;
         needsAttention?: boolean;
         urgency?: 'low' | 'medium' | 'high' | 'critical';
-        
+
         childrenList?: Array<{
           childId: string;
           childName: string;
           isActive: boolean;
           reason?: string;
         }>;
-        
+
         childrenNotAttending?: number;
-        
+
         lastPagelaDate?: string | null;
         note?: string;
       };
@@ -354,14 +363,14 @@ export interface DetailedIndicatorsResponse {
           isPerfect: boolean;
           needsAttention: boolean;
           urgency?: 'low' | 'medium' | 'high' | 'critical';
-          
+
           childrenList?: Array<{
             childId: string;
             childName: string;
             isActive: boolean;
             reason?: string;
           }>;
-          
+
           childrenNotAttending?: number;
           note?: string;
         };
@@ -384,14 +393,14 @@ export interface DetailedIndicatorsResponse {
           isPerfect: boolean;
           needsAttention: boolean;
           urgency?: 'low' | 'medium' | 'high' | 'critical';
-          
+
           childrenList?: Array<{
             childId: string;
             childName: string;
             isActive: boolean;
             reason?: string;
           }>;
-          
+
           childrenNotAttending?: number;
           note?: string;
         };
@@ -416,17 +425,17 @@ export interface DetailedIndicatorsResponse {
       problemsRate: number;
     };
   };
-  recommendations?: string[]; 
+  recommendations?: string[];
   currentWeek?: CurrentWeekInfo;
-  pagination?: PaginationMeta; 
-  
+  pagination?: PaginationMeta;
+
   inactiveClubs?: Array<{
     clubId: string;
     clubNumber: number;
     weekday: string;
     isActive: false;
   }>;
-  
+
   childrenNotAttending?: {
     total: number;
     list: Array<{
@@ -438,51 +447,51 @@ export interface DetailedIndicatorsResponse {
 }
 
 export interface WeekCheckResult {
-  year: number | string; 
-  week: number | string; 
+  year: number | string;
+  week: number | string;
   period?: {
     year: number;
-    week?: number; 
+    week?: number;
     weekRange?: {
       start: string;
       end: string;
     };
-    startDate?: string; 
-    endDate?: string; 
+    startDate?: string;
+    endDate?: string;
   };
   summary: {
     totalClubs: number;
     clubsOk: number;
-    clubsPending?: number; 
+    clubsPending?: number;
     clubsPartial: number;
     clubsMissing: number;
     clubsException: number;
     clubsInactive: number;
     clubsOutOfPeriod: number;
     overallCompleteness?: number;
-    
+
     totalClubsInactive?: number;
     totalChildrenNotAttending?: number;
     inactiveClubsCount?: number;
   };
   clubs: ClubCheckResult[];
-  pagination?: PaginationMeta; 
+  pagination?: PaginationMeta;
   criticalAlerts?: Array<{
     clubId: string;
     clubNumber: number;
     message: string;
     missingChildren: number;
   }>;
-  currentWeek?: CurrentWeekInfo; 
-  note?: string; 
-  
+  currentWeek?: CurrentWeekInfo;
+  note?: string;
+
   inactiveClubs?: Array<{
     clubId: string;
     clubNumber: number;
     weekday: string;
     isActive: false;
   }>;
-  
+
   childrenNotAttending?: {
     total: number;
     list: Array<{

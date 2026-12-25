@@ -13,7 +13,11 @@ import {
   useTheme,
 } from '@mui/material';
 
-import { OBSERVABILITY_AUDIT_MESSAGES, OBSERVABILITY_AUDIT_TEST_IDS, OBSERVABILITY_TABLE_MIN_WIDTH } from '../constants';
+import {
+  OBSERVABILITY_AUDIT_MESSAGES,
+  OBSERVABILITY_AUDIT_TEST_IDS,
+  OBSERVABILITY_TABLE_MIN_WIDTH,
+} from '../constants';
 import type { ObservabilityRecordResponse } from '../types';
 import {
   formatDateTime,
@@ -44,13 +48,22 @@ const rowLabel = (item: ObservabilityRecordResponse) =>
  * storage. No celular vira uma lista de cards; de `sm` para cima, tabela com
  * rolagem horizontal contida no contêiner.
  */
-export default function ObservabilityRecordsTable({ items, onCopy, onSelect }: ObservabilityRecordsTableProps) {
+export default function ObservabilityRecordsTable({
+  items,
+  onCopy,
+  onSelect,
+}: ObservabilityRecordsTableProps) {
   const theme = useTheme();
   const mobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   if (mobile) {
     return (
-      <Stack data-testid={OBSERVABILITY_AUDIT_TEST_IDS.observabilityTable} spacing={1} role="list" aria-label="Registros técnicos de observabilidade">
+      <Stack
+        data-testid={OBSERVABILITY_AUDIT_TEST_IDS.observabilityTable}
+        spacing={1}
+        role="list"
+        aria-label="Registros técnicos de observabilidade"
+      >
         {items.map((item) => (
           <RecordCard
             key={item.eventId}
@@ -61,7 +74,10 @@ export default function ObservabilityRecordsTable({ items, onCopy, onSelect }: O
             title={truncateText(item.message, 120)}
             lines={[
               { label: 'Erro', value: valueOrPlaceholder(item.errorCode), monospace: true },
-              { label: 'Origem', value: `${valueOrPlaceholder(item.context)} · ${sourceTypeLabel(item.sourceType)}` },
+              {
+                label: 'Origem',
+                value: `${valueOrPlaceholder(item.context)} · ${sourceTypeLabel(item.sourceType)}`,
+              },
               { label: 'HTTP', value: formatHttp(item.httpMethod, item.statusCode) },
             ]}
             footer={<TruncatedId value={item.requestId} kind="requisição" onCopy={onCopy} />}
@@ -73,9 +89,20 @@ export default function ObservabilityRecordsTable({ items, onCopy, onSelect }: O
   }
 
   return (
-    <TableContainer data-testid={OBSERVABILITY_AUDIT_TEST_IDS.observabilityTable} sx={{ overflowX: 'auto', maxWidth: '100%' }}>
+    <TableContainer
+      data-testid={OBSERVABILITY_AUDIT_TEST_IDS.observabilityTable}
+      sx={{ overflowX: 'auto', maxWidth: '100%' }}
+    >
       <Table size="small" stickyHeader sx={{ minWidth: OBSERVABILITY_TABLE_MIN_WIDTH }}>
-        <caption style={{ captionSide: 'top', textAlign: 'left', padding: 0, height: 0, overflow: 'hidden' }}>
+        <caption
+          style={{
+            captionSide: 'top',
+            textAlign: 'left',
+            padding: 0,
+            height: 0,
+            overflow: 'hidden',
+          }}
+        >
           Registros técnicos de observabilidade
         </caption>
         <TableHead>
@@ -106,7 +133,10 @@ export default function ObservabilityRecordsTable({ items, onCopy, onSelect }: O
                   onSelect(item);
                 }
               }}
-              sx={{ cursor: 'pointer', '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main' } }}
+              sx={{
+                cursor: 'pointer',
+                '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main' },
+              }}
             >
               <TableCell sx={{ whiteSpace: 'nowrap' }}>
                 <time dateTime={item.occurredAt}>{formatDateTime(item.occurredAt)}</time>
@@ -133,12 +163,21 @@ export default function ObservabilityRecordsTable({ items, onCopy, onSelect }: O
               </TableCell>
               <TableCell sx={{ maxWidth: 360 }}>
                 <Tooltip title={item.errorMessage ?? item.message}>
-                  <Typography variant="body2" component="span" sx={{ display: 'block', wordBreak: 'break-word' }}>
+                  <Typography
+                    variant="body2"
+                    component="span"
+                    sx={{ display: 'block', wordBreak: 'break-word' }}
+                  >
                     {truncateText(item.message)}
                   </Typography>
                 </Tooltip>
                 {(item.occurrenceCount ?? 1) > 1 && (
-                  <Typography variant="caption" color="warning.main" display="block" fontWeight={700}>
+                  <Typography
+                    variant="caption"
+                    color="warning.main"
+                    display="block"
+                    fontWeight={700}
+                  >
                     {OBSERVABILITY_AUDIT_MESSAGES.repeats(item.occurrenceCount ?? 1)}
                   </Typography>
                 )}
@@ -149,7 +188,12 @@ export default function ObservabilityRecordsTable({ items, onCopy, onSelect }: O
               <TableCell sx={{ whiteSpace: 'nowrap' }}>
                 {formatHttp(item.httpMethod, item.statusCode)}
                 {item.routeTemplate && (
-                  <Typography variant="caption" color="text.secondary" display="block" fontFamily="monospace">
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    display="block"
+                    fontFamily="monospace"
+                  >
                     {item.routeTemplate}
                   </Typography>
                 )}

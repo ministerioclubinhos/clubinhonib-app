@@ -38,7 +38,11 @@ export function NotificationSettingsSection({
         {children}
       </Box>
       {help && (
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', px: 0.5, mt: 0.75 }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: 'block', px: 0.5, mt: 0.75 }}
+        >
           {help}
         </Typography>
       )}

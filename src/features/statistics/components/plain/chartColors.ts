@@ -4,7 +4,14 @@ import { RateTone } from '../../constants';
 /** As cores de uma série: sempre as do tema, nunca soltas no componente. */
 export function useChartPalette(): string[] {
   const { palette } = useTheme();
-  return [palette.primary.main, palette.secondary.main, palette.success.main, palette.warning.main, palette.info.main, palette.error.main];
+  return [
+    palette.primary.main,
+    palette.secondary.main,
+    palette.success.main,
+    palette.warning.main,
+    palette.info.main,
+    palette.error.main,
+  ];
 }
 
 /** Verde, amarelo ou vermelho para a leitura da presença; azul quando não há leitura. */

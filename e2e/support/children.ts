@@ -61,9 +61,10 @@ function uniquePhone(): string {
 
 export async function seedChild(
   api: ApiClient,
-  overrides: Record<string, unknown> = {},
+  overrides: Record<string, unknown> = {}
 ): Promise<SeededChild> {
-  const name = typeof overrides.name === 'string' ? overrides.name : `E2E Criança ${uniqueSuffix()}`;
+  const name =
+    typeof overrides.name === 'string' ? overrides.name : `E2E Criança ${uniqueSuffix()}`;
   const guardianPhone = uniquePhone();
   const created = await api.post<{ id: string }>('/children', {
     name,
@@ -96,7 +97,11 @@ export function launchWindow(api: ApiClient): Promise<LaunchWindow> {
 }
 
 export async function pagelasOf(api: ApiClient, childId: string): Promise<PagelaRow[]> {
-  const page = await api.get<{ data: PagelaRow[] }>('/pagelas/paginated', { childId, page: 1, limit: 50 });
+  const page = await api.get<{ data: PagelaRow[] }>('/pagelas/paginated', {
+    childId,
+    page: 1,
+    limit: 50,
+  });
   return page.data;
 }
 
@@ -113,7 +118,11 @@ export async function childInList(api: ApiClient, child: SeededChild): Promise<C
 }
 
 /** Corpo mínimo de uma pagela válida para hoje. */
-export function pagelaBody(childId: string, window: LaunchWindow, extra: Record<string, unknown> = {}) {
+export function pagelaBody(
+  childId: string,
+  window: LaunchWindow,
+  extra: Record<string, unknown> = {}
+) {
   return {
     childId,
     referenceDate: window.today,

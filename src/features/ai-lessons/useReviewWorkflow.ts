@@ -3,7 +3,12 @@ import { useDispatch } from 'react-redux';
 import type { AppDispatch } from '@/store/slices';
 import { fetchRoutes } from '@/store/slices/route/routeSlice';
 import { getErrorMessage, getHttpStatus } from '@/utils/apiError';
-import { EMPTY_STRUCTURED_DATA, EMPTY_TIPTAP_DOCUMENT, HTTP_STATUS_CONFLICT, getStudioStageOrder } from './constants';
+import {
+  EMPTY_STRUCTURED_DATA,
+  EMPTY_TIPTAP_DOCUMENT,
+  HTTP_STATUS_CONFLICT,
+  getStudioStageOrder,
+} from './constants';
 import {
   useLessonArchive,
   useLessonDraftEvents,
@@ -104,7 +109,12 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
   );
   const currentVersion =
     stage?.versions.find((version) => version.id === stage.currentVersionId) ?? null;
-  const preview = useLessonPdfPreview(id, selectedType, stage?.lockVersion, stage?.currentVersionId);
+  const preview = useLessonPdfPreview(
+    id,
+    selectedType,
+    stage?.lockVersion,
+    stage?.currentVersionId
+  );
   const document = useMemo(
     () => localizeLegacyDocumentLabels(currentVersion?.tiptapAstJson ?? EMPTY_TIPTAP_DOCUMENT),
     [currentVersion?.tiptapAstJson]
@@ -170,7 +180,9 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
     (lesson.status === LessonStatus.READY_FOR_PUBLICATION || materialMissing);
   const kindLabel = publicationKindLabel(isSpecial);
   const approvePdfFailed =
-    approve.isError && approve.variables?.stage === selectedType && isStagePdfFailure(approve.error);
+    approve.isError &&
+    approve.variables?.stage === selectedType &&
+    isStagePdfFailure(approve.error);
   // Informative only: approved items are no longer invalidated by an earlier correction.
   const newerUpstream = stage && !published && !archived ? staleOriginStage(lesson, stage) : null;
   // Publicada com o material no ar: as ações do material ficam no painel verde.
@@ -378,7 +390,10 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
         ? publicationFailureNotice(lesson.publicationFailureMessage)
         : null,
     currentWeekErrorMessage: setCurrentWeek.isError
-      ? getErrorMessage(setCurrentWeek.error, 'Não foi possível definir este material como semana atual.')
+      ? getErrorMessage(
+          setCurrentWeek.error,
+          'Não foi possível definir este material como semana atual.'
+        )
       : null,
     approvePdfErrorMessage: approvePdfFailed
       ? getErrorMessage(

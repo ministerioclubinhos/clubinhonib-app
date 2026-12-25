@@ -59,9 +59,14 @@ export function weeklyPagelaStatus(weekly: WeeklyAttendanceDto | undefined): Wee
 }
 
 /** Clubinhos com pagelas no período e presença abaixo do limite, os piores primeiro. */
-export function lowPresenceClubs(clubs: readonly ClubStat[], threshold = LOW_PRESENCE_THRESHOLD): ClubStat[] {
+export function lowPresenceClubs(
+  clubs: readonly ClubStat[],
+  threshold = LOW_PRESENCE_THRESHOLD
+): ClubStat[] {
   return clubs
-    .filter((club) => club.performance.totalPagelas > 0 && club.performance.presenceRate < threshold)
+    .filter(
+      (club) => club.performance.totalPagelas > 0 && club.performance.presenceRate < threshold
+    )
     .sort((a, b) => a.performance.presenceRate - b.performance.presenceRate);
 }
 
@@ -69,7 +74,7 @@ export function lowPresenceClubs(clubs: readonly ClubStat[], threshold = LOW_PRE
 export function staleClubs(
   clubs: readonly ClubStat[],
   now: Date = new Date(),
-  days = STALE_CLUB_DAYS,
+  days = STALE_CLUB_DAYS
 ): ClubStat[] {
   return clubs
     .filter((club) => club.children.active > 0)
@@ -90,7 +95,7 @@ export const clubsWithoutCoordinator = (clubs: readonly ClubStat[]): ClubStat[] 
 /** Clubinhos que não aparecem na contagem de professores. */
 export function clubsWithoutTeacher(
   clubs: readonly ClubStat[],
-  teachersByClub: ReadonlyArray<{ clubId: string; count: number }>,
+  teachersByClub: ReadonlyArray<{ clubId: string; count: number }>
 ): ClubStat[] {
   const covered = new Set(teachersByClub.filter((row) => row.count > 0).map((row) => row.clubId));
   return clubs.filter((club) => !covered.has(club.clubId));

@@ -12,7 +12,13 @@ interface DataStateProps {
 }
 
 /** Mostra o carregamento ou o erro com "Tentar de novo"; senão, o conteúdo. */
-export const DataState: React.FC<DataStateProps> = ({ 'data-testid': testId, isLoading, isError, onRetry, children }) => {
+export const DataState: React.FC<DataStateProps> = ({
+  'data-testid': testId,
+  isLoading,
+  isError,
+  onRetry,
+  children,
+}) => {
   if (isLoading) {
     return (
       <Box data-testid="statistics-plain-data-state-loading" sx={{ display: 'grid', gap: 1.5 }}>

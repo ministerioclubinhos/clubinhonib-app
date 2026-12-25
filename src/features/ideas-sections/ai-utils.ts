@@ -65,7 +65,8 @@ export function ideaWordDiff(original: string, enhanced: string): IdeaWordDiff[]
   const parts: IdeaWordDiff[] = [];
   const push = (text: string, kind: IdeaWordDiffKind) => {
     if (kind === IdeaWordDiffKind.REMOVED && isSpace(text)) return;
-    const effective = kind === IdeaWordDiffKind.ADDED && isSpace(text) ? IdeaWordDiffKind.SAME : kind;
+    const effective =
+      kind === IdeaWordDiffKind.ADDED && isSpace(text) ? IdeaWordDiffKind.SAME : kind;
     const last = parts[parts.length - 1];
     if (last && last.kind === effective) last.text += text;
     else parts.push({ text, kind: effective });
@@ -235,9 +236,7 @@ export function ideaAiAttemptsLeft(detail?: IdeaAiDetail): number | null {
 }
 
 /** Por que não dá para pedir uma nova melhoria agora (vazio = pode). */
-export function ideaAiRegenerateBlock(
-  section: IdeasSectionResponse
-): string {
+export function ideaAiRegenerateBlock(section: IdeasSectionResponse): string {
   const detail = section.aiEnhancement;
   if (section.pageId) return 'A ideia já foi publicada.';
   if (!detail) return '';

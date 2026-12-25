@@ -24,7 +24,6 @@ const BASE_URL = '/statistics';
 // --- API Implementation ---
 
 export const statisticsApi = {
-
   // Charts & Visualization
   getPagelasChartData: (params?: PagelasStatsQueryDto) =>
     apiAxios.get<PagelasChartDataDto>(`${BASE_URL}/pagelas/charts`, { params }),
@@ -36,8 +35,7 @@ export const statisticsApi = {
     apiAxios.get<CombinedInsightsDto>(`${BASE_URL}/insights`, { params }),
 
   // Overview & Dashboard
-  getOverview: () =>
-    apiAxios.get<OverviewStatsResponseDto>(`${BASE_URL}/overview`),
+  getOverview: () => apiAxios.get<OverviewStatsResponseDto>(`${BASE_URL}/overview`),
 
   getPagelas: (params?: PagelasStatsQueryDto) =>
     apiAxios.get<PagelasStatsResponseDto>(`${BASE_URL}/pagelas`, { params }),
@@ -56,10 +54,11 @@ export const statisticsApi = {
     apiAxios.get<TeachersStatsResponseDto>(`${BASE_URL}/teachers`, { params }),
 
   // Attendance Analysis
-  getClubAttendance: (clubId: string, params: { year: number; startDate?: string; endDate?: string; page?: number; limit?: number }) =>
-    apiAxios.get<ClubAttendanceAnalysisDto>(`${BASE_URL}/attendance/club/${clubId}`, { params }),
+  getClubAttendance: (
+    clubId: string,
+    params: { year: number; startDate?: string; endDate?: string; page?: number; limit?: number }
+  ) => apiAxios.get<ClubAttendanceAnalysisDto>(`${BASE_URL}/attendance/club/${clubId}`, { params }),
 
   getWeeklyAttendance: (params: { year: number; week: number; page?: number; limit?: number }) =>
     apiAxios.get<WeeklyAttendanceDto>(`${BASE_URL}/attendance/week`, { params }),
-
 };

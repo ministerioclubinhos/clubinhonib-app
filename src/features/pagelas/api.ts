@@ -1,6 +1,6 @@
-import api from "@/config/axiosConfig";
+import api from '@/config/axiosConfig';
 
-import { buildPagelasQuery } from "./utils";
+import { buildPagelasQuery } from './utils';
 import type {
   ApiMessage,
   CreatePagelaRequest,
@@ -9,7 +9,7 @@ import type {
   PagelaResponse,
   Paginated,
   UpdatePagelaRequest,
-} from "./types";
+} from './types';
 
 /** Página de pagelas de uma criança. */
 export async function apiFetchPagelas(
@@ -19,12 +19,12 @@ export async function apiFetchPagelas(
     limit: number;
     filters?: PagelaFilters;
   },
-  options?: { signal?: AbortSignal },
+  options?: { signal?: AbortSignal }
 ): Promise<Paginated<PagelaResponse>> {
-  const { data } = await api.get<Paginated<PagelaResponse>>(
-    "/pagelas/paginated",
-    { params: buildPagelasQuery(args), signal: options?.signal },
-  );
+  const { data } = await api.get<Paginated<PagelaResponse>>('/pagelas/paginated', {
+    params: buildPagelasQuery(args),
+    signal: options?.signal,
+  });
 
   return data;
 }
@@ -33,7 +33,7 @@ export async function apiFetchPagelas(
 export async function apiFetchPagelaLaunchWindow(options?: {
   signal?: AbortSignal;
 }): Promise<PagelaLaunchWindow> {
-  const { data } = await api.get<PagelaLaunchWindow>("/pagelas/launch-window", {
+  const { data } = await api.get<PagelaLaunchWindow>('/pagelas/launch-window', {
     signal: options?.signal,
   });
 
@@ -45,16 +45,14 @@ export async function apiFetchPagela(id: string): Promise<PagelaResponse> {
   return data;
 }
 
-export async function apiCreatePagela(
-  payload: CreatePagelaRequest,
-): Promise<PagelaResponse> {
-  const { data } = await api.post<PagelaResponse>("/pagelas", payload);
+export async function apiCreatePagela(payload: CreatePagelaRequest): Promise<PagelaResponse> {
+  const { data } = await api.post<PagelaResponse>('/pagelas', payload);
   return data;
 }
 
 export async function apiUpdatePagela(
   id: string,
-  payload: UpdatePagelaRequest,
+  payload: UpdatePagelaRequest
 ): Promise<PagelaResponse> {
   const { data } = await api.patch<PagelaResponse>(`/pagelas/${id}`, payload);
   return data;

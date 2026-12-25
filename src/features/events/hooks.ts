@@ -41,12 +41,12 @@ export function useEvents(): UseEventsResult {
       await apiDeleteEvent(id);
       await fetchEvents();
     },
-    [fetchEvents],
+    [fetchEvents]
   );
 
   return useMemo(
     () => ({ events, loading, error, fetchEvents, removeEvent, setError }),
-    [events, loading, error, fetchEvents, removeEvent],
+    [events, loading, error, fetchEvents, removeEvent]
   );
 }
 
@@ -63,7 +63,7 @@ interface UseEventFormResult {
   save: (
     values: EventFormValues,
     file: File | null,
-    options?: { removeMedia?: boolean },
+    options?: { removeMedia?: boolean }
   ) => Promise<EventResponse | null>;
 }
 
@@ -71,18 +71,12 @@ interface UseEventFormResult {
  * Validação e submissão do formulário de evento. Devolve o evento salvo, ou
  * `null` quando a validação barrou antes de chamar a API.
  */
-export function useEventForm(
-  event: EventResponse | null,
-): UseEventFormResult {
+export function useEventForm(event: EventResponse | null): UseEventFormResult {
   const [errors, setErrors] = useState<EventFormErrors>(NO_ERRORS);
   const [saving, setSaving] = useState(false);
 
   const save = useCallback(
-    async (
-      values: EventFormValues,
-      file: File | null,
-      options?: { removeMedia?: boolean },
-    ) => {
+    async (values: EventFormValues, file: File | null, options?: { removeMedia?: boolean }) => {
       const nextErrors = validateEventForm(values);
       setErrors(nextErrors);
 
@@ -90,21 +84,14 @@ export function useEventForm(
 
       setSaving(true);
       try {
-        const formData = buildEventFormData(
-          values,
-          file,
-          event,
-          options?.removeMedia ?? false,
-        );
+        const formData = buildEventFormData(values, file, event, options?.removeMedia ?? false);
 
-        return event
-          ? await apiUpdateEvent(event.id, formData)
-          : await apiCreateEvent(formData);
+        return event ? await apiUpdateEvent(event.id, formData) : await apiCreateEvent(formData);
       } finally {
         setSaving(false);
       }
     },
-    [event],
+    [event]
   );
 
   return { errors, saving, save };

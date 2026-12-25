@@ -88,7 +88,12 @@ export const ExceptionManagement: React.FC = () => {
     severity: 'success',
   });
 
-  const { data: exceptionsData, isLoading, isError, refetch } = useWeekdayExceptions({ page, limit });
+  const {
+    data: exceptionsData,
+    isLoading,
+    isError,
+    refetch,
+  } = useWeekdayExceptions({ page, limit });
   const exceptions = exceptionsData?.items || [];
   const createException = useCreateException();
   const deleteException = useDeleteException();
@@ -136,7 +141,8 @@ export const ExceptionManagement: React.FC = () => {
       setDeleteDialog({ open: false, exceptionId: '', description: '' });
       setSnackbar({
         open: true,
-        message: 'Exceção excluída com sucesso! A data voltará a ser considerada como dia normal de funcionamento.',
+        message:
+          'Exceção excluída com sucesso! A data voltará a ser considerada como dia normal de funcionamento.',
         severity: 'success',
       });
     } catch (error: unknown) {
@@ -158,7 +164,6 @@ export const ExceptionManagement: React.FC = () => {
 
   return (
     <Box data-testid="club-control-exception-management">
-
       <Paper
         elevation={0}
         sx={{
@@ -185,10 +190,18 @@ export const ExceptionManagement: React.FC = () => {
             <EventBusy sx={{ fontSize: { xs: 24, sm: 32 }, color: 'white' }} />
           </Box>
           <Box>
-            <Typography variant="h5" fontWeight="bold" sx={{ fontSize: { xs: '1.1rem', sm: '1.5rem' } }}>
+            <Typography
+              variant="h5"
+              fontWeight="bold"
+              sx={{ fontSize: { xs: '1.1rem', sm: '1.5rem' } }}
+            >
               🚫 Exceções GLOBAIS
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+            >
               Datas em que TODOS os clubinhos não funcionarão
             </Typography>
           </Box>
@@ -219,7 +232,6 @@ export const ExceptionManagement: React.FC = () => {
       </Alert>
 
       <Grid2 container spacing={{ xs: 2, sm: 3 }}>
-
         <Grid2 size={{ xs: 12, md: 5 }}>
           <Paper
             elevation={0}
@@ -277,7 +289,12 @@ export const ExceptionManagement: React.FC = () => {
                     onChange={(e) =>
                       setFormData({
                         ...formData,
-                        type: e.target.value as 'holiday' | 'event' | 'maintenance' | 'vacation' | 'other',
+                        type: e.target.value as
+                          | 'holiday'
+                          | 'event'
+                          | 'maintenance'
+                          | 'vacation'
+                          | 'other',
                       })
                     }
                     required
@@ -310,7 +327,9 @@ export const ExceptionManagement: React.FC = () => {
                     control={
                       <Checkbox
                         checked={formData.isRecurrent}
-                        onChange={(e) => setFormData({ ...formData, isRecurrent: e.target.checked })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, isRecurrent: e.target.checked })
+                        }
                         icon={<Repeat />}
                         checkedIcon={<Repeat />}
                       />
@@ -321,8 +340,8 @@ export const ExceptionManagement: React.FC = () => {
                           Exceção Recorrente
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
-                          Repetir esta data todo ano (ex: feriados nacionais).
-                          Deixe desmarcado para uma data única
+                          Repetir esta data todo ano (ex: feriados nacionais). Deixe desmarcado para
+                          uma data única
                         </Typography>
                       </Box>
                     }
@@ -359,7 +378,8 @@ export const ExceptionManagement: React.FC = () => {
 
             <Alert severity="warning" sx={{ mt: 2 }} icon={<Warning />}>
               <Typography variant="caption">
-                <strong>Atenção:</strong> Esta exceção será aplicada para TODOS os clubinhos que funcionam no dia da semana selecionado.
+                <strong>Atenção:</strong> Esta exceção será aplicada para TODOS os clubinhos que
+                funcionam no dia da semana selecionado.
               </Typography>
             </Alert>
           </Paper>
@@ -417,32 +437,56 @@ export const ExceptionManagement: React.FC = () => {
                   </Typography>
                 </Alert>
               ) : isMobile ? (
-
                 <Stack spacing={2}>
                   {exceptions
-                    .sort((a, b) => new Date(b.exceptionDate).getTime() - new Date(a.exceptionDate).getTime())
+                    .sort(
+                      (a, b) =>
+                        new Date(b.exceptionDate).getTime() - new Date(a.exceptionDate).getTime()
+                    )
                     .map((exception) => {
                       const typeConfig = getTypeConfig(exception.type);
                       const isPast = dayjs(exception.exceptionDate).isBefore(dayjs(), 'day');
                       const weekday = dayjs(exception.exceptionDate).format('dddd');
 
                       return (
-                        <Card key={exception.id} elevation={2} sx={{ borderRadius: 2, opacity: isPast ? 0.7 : 1 }}>
+                        <Card
+                          key={exception.id}
+                          elevation={2}
+                          sx={{ borderRadius: 2, opacity: isPast ? 0.7 : 1 }}
+                        >
                           <CardContent sx={{ p: { xs: 1.5, sm: 2 } }}>
                             <Stack spacing={1.5}>
-
-                              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                              <Box
+                                sx={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                }}
+                              >
                                 <Box>
-                                  <Typography variant="body2" fontWeight="bold" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
+                                  <Typography
+                                    variant="body2"
+                                    fontWeight="bold"
+                                    sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                  >
                                     {dayjs(exception.exceptionDate).format('DD/MM/YYYY')}
                                   </Typography>
-                                  <Typography variant="caption" color="text.secondary" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
+                                  <Typography
+                                    variant="caption"
+                                    color="text.secondary"
+                                    sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                  >
                                     {weekday}
                                   </Typography>
                                 </Box>
                                 <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
                                   {isPast && (
-                                    <Chip label="Passado" size="small" variant="outlined" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }} />
+                                    <Chip
+                                      label="Passado"
+                                      size="small"
+                                      variant="outlined"
+                                      sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                    />
                                   )}
                                   {exception.isRecurrent && (
                                     <Chip
@@ -459,7 +503,11 @@ export const ExceptionManagement: React.FC = () => {
                               <Divider />
 
                               <Box>
-                                <Typography variant="caption" color="text.secondary" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
+                                <Typography
+                                  variant="caption"
+                                  color="text.secondary"
+                                  sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                >
                                   Tipo
                                 </Typography>
                                 <Box sx={{ mt: 0.5 }}>
@@ -467,20 +515,36 @@ export const ExceptionManagement: React.FC = () => {
                                     icon={typeConfig.icon}
                                     label={typeConfig.label}
                                     size="small"
-                                    sx={{ bgcolor: typeConfig.color + '20', color: typeConfig.color, fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                    sx={{
+                                      bgcolor: typeConfig.color + '20',
+                                      color: typeConfig.color,
+                                      fontSize: { xs: '0.7rem', sm: '0.75rem' },
+                                    }}
                                   />
                                 </Box>
                               </Box>
 
                               <Box>
-                                <Typography variant="caption" color="text.secondary" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
+                                <Typography
+                                  variant="caption"
+                                  color="text.secondary"
+                                  sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                >
                                   Motivo
                                 </Typography>
-                                <Typography variant="body2" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
+                                <Typography
+                                  variant="body2"
+                                  sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                >
                                   {exception.reason}
                                 </Typography>
                                 {exception.notes && (
-                                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5, fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
+                                  <Typography
+                                    variant="caption"
+                                    color="text.secondary"
+                                    display="block"
+                                    sx={{ mt: 0.5, fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                  >
                                     {exception.notes}
                                   </Typography>
                                 )}
@@ -512,20 +576,31 @@ export const ExceptionManagement: React.FC = () => {
                     })}
                 </Stack>
               ) : (
-
                 <TableContainer sx={{ maxHeight: 500 }}>
                   <Table stickyHeader>
                     <TableHead>
                       <TableRow>
-                        <TableCell><strong>Data</strong></TableCell>
-                        <TableCell><strong>Tipo</strong></TableCell>
-                        <TableCell><strong>Motivo</strong></TableCell>
-                        <TableCell align="center"><strong>Ações</strong></TableCell>
+                        <TableCell>
+                          <strong>Data</strong>
+                        </TableCell>
+                        <TableCell>
+                          <strong>Tipo</strong>
+                        </TableCell>
+                        <TableCell>
+                          <strong>Motivo</strong>
+                        </TableCell>
+                        <TableCell align="center">
+                          <strong>Ações</strong>
+                        </TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
                       {exceptions
-                        .sort((a, b) => new Date(b.exceptionDate).getTime() - new Date(a.exceptionDate).getTime())
+                        .sort(
+                          (a, b) =>
+                            new Date(b.exceptionDate).getTime() -
+                            new Date(a.exceptionDate).getTime()
+                        )
                         .map((exception) => {
                           const typeConfig = getTypeConfig(exception.type);
                           const isPast = dayjs(exception.exceptionDate).isBefore(dayjs(), 'day');
@@ -534,14 +609,28 @@ export const ExceptionManagement: React.FC = () => {
                           return (
                             <TableRow key={exception.id} hover sx={{ opacity: isPast ? 0.6 : 1 }}>
                               <TableCell>
-                                <Typography variant="body2" fontWeight="bold" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
+                                <Typography
+                                  variant="body2"
+                                  fontWeight="bold"
+                                  sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                >
                                   {dayjs(exception.exceptionDate).format('DD/MM/YYYY')}
                                 </Typography>
-                                <Typography variant="caption" color="text.secondary" display="block" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
+                                <Typography
+                                  variant="caption"
+                                  color="text.secondary"
+                                  display="block"
+                                  sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                >
                                   {weekday}
                                 </Typography>
                                 {isPast && (
-                                  <Chip label="Passado" size="small" sx={{ mt: 0.5 }} variant="outlined" />
+                                  <Chip
+                                    label="Passado"
+                                    size="small"
+                                    sx={{ mt: 0.5 }}
+                                    variant="outlined"
+                                  />
                                 )}
                                 {exception.isRecurrent && (
                                   <Chip
@@ -562,9 +651,19 @@ export const ExceptionManagement: React.FC = () => {
                                 />
                               </TableCell>
                               <TableCell>
-                                <Typography variant="body2" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>{exception.reason}</Typography>
+                                <Typography
+                                  variant="body2"
+                                  sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                >
+                                  {exception.reason}
+                                </Typography>
                                 {exception.notes && (
-                                  <Typography variant="caption" color="text.secondary" display="block" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
+                                  <Typography
+                                    variant="caption"
+                                    color="text.secondary"
+                                    display="block"
+                                    sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                  >
                                     {exception.notes}
                                   </Typography>
                                 )}
@@ -580,7 +679,8 @@ export const ExceptionManagement: React.FC = () => {
                                       description: `${dayjs(exception.exceptionDate).format('DD/MM/YYYY')} - ${exception.reason}`,
                                     })
                                   }
-                                 aria-label="Excluir">
+                                  aria-label="Excluir"
+                                >
                                   <Delete />
                                 </IconButton>
                               </TableCell>
@@ -635,7 +735,12 @@ export const ExceptionManagement: React.FC = () => {
               bgcolor: theme.palette.info.main + '05',
             }}
           >
-            <Typography variant="subtitle2" fontWeight="bold" gutterBottom sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Typography
+              variant="subtitle2"
+              fontWeight="bold"
+              gutterBottom
+              sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
+            >
               💡 Dica: Feriados Nacionais Comuns
             </Typography>
             <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1.5 }}>
@@ -670,9 +775,7 @@ export const ExceptionManagement: React.FC = () => {
         description={deleteDialog.description}
         loading={deleteException.isPending}
         onConfirm={handleDelete}
-        onCancel={() =>
-          setDeleteDialog({ open: false, exceptionId: '', description: '' })
-        }
+        onCancel={() => setDeleteDialog({ open: false, exceptionId: '', description: '' })}
       />
 
       <Snackbar

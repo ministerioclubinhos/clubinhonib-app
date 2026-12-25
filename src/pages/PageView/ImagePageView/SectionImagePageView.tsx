@@ -41,7 +41,8 @@ const PhotoTile: React.FC<TileProps> = ({ src, alt, featured, overlayCount, onOp
   const [failed, setFailed] = useState(false);
 
   return (
-    <Box data-testid="page-view-image-photo-tile"
+    <Box
+      data-testid="page-view-image-photo-tile"
       component="button"
       type="button"
       onClick={onOpen}
@@ -61,9 +62,19 @@ const PhotoTile: React.FC<TileProps> = ({ src, alt, featured, overlayCount, onOp
         '&:hover img': { transform: 'scale(1.06)' },
       }}
     >
-      {!loaded && !failed && <Skeleton variant="rectangular" sx={{ position: 'absolute', inset: 0, height: '100%' }} />}
+      {!loaded && !failed && (
+        <Skeleton variant="rectangular" sx={{ position: 'absolute', inset: 0, height: '100%' }} />
+      )}
       {failed ? (
-        <Box sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: '#94a3b8' }}>
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            display: 'grid',
+            placeItems: 'center',
+            color: '#94a3b8',
+          }}
+        >
           <BrokenImageOutlinedIcon />
         </Box>
       ) : (
@@ -126,18 +137,50 @@ const SectionImagePageView: React.FC<SectionItemProps> = ({
       data-testid="page-view-image-page-view-section-image-page-view"
       elevation={0}
       component="section"
-      sx={{ borderRadius: 3, border: '1px solid #e2e8f0', p: { xs: 1.5, sm: 2.5, md: 3 }, bgcolor: '#fff' }}
+      sx={{
+        borderRadius: 3,
+        border: '1px solid #e2e8f0',
+        p: { xs: 1.5, sm: 2.5, md: 3 },
+        bgcolor: '#fff',
+      }}
     >
       <Box sx={{ mb: { xs: 1.5, md: 2 } }}>
-        <Typography component="h2" sx={{ fontWeight: 800, color: '#0f172a', fontSize: { xs: '1.1rem', md: '1.35rem' }, lineHeight: 1.25 }}>
+        <Typography
+          component="h2"
+          sx={{
+            fontWeight: 800,
+            color: '#0f172a',
+            fontSize: { xs: '1.1rem', md: '1.35rem' },
+            lineHeight: 1.25,
+          }}
+        >
           {caption}
         </Typography>
         {description && (
-          <Typography sx={{ mt: 0.5, color: '#475569', fontSize: { xs: '0.9rem', md: '1rem' }, lineHeight: 1.55 }}>
+          <Typography
+            sx={{
+              mt: 0.5,
+              color: '#475569',
+              fontSize: { xs: '0.9rem', md: '1rem' },
+              lineHeight: 1.55,
+            }}
+          >
             {description}
           </Typography>
         )}
-        <Box sx={{ mt: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 2, rowGap: 0.5, color: '#64748b', fontSize: '0.8rem', fontWeight: 600 }}>
+        <Box
+          sx={{
+            mt: 1,
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            columnGap: 2,
+            rowGap: 0.5,
+            color: '#64748b',
+            fontSize: '0.8rem',
+            fontWeight: 600,
+          }}
+        >
           <span>{photoCountLabel(total)}</span>
           {date && (
             <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
@@ -151,7 +194,11 @@ const SectionImagePageView: React.FC<SectionItemProps> = ({
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', lg: 'repeat(4, minmax(0, 1fr))' },
+          gridTemplateColumns: {
+            xs: 'repeat(2, minmax(0, 1fr))',
+            sm: 'repeat(3, minmax(0, 1fr))',
+            lg: 'repeat(4, minmax(0, 1fr))',
+          },
           gap: { xs: 0.75, md: 1.25 },
         }}
       >
@@ -179,11 +226,32 @@ const SectionImagePageView: React.FC<SectionItemProps> = ({
         <IconButton
           onClick={() => setLightboxIndex(null)}
           aria-label="Fechar"
-          sx={{ position: 'absolute', top: 12, right: 12, zIndex: 10, width: 48, height: 48, color: '#fff', bgcolor: 'rgba(255,255,255,0.14)', '&:hover': { bgcolor: 'rgba(255,255,255,0.24)' } }}
+          sx={{
+            position: 'absolute',
+            top: 12,
+            right: 12,
+            zIndex: 10,
+            width: 48,
+            height: 48,
+            color: '#fff',
+            bgcolor: 'rgba(255,255,255,0.14)',
+            '&:hover': { bgcolor: 'rgba(255,255,255,0.24)' },
+          }}
         >
           <CloseIcon />
         </IconButton>
-        <Typography sx={{ position: 'absolute', top: 22, left: 16, zIndex: 10, fontWeight: 700, fontSize: '0.9rem', maxWidth: 'calc(100% - 90px)' }} noWrap>
+        <Typography
+          sx={{
+            position: 'absolute',
+            top: 22,
+            left: 16,
+            zIndex: 10,
+            fontWeight: 700,
+            fontSize: '0.9rem',
+            maxWidth: 'calc(100% - 90px)',
+          }}
+          noWrap
+        >
           {caption}
         </Typography>
         {lightboxIndex !== null && (
@@ -197,12 +265,25 @@ const SectionImagePageView: React.FC<SectionItemProps> = ({
           >
             {mediaItems.map((item, index) => (
               <SwiperSlide key={item.id ?? index}>
-                <Box sx={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', p: { xs: 1, md: 6 } }}>
+                <Box
+                  sx={{
+                    width: '100%',
+                    height: '100%',
+                    display: 'grid',
+                    placeItems: 'center',
+                    p: { xs: 1, md: 6 },
+                  }}
+                >
                   <Box
                     component="img"
                     src={getMediaPreviewUrl(item)}
                     alt={`${caption} - foto ${index + 1}`}
-                    sx={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 1 }}
+                    sx={{
+                      maxWidth: '100%',
+                      maxHeight: '100%',
+                      objectFit: 'contain',
+                      borderRadius: 1,
+                    }}
                   />
                 </Box>
               </SwiperSlide>

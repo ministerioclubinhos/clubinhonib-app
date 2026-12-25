@@ -28,9 +28,7 @@ export function informativeInitials(title: string): string {
 }
 
 /** Estado inicial do formulário, para criação ou a partir do informativo. */
-export function toFormValues(
-  informative: InformativeResponse | null,
-): InformativeFormValues {
+export function toFormValues(informative: InformativeResponse | null): InformativeFormValues {
   return {
     title: informative?.title ?? '',
     description: informative?.description ?? '',
@@ -40,9 +38,7 @@ export function toFormValues(
 }
 
 /** Quais campos obrigatórios ainda estão pendentes. */
-export function validateForm(
-  values: InformativeFormValues,
-): InformativeFormErrors {
+export function validateForm(values: InformativeFormValues): InformativeFormErrors {
   return {
     title: !values.title.trim(),
     description: !values.description.trim(),

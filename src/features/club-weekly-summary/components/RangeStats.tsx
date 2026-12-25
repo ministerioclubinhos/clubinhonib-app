@@ -31,15 +31,7 @@ interface StatCardProps {
 }
 
 /** Um número do recorte, com o que ele significa logo abaixo. */
-function StatCard({
-  testId,
-  icon,
-  color,
-  value,
-  title,
-  caption,
-  progress,
-}: StatCardProps) {
+function StatCard({ testId, icon, color, value, title, caption, progress }: StatCardProps) {
   const theme = useTheme();
 
   return (

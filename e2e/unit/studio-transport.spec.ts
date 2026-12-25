@@ -50,7 +50,8 @@ test('SSE diferencia cancelamento, indisponibilidade e permissão definitiva', (
 });
 
 test('parseSseChunk reconhece heartbeats e preserva frames incompletos', () => {
-  const chunk = ': heartbeat\n\nevent: heartbeat\ndata: {}\n\ndata: {"id":"A","stages":[]}\n\nparcial';
+  const chunk =
+    ': heartbeat\n\nevent: heartbeat\ndata: {}\n\ndata: {"id":"A","stages":[]}\n\nparcial';
   const parsed = parseSseChunk(chunk);
   expect(parsed.heartbeats).toBe(2);
   expect(parsed.messages).toHaveLength(1);
@@ -99,7 +100,10 @@ test('teto de bytes nunca corta um snapshot pela metade', async () => {
         signal?.addEventListener('abort', () => reject(new CanceledError()));
       });
     },
-    { onLesson: (lesson) => lessons.push(lesson.id), onDisconnect: (reason) => reasons.push(reason) },
+    {
+      onLesson: (lesson) => lessons.push(lesson.id),
+      onDisconnect: (reason) => reasons.push(reason),
+    },
     { maxBytes: 8, maxDurationMs: 60_000 }
   );
   const body = 'data: {"id":"A","stages":[]}\n\n';

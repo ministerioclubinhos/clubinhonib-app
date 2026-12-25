@@ -57,11 +57,7 @@ const GROUP_LABELS: Record<TeacherNavItem['group'], string> = {
   participacao: 'Clubinho & Comunidade',
 };
 
-const TeacherAreaSidebar: React.FC<Props> = ({
-  collapsed,
-  onToggleCollapse,
-  onNavigate,
-}) => {
+const TeacherAreaSidebar: React.FC<Props> = ({ collapsed, onToggleCollapse, onNavigate }) => {
   const location = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -179,7 +175,10 @@ const TeacherAreaSidebar: React.FC<Props> = ({
     if (item.exact) {
       return location.pathname === item.to;
     }
-    if (item.id === 'materials' && location.pathname.startsWith(`${TEACHER_PAGE_BASE_PATH[MediaTargetType.WeekMaterialsPage]}/`)) {
+    if (
+      item.id === 'materials' &&
+      location.pathname.startsWith(`${TEACHER_PAGE_BASE_PATH[MediaTargetType.WeekMaterialsPage]}/`)
+    ) {
       return true;
     }
     return location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
@@ -301,7 +300,11 @@ const TeacherAreaSidebar: React.FC<Props> = ({
             aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
             sx={{ color: '#64748b', '&:hover': { color: '#0f2942' } }}
           >
-            {collapsed ? <ChevronRightIcon fontSize="small" /> : <ChevronLeftIcon fontSize="small" />}
+            {collapsed ? (
+              <ChevronRightIcon fontSize="small" />
+            ) : (
+              <ChevronLeftIcon fontSize="small" />
+            )}
           </IconButton>
         </Tooltip>
       </Box>
@@ -335,11 +338,7 @@ const TeacherAreaSidebar: React.FC<Props> = ({
                 {groupItems.map((item) => {
                   const active = isActive(item);
                   return (
-                    <Tooltip
-                      key={item.id}
-                      title={collapsed ? item.label : ''}
-                      placement="right"
-                    >
+                    <Tooltip key={item.id} title={collapsed ? item.label : ''} placement="right">
                       <ListItemButton
                         selected={active}
                         onClick={() => onNavigate(item.to)}
@@ -349,7 +348,10 @@ const TeacherAreaSidebar: React.FC<Props> = ({
                           py: 0.9,
                           px: collapsed ? 1 : 1.25,
                           justifyContent: collapsed ? 'center' : 'flex-start',
-                          borderLeft: active && !collapsed ? `3px solid ${item.accentColor}` : '3px solid transparent',
+                          borderLeft:
+                            active && !collapsed
+                              ? `3px solid ${item.accentColor}`
+                              : '3px solid transparent',
                           '&.Mui-selected': {
                             bgcolor: `${item.accentColor}12`,
                             color: item.accentColor,
@@ -373,7 +375,11 @@ const TeacherAreaSidebar: React.FC<Props> = ({
                           <>
                             <ListItemText
                               primary={
-                                <Box component="span" display="block" data-testid="teacher-area-sidebar-label">
+                                <Box
+                                  component="span"
+                                  display="block"
+                                  data-testid="teacher-area-sidebar-label"
+                                >
                                   {item.label}
                                 </Box>
                               }

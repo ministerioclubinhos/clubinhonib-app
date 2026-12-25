@@ -3,7 +3,7 @@ import { MAX_RENDERABLE_BYTES } from './constants';
 export class DocumentLoadError extends Error {
   constructor(
     message: string,
-    readonly reason: 'network' | 'too-large' | 'invalid',
+    readonly reason: 'network' | 'too-large' | 'invalid'
   ) {
     super(message);
     this.name = 'DocumentLoadError';

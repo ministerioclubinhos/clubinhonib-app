@@ -1,11 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useSelector } from 'react-redux';
 
@@ -120,7 +113,7 @@ export function FeatureFlagsProvider({ children }: { children: ReactNode }) {
       isEnabled: (key: string) => readFlag(flags, key),
       refresh,
     }),
-    [flags, loading, error, refresh],
+    [flags, loading, error, refresh]
   );
 
   return (

@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  Avatar,
-  Box,
-  Chip,
-  Paper,
-  Stack,
-  Typography,
-  alpha,
-  useTheme,
-} from '@mui/material';
+import { Avatar, Box, Chip, Paper, Stack, Typography, alpha, useTheme } from '@mui/material';
 import CakeIcon from '@mui/icons-material/Cake';
 import EmailIcon from '@mui/icons-material/Email';
 import FavoriteIcon from '@mui/icons-material/Favorite';
@@ -17,7 +8,13 @@ import StarIcon from '@mui/icons-material/Star';
 import { motion } from 'framer-motion';
 
 import type { CompleteProfile } from '../types';
-import { calculateAge, formatBirthDateShort, getBirthdayStatus, getInitials, isProfileIncomplete } from '../utils';
+import {
+  calculateAge,
+  formatBirthDateShort,
+  getBirthdayStatus,
+  getInitials,
+  isProfileIncomplete,
+} from '../utils';
 import { getGenderStyle, roleConfig } from './profileStyles';
 
 interface ProfileCardProps {
@@ -133,7 +130,11 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ profile, index, onClick }) =>
               <Box sx={{ color: roleStyle.color, display: 'flex', alignItems: 'center' }}>
                 {roleStyle.icon}
               </Box>
-              <Typography variant="caption" fontWeight={700} sx={{ color: roleStyle.color, fontSize: '0.72rem' }}>
+              <Typography
+                variant="caption"
+                fontWeight={700}
+                sx={{ color: roleStyle.color, fontSize: '0.72rem' }}
+              >
                 {roleStyle.label}
               </Typography>
             </Stack>
@@ -178,11 +179,24 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ profile, index, onClick }) =>
             size="small"
             color="warning"
             variant="outlined"
-            sx={{ alignSelf: 'flex-start', height: 20, fontSize: '0.62rem', fontWeight: 700, mt: 'auto', mb: profile.preferences ? 0.75 : 0 }}
+            sx={{
+              alignSelf: 'flex-start',
+              height: 20,
+              fontSize: '0.62rem',
+              fontWeight: 700,
+              mt: 'auto',
+              mb: profile.preferences ? 0.75 : 0,
+            }}
           />
         )}
         {profile.preferences && (
-          <Stack direction="row" spacing={0.5} flexWrap="wrap" useFlexGap sx={{ gap: 0.5, mt: 'auto' }}>
+          <Stack
+            direction="row"
+            spacing={0.5}
+            flexWrap="wrap"
+            useFlexGap
+            sx={{ gap: 0.5, mt: 'auto' }}
+          >
             {profile.preferences.temperaments && (
               <Chip
                 icon={<StarIcon sx={{ fontSize: '11px !important' }} />}
@@ -199,7 +213,9 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ profile, index, onClick }) =>
             )}
             {profile.preferences.loveLanguages && (
               <Chip
-                icon={<FavoriteIcon sx={{ fontSize: '11px !important', color: '#f6416c !important' }} />}
+                icon={
+                  <FavoriteIcon sx={{ fontSize: '11px !important', color: '#f6416c !important' }} />
+                }
                 label={profile.preferences.loveLanguages.split(' ')[0]}
                 size="small"
                 sx={{

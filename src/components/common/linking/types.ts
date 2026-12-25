@@ -30,4 +30,4 @@ export type LinkOption = {
  *
  * `single` troca o vínculo atual; `multiple` acrescenta ao conjunto.
  */
-export type LinkCardinality = "single" | "multiple";
+export type LinkCardinality = 'single' | 'multiple';

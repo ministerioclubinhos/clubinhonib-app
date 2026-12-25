@@ -63,7 +63,12 @@ export default function RecordsPagination({
       justifyContent="space-between"
       sx={{ mt: 2 }}
     >
-      <Typography variant="body2" color="text.secondary" aria-live="polite" sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
+      <Typography
+        variant="body2"
+        color="text.secondary"
+        aria-live="polite"
+        sx={{ textAlign: { xs: 'center', sm: 'left' } }}
+      >
         <Typography
           component="span"
           variant="body2"
@@ -97,8 +102,13 @@ export default function RecordsPagination({
         sx={{ alignSelf: 'center', '& .MuiPaginationItem-root': { minWidth: 44, minHeight: 44 } }}
       />
 
-      <FormControl size="small" sx={{ minWidth: { xs: '100%', sm: 160 }, '& .MuiInputBase-root': { minHeight: 44 } }}>
-        <InputLabel id={`${testId}-limit-label`}>{OBSERVABILITY_AUDIT_MESSAGES.itemsPerPage}</InputLabel>
+      <FormControl
+        size="small"
+        sx={{ minWidth: { xs: '100%', sm: 160 }, '& .MuiInputBase-root': { minHeight: 44 } }}
+      >
+        <InputLabel id={`${testId}-limit-label`}>
+          {OBSERVABILITY_AUDIT_MESSAGES.itemsPerPage}
+        </InputLabel>
         <Select
           labelId={`${testId}-limit-label`}
           id={`${testId}-limit`}

@@ -49,8 +49,12 @@ test.describe('Clubinho Play: início', () => {
       .poll(() =>
         root
           .getByTestId('play-thumbnail-image')
-          .evaluateAll((images) =>
-            images.filter((img) => (img as HTMLImageElement).complete && !(img as HTMLImageElement).naturalWidth).length
+          .evaluateAll(
+            (images) =>
+              images.filter(
+                (img) =>
+                  (img as HTMLImageElement).complete && !(img as HTMLImageElement).naturalWidth
+              ).length
           )
       )
       .toBe(0);

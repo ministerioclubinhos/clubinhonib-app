@@ -15,7 +15,13 @@ interface SectionProps {
 }
 
 /** Um bloco da página: título com fio colorido, uma frase de ajuda e o conteúdo. */
-export const Section: React.FC<SectionProps> = ({ testId, title, help, tone = Tone.Info, children }) => {
+export const Section: React.FC<SectionProps> = ({
+  testId,
+  title,
+  help,
+  tone = Tone.Info,
+  children,
+}) => {
   const color = useTone(tone);
 
   return (
@@ -23,7 +29,10 @@ export const Section: React.FC<SectionProps> = ({ testId, title, help, tone = To
       data-testid={testId}
       data-tone={tone}
       variant="outlined"
-      sx={{ p: { xs: 2, md: 2.5 }, borderRadius: 3, minWidth: 0,
+      sx={{
+        p: { xs: 2, md: 2.5 },
+        borderRadius: 3,
+        minWidth: 0,
         borderLeftWidth: 5,
         borderLeftColor: color.main,
         animation: `${fadeUp} 520ms ${EASE} both`,
@@ -51,7 +60,11 @@ export const Section: React.FC<SectionProps> = ({ testId, title, help, tone = To
 export const SectionGrid: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <Box
     data-testid="statistics-plain-section-grid"
-    sx={{ display: 'grid', gap: 2, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}
+    sx={{
+      display: 'grid',
+      gap: 2,
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+    }}
   >
     {children}
   </Box>

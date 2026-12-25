@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   Autocomplete,
@@ -18,13 +18,13 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import LinkOffIcon from "@mui/icons-material/LinkOff";
+} from '@mui/material';
+import LinkOffIcon from '@mui/icons-material/LinkOff';
 
-import { CardActionButton } from "@/components/common/listing";
-import type { TestIdProps } from "@/types/testIds";
+import { CardActionButton } from '@/components/common/listing';
+import type { TestIdProps } from '@/types/testIds';
 
-import type { LinkCardinality, LinkOption, LinkedItem } from "./types";
+import type { LinkCardinality, LinkOption, LinkedItem } from './types';
 
 interface Props extends TestIdProps {
   open: boolean;
@@ -66,7 +66,7 @@ interface Props extends TestIdProps {
  * se desfaz sozinha.
  */
 export default function LinkManagerDialog({
-  "data-testid": testId = "linking-link-manager-dialog",
+  'data-testid': testId = 'linking-link-manager-dialog',
   open,
   subjectName,
   title,
@@ -84,27 +84,21 @@ export default function LinkManagerDialog({
   onClose,
 }: Props) {
   const theme = useTheme();
-  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+  const isXs = useMediaQuery(theme.breakpoints.down('sm'));
   const [selected, setSelected] = useState<LinkOption | null>(null);
 
-  const isSingle = cardinality === "single";
+  const isSingle = cardinality === 'single';
   const currentId = isSingle ? linked[0]?.id : undefined;
 
-  const linkedIds = useMemo(
-    () => new Set(linked.map((item) => item.id)),
-    [linked],
-  );
+  const linkedIds = useMemo(() => new Set(linked.map((item) => item.id)), [linked]);
 
   /**
    * No vínculo único o atual continua na lista — ele é o valor selecionado.
    * No múltiplo sai: já está vinculado, e escolhê-lo de novo não faria nada.
    */
   const availableOptions = useMemo(
-    () =>
-      isSingle
-        ? options
-        : options.filter((option) => !linkedIds.has(option.id)),
-    [isSingle, options, linkedIds],
+    () => (isSingle ? options : options.filter((option) => !linkedIds.has(option.id))),
+    [isSingle, options, linkedIds]
   );
 
   useEffect(() => {
@@ -113,27 +107,24 @@ export default function LinkManagerDialog({
       return;
     }
 
-    setSelected(
-      currentId ? (options.find((o) => o.id === currentId) ?? null) : null,
-    );
+    setSelected(currentId ? (options.find((o) => o.id === currentId) ?? null) : null);
   }, [open, currentId, options]);
 
   const isUnchanged = isSingle && !!selected && selected.id === currentId;
   const submitLabel =
-    isSingle && currentId && labels.submitReplace
-      ? labels.submitReplace
-      : labels.submit;
+    isSingle && currentId && labels.submitReplace ? labels.submitReplace : labels.submit;
 
   const hasBlockedOptions = availableOptions.some((o) => !!o.blockedReason);
 
   return (
-    <Dialog data-testid={testId}
+    <Dialog
+      data-testid={testId}
       open={open}
       // Fechar durante a gravação deixaria a tela sem saber o resultado.
       onClose={loading ? undefined : onClose}
       maxWidth="sm"
       fullWidth
-      fullScreen={isXs && cardinality === "multiple"}
+      fullScreen={isXs && cardinality === 'multiple'}
       aria-labelledby="link-manager-title"
     >
       <DialogTitle id="link-manager-title">{title}</DialogTitle>
@@ -182,10 +173,7 @@ export default function LinkManagerDialog({
                       )
                     }
                   >
-                    <ListItemText
-                      primary={item.primary}
-                      secondary={item.secondary}
-                    />
+                    <ListItemText primary={item.primary} secondary={item.secondary} />
                   </ListItem>
                 ))}
               </List>
@@ -231,7 +219,7 @@ export default function LinkManagerDialog({
                   helperText={
                     hasBlockedOptions
                       ? (labels.addHelper ??
-                        "Opções indisponíveis aparecem desabilitadas, com o motivo.")
+                        'Opções indisponíveis aparecem desabilitadas, com o motivo.')
                       : labels.addHelper
                   }
                   slotProps={{
@@ -262,14 +250,8 @@ export default function LinkManagerDialog({
             type="submit"
             variant="contained"
             onClick={() => selected && onAdd(selected.id)}
-            disabled={
-              loading || !selected || !!selected.blockedReason || isUnchanged
-            }
-            startIcon={
-              loading ? (
-                <CircularProgress size={16} color="inherit" />
-              ) : undefined
-            }
+            disabled={loading || !selected || !!selected.blockedReason || isUnchanged}
+            startIcon={loading ? <CircularProgress size={16} color="inherit" /> : undefined}
           >
             {submitLabel}
           </Button>

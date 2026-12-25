@@ -58,14 +58,11 @@ function ClubWeeklySummaryContent() {
   const [clubId, setClubId] = useState<string>(ALL_CLUBS_OPTION);
   const [showFutureWeeks, setShowFutureWeeks] = useState(false);
   const [showInactiveClubs, setShowInactiveClubs] = useState(false);
-  const [granularity, setGranularity] = useState<RangeGranularity>(
-    RangeGranularity.Week,
-  );
+  const [granularity, setGranularity] = useState<RangeGranularity>(RangeGranularity.Week);
   const [rangeIndex, setRangeIndex] = useState<number | null>(null);
 
   const query = useMemo(() => buildSummaryQuery(year, clubId), [year, clubId]);
-  const { data, isPending, isFetching, isError, error, refetch } =
-    useClubWeeklySummary(query);
+  const { data, isPending, isFetching, isError, error, refetch } = useClubWeeklySummary(query);
 
   /**
    * Os clubinhos que o quadro desenha. Os desativados ficam de fora por
@@ -74,23 +71,22 @@ function ClubWeeklySummaryContent() {
    */
   const clubs = useMemo(
     () => (showInactiveClubs ? (data?.clubs ?? []) : onlyActiveClubs(data?.clubs ?? [])),
-    [data?.clubs, showInactiveClubs],
+    [data?.clubs, showInactiveClubs]
   );
-  const inactiveClubCount =
-    (data?.clubs.length ?? 0) - onlyActiveClubs(data?.clubs ?? []).length;
+  const inactiveClubCount = (data?.clubs.length ?? 0) - onlyActiveClubs(data?.clubs ?? []).length;
 
   const weeks = useMemo(
     () => keepClubs(visibleWeeks(data?.weeks ?? [], showFutureWeeks), clubs),
-    [data?.weeks, showFutureWeeks, clubs],
+    [data?.weeks, showFutureWeeks, clubs]
   );
 
   const ranges = useMemo(
     () => buildRanges(weeks, granularity, data?.year ?? new Date().getFullYear()),
-    [weeks, granularity, data?.year],
+    [weeks, granularity, data?.year]
   );
   const currentIndex = useMemo(
     () => currentRangeIndex(ranges, data?.currentWeek ?? null),
-    [ranges, data?.currentWeek],
+    [ranges, data?.currentWeek]
   );
 
   // A tela abre no agora. Trocar de visão, de ano, de clubinho ou revelar as
@@ -102,19 +98,13 @@ function ClubWeeklySummaryContent() {
   const range = ranges[index] ?? null;
   const rangeWeeks = useMemo(() => range?.weeks ?? [], [range]);
   const totals = useMemo(() => rangeTotals(rangeWeeks), [rangeWeeks]);
-  const clubSummaries = useMemo(
-    () => aggregateByClub(rangeWeeks, clubs),
-    [rangeWeeks, clubs],
-  );
-  const highlightWeeks = useMemo(
-    () => rangeWeeks.map((week) => week.week),
-    [rangeWeeks],
-  );
+  const clubSummaries = useMemo(() => aggregateByClub(rangeWeeks, clubs), [rangeWeeks, clubs]);
+  const highlightWeeks = useMemo(() => rangeWeeks.map((week) => week.week), [rangeWeeks]);
 
   /** Salta da faixa do ano para o recorte que contém aquela semana. */
   const selectWeek = (week: number) => {
     const target = ranges.findIndex((item) =>
-      item.weeks.some((candidate) => candidate.week === week),
+      item.weeks.some((candidate) => candidate.week === week)
     );
     if (target >= 0) setRangeIndex(target);
   };
@@ -225,8 +215,7 @@ function ClubWeeklySummaryContent() {
           {data.clubs.length === 0 && (
             <Alert data-testid="club-weekly-summary-no-clubs" severity="info">
               <AlertTitle>Nenhum clubinho vinculado</AlertTitle>
-              Assim que um clubinho estiver sob a sua coordenação, o resumo dele
-              aparece aqui.
+              Assim que um clubinho estiver sob a sua coordenação, o resumo dele aparece aqui.
             </Alert>
           )}
 
@@ -239,17 +228,16 @@ function ClubWeeklySummaryContent() {
 
           {clubs.length > 0 && !data.period && (
             <Alert data-testid="club-weekly-summary-no-period" severity="info">
-              <AlertTitle>Ano letivo {data.year} sem período cadastrado</AlertTitle>
-              O calendário do ano ainda não foi definido, então não há semanas a
-              mostrar. Escolha outro ano ou fale com a coordenação.
+              <AlertTitle>Ano letivo {data.year} sem período cadastrado</AlertTitle>O calendário do
+              ano ainda não foi definido, então não há semanas a mostrar. Escolha outro ano ou fale
+              com a coordenação.
             </Alert>
           )}
 
           {clubs.length > 0 && data.period && weeks.length === 0 && (
             <Alert data-testid="club-weekly-summary-no-weeks" severity="info">
-              <AlertTitle>Nenhuma semana encerrada ainda</AlertTitle>
-              O ano letivo começou agora. Ligue “Mostrar semanas futuras” para ver o
-              calendário completo.
+              <AlertTitle>Nenhuma semana encerrada ainda</AlertTitle>O ano letivo começou agora.
+              Ligue “Mostrar semanas futuras” para ver o calendário completo.
             </Alert>
           )}
 
@@ -277,10 +265,7 @@ function ClubWeeklySummaryContent() {
                   </Typography>
                 </Box>
                 {rangeWeeks.length === 1 && <WeekStatusLegend />}
-                <ClubBreakdownList
-                  clubs={clubSummaries}
-                  singleWeek={rangeWeeks.length === 1}
-                />
+                <ClubBreakdownList clubs={clubSummaries} singleWeek={rangeWeeks.length === 1} />
               </Stack>
 
               <CoverageTimelineChart

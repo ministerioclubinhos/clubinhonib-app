@@ -5,9 +5,13 @@ export interface PeriodDates {
   endDate: string;
 }
 
-export function getPeriodDates(period: PeriodShortcut | undefined, customStart?: string, customEnd?: string, now: Date = new Date()): PeriodDates | undefined {
+export function getPeriodDates(
+  period: PeriodShortcut | undefined,
+  customStart?: string,
+  customEnd?: string,
+  now: Date = new Date()
+): PeriodDates | undefined {
   if (!period || period === 'custom') {
-    
     if (customStart && customEnd) {
       return { startDate: customStart, endDate: customEnd };
     }
@@ -23,9 +27,8 @@ export function getPeriodDates(period: PeriodShortcut | undefined, customStart?:
     }
 
     case 'this_week': {
-      
       const dayOfWeek = today.getDay();
-      const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek; 
+      const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
       const monday = new Date(today);
       monday.setDate(today.getDate() + mondayOffset);
 
@@ -34,7 +37,7 @@ export function getPeriodDates(period: PeriodShortcut | undefined, customStart?:
 
       return {
         startDate: formatDate(monday),
-        endDate: formatDate(sunday)
+        endDate: formatDate(sunday),
       };
     }
 
@@ -44,27 +47,27 @@ export function getPeriodDates(period: PeriodShortcut | undefined, customStart?:
 
       return {
         startDate: formatDate(firstDay),
-        endDate: formatDate(lastDay)
+        endDate: formatDate(lastDay),
       };
     }
 
     case 'last_7_days': {
       const sevenDaysAgo = new Date(today);
-      sevenDaysAgo.setDate(today.getDate() - 6); 
+      sevenDaysAgo.setDate(today.getDate() - 6);
 
       return {
         startDate: formatDate(sevenDaysAgo),
-        endDate: formatDate(today)
+        endDate: formatDate(today),
       };
     }
 
     case 'last_30_days': {
       const thirtyDaysAgo = new Date(today);
-      thirtyDaysAgo.setDate(today.getDate() - 29); 
+      thirtyDaysAgo.setDate(today.getDate() - 29);
 
       return {
         startDate: formatDate(thirtyDaysAgo),
-        endDate: formatDate(today)
+        endDate: formatDate(today),
       };
     }
 
@@ -73,7 +76,7 @@ export function getPeriodDates(period: PeriodShortcut | undefined, customStart?:
 
       return {
         startDate: formatDate(firstDayOfYear),
-        endDate: formatDate(today)
+        endDate: formatDate(today),
       };
     }
 
@@ -91,18 +94,30 @@ function formatDate(date: Date): string {
 
 export function getPeriodLabel(period: PeriodShortcut | undefined): string {
   switch (period) {
-    case 'today': return 'Hoje';
-    case 'this_week': return 'Esta Semana';
-    case 'this_month': return 'Este Mês';
-    case 'last_7_days': return 'Últimos 7 Dias';
-    case 'last_30_days': return 'Últimos 30 Dias';
-    case 'this_year': return 'Este Ano';
-    case 'custom': return 'Personalizado';
-    default: return 'Todos os Períodos';
+    case 'today':
+      return 'Hoje';
+    case 'this_week':
+      return 'Esta Semana';
+    case 'this_month':
+      return 'Este Mês';
+    case 'last_7_days':
+      return 'Últimos 7 Dias';
+    case 'last_30_days':
+      return 'Últimos 30 Dias';
+    case 'this_year':
+      return 'Este Ano';
+    case 'custom':
+      return 'Personalizado';
+    default:
+      return 'Todos os Períodos';
   }
 }
 
-export function getPeriodDescription(period: PeriodShortcut | undefined, customStart?: string, customEnd?: string): string {
+export function getPeriodDescription(
+  period: PeriodShortcut | undefined,
+  customStart?: string,
+  customEnd?: string
+): string {
   const dates = getPeriodDates(period, customStart, customEnd);
 
   if (!dates) {

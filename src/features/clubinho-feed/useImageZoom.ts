@@ -85,12 +85,7 @@ export function useImageZoom(): UseImageZoomResult {
         return;
       }
       setTransform(
-        zoomTransformAt(
-          current,
-          FEED_ZOOM_DOUBLE_TAP_SCALE,
-          toFocal(clientPoint),
-          getStage().size
-        )
+        zoomTransformAt(current, FEED_ZOOM_DOUBLE_TAP_SCALE, toFocal(clientPoint), getStage().size)
       );
     },
     [getStage, setTransform, toFocal]
@@ -112,7 +107,10 @@ export function useImageZoom(): UseImageZoomResult {
       if (!previous) return;
       const point = { x: event.clientX, y: event.clientY };
 
-      if (downRef.current && getZoomDistance(downRef.current.point, point) > FEED_ZOOM_TAP_MAX_MOVE_PX) {
+      if (
+        downRef.current &&
+        getZoomDistance(downRef.current.point, point) > FEED_ZOOM_TAP_MAX_MOVE_PX
+      ) {
         downRef.current.moved = true;
       }
 
@@ -137,7 +135,11 @@ export function useImageZoom(): UseImageZoomResult {
         );
         setTransform(
           clampZoomTransform(
-            { ...zoomed, x: zoomed.x + (midAfter.x - midBefore.x), y: zoomed.y + (midAfter.y - midBefore.y) },
+            {
+              ...zoomed,
+              x: zoomed.x + (midAfter.x - midBefore.x),
+              y: zoomed.y + (midAfter.y - midBefore.y),
+            },
             size
           )
         );
@@ -148,7 +150,11 @@ export function useImageZoom(): UseImageZoomResult {
       if (isZoomedScale(current.scale)) {
         setTransform(
           clampZoomTransform(
-            { ...current, x: current.x + (point.x - previous.x), y: current.y + (point.y - previous.y) },
+            {
+              ...current,
+              x: current.x + (point.x - previous.x),
+              y: current.y + (point.y - previous.y),
+            },
             size
           )
         );
@@ -198,7 +204,10 @@ export function useImageZoom(): UseImageZoomResult {
     if (!stage) return;
     const handleWheel = (event: WheelEvent) => {
       event.preventDefault();
-      zoomBy(Math.exp(-event.deltaY * FEED_ZOOM_WHEEL_SENSITIVITY), toFocal({ x: event.clientX, y: event.clientY }));
+      zoomBy(
+        Math.exp(-event.deltaY * FEED_ZOOM_WHEEL_SENSITIVITY),
+        toFocal({ x: event.clientX, y: event.clientY })
+      );
     };
     stage.addEventListener('wheel', handleWheel, { passive: false });
     return () => stage.removeEventListener('wheel', handleWheel);

@@ -35,13 +35,24 @@ const AnimatedValue: React.FC<{ value: React.ReactNode }> = ({ value }) => {
   const target = Number(digits.replace(',', '.'));
   return (
     <Box component="span" data-testid="statistics-plain-stat-value">
-      <CountUp value={target} decimals={decimals} format={(n) => `${sign}${n.toFixed(decimals).replace('.', ',')}${percent}`} />
+      <CountUp
+        value={target}
+        decimals={decimals}
+        format={(n) => `${sign}${n.toFixed(decimals).replace('.', ',')}${percent}`}
+      />
     </Box>
   );
 };
 
 /** Um número grande e colorido, com o que ele significa logo embaixo. */
-export const StatTile: React.FC<StatTileProps> = ({ testId, title, value, hint, icon, tone = Tone.Info }) => {
+export const StatTile: React.FC<StatTileProps> = ({
+  testId,
+  title,
+  value,
+  hint,
+  icon,
+  tone = Tone.Info,
+}) => {
   const color = useTone(tone);
 
   return (
@@ -64,7 +75,11 @@ export const StatTile: React.FC<StatTileProps> = ({ testId, title, value, hint, 
         transition: `transform 220ms ${EASE}, box-shadow 220ms ${EASE}`,
         animation: `${fadeUp} 520ms ${EASE} both`,
         '&:hover': { transform: 'translateY(-3px)', boxShadow: `0 10px 24px ${color.border}` },
-        '@media (prefers-reduced-motion: reduce)': { animation: 'none', transition: 'none', '&:hover': { transform: 'none' } },
+        '@media (prefers-reduced-motion: reduce)': {
+          animation: 'none',
+          transition: 'none',
+          '&:hover': { transform: 'none' },
+        },
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, color: color.text }}>
@@ -90,7 +105,12 @@ export const StatTile: React.FC<StatTileProps> = ({ testId, title, value, hint, 
       <Typography
         component="p"
         data-testid={`${testId}-value`}
-        sx={{ fontSize: { xs: '2rem', md: '2.3rem' }, fontWeight: 900, lineHeight: 1.15, color: color.text }}
+        sx={{
+          fontSize: { xs: '2rem', md: '2.3rem' },
+          fontWeight: 900,
+          lineHeight: 1.15,
+          color: color.text,
+        }}
       >
         <AnimatedValue value={value} />
       </Typography>

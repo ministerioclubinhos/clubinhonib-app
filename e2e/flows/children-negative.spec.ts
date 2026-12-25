@@ -30,9 +30,17 @@ test.describe('Área das crianças: negativos', () => {
     await expect(page.getByTestId('pagela-teacher-child-card').first()).toBeVisible();
     // JWT de formato válido, expirado e com assinatura inválida: a API responde 401.
     await page.evaluate(() => {
-      const [header, payload] = (localStorage.getItem('accessToken') ?? '').replace(/"/g, '').split('.');
-      const claims = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) as Record<string, unknown>;
-      const expired = btoa(JSON.stringify({ ...claims, exp: 1 })).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+      const [header, payload] = (localStorage.getItem('accessToken') ?? '')
+        .replace(/"/g, '')
+        .split('.');
+      const claims = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) as Record<
+        string,
+        unknown
+      >;
+      const expired = btoa(JSON.stringify({ ...claims, exp: 1 }))
+        .replace(/=+$/, '')
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_');
       localStorage.setItem('accessToken', `${header}.${expired}.assinatura-invalida`);
     });
     await page.reload();
@@ -58,7 +66,9 @@ test.describe('Área das crianças: toque e teclado no celular', () => {
 
   test('controles do cartão têm 44×44 px e o cartão abre pelo teclado', async ({ page }) => {
     await page.goto('/area-das-criancas');
-    await page.getByPlaceholder('Buscar por nome ou telefone do responsável…').fill(child!.guardianPhone);
+    await page
+      .getByPlaceholder('Buscar por nome ou telefone do responsável…')
+      .fill(child!.guardianPhone);
     const card = page.getByTestId('pagela-teacher-child-card');
     await expect(card).toHaveCount(1);
 
@@ -74,7 +84,7 @@ test.describe('Área das crianças: toque e teclado no celular', () => {
     for (const y of [box.y - 7, box.y + box.height + 7]) {
       const hit = await page.evaluate(
         ([x, py]) => document.elementFromPoint(x, py)?.getAttribute('role'),
-        [box.x + box.width / 2, y],
+        [box.x + box.width / 2, y]
       );
       expect(hit).toBe('switch');
     }

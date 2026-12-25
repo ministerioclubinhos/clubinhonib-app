@@ -43,7 +43,8 @@ function SectionSkeleton() {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   return (
-    <motion.div data-testid="page-view-image-page-view-section-skeleton"
+    <motion.div
+      data-testid="page-view-image-page-view-section-skeleton"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
@@ -124,7 +125,11 @@ function SectionSkeleton() {
   );
 }
 
-export default function PageSectionView({ idToFetch, feed, variant = 'teacher' }: PageSectionProps) {
+export default function PageSectionView({
+  idToFetch,
+  feed,
+  variant = 'teacher',
+}: PageSectionProps) {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -201,7 +206,11 @@ export default function PageSectionView({ idToFetch, feed, variant = 'teacher' }
 
   if (loading) {
     return (
-      <Container data-testid="page-view-image-page-view-page-section-view" maxWidth="xl" sx={{ py: { xs: 2, md: 4 } }}>
+      <Container
+        data-testid="page-view-image-page-view-page-section-view"
+        maxWidth="xl"
+        sx={{ py: { xs: 2, md: 4 } }}
+      >
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -217,7 +226,11 @@ export default function PageSectionView({ idToFetch, feed, variant = 'teacher' }
 
   if (error) {
     return (
-      <Container data-testid="page-view-image-page-view-page-section-view" maxWidth="xl" sx={{ py: { xs: 2, md: 4 } }}>
+      <Container
+        data-testid="page-view-image-page-view-page-section-view"
+        maxWidth="xl"
+        sx={{ py: { xs: 2, md: 4 } }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -241,7 +254,11 @@ export default function PageSectionView({ idToFetch, feed, variant = 'teacher' }
 
   if (!section) {
     return (
-      <Container data-testid="page-view-image-page-view-page-section-view" maxWidth="xl" sx={{ py: { xs: 2, md: 4 } }}>
+      <Container
+        data-testid="page-view-image-page-view-page-section-view"
+        maxWidth="xl"
+        sx={{ py: { xs: 2, md: 4 } }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -282,131 +299,165 @@ export default function PageSectionView({ idToFetch, feed, variant = 'teacher' }
     : { onClick: handleBack };
 
   return (
-    <Box data-testid="page-view-image-sections" sx={{ bgcolor: isPublic ? '#f4f6f9' : 'transparent', minHeight: isPublic ? '70vh' : undefined }}>
-    <Container
-      data-testid="page-view-image-page-view-page-section-view"
-      maxWidth={isPublic ? false : 'xl'}
-      disableGutters={isPublic}
-      sx={{ py: { xs: 2, md: 4 }, ...(isPublic ? { width: PUBLIC_MEDIA_PAGE_WIDTH } : { px: { xs: 1.5, sm: 3 } }) }}
+    <Box
+      data-testid="page-view-image-sections"
+      sx={{
+        bgcolor: isPublic ? '#f4f6f9' : 'transparent',
+        minHeight: isPublic ? '70vh' : undefined,
+      }}
     >
-
-      <Box
-        component="header"
+      <Container
+        data-testid="page-view-image-page-view-page-section-view"
+        maxWidth={isPublic ? false : 'xl'}
+        disableGutters={isPublic}
         sx={{
-          mb: { xs: 2, md: 3 },
-          p: { xs: 2, sm: 3, md: 4 },
-          borderRadius: { xs: 3, md: 4 },
-          color: '#fff',
-          background: 'linear-gradient(135deg, #81d742 0%, #3f8f1b 100%)',
-          boxShadow: '0 10px 30px rgba(63,143,27,0.25)',
+          py: { xs: 2, md: 4 },
+          ...(isPublic ? { width: PUBLIC_MEDIA_PAGE_WIDTH } : { px: { xs: 1.5, sm: 3 } }),
         }}
       >
-        <IconButton
-          {...backProps}
-          aria-label={isPublic ? 'Voltar para Fotos e Vídeos' : 'Voltar'}
-          data-testid="image-page-back"
-          sx={{ width: 44, height: 44, mb: 1, ml: -0.5, color: '#fff', bgcolor: 'rgba(255,255,255,0.2)', '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } }}
+        <Box
+          component="header"
+          sx={{
+            mb: { xs: 2, md: 3 },
+            p: { xs: 2, sm: 3, md: 4 },
+            borderRadius: { xs: 3, md: 4 },
+            color: '#fff',
+            background: 'linear-gradient(135deg, #81d742 0%, #3f8f1b 100%)',
+            boxShadow: '0 10px 30px rgba(63,143,27,0.25)',
+          }}
         >
-          <ArrowBackIcon />
-        </IconButton>
-        <Typography component="h1" sx={{ fontWeight: 800, color: '#fff', lineHeight: 1.15, fontSize: { xs: '1.6rem', sm: '2.1rem', md: '2.6rem' } }}>
-          {section.title}
-        </Typography>
-        {section.subtitle && (
-          <Typography sx={{ mt: 0.5, fontWeight: 600, opacity: 0.95, fontSize: { xs: '1rem', md: '1.25rem' } }}>{section.subtitle}</Typography>
-        )}
-        {section.description && (
-          <Typography sx={{ mt: 1, opacity: 0.92, lineHeight: 1.6, maxWidth: 760, fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
-            {section.description}
+          <IconButton
+            {...backProps}
+            aria-label={isPublic ? 'Voltar para Fotos e Vídeos' : 'Voltar'}
+            data-testid="image-page-back"
+            sx={{
+              width: 44,
+              height: 44,
+              mb: 1,
+              ml: -0.5,
+              color: '#fff',
+              bgcolor: 'rgba(255,255,255,0.2)',
+              '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' },
+            }}
+          >
+            <ArrowBackIcon />
+          </IconButton>
+          <Typography
+            component="h1"
+            sx={{
+              fontWeight: 800,
+              color: '#fff',
+              lineHeight: 1.15,
+              fontSize: { xs: '1.6rem', sm: '2.1rem', md: '2.6rem' },
+            }}
+          >
+            {section.title}
           </Typography>
-        )}
-        <Box sx={{ mt: 2, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-          <Chip
-            icon={<PhotoLibraryIcon sx={{ color: '#fff !important' }} />}
-            label={`${totalSections} ${totalSections === 1 ? 'seção' : 'seções'}`}
-            sx={{ bgcolor: 'rgba(255,255,255,0.22)', color: '#fff', fontWeight: 700 }}
-          />
-          {totalPhotos > 0 && (
-            <Chip label={`${totalPhotos} ${totalPhotos === 1 ? 'foto' : 'fotos'}${hasMore ? '+' : ''}`} sx={{ bgcolor: 'rgba(255,255,255,0.22)', color: '#fff', fontWeight: 700 }} />
-          )}
-        </Box>
-      </Box>
-
-      <AnimatePresence>
-        {sectionsList.length > 0 ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            {sectionsList.map((sectionItem, index) => (
-              <motion.div
-                key={sectionItem.id}
-                ref={index === sectionsList.length - 1 ? lastSectionRef : null}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                style={{
-                  marginBottom: index < sectionsList.length - 1 ? theme.spacing(2) : 0
-                }}
-              >
-                <SectionImagePageView
-                  caption={sectionItem.caption}
-                  description={sectionItem.description}
-                  mediaItems={sectionItem.mediaItems}
-                  createdAt={sectionItem.createdAt ? new Date(sectionItem.createdAt) : undefined}
-                  updatedAt={sectionItem.updatedAt ? new Date(sectionItem.updatedAt) : undefined}
-                />
-              </motion.div>
-            ))}
-
-            {loadingMore && (
-              <Box
-                display="flex"
-                justifyContent="center"
-                alignItems="center"
-                py={4}
-              >
-                <CircularProgress size={40} />
-              </Box>
-            )}
-
-            {feed && isAuthenticated && (
-              <Box mt={4}>
-                <FofinhoButton references={['photos']} />
-              </Box>
-            )}
-          </motion.div>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-          >
-            <Paper
-              elevation={2}
+          {section.subtitle && (
+            <Typography
               sx={{
-                p: 6,
-                textAlign: 'center',
-                borderRadius: { xs: 3, md: 4 },
+                mt: 0.5,
+                fontWeight: 600,
+                opacity: 0.95,
+                fontSize: { xs: '1rem', md: '1.25rem' },
               }}
             >
-              <Typography
-                variant="h6"
-                color="text.secondary"
-                sx={{ mb: 2 }}
-              >
-                📸 Nenhuma seção disponível
-              </Typography>
-              <Typography color="text.secondary">
-                As seções de imagens ainda não foram publicadas.
-              </Typography>
-            </Paper>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              {section.subtitle}
+            </Typography>
+          )}
+          {section.description && (
+            <Typography
+              sx={{
+                mt: 1,
+                opacity: 0.92,
+                lineHeight: 1.6,
+                maxWidth: 760,
+                fontSize: { xs: '0.95rem', md: '1.05rem' },
+              }}
+            >
+              {section.description}
+            </Typography>
+          )}
+          <Box sx={{ mt: 2, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+            <Chip
+              icon={<PhotoLibraryIcon sx={{ color: '#fff !important' }} />}
+              label={`${totalSections} ${totalSections === 1 ? 'seção' : 'seções'}`}
+              sx={{ bgcolor: 'rgba(255,255,255,0.22)', color: '#fff', fontWeight: 700 }}
+            />
+            {totalPhotos > 0 && (
+              <Chip
+                label={`${totalPhotos} ${totalPhotos === 1 ? 'foto' : 'fotos'}${hasMore ? '+' : ''}`}
+                sx={{ bgcolor: 'rgba(255,255,255,0.22)', color: '#fff', fontWeight: 700 }}
+              />
+            )}
+          </Box>
+        </Box>
 
-    </Container>
+        <AnimatePresence>
+          {sectionsList.length > 0 ? (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              {sectionsList.map((sectionItem, index) => (
+                <motion.div
+                  key={sectionItem.id}
+                  ref={index === sectionsList.length - 1 ? lastSectionRef : null}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  style={{
+                    marginBottom: index < sectionsList.length - 1 ? theme.spacing(2) : 0,
+                  }}
+                >
+                  <SectionImagePageView
+                    caption={sectionItem.caption}
+                    description={sectionItem.description}
+                    mediaItems={sectionItem.mediaItems}
+                    createdAt={sectionItem.createdAt ? new Date(sectionItem.createdAt) : undefined}
+                    updatedAt={sectionItem.updatedAt ? new Date(sectionItem.updatedAt) : undefined}
+                  />
+                </motion.div>
+              ))}
+
+              {loadingMore && (
+                <Box display="flex" justifyContent="center" alignItems="center" py={4}>
+                  <CircularProgress size={40} />
+                </Box>
+              )}
+
+              {feed && isAuthenticated && (
+                <Box mt={4}>
+                  <FofinhoButton references={['photos']} />
+                </Box>
+              )}
+            </motion.div>
+          ) : (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+            >
+              <Paper
+                elevation={2}
+                sx={{
+                  p: 6,
+                  textAlign: 'center',
+                  borderRadius: { xs: 3, md: 4 },
+                }}
+              >
+                <Typography variant="h6" color="text.secondary" sx={{ mb: 2 }}>
+                  📸 Nenhuma seção disponível
+                </Typography>
+                <Typography color="text.secondary">
+                  As seções de imagens ainda não foram publicadas.
+                </Typography>
+              </Paper>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </Container>
     </Box>
   );
 }

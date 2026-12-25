@@ -36,8 +36,7 @@ export default function InformativesManager() {
     refresh,
   } = useInformatives();
 
-  const { saving, actionError, setActionError, save, remove } =
-    useInformativeMutations(refresh);
+  const { saving, actionError, setActionError, save, remove } = useInformativeMutations(refresh);
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<InformativeResponse | null>(null);
@@ -55,7 +54,7 @@ export default function InformativesManager() {
 
   const handleSubmit = useCallback(
     (values: InformativeFormValues) => save(values, editing?.id),
-    [save, editing],
+    [save, editing]
   );
 
   const handleDelete = useCallback(async () => {
@@ -75,16 +74,14 @@ export default function InformativesManager() {
       label: 'Situação',
       value: filters.visibility,
       options: [...INFORMATIVE_VISIBILITY_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, visibility: value })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, visibility: value })),
     },
     {
       id: 'sort',
       label: 'Ordenar por',
       value: `${filters.sort}:${filters.order}`,
       options: [...INFORMATIVE_SORT_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
     },
   ];
 
@@ -101,7 +98,8 @@ export default function InformativesManager() {
   );
 
   return (
-    <ListingLayout data-testid="informatives-informatives-manager"
+    <ListingLayout
+      data-testid="informatives-informatives-manager"
       title="Informativos"
       summary={`${total} ${total === 1 ? 'informativo' : 'informativos'}`}
       toolbar={
@@ -151,11 +149,7 @@ export default function InformativesManager() {
     >
       {items.map((informative) => (
         <Grid2 key={informative.id} size={{ xs: 12, sm: 6, lg: 4 }}>
-          <InformativeListCard
-            informative={informative}
-            onEdit={openEdit}
-            onDelete={setToDelete}
-          />
+          <InformativeListCard informative={informative} onEdit={openEdit} onDelete={setToDelete} />
         </Grid2>
       ))}
     </ListingLayout>

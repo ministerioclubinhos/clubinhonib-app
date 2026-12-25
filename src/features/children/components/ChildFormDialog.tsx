@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   Button,
@@ -17,20 +17,20 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import { useSelector } from "react-redux";
+} from '@mui/material';
+import { useSelector } from 'react-redux';
 
-import { SimpleDatePicker, SimplePhoneInput } from "@/components/common/inputs";
-import ClubAutocomplete from "@/features/clubs/components/form/ClubAutocomplete";
-import { UserRole } from "@/types/shared";
-import type { RootState } from "@/store/slices";
+import { SimpleDatePicker, SimplePhoneInput } from '@/components/common/inputs';
+import ClubAutocomplete from '@/features/clubs/components/form/ClubAutocomplete';
+import { UserRole } from '@/types/shared';
+import type { RootState } from '@/store/slices';
 
-import { GENDER_OPTIONS, Gender, STATE_LENGTH } from "../constants";
-import { validateChildForm } from "../utils";
-import type { ChildFormValues } from "../types";
+import { GENDER_OPTIONS, Gender, STATE_LENGTH } from '../constants';
+import { validateChildForm } from '../utils';
+import type { ChildFormValues } from '../types';
 
 type Props = {
-  mode: "create" | "edit";
+  mode: 'create' | 'edit';
   open: boolean;
   value: ChildFormValues | null;
   onChange: (value: ChildFormValues) => void;
@@ -58,11 +58,11 @@ export default function ChildFormDialog({
   loading,
 }: Props) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [showErrors, setShowErrors] = useState(false);
 
   const teacherClubId = useSelector(
-    (state: RootState) => state.auth.user?.teacherProfile?.club?.id ?? null,
+    (state: RootState) => state.auth.user?.teacherProfile?.club?.id ?? null
   );
   const role = useSelector((state: RootState) => state.auth.user?.role);
 
@@ -76,7 +76,7 @@ export default function ChildFormDialog({
    */
   const clubLocked = role === UserRole.TEACHER;
 
-  const isCreate = mode === "create";
+  const isCreate = mode === 'create';
 
   const fieldErrors = useMemo(
     // Sem clubinho, só o administrador cadastra; a API recusa do mesmo jeito.
@@ -86,7 +86,7 @@ export default function ChildFormDialog({
             requireClub: isCreate && role !== UserRole.ADMIN,
           })
         : {},
-    [value, isCreate, role],
+    [value, isCreate, role]
   );
   const hasErrors = Object.keys(fieldErrors).length > 0;
 
@@ -105,13 +105,10 @@ export default function ChildFormDialog({
 
   if (!value) return null;
 
-  const setField = <K extends keyof ChildFormValues>(
-    key: K,
-    fieldValue: ChildFormValues[K],
-  ) => onChange({ ...value, [key]: fieldValue });
+  const setField = <K extends keyof ChildFormValues>(key: K, fieldValue: ChildFormValues[K]) =>
+    onChange({ ...value, [key]: fieldValue });
 
-  const errorOf = (key: keyof ChildFormValues) =>
-    showErrors ? fieldErrors[key] : undefined;
+  const errorOf = (key: keyof ChildFormValues) => (showErrors ? fieldErrors[key] : undefined);
 
   const handleSubmit = () => {
     if (hasErrors) {
@@ -122,7 +119,8 @@ export default function ChildFormDialog({
   };
 
   return (
-    <Dialog data-testid="children-child-form-dialog"
+    <Dialog
+      data-testid="children-child-form-dialog"
       open={open}
       // Fechar durante a gravação deixaria a tela sem saber o resultado.
       onClose={loading ? undefined : onCancel}
@@ -132,7 +130,7 @@ export default function ChildFormDialog({
       aria-labelledby="child-form-title"
     >
       <DialogTitle id="child-form-title">
-        {isCreate ? "Cadastrar criança" : "Editar criança"}
+        {isCreate ? 'Cadastrar criança' : 'Editar criança'}
       </DialogTitle>
 
       <DialogContent dividers sx={{ p: { xs: 2, md: 3 } }}>
@@ -149,22 +147,20 @@ export default function ChildFormDialog({
               required
               label="Nome"
               value={value.name}
-              onChange={(event) => setField("name", event.target.value)}
-              error={!!errorOf("name")}
-              helperText={errorOf("name")}
+              onChange={(event) => setField('name', event.target.value)}
+              error={!!errorOf('name')}
+              helperText={errorOf('name')}
             />
           </Grid2>
 
           <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
-            <FormControl fullWidth required error={!!errorOf("gender")}>
+            <FormControl fullWidth required error={!!errorOf('gender')}>
               <InputLabel id="child-form-gender">Sexo</InputLabel>
               <Select
                 labelId="child-form-gender"
                 label="Sexo"
                 value={value.gender}
-                onChange={(event) =>
-                  setField("gender", event.target.value as Gender)
-                }
+                onChange={(event) => setField('gender', event.target.value as Gender)}
               >
                 {GENDER_OPTIONS.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
@@ -172,9 +168,7 @@ export default function ChildFormDialog({
                   </MenuItem>
                 ))}
               </Select>
-              {errorOf("gender") ? (
-                <FormHelperText>{errorOf("gender")}</FormHelperText>
-              ) : null}
+              {errorOf('gender') ? <FormHelperText>{errorOf('gender')}</FormHelperText> : null}
             </FormControl>
           </Grid2>
 
@@ -184,9 +178,9 @@ export default function ChildFormDialog({
               required
               margin="none"
               value={value.birthDate}
-              onChange={(date) => setField("birthDate", date)}
-              error={!!errorOf("birthDate")}
-              helperText={errorOf("birthDate")}
+              onChange={(date) => setField('birthDate', date)}
+              error={!!errorOf('birthDate')}
+              helperText={errorOf('birthDate')}
             />
           </Grid2>
 
@@ -196,18 +190,16 @@ export default function ChildFormDialog({
               required
               label="Responsável"
               value={value.guardianName}
-              onChange={(event) =>
-                setField("guardianName", event.target.value)
-              }
-              error={!!errorOf("guardianName")}
-              helperText={errorOf("guardianName")}
+              onChange={(event) => setField('guardianName', event.target.value)}
+              error={!!errorOf('guardianName')}
+              helperText={errorOf('guardianName')}
             />
           </Grid2>
 
           <Grid2 size={{ xs: 12, md: 6 }}>
             <SimplePhoneInput
               value={value.guardianPhone}
-              onChange={(phone) => setField("guardianPhone", phone)}
+              onChange={(phone) => setField('guardianPhone', phone)}
               margin="none"
             />
           </Grid2>
@@ -217,21 +209,19 @@ export default function ChildFormDialog({
               label="No clubinho desde"
               margin="none"
               value={value.joinedAt}
-              onChange={(date) => setField("joinedAt", date ?? "")}
+              onChange={(date) => setField('joinedAt', date ?? '')}
             />
           </Grid2>
 
           <Grid2 size={{ xs: 12, md: 6 }}>
             <ClubAutocomplete
               value={value.clubId}
-              onChange={(clubId) => setField("clubId", clubId)}
+              onChange={(clubId) => setField('clubId', clubId)}
               label="Clubinho"
               disabled={clubLocked}
               errorText={showErrors ? fieldErrors.clubId : undefined}
               helperText={
-                clubLocked
-                  ? "Para transferir a criança, fale com a coordenação."
-                  : undefined
+                clubLocked ? 'Para transferir a criança, fale com a coordenação.' : undefined
               }
               fetchOnMount
             />
@@ -248,7 +238,7 @@ export default function ChildFormDialog({
               fullWidth
               label="Rua"
               value={value.street}
-              onChange={(event) => setField("street", event.target.value)}
+              onChange={(event) => setField('street', event.target.value)}
             />
           </Grid2>
 
@@ -257,7 +247,7 @@ export default function ChildFormDialog({
               fullWidth
               label="Número"
               value={value.number}
-              onChange={(event) => setField("number", event.target.value)}
+              onChange={(event) => setField('number', event.target.value)}
             />
           </Grid2>
 
@@ -267,9 +257,9 @@ export default function ChildFormDialog({
               required
               label="Bairro"
               value={value.district}
-              onChange={(event) => setField("district", event.target.value)}
-              error={!!errorOf("district")}
-              helperText={errorOf("district")}
+              onChange={(event) => setField('district', event.target.value)}
+              error={!!errorOf('district')}
+              helperText={errorOf('district')}
             />
           </Grid2>
 
@@ -279,9 +269,9 @@ export default function ChildFormDialog({
               required
               label="Cidade"
               value={value.city}
-              onChange={(event) => setField("city", event.target.value)}
-              error={!!errorOf("city")}
-              helperText={errorOf("city")}
+              onChange={(event) => setField('city', event.target.value)}
+              error={!!errorOf('city')}
+              helperText={errorOf('city')}
             />
           </Grid2>
 
@@ -292,13 +282,10 @@ export default function ChildFormDialog({
               label="UF"
               value={value.state}
               onChange={(event) =>
-                setField(
-                  "state",
-                  event.target.value.toUpperCase().slice(0, STATE_LENGTH),
-                )
+                setField('state', event.target.value.toUpperCase().slice(0, STATE_LENGTH))
               }
-              error={!!errorOf("state")}
-              helperText={errorOf("state")}
+              error={!!errorOf('state')}
+              helperText={errorOf('state')}
             />
           </Grid2>
 
@@ -307,7 +294,7 @@ export default function ChildFormDialog({
               fullWidth
               label="CEP"
               value={value.postalCode}
-              onChange={(event) => setField("postalCode", event.target.value)}
+              onChange={(event) => setField('postalCode', event.target.value)}
             />
           </Grid2>
 
@@ -316,7 +303,7 @@ export default function ChildFormDialog({
               fullWidth
               label="Complemento"
               value={value.complement}
-              onChange={(event) => setField("complement", event.target.value)}
+              onChange={(event) => setField('complement', event.target.value)}
             />
           </Grid2>
         </Grid2>
@@ -331,11 +318,9 @@ export default function ChildFormDialog({
           variant="contained"
           onClick={handleSubmit}
           disabled={loading}
-          startIcon={
-            loading ? <CircularProgress size={16} color="inherit" /> : undefined
-          }
+          startIcon={loading ? <CircularProgress size={16} color="inherit" /> : undefined}
         >
-          {isCreate ? "Cadastrar" : "Salvar"}
+          {isCreate ? 'Cadastrar' : 'Salvar'}
         </Button>
       </DialogActions>
     </Dialog>

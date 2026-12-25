@@ -53,13 +53,19 @@ test('timeAgo', () => {
 test('progressPercent usa a duração do progresso ou do vídeo e fecha em 100 quando concluído', () => {
   expect(progressPercent(video())).toBe(0);
   expect(
-    progressPercent(video({ progress: { positionSeconds: 50, durationSeconds: 200, completed: false } }))
+    progressPercent(
+      video({ progress: { positionSeconds: 50, durationSeconds: 200, completed: false } })
+    )
   ).toBe(25);
   expect(
-    progressPercent(video({ progress: { positionSeconds: 50, durationSeconds: null, completed: false } }))
+    progressPercent(
+      video({ progress: { positionSeconds: 50, durationSeconds: null, completed: false } })
+    )
   ).toBe(25);
   expect(
-    progressPercent(video({ progress: { positionSeconds: 0, durationSeconds: 200, completed: true } }))
+    progressPercent(
+      video({ progress: { positionSeconds: 0, durationSeconds: 200, completed: true } })
+    )
   ).toBe(100);
 });
 

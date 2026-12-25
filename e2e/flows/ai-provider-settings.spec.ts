@@ -210,7 +210,11 @@ test('de ponta a ponta: salvar pela tela grava no banco sem tocar nas chaves gua
     // Sem `apiKey` no corpo, a API preserva o segredo gravado.
     const { hasApiKey: _openaiKey, ...openai } = original.openai;
     const { hasApiKey: _geminiKey, ...gemini } = original.gemini;
-    await api.put(AI_PROVIDER_SETTINGS_ENDPOINT, { llmProvider: original.llmProvider, openai, gemini });
+    await api.put(AI_PROVIDER_SETTINGS_ENDPOINT, {
+      llmProvider: original.llmProvider,
+      openai,
+      gemini,
+    });
     expect((await read()).gemini.maxRetries).toBe(original.gemini.maxRetries);
     await api.dispose();
   }

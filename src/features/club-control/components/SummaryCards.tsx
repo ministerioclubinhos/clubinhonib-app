@@ -53,7 +53,10 @@ const Tile: React.FC<TileProps> = ({ testId, tone, icon, value, label, hint }) =
     >
       <Stack direction="row" alignItems="center" spacing={1}>
         <Box sx={{ display: 'flex', color, '& svg': { fontSize: 26 } }}>{icon}</Box>
-        <Typography data-testid={`${testId}-value`} sx={{ color, fontWeight: 900, fontSize: '1.75rem', lineHeight: 1 }}>
+        <Typography
+          data-testid={`${testId}-value`}
+          sx={{ color, fontWeight: 900, fontSize: '1.75rem', lineHeight: 1 }}
+        >
           {value}
         </Typography>
       </Stack>
@@ -61,7 +64,11 @@ const Tile: React.FC<TileProps> = ({ testId, tone, icon, value, label, hint }) =
         {label}
       </Typography>
       {hint && (
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', lineHeight: 1.2 }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: 'block', lineHeight: 1.2 }}
+        >
           {hint}
         </Typography>
       )}
@@ -88,7 +95,8 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
       : overallCompleteness >= COMPLETE_MEDIUM
         ? theme.palette.warning.main
         : theme.palette.error.main;
-  const okPercent = summary.totalClubs > 0 ? Math.round((summary.clubsOk / summary.totalClubs) * 100) : 0;
+  const okPercent =
+    summary.totalClubs > 0 ? Math.round((summary.clubsOk / summary.totalClubs) * 100) : 0;
 
   return (
     <Box data-testid="club-control-summary-cards" sx={{ mb: { xs: 2, sm: 3 } }}>

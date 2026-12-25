@@ -49,7 +49,7 @@ export function useInView<T extends Element>(): [React.RefObject<T | null>, bool
           observer.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.15 }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -59,11 +59,11 @@ export function useInView<T extends Element>(): [React.RefObject<T | null>, bool
 }
 
 /** Número que sobe até o valor final. Sem movimento, mostra o valor direto. */
-export const CountUp: React.FC<{ value: number; decimals?: number; format?: (n: number) => string }> = ({
-  value,
-  decimals = 0,
-  format,
-}) => {
+export const CountUp: React.FC<{
+  value: number;
+  decimals?: number;
+  format?: (n: number) => string;
+}> = ({ value, decimals = 0, format }) => {
   const reduced = usePrefersReducedMotion();
   const [shown, setShown] = React.useState(reduced ? value : 0);
 

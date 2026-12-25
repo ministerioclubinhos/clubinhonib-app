@@ -87,8 +87,7 @@ export const PROMPT_STAGE_EXAMPLES: Record<LessonStageType, string> = {
     'Ex.: Prefira personagens com expressões bem claras e cores vivas. Evite cenas com muitos elementos ao fundo.',
   STANDARD_GAME:
     'Ex.: Use brincadeiras que funcionem em sala pequena, sem material além de papel e fita. Todos participam ao mesmo tempo.',
-  VERSE_VISUALS:
-    'Ex.: Use objetos do dia a dia da criança para lembrar cada trecho do versículo.',
+  VERSE_VISUALS: 'Ex.: Use objetos do dia a dia da criança para lembrar cada trecho do versículo.',
   VERSE_FIXATION:
     'Ex.: Proponha uma dinâmica com gestos para cada parte do versículo, que possa ser repetida em roda.',
   MEDITATION_YOUNGER:

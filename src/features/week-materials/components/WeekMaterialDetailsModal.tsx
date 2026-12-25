@@ -42,7 +42,13 @@ import { anchorProps } from '@/utils/textUtils';
 
 import { EMPTY_VALUE, weekMaterialEditPath } from '../constants';
 import type { WeekMaterialMediaResponse, WeekMaterialResponse } from '../types';
-import { countMediaOf, formatDate, mediaGroupsOf, mediaSourceLabel, cleanMaterialDescription } from '../utils';
+import {
+  countMediaOf,
+  formatDate,
+  mediaGroupsOf,
+  mediaSourceLabel,
+  cleanMaterialDescription,
+} from '../utils';
 
 interface WeekMaterialDetailsModalProps {
   material: WeekMaterialResponse | null;
@@ -76,7 +82,11 @@ function DetailCard({
   children: ReactNode;
 }) {
   return (
-    <Paper data-testid="week-materials-week-material-detail-card" variant="outlined" sx={{ p: 1.25, borderRadius: 2, height: '100%' }}>
+    <Paper
+      data-testid="week-materials-week-material-detail-card"
+      variant="outlined"
+      sx={{ p: 1.25, borderRadius: 2, height: '100%' }}
+    >
       <Stack spacing={0.5}>
         <Stack direction="row" spacing={0.75} alignItems="center" color="text.secondary">
           {icon}
@@ -107,7 +117,11 @@ function MediaRow({
   const title = item.title || EMPTY_VALUE;
 
   return (
-    <Paper data-testid={`week-materials-week-material-media-${item.id}`} variant="outlined" sx={{ p: 1.5, borderRadius: 2 }}>
+    <Paper
+      data-testid={`week-materials-week-material-media-${item.id}`}
+      variant="outlined"
+      sx={{ p: 1.5, borderRadius: 2 }}
+    >
       <Stack direction="row" spacing={1.5} alignItems="flex-start">
         <Box sx={{ color: 'text.secondary', mt: 0.25 }}>{MEDIA_TYPE_ICON[item.mediaType]}</Box>
 
@@ -189,7 +203,11 @@ export default function WeekMaterialDetailsModal({
   const totalMedia = countMediaOf(material);
   const routePath = material?.route?.path ?? '';
   const pagePath = routePath
-    ? getRoutePagePath({ entityType: MediaTargetType.WeekMaterialsPage, path: routePath, idToFetch: material?.id ?? '' })
+    ? getRoutePagePath({
+        entityType: MediaTargetType.WeekMaterialsPage,
+        path: routePath,
+        idToFetch: material?.id ?? '',
+      })
     : '';
 
   // Cada página tem seu conjunto de abas: a aba escolhida na anterior pode nem
@@ -220,7 +238,8 @@ export default function WeekMaterialDetailsModal({
 
   return (
     <>
-      <Dialog data-testid="week-materials-week-material-details-modal"
+      <Dialog
+        data-testid="week-materials-week-material-details-modal"
         open={open}
         onClose={isDeleting ? undefined : onClose}
         fullWidth
@@ -283,7 +302,9 @@ export default function WeekMaterialDetailsModal({
                   {material.currentWeek && (
                     <Chip size="small" color="success" label="Material da semana" />
                   )}
-                  {!routePath && <Chip size="small" color="error" variant="outlined" label="Sem rota" />}
+                  {!routePath && (
+                    <Chip size="small" color="error" variant="outlined" label="Sem rota" />
+                  )}
                   <Chip
                     size="small"
                     variant="outlined"
@@ -326,7 +347,9 @@ export default function WeekMaterialDetailsModal({
                   <Typography variant="caption" color="text.secondary">
                     Descrição
                   </Typography>
-                  <Typography sx={{ whiteSpace: 'pre-wrap' }}>{cleanMaterialDescription(material.description)}</Typography>
+                  <Typography sx={{ whiteSpace: 'pre-wrap' }}>
+                    {cleanMaterialDescription(material.description)}
+                  </Typography>
                 </Paper>
               )}
 
@@ -340,7 +363,10 @@ export default function WeekMaterialDetailsModal({
                 </Grid2>
 
                 <Grid2 size={6}>
-                  <DetailCard icon={<AccessTimeOutlinedIcon fontSize="small" />} title="Atualizada em">
+                  <DetailCard
+                    icon={<AccessTimeOutlinedIcon fontSize="small" />}
+                    title="Atualizada em"
+                  >
                     <Typography>{formatDate(material.updatedAt)}</Typography>
                   </DetailCard>
                 </Grid2>
@@ -388,8 +414,8 @@ export default function WeekMaterialDetailsModal({
                   sx={{ p: 3, borderRadius: 2, textAlign: 'center', borderStyle: 'dashed' }}
                 >
                   <Typography variant="body2" color="text.secondary">
-                    Nenhum material nesta página. Adicione vídeos, documentos, imagens ou áudios pela
-                    edição.
+                    Nenhum material nesta página. Adicione vídeos, documentos, imagens ou áudios
+                    pela edição.
                   </Typography>
                 </Paper>
               ) : (
@@ -460,7 +486,11 @@ export default function WeekMaterialDetailsModal({
               type="button"
               onClick={onClose}
               disabled={isDeleting}
-              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none', flex: { xs: '1 1 0', sm: 'none' } }}
+              sx={{
+                minHeight: TOUCH_TARGET,
+                textTransform: 'none',
+                flex: { xs: '1 1 0', sm: 'none' },
+              }}
             >
               Fechar
             </Button>
@@ -472,7 +502,11 @@ export default function WeekMaterialDetailsModal({
               startIcon={<EditOutlinedIcon />}
               onClick={() => material && navigate(weekMaterialEditPath(material.id))}
               disabled={!material || isDeleting}
-              sx={{ minHeight: TOUCH_TARGET, textTransform: 'none', flex: { xs: '1 1 0', sm: 'none' } }}
+              sx={{
+                minHeight: TOUCH_TARGET,
+                textTransform: 'none',
+                flex: { xs: '1 1 0', sm: 'none' },
+              }}
             >
               Editar
             </Button>
@@ -505,7 +539,8 @@ export default function WeekMaterialDetailsModal({
         />
       </Dialog>
 
-      <DeleteConfirmDialog data-testid="week-materials-week-material-delete-dialog"
+      <DeleteConfirmDialog
+        data-testid="week-materials-week-material-delete-dialog"
         open={confirmOpen}
         title={material?.title}
         onClose={() => !isDeleting && setConfirmOpen(false)}

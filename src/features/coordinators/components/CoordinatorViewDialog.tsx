@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Avatar,
   Box,
@@ -14,14 +14,14 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import AlternateEmailIcon from "@mui/icons-material/AlternateEmail";
-import GroupsIcon from "@mui/icons-material/Groups";
-import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
-import SchoolIcon from "@mui/icons-material/School";
+} from '@mui/material';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import AlternateEmailIcon from '@mui/icons-material/AlternateEmail';
+import GroupsIcon from '@mui/icons-material/Groups';
+import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
+import SchoolIcon from '@mui/icons-material/School';
 
-import { EMPTY_VALUE } from "../constants";
+import { EMPTY_VALUE } from '../constants';
 import {
   clubLabel,
   coordinatorInitials,
@@ -29,8 +29,8 @@ import {
   coordinatorTeachers,
   formatDate,
   formatPhone,
-} from "../utils";
-import type { CoordinatorResponse } from "../types";
+} from '../utils';
+import type { CoordinatorResponse } from '../types';
 
 type Props = {
   coordinator: CoordinatorResponse | null;
@@ -49,7 +49,11 @@ function DetailCard({
   children: React.ReactNode;
 }) {
   return (
-    <Paper data-testid="coordinators-coordinator-view-dialog-detail-card" variant="outlined" sx={{ p: 1.25, borderRadius: 2, height: "100%" }}>
+    <Paper
+      data-testid="coordinators-coordinator-view-dialog-detail-card"
+      variant="outlined"
+      sx={{ p: 1.25, borderRadius: 2, height: '100%' }}
+    >
       <Stack spacing={0.5}>
         <Stack direction="row" spacing={0.75} alignItems="center">
           {icon}
@@ -64,21 +68,18 @@ function DetailCard({
 }
 
 /** Detalhes de um coordenador. */
-export default function CoordinatorViewDialog({
-  coordinator,
-  onClose,
-  onManageClubs,
-}: Props) {
+export default function CoordinatorViewDialog({ coordinator, onClose, onManageClubs }: Props) {
   const theme = useTheme();
-  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+  const isXs = useMediaQuery(theme.breakpoints.down('sm'));
 
   const teachers = React.useMemo(
     () => (coordinator ? coordinatorTeachers(coordinator) : []),
-    [coordinator],
+    [coordinator]
   );
 
   return (
-    <Dialog data-testid="coordinators-coordinator-view-dialog"
+    <Dialog
+      data-testid="coordinators-coordinator-view-dialog"
       open={!!coordinator}
       onClose={onClose}
       fullWidth
@@ -93,7 +94,7 @@ export default function CoordinatorViewDialog({
               pt: { xs: 2, sm: 3 },
               pb: 1.5,
               borderBottom: 1,
-              borderColor: "divider",
+              borderColor: 'divider',
             }}
           >
             <Stack direction="row" spacing={1.5} alignItems="center">
@@ -101,8 +102,8 @@ export default function CoordinatorViewDialog({
                 sx={{
                   width: 48,
                   height: 48,
-                  bgcolor: "secondary.main",
-                  color: "secondary.contrastText",
+                  bgcolor: 'secondary.main',
+                  color: 'secondary.contrastText',
                   fontWeight: 700,
                 }}
               >
@@ -121,9 +122,9 @@ export default function CoordinatorViewDialog({
                 <Chip
                   size="small"
                   sx={{ mt: 0.5 }}
-                  label={coordinator.active ? "Ativo" : "Inativo"}
-                  color={coordinator.active ? "success" : "default"}
-                  variant={coordinator.active ? "filled" : "outlined"}
+                  label={coordinator.active ? 'Ativo' : 'Inativo'}
+                  color={coordinator.active ? 'success' : 'default'}
+                  variant={coordinator.active ? 'filled' : 'outlined'}
                 />
               </Box>
             </Stack>
@@ -132,15 +133,9 @@ export default function CoordinatorViewDialog({
           <DialogContent dividers sx={{ p: { xs: 2, sm: 3 } }}>
             <Grid2 container spacing={1.25}>
               <Grid2 size={{ xs: 12, sm: 6 }}>
-                <DetailCard
-                  icon={<AlternateEmailIcon fontSize="small" />}
-                  title="E-mail"
-                >
+                <DetailCard icon={<AlternateEmailIcon fontSize="small" />} title="E-mail">
                   {coordinator.user?.email ? (
-                    <Link
-                      href={`mailto:${coordinator.user.email}`}
-                      underline="hover"
-                    >
+                    <Link href={`mailto:${coordinator.user.email}`} underline="hover">
                       {coordinator.user.email}
                     </Link>
                   ) : (
@@ -150,10 +145,7 @@ export default function CoordinatorViewDialog({
               </Grid2>
 
               <Grid2 size={{ xs: 12, sm: 6 }}>
-                <DetailCard
-                  icon={<PhoneIphoneIcon fontSize="small" />}
-                  title="Telefone"
-                >
+                <DetailCard icon={<PhoneIphoneIcon fontSize="small" />} title="Telefone">
                   <Typography>{formatPhone(coordinator.user?.phone)}</Typography>
                 </DetailCard>
               </Grid2>
@@ -198,19 +190,13 @@ export default function CoordinatorViewDialog({
               </Grid2>
 
               <Grid2 size={{ xs: 12, sm: 6 }}>
-                <DetailCard
-                  icon={<AccessTimeIcon fontSize="small" />}
-                  title="Criado em"
-                >
+                <DetailCard icon={<AccessTimeIcon fontSize="small" />} title="Criado em">
                   <Typography>{formatDate(coordinator.createdAt)}</Typography>
                 </DetailCard>
               </Grid2>
 
               <Grid2 size={{ xs: 12, sm: 6 }}>
-                <DetailCard
-                  icon={<AccessTimeIcon fontSize="small" />}
-                  title="Atualizado em"
-                >
+                <DetailCard icon={<AccessTimeIcon fontSize="small" />} title="Atualizado em">
                   <Typography>{formatDate(coordinator.updatedAt)}</Typography>
                 </DetailCard>
               </Grid2>

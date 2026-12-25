@@ -39,7 +39,8 @@ import {
 
 /** Stage name as the lesson's category calls it. */
 export function hubStageLabel(lesson: Pick<Lesson, 'category'>, type: LessonStageType): string {
-  const special = lesson.category === LessonCategory.SPECIAL ? SPECIAL_STAGE_LABELS[type] : undefined;
+  const special =
+    lesson.category === LessonCategory.SPECIAL ? SPECIAL_STAGE_LABELS[type] : undefined;
   return special ?? LESSON_STAGE_LABELS[type];
 }
 
@@ -57,7 +58,10 @@ export function hubStageDots(lesson: Pick<Lesson, 'category' | 'stages'>): Studi
   });
 }
 
-const stageWith = (lesson: Lesson, statuses: readonly LessonStageStatus[]): LessonStage | undefined =>
+const stageWith = (
+  lesson: Lesson,
+  statuses: readonly LessonStageStatus[]
+): LessonStage | undefined =>
   getStudioStageOrder(lesson.category)
     .map((type) => lesson.stages.find((stage) => stage.type === type))
     .find((stage): stage is LessonStage => Boolean(stage && statuses.includes(stage.status)));
@@ -71,9 +75,7 @@ function nextProductionStage(lesson: Lesson): LessonStageType | undefined {
 }
 
 const stageHref = (base: string, lessonId: string, stage?: LessonStageType): string =>
-  stage
-    ? `${base}/${lessonId}?${STUDIO_STAGE_QUERY_PARAM}=${stage}`
-    : `${base}/${lessonId}`;
+  stage ? `${base}/${lessonId}?${STUDIO_STAGE_QUERY_PARAM}=${stage}` : `${base}/${lessonId}`;
 
 /**
  * What the lesson needs next, and where to do it.

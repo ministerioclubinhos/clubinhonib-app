@@ -40,7 +40,13 @@ export const WeekColumns: React.FC<WeekColumnsProps> = ({ columns, emptyText }) 
       <Box
         data-testid="statistics-plain-week-columns"
         role="list"
-        sx={{ display: 'flex', alignItems: 'flex-end', gap: { xs: 0.5, md: 1 }, height: CHART_HEIGHT + 44, position: 'relative' }}
+        sx={{
+          display: 'flex',
+          alignItems: 'flex-end',
+          gap: { xs: 0.5, md: 1 },
+          height: CHART_HEIGHT + 44,
+          position: 'relative',
+        }}
       >
         <Box
           aria-hidden
@@ -56,7 +62,15 @@ export const WeekColumns: React.FC<WeekColumnsProps> = ({ columns, emptyText }) 
         >
           <Typography
             variant="caption"
-            sx={{ position: 'absolute', right: 0, top: -20, color: 'text.secondary', bgcolor: 'background.paper', px: 0.5, borderRadius: 1 }}
+            sx={{
+              position: 'absolute',
+              right: 0,
+              top: -20,
+              color: 'text.secondary',
+              bgcolor: 'background.paper',
+              px: 0.5,
+              borderRadius: 1,
+            }}
           >
             média {Math.round(average)}
           </Typography>
@@ -109,7 +123,12 @@ export const WeekColumns: React.FC<WeekColumnsProps> = ({ columns, emptyText }) 
                   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
                 }}
               />
-              <Typography variant="caption" color={isLast ? 'primary.main' : 'text.secondary'} fontWeight={isLast ? 800 : 400} sx={{ mt: 0.5 }}>
+              <Typography
+                variant="caption"
+                color={isLast ? 'primary.main' : 'text.secondary'}
+                fontWeight={isLast ? 800 : 400}
+                sx={{ mt: 0.5 }}
+              >
                 {column.label}
               </Typography>
             </Box>

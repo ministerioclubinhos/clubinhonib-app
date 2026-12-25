@@ -1,5 +1,5 @@
-import { extractPhoneDigits, formatPhone } from "@/utils/phone";
-import { UserRole } from "@/types/shared";
+import { extractPhoneDigits, formatPhone } from '@/utils/phone';
+import { UserRole } from '@/types/shared';
 
 import {
   EMPTY_VALUE,
@@ -8,7 +8,7 @@ import {
   USERS_DEFAULT_ORDER,
   USERS_DEFAULT_SORT,
   USER_ROLE_LABELS,
-} from "./constants";
+} from './constants';
 import type {
   CreateUserRequest,
   UpdateUserRequest,
@@ -18,15 +18,15 @@ import type {
   UserSortField,
   UserSortOrder,
   UsersQueryParams,
-} from "./types";
+} from './types';
 
 /** Iniciais do nome, para o avatar do card. */
 export function userInitials(name?: string | null): string {
   const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
-  if (!parts.length) return "?";
+  if (!parts.length) return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 
-  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
 }
 
 /** Rótulo do papel; papel desconhecido aparece como veio. */
@@ -41,10 +41,10 @@ export function formatDate(value?: string | null): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
-  return date.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
+  return date.toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
   });
 }
 
@@ -76,16 +76,16 @@ export function buildUsersQuery(args: {
 /** Formulário vazio, para criar um usuário. */
 export function emptyUserForm(): UserFormValues {
   return {
-    name: "",
-    email: "",
-    phone: "",
+    name: '',
+    email: '',
+    phone: '',
     role: UserRole.TEACHER,
     active: true,
     completed: false,
     commonUser: true,
     editPassword: true,
-    password: "",
-    confirmPassword: "",
+    password: '',
+    confirmPassword: '',
   };
 }
 
@@ -110,8 +110,8 @@ export function userToForm(user: {
     completed: user.completed,
     commonUser: user.commonUser,
     editPassword: false,
-    password: "",
-    confirmPassword: "",
+    password: '',
+    confirmPassword: '',
   };
 }
 
@@ -126,10 +126,7 @@ const PHONE_MIN_DIGITS = 10;
  * A validação da tela melhora a experiência, mas não substitui a da API: o
  * mesmo payload é validado de novo no NestJS.
  */
-export function validateUserForm(
-  values: UserFormValues,
-  mode: "create" | "edit",
-): UserFormErrors {
+export function validateUserForm(values: UserFormValues, mode: 'create' | 'edit'): UserFormErrors {
   const errors: UserFormErrors = {};
 
   if (values.name.trim().length < NAME_MIN_LENGTH) {
@@ -137,20 +134,20 @@ export function validateUserForm(
   }
 
   if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = "Informe um e-mail válido.";
+    errors.email = 'Informe um e-mail válido.';
   }
 
   const phoneDigits = extractPhoneDigits(values.phone);
   if (phoneDigits.length < PHONE_MIN_DIGITS) {
-    errors.phone = "Informe o telefone com DDD.";
+    errors.phone = 'Informe o telefone com DDD.';
   }
 
-  const passwordRequired = mode === "create" || values.editPassword;
+  const passwordRequired = mode === 'create' || values.editPassword;
   if (passwordRequired) {
     if (values.password.length < PASSWORD_MIN_LENGTH) {
       errors.password = `A senha precisa de ao menos ${PASSWORD_MIN_LENGTH} caracteres.`;
     } else if (values.password !== values.confirmPassword) {
-      errors.confirmPassword = "As senhas não coincidem.";
+      errors.confirmPassword = 'As senhas não coincidem.';
     }
   }
 
@@ -158,9 +155,7 @@ export function validateUserForm(
 }
 
 /** Corpo de `POST /users` a partir do formulário. */
-export function toCreateUserRequest(
-  values: UserFormValues,
-): CreateUserRequest {
+export function toCreateUserRequest(values: UserFormValues): CreateUserRequest {
   return {
     name: values.name.trim(),
     email: values.email.trim(),
@@ -177,9 +172,7 @@ export function toCreateUserRequest(
  * A senha só entra quando a troca foi pedida: mandar string vazia faria a API
  * recusar o payload inteiro pelo tamanho mínimo.
  */
-export function toUpdateUserRequest(
-  values: UserFormValues,
-): UpdateUserRequest {
+export function toUpdateUserRequest(values: UserFormValues): UpdateUserRequest {
   const payload: UpdateUserRequest = {
     name: values.name.trim(),
     email: values.email.trim(),

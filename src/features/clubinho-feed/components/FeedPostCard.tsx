@@ -156,7 +156,13 @@ export function FeedPostCard({
           onClick={() => onToggleCelebrate(section.id)}
           disabled={section.isOwnPublication}
           aria-pressed={isCelebrated}
-          aria-label={section.isOwnPublication ? 'Você não pode celebrar sua própria publicação' : isCelebrated ? 'Remover celebração' : 'Celebrar publicação'}
+          aria-label={
+            section.isOwnPublication
+              ? 'Você não pode celebrar sua própria publicação'
+              : isCelebrated
+                ? 'Remover celebração'
+                : 'Celebrar publicação'
+          }
           startIcon={isCelebrated ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}
           sx={{
             minHeight: FEED_TOUCH_TARGET_PX,
@@ -207,46 +213,101 @@ export function FeedPostCard({
           {isCopied ? 'Link copiado!' : 'Compartilhar'}
         </Button>
       </Stack>
-      {section.celebrationCount > 0 && (() => {
-        const names = section.celebrators;
-        const shown = names.slice(0, section.celebratedByMe ? 1 : 2).map((name) => name.trim().split(/\s+/)[0]);
-        const others = Math.max(0, section.celebrationCount - shown.length - (section.celebratedByMe ? 1 : 0));
-        const participants = [ ...(section.celebratedByMe ? ['Você'] : []), ...shown ];
-        const summary = section.celebrationCount === 1 && section.celebratedByMe
-          ? 'Você celebrou esta publicação'
-          : `${participants.join(' e ')}${others > 0 ? ` e mais ${others} ${others === 1 ? 'pessoa' : 'professores'}` : ''} celebraram esta publicação`;
-        return (
-          <Tooltip
-            placement="top-start"
-            enterTouchDelay={0}
-            enterNextDelay={0}
-            slotProps={{
-              tooltip: {
-                sx: {
-                  maxWidth: { xs: 'calc(100vw - 32px)', sm: 300 },
-                  bgcolor: '#fff',
-                  color: FEED_PALETTE.inkPrimary,
-                  border: `1px solid ${FEED_PALETTE.borderSubtle}`,
-                  boxShadow: '0 8px 24px rgba(20, 40, 28, 0.16)',
-                  p: 1.25,
+      {section.celebrationCount > 0 &&
+        (() => {
+          const names = section.celebrators;
+          const shown = names
+            .slice(0, section.celebratedByMe ? 1 : 2)
+            .map((name) => name.trim().split(/\s+/)[0]);
+          const others = Math.max(
+            0,
+            section.celebrationCount - shown.length - (section.celebratedByMe ? 1 : 0)
+          );
+          const participants = [...(section.celebratedByMe ? ['Você'] : []), ...shown];
+          const summary =
+            section.celebrationCount === 1 && section.celebratedByMe
+              ? 'Você celebrou esta publicação'
+              : `${participants.join(' e ')}${others > 0 ? ` e mais ${others} ${others === 1 ? 'pessoa' : 'professores'}` : ''} celebraram esta publicação`;
+          return (
+            <Tooltip
+              placement="top-start"
+              enterTouchDelay={0}
+              enterNextDelay={0}
+              slotProps={{
+                tooltip: {
+                  sx: {
+                    maxWidth: { xs: 'calc(100vw - 32px)', sm: 300 },
+                    bgcolor: '#fff',
+                    color: FEED_PALETTE.inkPrimary,
+                    border: `1px solid ${FEED_PALETTE.borderSubtle}`,
+                    boxShadow: '0 8px 24px rgba(20, 40, 28, 0.16)',
+                    p: 1.25,
+                  },
                 },
-              },
-            }}
-            title={
-              <Box sx={{ maxHeight: { xs: 180, sm: 240 }, overflowY: 'auto', overscrollBehavior: 'contain', pr: 1, WebkitOverflowScrolling: 'touch' }}>
-                <Typography sx={{ fontWeight: 700, mb: 0.5, color: FEED_PALETTE.inkPrimary }}>Quem celebrou</Typography>
-                {names.map((name, index) => (
-                  <Typography key={`${name}-${index}`} sx={{ fontSize: '0.82rem', py: 0.5, color: FEED_PALETTE.inkSecondary, overflowWrap: 'anywhere' }}>{name}</Typography>
-                ))}
-              </Box>
-            }
-          >
-            <Typography tabIndex={0} role="button" aria-label={`${summary}. Toque para ver quem celebrou.`} sx={{ display: 'block', width: 'fit-content', maxWidth: '100%', minHeight: 40, px: { xs: 3.5, sm: 4.5 }, pb: 1.5, fontSize: '0.76rem', color: FEED_PALETTE.inkMuted, lineHeight: 1.4, cursor: 'pointer', '&:focus-visible': { outline: `2px solid ${FEED_PALETTE.brandLeafDark}`, outlineOffset: 2 } }}>
-              <FavoriteRoundedIcon sx={{ fontSize: 13, color: FEED_PALETTE.coralHeart, verticalAlign: 'text-bottom', mr: 0.5 }} />{summary}
-            </Typography>
-          </Tooltip>
-        );
-      })()}
+              }}
+              title={
+                <Box
+                  sx={{
+                    maxHeight: { xs: 180, sm: 240 },
+                    overflowY: 'auto',
+                    overscrollBehavior: 'contain',
+                    pr: 1,
+                    WebkitOverflowScrolling: 'touch',
+                  }}
+                >
+                  <Typography sx={{ fontWeight: 700, mb: 0.5, color: FEED_PALETTE.inkPrimary }}>
+                    Quem celebrou
+                  </Typography>
+                  {names.map((name, index) => (
+                    <Typography
+                      key={`${name}-${index}`}
+                      sx={{
+                        fontSize: '0.82rem',
+                        py: 0.5,
+                        color: FEED_PALETTE.inkSecondary,
+                        overflowWrap: 'anywhere',
+                      }}
+                    >
+                      {name}
+                    </Typography>
+                  ))}
+                </Box>
+              }
+            >
+              <Typography
+                tabIndex={0}
+                role="button"
+                aria-label={`${summary}. Toque para ver quem celebrou.`}
+                sx={{
+                  display: 'block',
+                  width: 'fit-content',
+                  maxWidth: '100%',
+                  minHeight: 40,
+                  px: { xs: 3.5, sm: 4.5 },
+                  pb: 1.5,
+                  fontSize: '0.76rem',
+                  color: FEED_PALETTE.inkMuted,
+                  lineHeight: 1.4,
+                  cursor: 'pointer',
+                  '&:focus-visible': {
+                    outline: `2px solid ${FEED_PALETTE.brandLeafDark}`,
+                    outlineOffset: 2,
+                  },
+                }}
+              >
+                <FavoriteRoundedIcon
+                  sx={{
+                    fontSize: 13,
+                    color: FEED_PALETTE.coralHeart,
+                    verticalAlign: 'text-bottom',
+                    mr: 0.5,
+                  }}
+                />
+                {summary}
+              </Typography>
+            </Tooltip>
+          );
+        })()}
     </Paper>
   );
 }

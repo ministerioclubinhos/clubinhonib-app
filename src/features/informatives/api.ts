@@ -18,45 +18,35 @@ import type {
  */
 export async function apiListInformatives(
   query: InformativeQuery,
-  config?: AxiosRequestConfig,
+  config?: AxiosRequestConfig
 ): Promise<PaginatedInformatives> {
-  const { data } = await api.get<PaginatedInformatives>(
-    INFORMATIVES_ENDPOINT,
-    { ...config, params: query },
-  );
+  const { data } = await api.get<PaginatedInformatives>(INFORMATIVES_ENDPOINT, {
+    ...config,
+    params: query,
+  });
   return data;
 }
 
 /** Carrega um informativo pelo id. */
-export async function apiGetInformative(
-  id: string,
-): Promise<InformativeResponse> {
-  const { data } = await api.get<InformativeResponse>(
-    `${INFORMATIVES_ENDPOINT}/${id}`,
-  );
+export async function apiGetInformative(id: string): Promise<InformativeResponse> {
+  const { data } = await api.get<InformativeResponse>(`${INFORMATIVES_ENDPOINT}/${id}`);
   return data;
 }
 
 /** Cria um informativo. */
 export async function apiCreateInformative(
-  payload: InformativeRequest,
+  payload: InformativeRequest
 ): Promise<InformativeResponse> {
-  const { data } = await api.post<InformativeResponse>(
-    INFORMATIVES_ENDPOINT,
-    payload,
-  );
+  const { data } = await api.post<InformativeResponse>(INFORMATIVES_ENDPOINT, payload);
   return data;
 }
 
 /** Atualiza um informativo. */
 export async function apiUpdateInformative(
   id: string,
-  payload: InformativeRequest,
+  payload: InformativeRequest
 ): Promise<InformativeResponse> {
-  const { data } = await api.patch<InformativeResponse>(
-    `${INFORMATIVES_ENDPOINT}/${id}`,
-    payload,
-  );
+  const { data } = await api.patch<InformativeResponse>(`${INFORMATIVES_ENDPOINT}/${id}`, payload);
   return data;
 }
 

@@ -8,10 +8,13 @@ import { RendererProps } from './types';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url,
+  import.meta.url
 ).toString();
 
-export default function PdfRenderer({ objectUrl, onError }: Pick<RendererProps, 'objectUrl' | 'onError'>) {
+export default function PdfRenderer({
+  objectUrl,
+  onError,
+}: Pick<RendererProps, 'objectUrl' | 'onError'>) {
   const [pages, setPages] = useState(0);
   const [page, setPage] = useState(1);
   const [renderedPage, setRenderedPage] = useState(0);
@@ -22,7 +25,10 @@ export default function PdfRenderer({ objectUrl, onError }: Pick<RendererProps, 
     const element = wrapperRef.current;
     if (!element) return;
     const observer = new ResizeObserver(([entry]) => {
-      const next = Math.min(MAX_PAGE_WIDTH, Math.max(240, Math.floor(entry.contentRect.width) - 16));
+      const next = Math.min(
+        MAX_PAGE_WIDTH,
+        Math.max(240, Math.floor(entry.contentRect.width) - 16)
+      );
       // Tolerância: evita regravar o estado por oscilações de poucos pixels.
       setWidth((current) => (Math.abs(current - next) <= 2 ? current : next));
     });
@@ -40,7 +46,15 @@ export default function PdfRenderer({ objectUrl, onError }: Pick<RendererProps, 
         ref={wrapperRef}
         // scrollbarGutter reserva a calha da barra: sem isso a barra aparece/some, muda a
         // largura medida e a página redimensiona em laço.
-        sx={{ flex: 1, minHeight: 0, overflow: 'auto', scrollbarGutter: 'stable', display: 'flex', justifyContent: 'center', p: 1 }}
+        sx={{
+          flex: 1,
+          minHeight: 0,
+          overflow: 'auto',
+          scrollbarGutter: 'stable',
+          display: 'flex',
+          justifyContent: 'center',
+          p: 1,
+        }}
       >
         <Document
           file={objectUrl}
@@ -73,13 +87,25 @@ export default function PdfRenderer({ objectUrl, onError }: Pick<RendererProps, 
             bgcolor: 'background.paper',
           }}
         >
-          <IconButton data-testid="document-viewer-pdf-previous" aria-label="Página anterior" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} sx={{ minWidth: 44, minHeight: 44 }}>
+          <IconButton
+            data-testid="document-viewer-pdf-previous"
+            aria-label="Página anterior"
+            disabled={page <= 1}
+            onClick={() => setPage((p) => p - 1)}
+            sx={{ minWidth: 44, minHeight: 44 }}
+          >
             <ChevronLeftIcon />
           </IconButton>
           <Typography variant="body2" sx={{ minWidth: 96, textAlign: 'center' }}>
             Página {page} de {pages}
           </Typography>
-          <IconButton data-testid="document-viewer-pdf-next" aria-label="Próxima página" disabled={page >= pages} onClick={() => setPage((p) => p + 1)} sx={{ minWidth: 44, minHeight: 44 }}>
+          <IconButton
+            data-testid="document-viewer-pdf-next"
+            aria-label="Próxima página"
+            disabled={page >= pages}
+            onClick={() => setPage((p) => p + 1)}
+            sx={{ minWidth: 44, minHeight: 44 }}
+          >
             <ChevronRightIcon />
           </IconButton>
         </Box>

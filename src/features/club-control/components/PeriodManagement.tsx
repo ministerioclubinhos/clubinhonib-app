@@ -155,7 +155,7 @@ export const PeriodManagement: React.FC = () => {
     const checagem = validatePeriodDates(
       editFormData.startDate,
       editFormData.endDate,
-      editDialog.period.year,
+      editDialog.period.year
     );
 
     if (!checagem.valid) {
@@ -212,7 +212,6 @@ export const PeriodManagement: React.FC = () => {
 
   return (
     <Box data-testid="club-control-period-management">
-
       <Paper
         elevation={0}
         sx={{
@@ -272,7 +271,6 @@ export const PeriodManagement: React.FC = () => {
       </Alert>
 
       <Grid2 container spacing={{ xs: 2, sm: 3 }}>
-
         <Grid2 size={{ xs: 12, md: 5 }}>
           <Paper
             elevation={0}
@@ -299,10 +297,18 @@ export const PeriodManagement: React.FC = () => {
                 <Add sx={{ color: 'white', fontSize: { xs: 20, sm: 24 } }} />
               </Box>
               <Box>
-                <Typography variant="h6" fontWeight="bold" sx={{ fontSize: { xs: '1rem', sm: '1.25rem' } }}>
+                <Typography
+                  variant="h6"
+                  fontWeight="bold"
+                  sx={{ fontSize: { xs: '1rem', sm: '1.25rem' } }}
+                >
                   Novo Período Letivo
                 </Typography>
-                <Typography variant="caption" color="text.secondary" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                >
                   Válido para todos os clubinhos
                 </Typography>
               </Box>
@@ -373,7 +379,8 @@ export const PeriodManagement: React.FC = () => {
 
             <Alert severity="warning" sx={{ mt: 2 }}>
               <Typography variant="caption">
-                <strong>Atenção:</strong> Este período será aplicado para TODOS os clubinhos do sistema.
+                <strong>Atenção:</strong> Este período será aplicado para TODOS os clubinhos do
+                sistema.
               </Typography>
             </Alert>
           </Paper>
@@ -423,7 +430,12 @@ export const PeriodManagement: React.FC = () => {
                 </Alert>
               ) : !periods || periods.length === 0 ? (
                 <Alert severity="info" sx={{ borderRadius: 2 }}>
-                  <Typography variant="body2" fontWeight="bold" gutterBottom sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
+                  <Typography
+                    variant="body2"
+                    fontWeight="bold"
+                    gutterBottom
+                    sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                  >
                     Nenhum período cadastrado
                   </Typography>
                   <Typography variant="caption" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
@@ -431,7 +443,6 @@ export const PeriodManagement: React.FC = () => {
                   </Typography>
                 </Alert>
               ) : isMobile ? (
-
                 <Stack spacing={2}>
                   {periods
                     .sort((a, b) => b.year - a.year)
@@ -442,14 +453,32 @@ export const PeriodManagement: React.FC = () => {
                         <Card key={period.id} elevation={2} sx={{ borderRadius: 2 }}>
                           <CardContent sx={{ p: { xs: 1.5, sm: 2 } }}>
                             <Stack spacing={1.5}>
-
-                              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                              <Box
+                                sx={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                }}
+                              >
                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                  <Typography variant="h6" fontWeight="bold" color="primary" sx={{ fontSize: { xs: '1.1rem', sm: '1.25rem' } }}>
+                                  <Typography
+                                    variant="h6"
+                                    fontWeight="bold"
+                                    color="primary"
+                                    sx={{ fontSize: { xs: '1.1rem', sm: '1.25rem' } }}
+                                  >
                                     {period.year}
                                   </Typography>
                                   {isCurrent && (
-                                    <Chip label="ATUAL" size="small" color="primary" sx={{ fontWeight: 'bold', fontSize: { xs: '0.7rem', sm: '0.75rem' } }} />
+                                    <Chip
+                                      label="ATUAL"
+                                      size="small"
+                                      color="primary"
+                                      sx={{
+                                        fontWeight: 'bold',
+                                        fontSize: { xs: '0.7rem', sm: '0.75rem' },
+                                      }}
+                                    />
                                   )}
                                 </Box>
                                 {period.isActive ? (
@@ -461,30 +490,55 @@ export const PeriodManagement: React.FC = () => {
                                     sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
                                   />
                                 ) : (
-                                  <Chip label="Inativo" size="small" variant="outlined" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }} />
+                                  <Chip
+                                    label="Inativo"
+                                    size="small"
+                                    variant="outlined"
+                                    sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                  />
                                 )}
                               </Box>
 
                               <Divider />
 
                               <Box>
-                                <Typography variant="caption" color="text.secondary" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
+                                <Typography
+                                  variant="caption"
+                                  color="text.secondary"
+                                  sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                >
                                   Período
                                 </Typography>
-                                <Typography variant="body2" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
-                                  {dayjs(period.startDate).format('DD/MM/YYYY')} até {dayjs(period.endDate).format('DD/MM/YYYY')}
+                                <Typography
+                                  variant="body2"
+                                  sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                >
+                                  {dayjs(period.startDate).format('DD/MM/YYYY')} até{' '}
+                                  {dayjs(period.endDate).format('DD/MM/YYYY')}
                                 </Typography>
-                                <Typography variant="caption" color="text.secondary" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
-                                  ({dayjs(period.endDate).diff(dayjs(period.startDate), 'day')} dias)
+                                <Typography
+                                  variant="caption"
+                                  color="text.secondary"
+                                  sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                >
+                                  ({dayjs(period.endDate).diff(dayjs(period.startDate), 'day')}{' '}
+                                  dias)
                                 </Typography>
                               </Box>
 
                               {period.description && (
                                 <Box>
-                                  <Typography variant="caption" color="text.secondary" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
+                                  <Typography
+                                    variant="caption"
+                                    color="text.secondary"
+                                    sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                  >
                                     Descrição
                                   </Typography>
-                                  <Typography variant="body2" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
+                                  <Typography
+                                    variant="body2"
+                                    sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                  >
                                     {period.description}
                                   </Typography>
                                 </Box>
@@ -527,16 +581,25 @@ export const PeriodManagement: React.FC = () => {
                     })}
                 </Stack>
               ) : (
-
                 <TableContainer sx={{ overflowX: 'auto' }}>
                   <Table sx={{ minWidth: 600 }}>
                     <TableHead>
                       <TableRow>
-                        <TableCell sx={{ minWidth: 80 }}><strong>Ano</strong></TableCell>
-                        <TableCell sx={{ minWidth: 150 }}><strong>Período</strong></TableCell>
-                        <TableCell sx={{ minWidth: 150 }}><strong>Descrição</strong></TableCell>
-                        <TableCell sx={{ minWidth: 100 }}><strong>Status</strong></TableCell>
-                        <TableCell align="center" sx={{ minWidth: 100 }}><strong>Ações</strong></TableCell>
+                        <TableCell sx={{ minWidth: 80 }}>
+                          <strong>Ano</strong>
+                        </TableCell>
+                        <TableCell sx={{ minWidth: 150 }}>
+                          <strong>Período</strong>
+                        </TableCell>
+                        <TableCell sx={{ minWidth: 150 }}>
+                          <strong>Descrição</strong>
+                        </TableCell>
+                        <TableCell sx={{ minWidth: 100 }}>
+                          <strong>Status</strong>
+                        </TableCell>
+                        <TableCell align="center" sx={{ minWidth: 100 }}>
+                          <strong>Ações</strong>
+                        </TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -549,30 +612,61 @@ export const PeriodManagement: React.FC = () => {
                             <TableRow key={period.id} hover>
                               <TableCell>
                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                  <Typography variant="h6" fontWeight="bold" color="primary" sx={{ fontSize: { xs: '1rem', sm: '1.25rem' } }}>
+                                  <Typography
+                                    variant="h6"
+                                    fontWeight="bold"
+                                    color="primary"
+                                    sx={{ fontSize: { xs: '1rem', sm: '1.25rem' } }}
+                                  >
                                     {period.year}
                                   </Typography>
                                   {isCurrent && (
-                                    <Chip label="ATUAL" size="small" color="primary" sx={{ fontWeight: 'bold' }} />
+                                    <Chip
+                                      label="ATUAL"
+                                      size="small"
+                                      color="primary"
+                                      sx={{ fontWeight: 'bold' }}
+                                    />
                                   )}
                                 </Box>
                               </TableCell>
                               <TableCell>
-                                <Typography variant="body2" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
+                                <Typography
+                                  variant="body2"
+                                  sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                >
                                   {dayjs(period.startDate).format('DD/MM/YYYY')}
                                 </Typography>
-                                <Typography variant="body2" color="text.secondary" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
+                                <Typography
+                                  variant="body2"
+                                  color="text.secondary"
+                                  sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                >
                                   até
                                 </Typography>
-                                <Typography variant="body2" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>
+                                <Typography
+                                  variant="body2"
+                                  sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                >
                                   {dayjs(period.endDate).format('DD/MM/YYYY')}
                                 </Typography>
-                                <Typography variant="caption" color="text.secondary" display="block" sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}>
-                                  ({dayjs(period.endDate).diff(dayjs(period.startDate), 'day')} dias)
+                                <Typography
+                                  variant="caption"
+                                  color="text.secondary"
+                                  display="block"
+                                  sx={{ fontSize: { xs: '0.7rem', sm: '0.75rem' } }}
+                                >
+                                  ({dayjs(period.endDate).diff(dayjs(period.startDate), 'day')}{' '}
+                                  dias)
                                 </Typography>
                               </TableCell>
                               <TableCell>
-                                <Typography variant="body2" sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}>{period.description || '-'}</Typography>
+                                <Typography
+                                  variant="body2"
+                                  sx={{ fontSize: { xs: '0.875rem', sm: '1rem' } }}
+                                >
+                                  {period.description || '-'}
+                                </Typography>
                               </TableCell>
                               <TableCell>
                                 {period.isActive ? (
@@ -593,7 +687,8 @@ export const PeriodManagement: React.FC = () => {
                                     color="primary"
                                     onClick={() => handleOpenEdit(period)}
                                     title="Editar período"
-                                   aria-label="Editar">
+                                    aria-label="Editar"
+                                  >
                                     <Edit />
                                   </IconButton>
                                   <IconButton
@@ -607,7 +702,8 @@ export const PeriodManagement: React.FC = () => {
                                       })
                                     }
                                     title="Excluir período"
-                                   aria-label="Excluir">
+                                    aria-label="Excluir"
+                                  >
                                     <Delete />
                                   </IconButton>
                                 </Box>
@@ -670,9 +766,7 @@ export const PeriodManagement: React.FC = () => {
         description={deleteDialog.description}
         loading={deletePeriod.isPending}
         onConfirm={handleDelete}
-        onCancel={() =>
-          setDeleteDialog({ open: false, periodId: '', description: '' })
-        }
+        onCancel={() => setDeleteDialog({ open: false, periodId: '', description: '' })}
       />
 
       <Snackbar

@@ -2,14 +2,26 @@ import { Link as RouterLink } from 'react-router-dom';
 import { Box, Button, Container, Paper, Typography } from '@mui/material';
 
 import ResendVerificationForm from '@/features/auth/components/ResendVerificationForm';
-import { EMAIL_VERIFICATION_SUBJECT, EMAIL_VERIFICATION_TTL_HOURS } from '@/features/auth/constants';
+import {
+  EMAIL_VERIFICATION_SUBJECT,
+  EMAIL_VERIFICATION_TTL_HOURS,
+} from '@/features/auth/constants';
 
 const EmailVerificationInstructions = () => (
-  <Box data-testid="email-verification-email-verification-instructions" sx={{ px: 2, pt: { xs: 6, md: 12 }, pb: 6 }}>
+  <Box
+    data-testid="email-verification-email-verification-instructions"
+    sx={{ px: 2, pt: { xs: 6, md: 12 }, pb: 6 }}
+  >
     <Container maxWidth="sm" disableGutters>
       <Paper
         elevation={3}
-        sx={{ p: { xs: 3, md: 4 }, borderRadius: 2, display: 'flex', flexDirection: 'column', gap: 2.5 }}
+        sx={{
+          p: { xs: 3, md: 4 },
+          borderRadius: 2,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2.5,
+        }}
       >
         <Typography variant="h5" component="h1" align="center" fontWeight="bold">
           Verifique seu e-mail

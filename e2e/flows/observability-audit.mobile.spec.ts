@@ -3,7 +3,7 @@ import { expect, Page, Route, test } from '@playwright/test';
 const SHOTS = process.env.OBS_MOBILE_SHOTS;
 const json = (route: Route, body: unknown) =>
   route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
-const paged = <T,>(data: T[]) => ({ data, total: 57, page: 1, limit: 25, pageCount: 3 });
+const paged = <T>(data: T[]) => ({ data, total: 57, page: 1, limit: 25, pageCount: 3 });
 
 const common = (id: string) => ({
   schemaVersion: '1',
@@ -97,15 +97,23 @@ async function expectNoHorizontalScroll(page: Page) {
 test.describe('Observabilidade e auditoria no celular', () => {
   test.use({ viewport: { width: 360, height: 760 } });
 
-  test('as duas abas, os filtros e o modal cabem em 360 px sem rolagem lateral', async ({ page }) => {
-    await page.route('**/log-records/observability**', (route) => json(route, paged(observability)));
+  test('as duas abas, os filtros e o modal cabem em 360 px sem rolagem lateral', async ({
+    page,
+  }) => {
+    await page.route('**/log-records/observability**', (route) =>
+      json(route, paged(observability))
+    );
     await page.route('**/log-records/audit**', (route) => json(route, paged(audit)));
     await page.goto('/adm/observabilidade-auditoria');
     await expect(page.locator('[data-testid^="observability-record-row"]').first()).toBeVisible();
     await expectNoHorizontalScroll(page);
     // O total aparece no topo do painel e na paginação.
-    await expect(page.getByTestId('observability-records-panel-total')).toContainText('57 registros');
-    await expect(page.getByTestId('observability-records-pagination-total')).toContainText('Total: 57 registros');
+    await expect(page.getByTestId('observability-records-panel-total')).toContainText(
+      '57 registros'
+    );
+    await expect(page.getByTestId('observability-records-pagination-total')).toContainText(
+      'Total: 57 registros'
+    );
     // O período já sobe preenchido com a semana atual, em dias inteiros.
     await expect(page.getByTestId('observability-records-period-error')).toHaveCount(0);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/1-obs.png`, fullPage: true });
@@ -128,10 +136,19 @@ test.describe('Observabilidade e auditoria no celular', () => {
 
     // O nome de quem agiu não aparece na lista, só no modal; e há filtro por nome.
     await expect(toolbar.getByLabel('Nome do usuário')).toBeVisible();
-    await expect(page.locator('[data-testid^="audit-record-row"]').first()).not.toContainText('Maria Aparecida');
-    await page.locator('[data-testid^="audit-record-row"]').first().getByRole('button').first().click();
+    await expect(page.locator('[data-testid^="audit-record-row"]').first()).not.toContainText(
+      'Maria Aparecida'
+    );
+    await page
+      .locator('[data-testid^="audit-record-row"]')
+      .first()
+      .getByRole('button')
+      .first()
+      .click();
     const dialog = page.getByTestId('record-details-dialog');
-    await expect(dialog.getByTestId('record-details-field-actor-name')).toContainText('Maria Aparecida de Souza');
+    await expect(dialog.getByTestId('record-details-field-actor-name')).toContainText(
+      'Maria Aparecida de Souza'
+    );
     await expect(dialog.getByTestId('record-details-dialog-section-who')).toBeVisible();
     // Campo vazio não ocupa espaço no modal.
     await expect(dialog.getByTestId('record-details-field-job')).toHaveCount(0);

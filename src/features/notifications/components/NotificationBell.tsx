@@ -1,7 +1,11 @@
 import { Badge, Box, IconButton, Tooltip } from '@mui/material';
 import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
 import NotificationsActiveOutlinedIcon from '@mui/icons-material/NotificationsActiveOutlined';
-import { NOTIFICATION_COPY, NOTIFICATIONS_BADGE_MAX, NOTIFICATIONS_TOUCH_TARGET } from '../constants';
+import {
+  NOTIFICATION_COPY,
+  NOTIFICATIONS_BADGE_MAX,
+  NOTIFICATIONS_TOUCH_TARGET,
+} from '../constants';
 import { bellCount } from '../utils';
 import { useNotificationCenter } from './NotificationContext';
 import { NotificationCenter } from './NotificationCenter';

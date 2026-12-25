@@ -10,12 +10,7 @@ import { ListingCard } from '@/components/common/listing';
 import type { ListingBadge, ListingMeta } from '@/components/common/listing';
 
 import type { DocumentResponse } from '../types';
-import {
-  documentInitials,
-  formatDate,
-  formatFileSize,
-  uploadTypeLabel,
-} from '../utils';
+import { documentInitials, formatDate, formatFileSize, uploadTypeLabel } from '../utils';
 
 interface Props {
   document: DocumentResponse;
@@ -54,7 +49,8 @@ export default function DocumentListCard({
   }
 
   return (
-    <ListingCard data-testid={`documents-document-list-card-${document.id}`}
+    <ListingCard
+      data-testid={`documents-document-list-card-${document.id}`}
       avatar={documentInitials(document.name)}
       title={document.name}
       accent={media ? 'primary' : 'warning'}

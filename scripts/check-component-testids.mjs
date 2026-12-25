@@ -1,10 +1,10 @@
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
-import ts from "typescript";
+import fs from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
+import ts from 'typescript';
 
-const SOURCE_ROOT = path.resolve("src");
-const TEST_ID_ATTRIBUTE = "data-testid";
+const SOURCE_ROOT = path.resolve('src');
+const TEST_ID_ATTRIBUTE = 'data-testid';
 const componentFiles = [];
 const missingSelectors = [];
 let checkedRenderRoots = 0;
@@ -18,9 +18,9 @@ function collectComponentFiles(directory) {
     }
 
     if (
-      entry.name.endsWith(".tsx") &&
-      !entry.name.endsWith(".spec.tsx") &&
-      !entry.name.endsWith(".test.tsx")
+      entry.name.endsWith('.tsx') &&
+      !entry.name.endsWith('.spec.tsx') &&
+      !entry.name.endsWith('.test.tsx')
     ) {
       componentFiles.push(absolutePath);
     }
@@ -34,11 +34,7 @@ function unwrapExpression(expression) {
 }
 
 function getComponent(node) {
-  if (
-    ts.isFunctionDeclaration(node) &&
-    node.name &&
-    /^[A-Z]/.test(node.name.text)
-  ) {
+  if (ts.isFunctionDeclaration(node) && node.name && /^[A-Z]/.test(node.name.text)) {
     return { name: node.name.text, functionNode: node };
   }
 
@@ -58,7 +54,7 @@ function getComponent(node) {
 
   if (ts.isCallExpression(initializer)) {
     const callback = initializer.arguments.find(
-      (argument) => ts.isArrowFunction(argument) || ts.isFunctionExpression(argument),
+      (argument) => ts.isArrowFunction(argument) || ts.isFunctionExpression(argument)
     );
     if (callback) return { name: node.name.text, functionNode: callback };
   }
@@ -70,8 +66,7 @@ function hasTestId(jsxNode, sourceFile) {
   const opening = ts.isJsxElement(jsxNode) ? jsxNode.openingElement : jsxNode;
   return opening.attributes.properties.some(
     (attribute) =>
-      ts.isJsxAttribute(attribute) &&
-      attribute.name.getText(sourceFile) === TEST_ID_ATTRIBUTE,
+      ts.isJsxAttribute(attribute) && attribute.name.getText(sourceFile) === TEST_ID_ATTRIBUTE
   );
 }
 
@@ -80,18 +75,10 @@ function reportMissing(componentName, jsxNode, sourceFile, filePath) {
   if (hasTestId(jsxNode, sourceFile)) return;
 
   const { line } = sourceFile.getLineAndCharacterOfPosition(jsxNode.getStart(sourceFile));
-  missingSelectors.push(
-    `${path.relative(process.cwd(), filePath)}:${line + 1} (${componentName})`,
-  );
+  missingSelectors.push(`${path.relative(process.cwd(), filePath)}:${line + 1} (${componentName})`);
 }
 
-function inspectFragmentChildren(
-  children,
-  componentName,
-  sourceFile,
-  filePath,
-  inspectExpression,
-) {
+function inspectFragmentChildren(children, componentName, sourceFile, filePath, inspectExpression) {
   for (const child of children) {
     if (ts.isJsxElement(child) || ts.isJsxSelfClosingElement(child)) {
       inspectExpression(child);
@@ -122,20 +109,20 @@ function inspectComponent(componentName, functionNode, sourceFile, filePath) {
         componentName,
         sourceFile,
         filePath,
-        inspectExpression,
+        inspectExpression
       );
       return;
     }
 
     if (ts.isJsxElement(expression)) {
       const tagName = expression.openingElement.tagName.getText(sourceFile);
-      if (tagName === "Fragment" || tagName === "React.Fragment") {
+      if (tagName === 'Fragment' || tagName === 'React.Fragment') {
         inspectFragmentChildren(
           expression.children,
           componentName,
           sourceFile,
           filePath,
-          inspectExpression,
+          inspectExpression
         );
       } else {
         reportMissing(componentName, expression, sourceFile, filePath);
@@ -155,10 +142,7 @@ function inspectComponent(componentName, functionNode, sourceFile, filePath) {
 
   if (!functionNode.body) return;
   const inspectFunctionBody = (node) => {
-    if (
-      node !== functionNode &&
-      (ts.isFunctionLike(node) || ts.isClassLike(node))
-    ) {
+    if (node !== functionNode && (ts.isFunctionLike(node) || ts.isClassLike(node))) {
       return;
     }
     if (ts.isReturnStatement(node) && node.expression) {
@@ -175,10 +159,10 @@ collectComponentFiles(SOURCE_ROOT);
 for (const filePath of componentFiles) {
   const sourceFile = ts.createSourceFile(
     filePath,
-    fs.readFileSync(filePath, "utf8"),
+    fs.readFileSync(filePath, 'utf8'),
     ts.ScriptTarget.Latest,
     true,
-    ts.ScriptKind.TSX,
+    ts.ScriptKind.TSX
   );
   const components = [];
 
@@ -195,7 +179,7 @@ for (const filePath of componentFiles) {
 }
 
 if (missingSelectors.length > 0) {
-  console.error("Rendered component roots without a stable data-testid:");
+  console.error('Rendered component roots without a stable data-testid:');
   for (const missingSelector of missingSelectors) console.error(`- ${missingSelector}`);
   process.exitCode = 1;
 } else {

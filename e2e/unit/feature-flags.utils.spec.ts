@@ -27,9 +27,7 @@ import {
   validateForm,
 } from '@/features/feature-flags/utils';
 
-const buildFlag = (
-  overrides: Partial<FeatureFlagResponse> = {},
-): FeatureFlagResponse => ({
+const buildFlag = (overrides: Partial<FeatureFlagResponse> = {}): FeatureFlagResponse => ({
   id: 'flag-1',
   key: 'statistics',
   name: 'Estatísticas',
@@ -82,9 +80,7 @@ test.describe('combinações de público', () => {
   });
 
   test('volta dos perfis para a combinação, em qualquer ordem', () => {
-    expect(audienceOfRoles([UserRole.TEACHER, UserRole.ADMIN])).toBe(
-      'ADMIN_TEACHER',
-    );
+    expect(audienceOfRoles([UserRole.TEACHER, UserRole.ADMIN])).toBe('ADMIN_TEACHER');
     expect(audienceOfRoles([])).toBe('EVERYONE');
   });
 
@@ -93,9 +89,7 @@ test.describe('combinações de público', () => {
     // sessão. São públicos diferentes, e a tela precisa dizer qual é qual.
     expect(rolesOfAudience('EVERYONE')).toHaveLength(0);
     expect(rolesOfAudience('ALL_ROLES')).toHaveLength(3);
-    expect(audienceInfo('EVERYONE').label).not.toBe(
-      audienceInfo('ALL_ROLES').label,
-    );
+    expect(audienceInfo('EVERYONE').label).not.toBe(audienceInfo('ALL_ROLES').label);
   });
 });
 
@@ -114,9 +108,7 @@ test.describe('contrato de /feature-flags', () => {
   });
 
   test('aceita descrição nula e metadata preenchida', () => {
-    const form = toFormValues(
-      buildFlag({ description: null, metadata: { rollout: 50 } }),
-    );
+    const form = toFormValues(buildFlag({ description: null, metadata: { rollout: 50 } }));
 
     expect(form.description).toBe('');
     expect(JSON.parse(form.metadataJson)).toEqual({ rollout: 50 });
@@ -132,10 +124,7 @@ test.describe('contrato de /feature-flags', () => {
   test('envia os perfis da combinação escolhida', () => {
     const payload = toCreateRequest(values());
 
-    expect(payload.targetRoles).toEqual([
-      UserRole.COORDINATOR,
-      UserRole.TEACHER,
-    ]);
+    expect(payload.targetRoles).toEqual([UserRole.COORDINATOR, UserRole.TEACHER]);
     expect(payload.key).toBe('nova_flag');
   });
 
@@ -143,10 +132,7 @@ test.describe('contrato de /feature-flags', () => {
     const payload = toUpdateRequest(values({ key: '  Nova_Chave  ' }));
 
     expect(payload.key).toBe('nova_chave');
-    expect(payload.targetRoles).toEqual([
-      UserRole.COORDINATOR,
-      UserRole.TEACHER,
-    ]);
+    expect(payload.targetRoles).toEqual([UserRole.COORDINATOR, UserRole.TEACHER]);
   });
 
   test('reconhece as chaves que a aplicação procura', () => {
@@ -158,9 +144,9 @@ test.describe('contrato de /feature-flags', () => {
 
   test('omite metadata quando o campo está vazio', () => {
     expect(toCreateRequest(values()).metadata).toBeUndefined();
-    expect(
-      toCreateRequest(values({ metadataJson: '{"rollout": 10}' })).metadata,
-    ).toEqual({ rollout: 10 });
+    expect(toCreateRequest(values({ metadataJson: '{"rollout": 10}' })).metadata).toEqual({
+      rollout: 10,
+    });
   });
 });
 
@@ -191,9 +177,7 @@ test.describe('validação do formulário', () => {
 
 test.describe('apresentação', () => {
   test('formata a data e protege contra valor inválido', () => {
-    expect(formatDate('2026-01-10T12:00:00.000Z')).toMatch(
-      /\d{2}\/\d{2}\/\d{4}/,
-    );
+    expect(formatDate('2026-01-10T12:00:00.000Z')).toMatch(/\d{2}\/\d{2}\/\d{4}/);
     expect(formatDate('data-quebrada')).toBe('—');
     expect(formatDate(null)).toBe('—');
   });
@@ -235,17 +219,23 @@ test.describe('regra de perfil × feature flag', () => {
 
   test('descreve a regra em texto curto', () => {
     expect(profileRuleLabel(profileRuleOf('statistics'))).toBe('Regra de perfil: só admin');
-    expect(profileRuleLabel(profileRuleOf('pagelas'))).toBe('Regra de perfil: só admin e coordenador');
-    expect(profileRuleLabel(profileRuleOf('children_area'))).toBe('Regra de perfil: qualquer perfil logado');
+    expect(profileRuleLabel(profileRuleOf('pagelas'))).toBe(
+      'Regra de perfil: só admin e coordenador'
+    );
+    expect(profileRuleLabel(profileRuleOf('children_area'))).toBe(
+      'Regra de perfil: qualquer perfil logado'
+    );
     expect(profileRuleLabel(null)).toBe('Sem regra de perfil no código');
     expect(formatRoles([UserRole.TEACHER, UserRole.ADMIN, UserRole.COORDINATOR])).toBe(
-      'admin, coordenador e professor',
+      'admin, coordenador e professor'
     );
   });
 
   test('público dentro da regra não gera aviso', () => {
     expect(checkAudienceAgainstRule('statistics', 'ADMIN').status).toBe(AudienceRuleStatus.Ok);
-    expect(checkAudienceAgainstRule('club_weekly_summary', 'COORDINATOR').status).toBe(AudienceRuleStatus.Ok);
+    expect(checkAudienceAgainstRule('club_weekly_summary', 'COORDINATOR').status).toBe(
+      AudienceRuleStatus.Ok
+    );
     expect(checkAudienceAgainstRule('contact_form', 'EVERYONE').status).toBe(AudienceRuleStatus.Ok);
     expect(audienceRuleWarning('flag_criada_no_painel', 'TEACHER')).toBeNull();
   });
@@ -261,11 +251,15 @@ test.describe('regra de perfil × feature flag', () => {
       roles: [],
       visitor: true,
     });
-    expect(audienceRuleWarning('statistics', 'ADMIN_TEACHER')).toContain('professor continua sem acesso');
+    expect(audienceRuleWarning('statistics', 'ADMIN_TEACHER')).toContain(
+      'professor continua sem acesso'
+    );
   });
 
   test('interruptor do sistema ignora o público', () => {
-    expect(checkAudienceAgainstRule('email_event_created', 'ADMIN').status).toBe(AudienceRuleStatus.Ignored);
+    expect(checkAudienceAgainstRule('email_event_created', 'ADMIN').status).toBe(
+      AudienceRuleStatus.Ignored
+    );
     expect(audienceRuleWarning('email_event_created', 'ADMIN')).toContain('não tem efeito');
   });
 });

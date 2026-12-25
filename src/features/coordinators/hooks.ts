@@ -1,18 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from 'react';
 
-import { apiFetchClubOptions } from "@/features/clubs/api";
-import type { ClubSelectOption } from "@/features/clubs/types";
-import { useAbortController, useDebouncedValue } from "@/hooks";
-import { extractErrorMessage, isCancelledRequest } from "@/utils/apiError";
+import { apiFetchClubOptions } from '@/features/clubs/api';
+import type { ClubSelectOption } from '@/features/clubs/types';
+import { useAbortController, useDebouncedValue } from '@/hooks';
+import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
 
-import {
-  apiAssignClub,
-  apiFetchCoordinator,
-  apiFetchCoordinators,
-  apiUnassignClub,
-} from "./api";
-import { COORDINATORS_DEFAULT_LIMIT } from "./constants";
-import type { CoordinatorFilters, CoordinatorResponse } from "./types";
+import { apiAssignClub, apiFetchCoordinator, apiFetchCoordinators, apiUnassignClub } from './api';
+import { COORDINATORS_DEFAULT_LIMIT } from './constants';
+import type { CoordinatorFilters, CoordinatorResponse } from './types';
 
 /** Página de coordenadores, com busca e filtros resolvidos pela API. */
 export function useCoordinators() {
@@ -20,12 +15,10 @@ export function useCoordinators() {
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(COORDINATORS_DEFAULT_LIMIT);
-  const [search, setSearch] = useState("");
-  const [filters, setFilters] = useState<
-    Omit<CoordinatorFilters, "searchString">
-  >({});
+  const [search, setSearch] = useState('');
+  const [filters, setFilters] = useState<Omit<CoordinatorFilters, 'searchString'>>({});
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
 
   const debouncedSearch = useDebouncedValue(search);
@@ -38,7 +31,7 @@ export function useCoordinators() {
 
     const run = async () => {
       setLoading(true);
-      setError("");
+      setError('');
       try {
         const data = await apiFetchCoordinators(
           {
@@ -46,13 +39,13 @@ export function useCoordinators() {
             limit: pageSize,
             filters: { ...filters, searchString: debouncedSearch || undefined },
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setItems(Array.isArray(data?.items) ? data.items : []);
         setTotal(Number(data?.total ?? 0));
       } catch (err: unknown) {
         if (isCancelledRequest(err)) return;
-        setError(extractErrorMessage(err, "Erro ao carregar os coordenadores"));
+        setError(extractErrorMessage(err, 'Erro ao carregar os coordenadores'));
         setItems([]);
         setTotal(0);
       } finally {
@@ -86,12 +79,12 @@ export function useCoordinators() {
 /** Vínculo entre clubinho e coordenador. Cada operação devolve se deu certo. */
 export function useCoordinatorMutations(refresh: () => void) {
   const [actionLoading, setActionLoading] = useState(false);
-  const [actionError, setActionError] = useState("");
+  const [actionError, setActionError] = useState('');
 
   const run = useCallback(
     async (action: () => Promise<void>, fallbackMessage: string) => {
       setActionLoading(true);
-      setActionError("");
+      setActionError('');
       try {
         await action();
         refresh();
@@ -103,23 +96,23 @@ export function useCoordinatorMutations(refresh: () => void) {
         setActionLoading(false);
       }
     },
-    [refresh],
+    [refresh]
   );
 
   const assignClub = useCallback(
     (coordinatorId: string, clubId: string) =>
       run(async () => {
         await apiAssignClub(coordinatorId, clubId);
-      }, "Erro ao vincular o clubinho"),
-    [run],
+      }, 'Erro ao vincular o clubinho'),
+    [run]
   );
 
   const unassignClub = useCallback(
     (coordinatorId: string, clubId: string) =>
       run(async () => {
         await apiUnassignClub(coordinatorId, clubId);
-      }, "Erro ao desvincular o clubinho"),
-    [run],
+      }, 'Erro ao desvincular o clubinho'),
+    [run]
   );
 
   return {
@@ -140,15 +133,15 @@ export function useCoordinatorMutations(refresh: () => void) {
 export function useClubOptions() {
   const [clubs, setClubs] = useState<ClubSelectOption[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   const refresh = useCallback(async () => {
     setLoading(true);
-    setError("");
+    setError('');
     try {
       setClubs(await apiFetchClubOptions());
     } catch (err: unknown) {
-      setError(extractErrorMessage(err, "Erro ao carregar os clubinhos"));
+      setError(extractErrorMessage(err, 'Erro ao carregar os clubinhos'));
       setClubs([]);
     } finally {
       setLoading(false);
@@ -184,7 +177,7 @@ export function useCoordinatorDetails() {
         setLoading(false);
       }
     },
-    [],
+    []
   );
 
   return { loading, fetchOne };

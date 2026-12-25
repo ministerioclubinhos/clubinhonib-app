@@ -17,4 +17,4 @@ export type EmailPreferencesResponse = {
 };
 
 /** Em que ponto a página está. */
-export type UnsubscribeStatus = "idle" | "loading" | "done" | "error";
+export type UnsubscribeStatus = 'idle' | 'loading' | 'done' | 'error';

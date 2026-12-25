@@ -1,24 +1,21 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { extractErrorMessage, isCancelledRequest } from "@/utils/apiError";
-import { apiFetchClubs } from "@/features/clubs/api";
-import type { ClubResponse } from "@/features/clubs/types";
-import { apiFetchChildren } from "@/features/children/api";
-import type {
-  ChildResponse,
-  PaginatedChildren as ChildrenPage,
-} from "@/features/children/types";
-import { apiFetchPagelas } from "@/features/pagelas/api";
-import type { PagelaResponse } from "@/features/pagelas/types";
+import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
+import { apiFetchClubs } from '@/features/clubs/api';
+import type { ClubResponse } from '@/features/clubs/types';
+import { apiFetchChildren } from '@/features/children/api';
+import type { ChildResponse, PaginatedChildren as ChildrenPage } from '@/features/children/types';
+import { apiFetchPagelas } from '@/features/pagelas/api';
+import type { PagelaResponse } from '@/features/pagelas/types';
 import {
   PAGELAS_DEFAULT_LIMIT,
   PAGELAS_LIMIT_STEP,
   PAGELAS_MAX_LIMIT,
   PAGELAS_MIN_LIMIT,
-} from "@/features/pagelas/constants";
+} from '@/features/pagelas/constants';
 
-import { CHILDREN_PAGE_LIMIT, CLUBS_PAGE_LIMIT } from "./constants";
-import { useDebouncedValue } from "./utils";
+import { CHILDREN_PAGE_LIMIT, CLUBS_PAGE_LIMIT } from './constants';
+import { useDebouncedValue } from './utils';
 
 /** Estado comum dos três painéis. */
 type BrowserState<T> = {
@@ -61,9 +58,9 @@ export function useClubsBrowser(): BrowserState<ClubResponse> {
   const [rows, setRows] = useState<ClubResponse[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
 
   const debouncedSearch = useDebouncedValue(search);
@@ -76,20 +73,20 @@ export function useClubsBrowser(): BrowserState<ClubResponse> {
 
     const run = async () => {
       setLoading(true);
-      setError("");
+      setError('');
       try {
         const data = await apiFetchClubs({
           page,
           limit: CLUBS_PAGE_LIMIT,
           filters: { searchString: debouncedSearch || undefined },
-          sort: { id: "number", desc: false },
+          sort: { id: 'number', desc: false },
           signal: controller.signal,
         });
         setRows(Array.isArray(data?.data) ? data.data : []);
         setTotal(Number(data?.total ?? 0));
       } catch (err: unknown) {
         if (isCancelledRequest(err)) return;
-        setError(extractErrorMessage(err, "Erro ao listar clubinhos"));
+        setError(extractErrorMessage(err, 'Erro ao listar clubinhos'));
         setRows([]);
         setTotal(0);
       } finally {
@@ -124,15 +121,13 @@ function childrenTotalOf(page: ChildrenPage<ChildResponse>): number {
 }
 
 /** Crianças do clubinho selecionado. */
-export function useChildrenBrowser(
-  club: ClubResponse | null,
-): BrowserState<ChildResponse> {
+export function useChildrenBrowser(club: ClubResponse | null): BrowserState<ChildResponse> {
   const [rows, setRows] = useState<ChildResponse[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
 
   const debouncedSearch = useDebouncedValue(search);
@@ -145,7 +140,7 @@ export function useChildrenBrowser(
     if (!clubId) {
       setRows([]);
       setTotal(0);
-      setError("");
+      setError('');
       return;
     }
 
@@ -153,7 +148,7 @@ export function useChildrenBrowser(
 
     const run = async () => {
       setLoading(true);
-      setError("");
+      setError('');
       try {
         const data = await apiFetchChildren(
           {
@@ -161,16 +156,16 @@ export function useChildrenBrowser(
             limit: CHILDREN_PAGE_LIMIT,
             // Pelo id, e não pelo número do clubinho: o número é rótulo.
             filters: { clubId, searchString: debouncedSearch || undefined },
-            orderBy: "name",
-            order: "ASC",
+            orderBy: 'name',
+            order: 'ASC',
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setRows(Array.isArray(data?.data) ? data.data : []);
         setTotal(childrenTotalOf(data));
       } catch (err: unknown) {
         if (isCancelledRequest(err)) return;
-        setError(extractErrorMessage(err, "Erro ao listar crianças"));
+        setError(extractErrorMessage(err, 'Erro ao listar crianças'));
         setRows([]);
         setTotal(0);
       } finally {
@@ -200,9 +195,9 @@ export function usePagelasBrowser(child: ChildResponse | null) {
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(PAGELAS_DEFAULT_LIMIT);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [loaded, setLoaded] = useState(false);
 
   const debouncedSearch = useDebouncedValue(search);
@@ -218,7 +213,7 @@ export function usePagelasBrowser(child: ChildResponse | null) {
     if (!childId) {
       setRows([]);
       setTotal(0);
-      setError("");
+      setError('');
       return;
     }
 
@@ -226,7 +221,7 @@ export function usePagelasBrowser(child: ChildResponse | null) {
 
     const run = async () => {
       setLoading(true);
-      setError("");
+      setError('');
       try {
         const data = await apiFetchPagelas(
           {
@@ -235,14 +230,14 @@ export function usePagelasBrowser(child: ChildResponse | null) {
             limit,
             filters: { searchString: debouncedSearch || undefined },
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setRows(Array.isArray(data?.data) ? data.data : []);
         setTotal(Number(data?.total ?? 0));
         setLoaded(true);
       } catch (err: unknown) {
         if (isCancelledRequest(err)) return;
-        setError(extractErrorMessage(err, "Erro ao listar pagelas"));
+        setError(extractErrorMessage(err, 'Erro ao listar pagelas'));
         setRows([]);
         setTotal(0);
       } finally {
@@ -258,8 +253,8 @@ export function usePagelasBrowser(child: ChildResponse | null) {
     setLimit((current) =>
       Math.min(
         PAGELAS_MAX_LIMIT,
-        Math.max(PAGELAS_MIN_LIMIT, current + direction * PAGELAS_LIMIT_STEP),
-      ),
+        Math.max(PAGELAS_MIN_LIMIT, current + direction * PAGELAS_LIMIT_STEP)
+      )
     );
     setPage(1);
   }, []);

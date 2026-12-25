@@ -33,14 +33,22 @@ export default function MediaSection({
   })).filter((entry) => entry.items.length > 0);
 
   return (
-    <Card data-testid="page-view-ideas-material-viewpage-media-section" variant="outlined" sx={{ borderRadius: 3, height: '100%' }}>
+    <Card
+      data-testid="page-view-ideas-material-viewpage-media-section"
+      variant="outlined"
+      sx={{ borderRadius: 3, height: '100%' }}
+    >
       <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
         <Typography variant="h6" fontWeight={800} sx={{ lineHeight: 1.3 }}>
           {title}
         </Typography>
 
         {description && (
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, whiteSpace: 'pre-wrap' }}>
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={{ mt: 0.5, whiteSpace: 'pre-wrap' }}
+          >
             {description}
           </Typography>
         )}

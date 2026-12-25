@@ -84,7 +84,7 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
         currentUserName,
         profile.phone,
         isBirthdayToday,
-        profile.personalData?.gender,
+        profile.personalData?.gender
       );
       if (link) {
         window.open(link, '_blank');
@@ -213,7 +213,15 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
       </Box>
 
       {/* Avatar Overlay */}
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: -4.5, position: 'relative', zIndex: 2 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          mt: -4.5,
+          position: 'relative',
+          zIndex: 2,
+        }}
+      >
         <Tooltip title={profile.image?.url ? 'Ver foto em tamanho real' : ''} arrow>
           <Avatar
             src={profile.image?.url}
@@ -248,11 +256,23 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
       <Box sx={{ px: { xs: 2, sm: 3 }, pt: 1.5, pb: 3, overflowY: 'auto' }}>
         {/* Name and Badges */}
         <Box sx={{ textAlign: 'center', mb: 2 }}>
-          <Typography variant="h6" fontWeight={800} sx={{ mb: 0.75, color: 'text.primary', lineHeight: 1.25 }}>
+          <Typography
+            variant="h6"
+            fontWeight={800}
+            sx={{ mb: 0.75, color: 'text.primary', lineHeight: 1.25 }}
+          >
             {profile.name}
           </Typography>
 
-          <Stack direction="row" spacing={1} justifyContent="center" alignItems="center" flexWrap="wrap" useFlexGap sx={{ gap: 0.75 }}>
+          <Stack
+            direction="row"
+            spacing={1}
+            justifyContent="center"
+            alignItems="center"
+            flexWrap="wrap"
+            useFlexGap
+            sx={{ gap: 0.75 }}
+          >
             <Chip
               icon={config.icon}
               label={config.label}
@@ -270,10 +290,16 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
             {profile.personalData?.birthDate && (
               <Chip
                 icon={<CakeIcon sx={{ fontSize: 15 }} />}
-                label={age !== null ? `${age} anos • ${formatBirthDate(profile.personalData.birthDate)}` : formatBirthDate(profile.personalData.birthDate)}
+                label={
+                  age !== null
+                    ? `${age} anos • ${formatBirthDate(profile.personalData.birthDate)}`
+                    : formatBirthDate(profile.personalData.birthDate)
+                }
                 size="small"
                 sx={{
-                  bgcolor: isBirthdayToday ? 'rgba(246, 65, 108, 0.12)' : alpha(theme.palette.action.disabledBackground, 0.4),
+                  bgcolor: isBirthdayToday
+                    ? 'rgba(246, 65, 108, 0.12)'
+                    : alpha(theme.palette.action.disabledBackground, 0.4),
                   color: isBirthdayToday ? '#f6416c' : 'text.secondary',
                   fontWeight: isBirthdayToday ? 700 : 500,
                   height: 26,
@@ -323,7 +349,11 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                   }}
                 >
                   {copied === 'phone' ? (
-                    <Typography sx={{ fontSize: '0.75rem', fontWeight: 800, color: 'success.main' }}>✓</Typography>
+                    <Typography
+                      sx={{ fontSize: '0.75rem', fontWeight: 800, color: 'success.main' }}
+                    >
+                      ✓
+                    </Typography>
                   ) : (
                     <PhoneIcon fontSize="small" />
                   )}
@@ -363,7 +393,11 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                   }}
                 >
                   {copied === 'email' ? (
-                    <Typography sx={{ fontSize: '0.75rem', fontWeight: 800, color: 'success.main' }}>✓</Typography>
+                    <Typography
+                      sx={{ fontSize: '0.75rem', fontWeight: 800, color: 'success.main' }}
+                    >
+                      ✓
+                    </Typography>
                   ) : (
                     <ContentCopyIcon fontSize="small" />
                   )}
@@ -401,7 +435,11 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                     sx={{ ml: 'auto', p: 0.5 }}
                   >
                     {copied === 'ga' ? (
-                      <Typography sx={{ fontSize: '0.65rem', color: 'success.main', fontWeight: 800 }}>✓</Typography>
+                      <Typography
+                        sx={{ fontSize: '0.65rem', color: 'success.main', fontWeight: 800 }}
+                      >
+                        ✓
+                      </Typography>
                     ) : (
                       <PhoneIcon sx={{ fontSize: 15, color: 'info.main' }} />
                     )}
@@ -442,10 +480,20 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                     <Stack direction="row" spacing={0.75} alignItems="center">
                       <FavoriteIcon sx={{ fontSize: 15, color: '#f6416c' }} />
                       <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontSize: '0.65rem' }}>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', fontSize: '0.65rem' }}
+                        >
                           Linguagem do Amor
                         </Typography>
-                        <Typography variant="caption" fontWeight={700} color="text.primary" noWrap sx={{ display: 'block', fontSize: '0.72rem' }}>
+                        <Typography
+                          variant="caption"
+                          fontWeight={700}
+                          color="text.primary"
+                          noWrap
+                          sx={{ display: 'block', fontSize: '0.72rem' }}
+                        >
                           {profile.preferences.loveLanguages}
                         </Typography>
                       </Box>
@@ -469,10 +517,20 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                     <Stack direction="row" spacing={0.75} alignItems="center">
                       <StarIcon sx={{ fontSize: 15, color: '#9c27b0' }} />
                       <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontSize: '0.65rem' }}>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', fontSize: '0.65rem' }}
+                        >
                           Temperamento
                         </Typography>
-                        <Typography variant="caption" fontWeight={700} color="text.primary" noWrap sx={{ display: 'block', fontSize: '0.72rem' }}>
+                        <Typography
+                          variant="caption"
+                          fontWeight={700}
+                          color="text.primary"
+                          noWrap
+                          sx={{ display: 'block', fontSize: '0.72rem' }}
+                        >
                           {profile.preferences.temperaments}
                         </Typography>
                       </Box>
@@ -496,10 +554,20 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                     <Stack direction="row" spacing={0.75} alignItems="center">
                       <RestaurantIcon sx={{ fontSize: 15, color: '#ff9800' }} />
                       <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontSize: '0.65rem' }}>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', fontSize: '0.65rem' }}
+                        >
                           Comida Favorita
                         </Typography>
-                        <Typography variant="caption" fontWeight={700} color="text.primary" noWrap sx={{ display: 'block', fontSize: '0.72rem' }}>
+                        <Typography
+                          variant="caption"
+                          fontWeight={700}
+                          color="text.primary"
+                          noWrap
+                          sx={{ display: 'block', fontSize: '0.72rem' }}
+                        >
                           {profile.preferences.favoriteFood}
                         </Typography>
                       </Box>
@@ -523,10 +591,20 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                     <Stack direction="row" spacing={0.75} alignItems="center">
                       <PaletteIcon sx={{ fontSize: 15, color: '#2196f3' }} />
                       <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontSize: '0.65rem' }}>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', fontSize: '0.65rem' }}
+                        >
                           Cor Favorita
                         </Typography>
-                        <Typography variant="caption" fontWeight={700} color="text.primary" noWrap sx={{ display: 'block', fontSize: '0.72rem' }}>
+                        <Typography
+                          variant="caption"
+                          fontWeight={700}
+                          color="text.primary"
+                          noWrap
+                          sx={{ display: 'block', fontSize: '0.72rem' }}
+                        >
                           {profile.preferences.favoriteColor}
                         </Typography>
                       </Box>
@@ -550,10 +628,20 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                     <Stack direction="row" spacing={0.75} alignItems="center">
                       <MusicNoteIcon sx={{ fontSize: 15, color: '#e91e63' }} />
                       <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontSize: '0.65rem' }}>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: 'block', fontSize: '0.65rem' }}
+                        >
                           Música Favorita
                         </Typography>
-                        <Typography variant="caption" fontWeight={700} color="text.primary" noWrap sx={{ display: 'block', fontSize: '0.72rem' }}>
+                        <Typography
+                          variant="caption"
+                          fontWeight={700}
+                          color="text.primary"
+                          noWrap
+                          sx={{ display: 'block', fontSize: '0.72rem' }}
+                        >
                           {profile.preferences.favoriteMusic}
                         </Typography>
                       </Box>
@@ -579,11 +667,24 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                   >
                     <Stack direction="row" spacing={0.75} alignItems="center" sx={{ mb: 0.5 }}>
                       <EmojiEmotionsIcon sx={{ fontSize: 16, color: 'success.main' }} />
-                      <Typography variant="caption" fontWeight={700} color="success.dark" sx={{ fontSize: '0.7rem' }}>
+                      <Typography
+                        variant="caption"
+                        fontWeight={700}
+                        color="success.dark"
+                        sx={{ fontSize: '0.7rem' }}
+                      >
                         O que me faz sorrir
                       </Typography>
                     </Stack>
-                    <Typography variant="body2" sx={{ fontStyle: 'italic', color: 'text.secondary', fontSize: '0.8rem', lineHeight: 1.35 }}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontStyle: 'italic',
+                        color: 'text.secondary',
+                        fontSize: '0.8rem',
+                        lineHeight: 1.35,
+                      }}
+                    >
                       &ldquo;{profile.preferences.whatMakesYouSmile}&rdquo;
                     </Typography>
                   </Paper>
@@ -602,11 +703,20 @@ const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                   >
                     <Stack direction="row" spacing={0.75} alignItems="center" sx={{ mb: 0.5 }}>
                       <BuildIcon sx={{ fontSize: 16, color: 'primary.main' }} />
-                      <Typography variant="caption" fontWeight={700} color="primary.dark" sx={{ fontSize: '0.7rem' }}>
+                      <Typography
+                        variant="caption"
+                        fontWeight={700}
+                        color="primary.dark"
+                        sx={{ fontSize: '0.7rem' }}
+                      >
                         Talentos e Habilidades
                       </Typography>
                     </Stack>
-                    <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.8rem', lineHeight: 1.35 }}>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ fontSize: '0.8rem', lineHeight: 1.35 }}
+                    >
                       {profile.preferences.skillsAndTalents}
                     </Typography>
                   </Paper>

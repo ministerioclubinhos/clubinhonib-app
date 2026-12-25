@@ -1,4 +1,4 @@
-import type { Weekday } from "@/features/clubs/types";
+import type { Weekday } from '@/features/clubs/types';
 
 /**
  * Contratos de professores.
@@ -62,13 +62,9 @@ export type PageResponse<T> = {
 };
 
 /** Campo de ordenação aceito pela API (`TeacherSortField`). */
-export type TeacherSortField =
-  | "name"
-  | "clubNumber"
-  | "createdAt"
-  | "updatedAt";
+export type TeacherSortField = 'name' | 'clubNumber' | 'createdAt' | 'updatedAt';
 
-export type TeacherSortOrder = "asc" | "desc";
+export type TeacherSortOrder = 'asc' | 'desc';
 
 /** Filtros da listagem, tal como a tela os mantém. */
 export type TeacherFilters = {

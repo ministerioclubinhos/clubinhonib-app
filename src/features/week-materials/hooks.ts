@@ -6,16 +6,20 @@ import { useNavigate } from 'react-router-dom';
 
 import { AppDispatch } from '@/store/slices';
 import { fetchRoutes } from '@/store/slices/route/routeSlice';
-import {
-  FORM_VALIDATION_MESSAGES,
-  GENERIC_ERROR_MESSAGES,
-} from '@/constants/errorMessages';
+import { FORM_VALIDATION_MESSAGES, GENERIC_ERROR_MESSAGES } from '@/constants/errorMessages';
 import { FEATURE_SUCCESS_MESSAGES } from '@/constants/successMessages';
 
 import { useAbortController, useDebouncedValue } from '@/hooks';
 import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
 
-import { createWeekMaterial, deleteWeekMaterial, getWeekMaterial, listWeekMaterials, setCurrentWeek, updateWeekMaterial } from './api';
+import {
+  createWeekMaterial,
+  deleteWeekMaterial,
+  getWeekMaterial,
+  listWeekMaterials,
+  setCurrentWeek,
+  updateWeekMaterial,
+} from './api';
 import { WEEK_MATERIALS_DEFAULT_LIMIT } from './constants';
 import {
   WeekMaterialFormErrors,
@@ -30,8 +34,7 @@ import {
 import { buildWeekMaterialFormData } from './utils';
 
 const LIST_ERROR_MESSAGE = 'Erro ao buscar materiais semanais';
-const DETAIL_ERROR_MESSAGE =
-  'Erro ao carregar os materiais de estudo. Tente novamente mais tarde.';
+const DETAIL_ERROR_MESSAGE = 'Erro ao carregar os materiais de estudo. Tente novamente mais tarde.';
 
 // O guarda de alterações não salvas é o mesmo em todos os formulários.
 export { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
@@ -57,8 +60,7 @@ export function useWeekMaterials() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(WEEK_MATERIALS_DEFAULT_LIMIT);
   const [search, setSearch] = useState('');
-  const [filters, setFilters] =
-    useState<WeekMaterialListFilters>(INITIAL_FILTERS);
+  const [filters, setFilters] = useState<WeekMaterialListFilters>(INITIAL_FILTERS);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
@@ -82,14 +84,11 @@ export function useWeekMaterials() {
             page,
             limit: pageSize,
             searchString: debouncedSearch.trim() || undefined,
-            currentWeek:
-              filters.currentWeek === ''
-                ? undefined
-                : filters.currentWeek === 'true',
+            currentWeek: filters.currentWeek === '' ? undefined : filters.currentWeek === 'true',
             sort: filters.sort,
             order: filters.order,
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setItems(Array.isArray(data?.data) ? data.data : []);
         setTotal(Number(data?.total ?? 0));
@@ -149,7 +148,7 @@ export function useWeekMaterialMutations(refresh: () => void) {
         setActionLoading(false);
       }
     },
-    [dispatch, refresh],
+    [dispatch, refresh]
   );
 
   const remove = useCallback(
@@ -157,7 +156,7 @@ export function useWeekMaterialMutations(refresh: () => void) {
       run(async () => {
         await deleteWeekMaterial(id);
       }, 'Erro ao excluir a página'),
-    [run],
+    [run]
   );
 
   const markAsCurrent = useCallback(
@@ -165,7 +164,7 @@ export function useWeekMaterialMutations(refresh: () => void) {
       run(async () => {
         await setCurrentWeek(id);
       }, 'Erro ao publicar a página como material da semana'),
-    [run],
+    [run]
   );
 
   return { actionLoading, actionError, setActionError, remove, markAsCurrent };
@@ -227,9 +226,7 @@ interface UseWeekMaterialPageResult {
  * O estado é local: a cópia no Redux existia só para a edição do painel, que
  * hoje carrega a página pelo id da URL.
  */
-export function useWeekMaterialPage(
-  idToFetch: string,
-): UseWeekMaterialPageResult {
+export function useWeekMaterialPage(idToFetch: string): UseWeekMaterialPageResult {
   const [material, setMaterial] = useState<WeekMaterialResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -269,17 +266,14 @@ interface UseWeekMaterialFormResult {
   values: WeekMaterialFormValues;
   setValue: <K extends keyof WeekMaterialFormValues>(
     key: K,
-    value: WeekMaterialFormValues[K],
+    value: WeekMaterialFormValues[K]
   ) => void;
   media: WeekMaterialMediaDraft;
   setMedia: <K extends keyof WeekMaterialMediaDraft>(
     key: K,
-    value: WeekMaterialMediaDraft[K],
+    value: WeekMaterialMediaDraft[K]
   ) => void;
-  reset: (
-    values: WeekMaterialFormValues,
-    media: WeekMaterialMediaDraft,
-  ) => void;
+  reset: (values: WeekMaterialFormValues, media: WeekMaterialMediaDraft) => void;
   errors: WeekMaterialFormErrors;
   /** True enquanto houver alteração feita nesta sessão e ainda não salva. */
   isDirty: boolean;
@@ -323,30 +317,22 @@ export function useWeekMaterialForm({
   const [errors, setErrors] = useState<WeekMaterialFormErrors>(NO_ERRORS);
   const [isDirty, setIsDirty] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [feedback, setFeedback] = useState<UseWeekMaterialFormResult['feedback']>(
-    null,
-  );
+  const [feedback, setFeedback] = useState<UseWeekMaterialFormResult['feedback']>(null);
 
   const setValue = useCallback(
-    <K extends keyof WeekMaterialFormValues>(
-      key: K,
-      value: WeekMaterialFormValues[K],
-    ) => {
+    <K extends keyof WeekMaterialFormValues>(key: K, value: WeekMaterialFormValues[K]) => {
       setValues((previous) => ({ ...previous, [key]: value }));
       setIsDirty(true);
     },
-    [],
+    []
   );
 
   const setMedia = useCallback(
-    <K extends keyof WeekMaterialMediaDraft>(
-      key: K,
-      value: WeekMaterialMediaDraft[K],
-    ) => {
+    <K extends keyof WeekMaterialMediaDraft>(key: K, value: WeekMaterialMediaDraft[K]) => {
       setMediaState((previous) => ({ ...previous, [key]: value }));
       setIsDirty(true);
     },
-    [],
+    []
   );
 
   const reset = useCallback(
@@ -356,7 +342,7 @@ export function useWeekMaterialForm({
       setErrors(NO_ERRORS);
       setIsDirty(false);
     },
-    [],
+    []
   );
 
   const dismissFeedback = useCallback(() => setFeedback(null), []);
@@ -387,11 +373,7 @@ export function useWeekMaterialForm({
 
     setSaving(true);
     try {
-      const formData = buildWeekMaterialFormData(
-        values,
-        media,
-        isCreation ? undefined : pageId,
-      );
+      const formData = buildWeekMaterialFormData(values, media, isCreation ? undefined : pageId);
 
       const saved = isCreation
         ? await createWeekMaterial(formData)
@@ -403,7 +385,13 @@ export function useWeekMaterialForm({
         message: FEATURE_SUCCESS_MESSAGES.PAGE_SAVED,
         severity: 'success',
       });
-      navigate(getRoutePagePath({ entityType: MediaTargetType.WeekMaterialsPage, path: saved.route.path, idToFetch: saved.id }));
+      navigate(
+        getRoutePagePath({
+          entityType: MediaTargetType.WeekMaterialsPage,
+          path: saved.route.path,
+          idToFetch: saved.id,
+        })
+      );
     } catch (saveError: unknown) {
       // A API diz o que recusou — arquivo ausente, sessão expirada, payload
       // grande demais, validação. Trocar isso por um texto fixo deixava o

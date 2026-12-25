@@ -48,7 +48,11 @@ export function toLocalDateInput(date: Date): string {
 /** Período inicial: esta semana, de domingo a sábado, em dias inteiros. */
 export function defaultPeriod(now: Date = new Date()): Pick<RecordsBaseFilters, 'from' | 'to'> {
   const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
-  const saturday = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + WEEK_LAST_DAY_OFFSET);
+  const saturday = new Date(
+    sunday.getFullYear(),
+    sunday.getMonth(),
+    sunday.getDate() + WEEK_LAST_DAY_OFFSET
+  );
   return { from: toLocalDateInput(sunday), to: toLocalDateInput(saturday) };
 }
 
@@ -60,7 +64,9 @@ export function localDayBoundary(value: string, end: boolean): Date | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) return null;
   const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
-  const date = end ? new Date(year, month - 1, day, 23, 59, 59, 999) : new Date(year, month - 1, day);
+  const date = end
+    ? new Date(year, month - 1, day, 23, 59, 59, 999)
+    : new Date(year, month - 1, day);
   // `new Date(2026, 1, 31)` vira março: dia que não existe é inválido.
   return date.getMonth() === month - 1 && date.getDate() === day ? date : null;
 }
@@ -69,7 +75,7 @@ export function localDayBoundary(value: string, end: boolean): Date | null {
 export function validatePeriod(
   from: string,
   to: string,
-  maxDays: number = RECORDS_MAX_RANGE_DAYS,
+  maxDays: number = RECORDS_MAX_RANGE_DAYS
 ): PeriodValidation {
   const start = localDayBoundary(from, false);
   const end = localDayBoundary(to, true);
@@ -77,7 +83,8 @@ export function validatePeriod(
     return { ok: false, message: OBSERVABILITY_AUDIT_MESSAGES.invalidPeriod };
   }
   // O mesmo dia nos dois campos é válido: cobre o dia inteiro.
-  if (start.getTime() > end.getTime()) return { ok: false, message: OBSERVABILITY_AUDIT_MESSAGES.periodOrder };
+  if (start.getTime() > end.getTime())
+    return { ok: false, message: OBSERVABILITY_AUDIT_MESSAGES.periodOrder };
   if (end.getTime() - start.getTime() > maxDays * DAY_MS) {
     return { ok: false, message: OBSERVABILITY_AUDIT_MESSAGES.periodTooLong };
   }
@@ -104,7 +111,9 @@ export function validErrorCode(value: string): string | undefined {
 /** Trecho do nome com o tamanho que a API aceita. */
 export function validActorName(value: string): string | undefined {
   const trimmed = trimmedOrUndefined(value);
-  return trimmed && trimmed.length >= ACTOR_NAME_MIN_LENGTH && trimmed.length <= ACTOR_NAME_MAX_LENGTH
+  return trimmed &&
+    trimmed.length >= ACTOR_NAME_MIN_LENGTH &&
+    trimmed.length <= ACTOR_NAME_MAX_LENGTH
     ? trimmed
     : undefined;
 }
@@ -113,7 +122,11 @@ export function validActionName(value: string): string | undefined {
   return trimmed && ACTION_NAME_PATTERN.test(trimmed) ? trimmed : undefined;
 }
 /** Mensagem para o campo preenchido com valor que a API recusaria. */
-export function filterFieldError(value: string, valid: string | undefined, message: string): string {
+export function filterFieldError(
+  value: string,
+  valid: string | undefined,
+  message: string
+): string {
   return value.trim() !== '' && valid === undefined ? message : '';
 }
 
@@ -125,15 +138,21 @@ export function buildObservabilityQuery(
   period: { from: string; to: string },
   base: Pick<RecordsBaseFilters, 'requestId' | 'limit'>,
   filters: ObservabilityFilters,
-  page: number,
+  page: number
 ): ObservabilityRecordsQuery {
-  const query: ObservabilityRecordsQuery = { from: period.from, to: period.to, page, limit: base.limit };
+  const query: ObservabilityRecordsQuery = {
+    from: period.from,
+    to: period.to,
+    page,
+    limit: base.limit,
+  };
   const requestId = validUuid(base.requestId);
   const errorCode = validErrorCode(filters.errorCode);
   if (requestId) query.requestId = requestId;
   if (isEnumValue(Object.values(ObservabilityLevel), filters.level)) query.level = filters.level;
   if (errorCode) query.errorCode = errorCode;
-  if (isEnumValue(Object.values(SourceType), filters.sourceType)) query.sourceType = filters.sourceType;
+  if (isEnumValue(Object.values(SourceType), filters.sourceType))
+    query.sourceType = filters.sourceType;
   return query;
 }
 
@@ -141,7 +160,7 @@ export function buildAuditQuery(
   period: { from: string; to: string },
   base: Pick<RecordsBaseFilters, 'requestId' | 'limit'>,
   filters: AuditFilters,
-  page: number,
+  page: number
 ): AuditRecordsQuery {
   const query: AuditRecordsQuery = { from: period.from, to: period.to, page, limit: base.limit };
   const requestId = validUuid(base.requestId);
@@ -154,7 +173,8 @@ export function buildAuditQuery(
   if (isEnumValue(Object.values(UserRole), filters.actorRole)) query.actorRole = filters.actorRole;
   if (isEnumValue(Object.values(AuditOutcome), filters.outcome)) query.outcome = filters.outcome;
   if (actionName) query.actionName = actionName;
-  if (isEnumValue(Object.values(SourceType), filters.sourceType)) query.sourceType = filters.sourceType;
+  if (isEnumValue(Object.values(SourceType), filters.sourceType))
+    query.sourceType = filters.sourceType;
   return query;
 }
 
@@ -199,42 +219,60 @@ export function valueOrPlaceholder(value: string | number | null | undefined): s
 }
 
 /** `8f1c9b44…` para a célula; o valor inteiro vai no nome acessível. */
-export function truncateId(id: string | null | undefined, visible: number = ID_VISIBLE_LENGTH): string {
+export function truncateId(
+  id: string | null | undefined,
+  visible: number = ID_VISIBLE_LENGTH
+): string {
   if (!id) return EMPTY_VALUE;
   return id.length > visible ? `${id.slice(0, visible)}…` : id;
 }
 
-export function truncateText(text: string | null | undefined, max: number = TEXT_MAX_LENGTH): string {
+export function truncateText(
+  text: string | null | undefined,
+  max: number = TEXT_MAX_LENGTH
+): string {
   if (!text) return EMPTY_VALUE;
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
-const labelOf = <T extends string>(labels: Readonly<Record<T, string>>, value: string | null | undefined): string => {
+const labelOf = <T extends string>(
+  labels: Readonly<Record<T, string>>,
+  value: string | null | undefined
+): string => {
   if (!value) return EMPTY_VALUE;
   const known = (labels as Readonly<Record<string, string>>)[value];
   return known ?? `${UNKNOWN_LABEL} (${value})`;
 };
 
 /** Rótulos em português com fallback seguro para valor futuro. */
-export const levelLabel = (value: string | null | undefined): string => labelOf(LEVEL_LABELS, value);
-export const sourceTypeLabel = (value: string | null | undefined): string => labelOf(SOURCE_TYPE_LABELS, value);
-export const actorTypeLabel = (value: string | null | undefined): string => labelOf(ACTOR_TYPE_LABELS, value);
-export const outcomeLabel = (value: string | null | undefined): string => labelOf(OUTCOME_LABELS, value);
-export const actionTypeLabel = (value: string | null | undefined): string => labelOf(ACTION_TYPE_LABELS, value);
+export const levelLabel = (value: string | null | undefined): string =>
+  labelOf(LEVEL_LABELS, value);
+export const sourceTypeLabel = (value: string | null | undefined): string =>
+  labelOf(SOURCE_TYPE_LABELS, value);
+export const actorTypeLabel = (value: string | null | undefined): string =>
+  labelOf(ACTOR_TYPE_LABELS, value);
+export const outcomeLabel = (value: string | null | undefined): string =>
+  labelOf(OUTCOME_LABELS, value);
+export const actionTypeLabel = (value: string | null | undefined): string =>
+  labelOf(ACTION_TYPE_LABELS, value);
 export const roleLabel = (value: string | null | undefined): string => labelOf(ROLE_LABELS, value);
 
 export function levelColor(value: string | null | undefined): ChipColor {
-  return value && isEnumValue(Object.values(ObservabilityLevel), value) ? LEVEL_COLORS[value] : 'default';
+  return value && isEnumValue(Object.values(ObservabilityLevel), value)
+    ? LEVEL_COLORS[value]
+    : 'default';
 }
 
 export function outcomeColor(value: string | null | undefined): ChipColor {
-  return value && isEnumValue(Object.values(AuditOutcome), value) ? OUTCOME_COLORS[value] : 'default';
+  return value && isEnumValue(Object.values(AuditOutcome), value)
+    ? OUTCOME_COLORS[value]
+    : 'default';
 }
 
 /** `PATCH 200` ou só o método/status que existir. */
 export function formatHttp(method: string | null, statusCode: number | null): string {
   const parts = [method, statusCode === null ? null : String(statusCode)].filter(
-    (part): part is string => Boolean(part),
+    (part): part is string => Boolean(part)
   );
   return parts.length ? parts.join(' ') : EMPTY_VALUE;
 }
@@ -261,7 +299,10 @@ export function paginationSummary(page: number, limit: number, total: number): s
 }
 
 /** Quantos filtros opcionais estão preenchidos (para o badge da toolbar). */
-export function activeFilterCount(base: Pick<RecordsBaseFilters, 'requestId'>, specific: ObservabilityFilters | AuditFilters): number {
+export function activeFilterCount(
+  base: Pick<RecordsBaseFilters, 'requestId'>,
+  specific: ObservabilityFilters | AuditFilters
+): number {
   return [base.requestId, ...Object.values(specific)].filter((value) => value.trim() !== '').length;
 }
 
@@ -275,20 +316,28 @@ const field = (
   key: string,
   label: string,
   value: string | number | null | undefined,
-  options: Pick<DetailField, 'monospace' | 'copyable' | 'wide'> = {},
+  options: Pick<DetailField, 'monospace' | 'copyable' | 'wide'> = {}
 ): DetailField => ({ section, key, label, value: valueOrPlaceholder(value), ...options });
 
 const { What, Who, Request, Technical } = DetailSection;
 
 /** Campos comuns aos dois modais. */
-function commonDetailFields(record: ObservabilityRecordResponse | AuditRecordResponse): DetailField[] {
+function commonDetailFields(
+  record: ObservabilityRecordResponse | AuditRecordResponse
+): DetailField[] {
   return [
     field(Who, 'actor', 'Ator', describeActor(record.actorType, record.actorRole)),
     field(Who, 'actor-id', 'ID do ator', record.actorId, { monospace: true, copyable: true }),
-    field(Request, 'request-id', 'ID da requisição', record.requestId, { monospace: true, copyable: true }),
+    field(Request, 'request-id', 'ID da requisição', record.requestId, {
+      monospace: true,
+      copyable: true,
+    }),
     field(Request, 'source-type', 'Origem', sourceTypeLabel(record.sourceType)),
     field(Technical, 'occurred-at', 'Data/hora', formatDateTime(record.occurredAt)),
-    field(Technical, 'event-id', 'ID do evento', record.eventId, { monospace: true, copyable: true }),
+    field(Technical, 'event-id', 'ID do evento', record.eventId, {
+      monospace: true,
+      copyable: true,
+    }),
     field(Technical, 'environment', 'Ambiente', record.environment),
     field(Technical, 'service', 'Serviço', record.service),
     field(Technical, 'schema-version', 'Versão do contrato', record.schemaVersion),
@@ -306,7 +355,12 @@ export function observabilityDetailFields(record: ObservabilityRecordResponse): 
     field(What, 'error-code', 'Código do erro', record.errorCode, { monospace: true }),
     field(What, 'error-name', 'Classe do erro', record.errorName, { monospace: true }),
     field(What, 'error-message', 'Mensagem do erro', record.errorMessage, { wide: true }),
-    field(What, 'occurrences', 'Repetições na janela', (record.occurrenceCount ?? 1) > 1 ? record.occurrenceCount : null),
+    field(
+      What,
+      'occurrences',
+      'Repetições na janela',
+      (record.occurrenceCount ?? 1) > 1 ? record.occurrenceCount : null
+    ),
     field(What, 'context', 'Contexto', record.context),
     field(What, 'module', 'Módulo', record.moduleName),
     field(What, 'operation', 'Operação', record.operation),
@@ -316,8 +370,10 @@ export function observabilityDetailFields(record: ObservabilityRecordResponse): 
       What,
       'source-location',
       'Origem no código',
-      record.sourceFile ? `${record.sourceFile}${record.sourceLine === null ? '' : `:${record.sourceLine}`}` : null,
-      { monospace: true, wide: true },
+      record.sourceFile
+        ? `${record.sourceFile}${record.sourceLine === null ? '' : `:${record.sourceLine}`}`
+        : null,
+      { monospace: true, wide: true }
     ),
     field(Request, 'http', 'HTTP', formatHttp(record.httpMethod, record.statusCode)),
     field(Request, 'route', 'Rota', record.routeTemplate, { monospace: true }),
@@ -337,9 +393,17 @@ export function auditDetailFields(record: AuditRecordResponse): DetailField[] {
     field(What, 'controller', 'Controller', record.controllerName),
     field(What, 'handler', 'Handler', record.handlerName),
     field(What, 'resource-type', 'Tipo do recurso', record.resourceType),
-    field(What, 'resource-id', 'ID do recurso', record.resourceId, { monospace: true, copyable: true }),
+    field(What, 'resource-id', 'ID do recurso', record.resourceId, {
+      monospace: true,
+      copyable: true,
+    }),
     field(What, 'error-code', 'Código do erro', record.errorCode, { monospace: true }),
-    field(What, 'occurrences', 'Ocorrências na janela', record.occurrenceCount > 1 ? record.occurrenceCount : null),
+    field(
+      What,
+      'occurrences',
+      'Ocorrências na janela',
+      record.occurrenceCount > 1 ? record.occurrenceCount : null
+    ),
     field(What, 'job', 'Job', record.jobName),
     field(Who, 'actor-name', 'Nome do usuário', record.actorName, { wide: true }),
     field(Request, 'http', 'HTTP', formatHttp(record.httpMethod, record.statusCode)),

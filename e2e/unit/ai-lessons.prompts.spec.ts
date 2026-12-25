@@ -11,7 +11,10 @@ import {
 } from '@/features/ai-lessons/prompt.utils';
 import { LessonStageType, type AdminPromptPreference } from '@/features/ai-lessons/types';
 
-const preference = (stage: LessonStageType, customPrompt: string | null): AdminPromptPreference => ({
+const preference = (
+  stage: LessonStageType,
+  customPrompt: string | null
+): AdminPromptPreference => ({
   stage,
   basePrompt: 'Regras oficiais',
   customPrompt,
@@ -30,7 +33,9 @@ test.describe('orientações de criação: regras', () => {
     expect(summary).toEqual({ customised: 1, total: 3 });
     expect(promptSummaryLabel(summary)).toBe('1 etapa personalizada de 3');
     expect(promptSummaryLabel({ customised: 2, total: 8 })).toBe('2 etapas personalizadas de 8');
-    expect(promptSummaryLabel({ customised: 0, total: 8 })).toBe('Todas as etapas no padrão oficial');
+    expect(promptSummaryLabel({ customised: 0, total: 8 })).toBe(
+      'Todas as etapas no padrão oficial'
+    );
     expect(promptSummaryLabel(promptCustomisationSummary(undefined))).toBe('');
   });
 
@@ -64,7 +69,9 @@ test.describe('orientações de criação: regras', () => {
   test('mostra quando foi salva e de quem são as orientações', () => {
     expect(promptSavedLabel(null)).toBe('');
     expect(promptSavedLabel('data inválida')).toBe('');
-    expect(promptSavedLabel('2026-11-11T15:30:00.000Z')).toMatch(/^salva em \d{2}\/\d{2}\/2026 às \d{2}:\d{2}$/);
+    expect(promptSavedLabel('2026-11-11T15:30:00.000Z')).toMatch(
+      /^salva em \d{2}\/\d{2}\/2026 às \d{2}:\d{2}$/
+    );
     expect(firstName('Ana Clara Souza')).toBe('Ana');
     expect(firstName(null)).toBe('');
   });

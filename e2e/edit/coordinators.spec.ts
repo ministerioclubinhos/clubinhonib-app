@@ -18,9 +18,25 @@ test.describe('Coordenadores: clubinhos', () => {
 
   test.beforeAll(async () => {
     api = await ApiClient.login();
-    user = await api.post<User>('/users', { name: `E2E Coord ${suffix}`, email: `e2e.coord.${suffix}@teste.clubinhonib.com`, password: 'Senha123@', phone: '11999990000', role: 'coordinator', active: true, completed: true });
-    club = await api.post<Club>('/clubs', { number: 8000 + Math.floor(Math.random() * 999), weekday: 'tuesday', address: { district: 'Centro', city: 'Campinas', state: 'SP' } });
-    const page = await api.get<Page>('/coordinator-profiles', { searchString: user.email, page: 1, limit: 20 });
+    user = await api.post<User>('/users', {
+      name: `E2E Coord ${suffix}`,
+      email: `e2e.coord.${suffix}@teste.clubinhonib.com`,
+      password: 'Senha123@',
+      phone: '11999990000',
+      role: 'coordinator',
+      active: true,
+      completed: true,
+    });
+    club = await api.post<Club>('/clubs', {
+      number: 8000 + Math.floor(Math.random() * 999),
+      weekday: 'tuesday',
+      address: { district: 'Centro', city: 'Campinas', state: 'SP' },
+    });
+    const page = await api.get<Page>('/coordinator-profiles', {
+      searchString: user.email,
+      page: 1,
+      limit: 20,
+    });
     coordinator = page.items.find((c) => c.user.id === user.id) as Coordinator;
     expect(coordinator, 'perfil de coordenador não encontrado').toBeTruthy();
   });
@@ -44,12 +60,24 @@ test.describe('Coordenadores: clubinhos', () => {
     await dialog.getByLabel('Vincular clubinho').fill(String(club.number));
     await page.getByRole('option', { name: new RegExp(`Clubinho ${club.number}`) }).click();
     await dialog.getByRole('button', { name: 'Vincular' }).click();
-    await expect.poll(async () => (await api.get<Coordinator>(`/coordinator-profiles/${coordinator.id}`)).clubs.map((c) => c.id)).toContain(club.id);
+    await expect
+      .poll(async () =>
+        (await api.get<Coordinator>(`/coordinator-profiles/${coordinator.id}`)).clubs.map(
+          (c) => c.id
+        )
+      )
+      .toContain(club.id);
 
     await dialog.getByRole('button', { name: new RegExp(`Desvincular .*${club.number}`) }).click();
     // A remoção pede confirmação num diálogo próprio.
     const confirm = page.getByRole('dialog').filter({ hasText: 'Remover' });
     await confirm.getByRole('button', { name: 'Desvincular' }).click();
-    await expect.poll(async () => (await api.get<Coordinator>(`/coordinator-profiles/${coordinator.id}`)).clubs.map((c) => c.id)).not.toContain(club.id);
+    await expect
+      .poll(async () =>
+        (await api.get<Coordinator>(`/coordinator-profiles/${coordinator.id}`)).clubs.map(
+          (c) => c.id
+        )
+      )
+      .not.toContain(club.id);
   });
 });

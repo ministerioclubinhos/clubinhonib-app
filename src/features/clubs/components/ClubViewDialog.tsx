@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Dialog,
   DialogContent,
@@ -17,30 +17,25 @@ import {
   Divider,
   IconButton,
   Tooltip,
-} from "@mui/material";
+} from '@mui/material';
 import {
   CalendarToday,
   PersonOutline,
   SchoolOutlined,
   PlaceOutlined,
   MapOutlined,
-} from "@mui/icons-material";
-import { fmtDate } from "@/utils/dates";
-import { CopyButton, initials } from "@/utils/components";
-import { formatPhone } from "@/utils/phone";
+} from '@mui/icons-material';
+import { fmtDate } from '@/utils/dates';
+import { CopyButton, initials } from '@/utils/components';
+import { formatPhone } from '@/utils/phone';
 
 import {
   CLUB_VIEW_TEACHERS_BEFORE_SCROLL,
   CLUB_VIEW_TEACHERS_MAX_HEIGHT,
   EMPTY_VALUE,
-} from "../constants";
-import {
-  formatClubAddress,
-  formatClubTime,
-  formatUserLabel,
-  formatWeekday,
-} from "../utils";
-import type { ClubAddress, ClubResponse, ClubUserMini } from "../types";
+} from '../constants';
+import { formatClubAddress, formatClubTime, formatUserLabel, formatWeekday } from '../utils';
+import type { ClubAddress, ClubResponse, ClubUserMini } from '../types';
 
 type Props = {
   open: boolean;
@@ -81,7 +76,7 @@ function Section({
         sx={{ mb: 1 }}
       >
         <Stack direction="row" spacing={0.75} alignItems="center">
-          <Box sx={{ display: "flex", color: "text.secondary" }}>{icon}</Box>
+          <Box sx={{ display: 'flex', color: 'text.secondary' }}>{icon}</Box>
           <Typography
             variant="overline"
             color="text.secondary"
@@ -122,7 +117,7 @@ function ContactRow({
       spacing={1.25}
       alignItems="center"
     >
-      <Avatar sx={{ width: 36, height: 36, fontSize: "0.8rem" }}>
+      <Avatar sx={{ width: 36, height: 36, fontSize: '0.8rem' }}>
         {initials(name === EMPTY_VALUE ? fallbackLabel : name)}
       </Avatar>
 
@@ -135,7 +130,7 @@ function ContactRow({
             href={`tel:${phone}`}
             underline="hover"
             variant="body2"
-            sx={{ display: "inline-block" }}
+            sx={{ display: 'inline-block' }}
           >
             {formatPhone(phone)}
           </Link>
@@ -159,12 +154,11 @@ function mapsLink(address: ClubAddress): string {
 
 export default function ClubViewDialog({ open, loading, club, onClose }: Props) {
   const theme = useTheme();
-  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+  const isXs = useMediaQuery(theme.breakpoints.down('sm'));
 
   const address = club?.address;
   const teachers = club?.teachers ?? [];
-  const hasAddress =
-    !!address && formatClubAddress(address) !== EMPTY_VALUE;
+  const hasAddress = !!address && formatClubAddress(address) !== EMPTY_VALUE;
 
   return (
     <Dialog
@@ -179,7 +173,7 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
         sx: {
           m: { xs: 0, sm: 2 },
           borderRadius: { xs: 0, sm: 3 },
-          overflow: "hidden",
+          overflow: 'hidden',
         },
       }}
     >
@@ -193,10 +187,9 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
         sx={{
           px: { xs: 2, sm: 3 },
           py: { xs: 2, sm: 2.5 },
-          background:
-            "linear-gradient(135deg, rgba(76,175,80,.10) 0%, rgba(2,136,209,.10) 100%)",
+          background: 'linear-gradient(135deg, rgba(76,175,80,.10) 0%, rgba(2,136,209,.10) 100%)',
           borderBottom: 1,
-          borderColor: "divider",
+          borderColor: 'divider',
         }}
       >
         {!club ? (
@@ -209,8 +202,8 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
               sx={{
                 width: 48,
                 height: 48,
-                bgcolor: "success.main",
-                color: "success.contrastText",
+                bgcolor: 'success.main',
+                color: 'success.contrastText',
                 fontWeight: 700,
               }}
               aria-label="avatar do clubinho"
@@ -231,9 +224,9 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
               <Chip
                 size="small"
                 sx={{ mt: 0.5 }}
-                label={club.isActive ? "Ativo" : "Inativo"}
-                color={club.isActive ? "success" : "default"}
-                variant={club.isActive ? "filled" : "outlined"}
+                label={club.isActive ? 'Ativo' : 'Inativo'}
+                color={club.isActive ? 'success' : 'default'}
+                variant={club.isActive ? 'filled' : 'outlined'}
               />
             </Box>
           </Stack>
@@ -259,9 +252,9 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
           <Stack spacing={1.5}>
             {/* Quando e onde vêm primeiro: é o que se abre o modal para ver. */}
             <Section icon={<CalendarToday fontSize="small" />} title="Quando">
-              <Typography fontWeight={700} sx={{ fontSize: "1.05rem" }}>
+              <Typography fontWeight={700} sx={{ fontSize: '1.05rem' }}>
                 {formatWeekday(club.weekday)}
-                <Box component="span" sx={{ color: "text.secondary", mx: 0.75 }}>
+                <Box component="span" sx={{ color: 'text.secondary', mx: 0.75 }}>
                   ·
                 </Box>
                 {formatClubTime(club.time)}
@@ -274,10 +267,7 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
               action={
                 hasAddress && (
                   <Stack direction="row" spacing={0.25} alignItems="center">
-                    <CopyButton
-                      value={formatClubAddress(address)}
-                      title="Copiar endereço"
-                    />
+                    <CopyButton value={formatClubAddress(address)} title="Copiar endereço" />
                     <Tooltip title="Abrir no mapa">
                       <IconButton
                         component="a"
@@ -297,18 +287,16 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
               {hasAddress ? (
                 <Box>
                   <Typography fontWeight={600}>
-                    {[address.street, address.number]
-                      .filter(Boolean)
-                      .join(", ") || EMPTY_VALUE}
+                    {[address.street, address.number].filter(Boolean).join(', ') || EMPTY_VALUE}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
                     {[
                       address.district,
-                      [address.city, address.state].filter(Boolean).join(" - "),
+                      [address.city, address.state].filter(Boolean).join(' - '),
                       address.postalCode && `CEP ${address.postalCode}`,
                     ]
                       .filter(Boolean)
-                      .join(" • ")}
+                      .join(' • ')}
                   </Typography>
                 </Box>
               ) : (
@@ -320,10 +308,7 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
 
             <Section icon={<PersonOutline fontSize="small" />} title="Coordenação">
               {club.coordinator ? (
-                <ContactRow
-                  user={club.coordinator.user}
-                  fallbackLabel="Coordenação"
-                />
+                <ContactRow user={club.coordinator.user} fallbackLabel="Coordenação" />
               ) : (
                 <Typography variant="body2" color="text.secondary">
                   Nenhum coordenador vinculado
@@ -345,19 +330,15 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
                     teachers.length > CLUB_VIEW_TEACHERS_BEFORE_SCROLL
                       ? {
                           maxHeight: CLUB_VIEW_TEACHERS_MAX_HEIGHT,
-                          overflowY: "auto",
+                          overflowY: 'auto',
                           pr: 0.5,
-                          overscrollBehavior: "contain",
+                          overscrollBehavior: 'contain',
                         }
                       : undefined
                   }
                 >
                   {teachers.map((teacher) => (
-                    <ContactRow
-                      key={teacher.id}
-                      user={teacher.user}
-                      fallbackLabel="Professor"
-                    />
+                    <ContactRow key={teacher.id} user={teacher.user} fallbackLabel="Professor" />
                   ))}
                 </Stack>
               ) : (
@@ -379,21 +360,21 @@ export default function ClubViewDialog({ open, loading, club, onClose }: Props) 
         sx={{
           p: { xs: 1.5, sm: 2 },
           gap: 1,
-          flexDirection: { xs: "column", sm: "row" },
-          alignItems: { xs: "stretch", sm: "center" },
-          justifyContent: "space-between",
+          flexDirection: { xs: 'column', sm: 'row' },
+          alignItems: { xs: 'stretch', sm: 'center' },
+          justifyContent: 'space-between',
         }}
       >
         <Typography
           variant="caption"
           color="text.secondary"
-          sx={{ textAlign: { xs: "center", sm: "left" } }}
+          sx={{ textAlign: { xs: 'center', sm: 'left' } }}
         >
-          {club ? `Atualizado em ${fmtDate(club.updatedAt)}` : ""}
+          {club ? `Atualizado em ${fmtDate(club.updatedAt)}` : ''}
         </Typography>
         <Button
           fullWidth={isXs}
-          size={isXs ? "large" : "medium"}
+          size={isXs ? 'large' : 'medium'}
           onClick={onClose}
           variant="contained"
         >

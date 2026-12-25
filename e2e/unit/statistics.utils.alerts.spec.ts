@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-import { WeeklyClubStatus, type ClubStat, type WeeklyAttendanceDto } from '@/features/statistics/types';
+import {
+  WeeklyClubStatus,
+  type ClubStat,
+  type WeeklyAttendanceDto,
+} from '@/features/statistics/types';
 import {
   clubsWithoutChildren,
   clubsWithoutCoordinator,
@@ -18,7 +22,13 @@ const NOW = new Date('2026-11-16T12:00:00Z');
 
 const club = (
   id: string,
-  over: { active?: number; pagelas?: number; rate?: number; last?: string | null; coordinator?: boolean } = {},
+  over: {
+    active?: number;
+    pagelas?: number;
+    rate?: number;
+    last?: string | null;
+    coordinator?: boolean;
+  } = {}
 ): ClubStat =>
   ({
     clubId: id,
@@ -26,7 +36,12 @@ const club = (
     coordinator: over.coordinator === false ? null : { id: 'k', name: 'K' },
     children: { active: over.active ?? 5 },
     performance: { totalPagelas: over.pagelas ?? 10, presenceRate: over.rate ?? 80 },
-    lastActivity: over.last === undefined ? { date: '2026-11-14T00:00:00Z', type: 'pagela' } : over.last ? { date: over.last, type: 'pagela' } : null,
+    lastActivity:
+      over.last === undefined
+        ? { date: '2026-11-14T00:00:00Z', type: 'pagela' }
+        : over.last
+          ? { date: over.last, type: 'pagela' }
+          : null,
   }) as unknown as ClubStat;
 
 test.describe('daysSince / formatDaysAgo / previousWeek', () => {
@@ -47,7 +62,9 @@ test.describe('daysSince / formatDaysAgo / previousWeek', () => {
 
 test.describe('weeklyPagelaStatus', () => {
   const weekly = (statuses: WeeklyClubStatus[]): WeeklyAttendanceDto =>
-    ({ clubs: statuses.map((status, index) => ({ clubId: `c${index}`, clubNumber: index, status })) }) as unknown as WeeklyAttendanceDto;
+    ({
+      clubs: statuses.map((status, index) => ({ clubId: `c${index}`, clubNumber: index, status })),
+    }) as unknown as WeeklyAttendanceDto;
 
   test('só conta quem era esperado: pendente, férias e inativo não são falta', () => {
     const result = weeklyPagelaStatus(
@@ -60,7 +77,7 @@ test.describe('weeklyPagelaStatus', () => {
         WeeklyClubStatus.Vacation,
         WeeklyClubStatus.Inactive,
         WeeklyClubStatus.OutOfPeriod,
-      ]),
+      ])
     );
     expect(result.launched).toBe(2);
     expect(result.expected).toBe(4);
@@ -69,13 +86,23 @@ test.describe('weeklyPagelaStatus', () => {
   });
 
   test('sem dado, tudo zerado', () => {
-    expect(weeklyPagelaStatus(undefined)).toEqual({ launched: 0, expected: 0, missing: [], partial: [] });
+    expect(weeklyPagelaStatus(undefined)).toEqual({
+      launched: 0,
+      expected: 0,
+      missing: [],
+      partial: [],
+    });
   });
 });
 
 test.describe('listas de clubinhos', () => {
   test('presença baixa: ignora quem não tem pagela e ordena do pior para o melhor', () => {
-    const low = lowPresenceClubs([club('c1', { rate: 55 }), club('c2', { rate: 20 }), club('c3', { rate: 0, pagelas: 0 }), club('c4', { rate: 90 })]);
+    const low = lowPresenceClubs([
+      club('c1', { rate: 55 }),
+      club('c2', { rate: 20 }),
+      club('c3', { rate: 0, pagelas: 0 }),
+      club('c4', { rate: 90 }),
+    ]);
     expect(low.map((item) => item.clubId)).toEqual(['c2', 'c1']);
   });
 
@@ -87,7 +114,7 @@ test.describe('listas de clubinhos', () => {
         club('c3', { last: null }),
         club('c4', { last: null, active: 0 }),
       ],
-      NOW,
+      NOW
     );
     expect(stale.map((item) => item.clubId)).toEqual(['c2', 'c3']);
   });
@@ -96,7 +123,12 @@ test.describe('listas de clubinhos', () => {
     const list = [club('c1', { active: 0 }), club('c2', { coordinator: false }), club('c3')];
     expect(clubsWithoutChildren(list).map((item) => item.clubId)).toEqual(['c1']);
     expect(clubsWithoutCoordinator(list).map((item) => item.clubId)).toEqual(['c2']);
-    expect(clubsWithoutTeacher(list, [{ clubId: 'c3', count: 2 }, { clubId: 'c2', count: 0 }]).map((item) => item.clubId)).toEqual(['c1', 'c2']);
+    expect(
+      clubsWithoutTeacher(list, [
+        { clubId: 'c3', count: 2 },
+        { clubId: 'c2', count: 0 },
+      ]).map((item) => item.clubId)
+    ).toEqual(['c1', 'c2']);
   });
 });
 

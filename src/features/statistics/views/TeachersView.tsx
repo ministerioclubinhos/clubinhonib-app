@@ -48,7 +48,10 @@ export const TeachersView: React.FC<TeachersViewProps> = ({ period }) => {
       label: teacher.name,
       value: teacher.performance.totalPagelas,
       display: TEACHERS_TEXTS.pagelas(teacher.performance.totalPagelas),
-      caption: [teacher.club ? `Clubinho ${teacher.club.number}` : null, `Última pagela: ${formatDaysAgo(daysSince(teacher.lastActivity?.date))}`]
+      caption: [
+        teacher.club ? `Clubinho ${teacher.club.number}` : null,
+        `Última pagela: ${formatDaysAgo(daysSince(teacher.lastActivity?.date))}`,
+      ]
         .filter(Boolean)
         .join(' · '),
     }));
@@ -62,10 +65,18 @@ export const TeachersView: React.FC<TeachersViewProps> = ({ period }) => {
       display: `${club.count}`,
     }));
 
-  const noTeacher = clubsWithoutTeacher(clubs.data?.clubs ?? [], teachers.data?.distribution.byClub ?? []);
+  const noTeacher = clubsWithoutTeacher(
+    clubs.data?.clubs ?? [],
+    teachers.data?.distribution.byClub ?? []
+  );
   const alerts: AttentionItem[] = [];
   if (noTeacher.length > 0) {
-    alerts.push({ key: 'no-teacher', severity: 'error', title: ALERT_TEXTS.noTeacher(noTeacher.length), names: noTeacher.map(clubLabel) });
+    alerts.push({
+      key: 'no-teacher',
+      severity: 'error',
+      title: ALERT_TEXTS.noTeacher(noTeacher.length),
+      names: noTeacher.map(clubLabel),
+    });
   }
   if (idle.length > 0) {
     alerts.push({
@@ -76,9 +87,13 @@ export const TeachersView: React.FC<TeachersViewProps> = ({ period }) => {
     });
   }
 
-
   return (
-    <DataState data-testid="statistics-teachers-view" isLoading={teachers.isLoading || overview.isLoading || clubs.isLoading} isError={teachers.isError || overview.isError || clubs.isError} onRetry={retry}>
+    <DataState
+      data-testid="statistics-teachers-view"
+      isLoading={teachers.isLoading || overview.isLoading || clubs.isLoading}
+      isError={teachers.isError || overview.isError || clubs.isError}
+      onRetry={retry}
+    >
       <>
         <StatTileGrid>
           <StatTile
@@ -107,12 +122,21 @@ export const TeachersView: React.FC<TeachersViewProps> = ({ period }) => {
           />
         </StatTileGrid>
 
-        <Section testId="statistics-teachers-attention" title={TEACHERS_TEXTS.attentionTitle} tone={attentionTone(alerts)}>
+        <Section
+          testId="statistics-teachers-attention"
+          title={TEACHERS_TEXTS.attentionTitle}
+          tone={attentionTone(alerts)}
+        >
           <AttentionList items={alerts} allGoodText={TEACHERS_TEXTS.none} />
         </Section>
 
         <SectionGrid>
-          <Section testId="statistics-teachers-top" tone={Tone.Success} title={TEACHERS_TEXTS.topTitle} help={TEACHERS_TEXTS.topHelp}>
+          <Section
+            testId="statistics-teachers-top"
+            tone={Tone.Success}
+            title={TEACHERS_TEXTS.topTitle}
+            help={TEACHERS_TEXTS.topHelp}
+          >
             <RingList rank medals items={topItems} emptyText={STATISTICS_TEXTS.empty} />
           </Section>
           <Section testId="statistics-teachers-by-club" title={TEACHERS_TEXTS.byClubTitle}>

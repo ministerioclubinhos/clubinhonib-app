@@ -1,27 +1,19 @@
-import React, { useMemo, useState } from "react";
-import { Grid2 } from "@mui/material";
+import React, { useMemo, useState } from 'react';
+import { Grid2 } from '@mui/material';
 
-import {
-  ListingLayout,
-  ListingToolbar,
-  type ListingFilter,
-} from "@/components/common/listing";
-import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import { ListingLayout, ListingToolbar, type ListingFilter } from '@/components/common/listing';
+import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
 
-import CommentCard from "./components/CommentCard";
-import CommentDetailsModal from "./components/CommentDetailsModal";
-import EditCommentDialog from "./components/EditCommentDialog";
-import { useCommentMutations, useComments } from "./hooks";
-import { COMMENTS_PAGE_SIZE_OPTIONS } from "./constants";
-import {
-  buildUpdateCommentRequest,
-  toCommentFormValues,
-  validateCommentForm,
-} from "./utils";
-import type { CommentFormValues, CommentResponse } from "./types";
+import CommentCard from './components/CommentCard';
+import CommentDetailsModal from './components/CommentDetailsModal';
+import EditCommentDialog from './components/EditCommentDialog';
+import { useCommentMutations, useComments } from './hooks';
+import { COMMENTS_PAGE_SIZE_OPTIONS } from './constants';
+import { buildUpdateCommentRequest, toCommentFormValues, validateCommentForm } from './utils';
+import type { CommentFormValues, CommentResponse } from './types';
 
 /** Valor usado quando o filtro está sem seleção. */
-const ANY = "";
+const ANY = '';
 
 export default function CommentsManager() {
   const {
@@ -41,42 +33,35 @@ export default function CommentsManager() {
     refresh,
   } = useComments();
 
-  const {
-    actionLoading,
-    actionError,
-    setActionError,
-    setPublished,
-    update,
-    remove,
-  } = useCommentMutations(refresh);
+  const { actionLoading, actionError, setActionError, setPublished, update, remove } =
+    useCommentMutations(refresh);
 
   const [viewing, setViewing] = useState<CommentResponse | null>(null);
-  const [editing, setEditing] = useState<
-    { comment: CommentResponse; values: CommentFormValues } | null
-  >(null);
-  const [confirmDelete, setConfirmDelete] = useState<CommentResponse | null>(
-    null,
-  );
+  const [editing, setEditing] = useState<{
+    comment: CommentResponse;
+    values: CommentFormValues;
+  } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<CommentResponse | null>(null);
 
   const toolbarFilters = useMemo<ListingFilter[]>(
     () => [
       {
-        id: "published",
-        label: "Publicação",
+        id: 'published',
+        label: 'Publicação',
         value: filters.published === undefined ? ANY : String(filters.published),
         options: [
-          { value: ANY, label: "Todos" },
-          { value: "false", label: "Aguardando" },
-          { value: "true", label: "Publicados" },
+          { value: ANY, label: 'Todos' },
+          { value: 'false', label: 'Aguardando' },
+          { value: 'true', label: 'Publicados' },
         ],
         onChange: (value) =>
           setFilters((current) => ({
             ...current,
-            published: value === ANY ? undefined : value === "true",
+            published: value === ANY ? undefined : value === 'true',
           })),
       },
     ],
-    [filters, setFilters],
+    [filters, setFilters]
   );
 
   const editErrors = editing
@@ -113,12 +98,13 @@ export default function CommentsManager() {
   };
 
   return (
-    <ListingLayout data-testid="comments-comments-manager"
+    <ListingLayout
+      data-testid="comments-comments-manager"
       title="Comentários"
       summary={
         total > 0
           ? `${total} comentário(s) encontrado(s)`
-          : "Nenhum comentário para os filtros atuais"
+          : 'Nenhum comentário para os filtros atuais'
       }
       toolbar={
         <ListingToolbar
@@ -132,8 +118,8 @@ export default function CommentsManager() {
       loading={loading}
       error={error || actionError}
       onDismissError={() => {
-        setError("");
-        setActionError("");
+        setError('');
+        setActionError('');
       }}
       itemCount={items.length}
       emptyTitle="Nenhum comentário encontrado"
@@ -158,9 +144,7 @@ export default function CommentsManager() {
                 values: toCommentFormValues(viewing),
               });
             }}
-            onTogglePublished={() =>
-              viewing && void handleTogglePublished(viewing)
-            }
+            onTogglePublished={() => viewing && void handleTogglePublished(viewing)}
             onDelete={() => {
               if (viewing) setConfirmDelete(viewing);
             }}
@@ -170,10 +154,10 @@ export default function CommentsManager() {
             open={!!editing}
             value={
               editing?.values ?? {
-                name: "",
-                comment: "",
-                clubinho: "",
-                neighborhood: "",
+                name: '',
+                comment: '',
+                clubinho: '',
+                neighborhood: '',
               }
             }
             onChange={(values) =>
@@ -184,14 +168,14 @@ export default function CommentsManager() {
             error={actionError}
             onCancel={() => {
               setEditing(null);
-              setActionError("");
+              setActionError('');
             }}
             onSave={handleSaveEdit}
           />
 
           <DeleteConfirmDialog
             open={!!confirmDelete}
-            title={confirmDelete ? `comentário de ${confirmDelete.name}` : ""}
+            title={confirmDelete ? `comentário de ${confirmDelete.name}` : ''}
             onClose={() => setConfirmDelete(null)}
             onConfirm={handleDelete}
           />
@@ -204,9 +188,7 @@ export default function CommentsManager() {
             comment={comment}
             disabled={actionLoading}
             onView={() => setViewing(comment)}
-            onEdit={() =>
-              setEditing({ comment, values: toCommentFormValues(comment) })
-            }
+            onEdit={() => setEditing({ comment, values: toCommentFormValues(comment) })}
             onTogglePublished={() => void handleTogglePublished(comment)}
             onDelete={() => setConfirmDelete(comment)}
           />

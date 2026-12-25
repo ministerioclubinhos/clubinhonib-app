@@ -1,8 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import type {
-  ImagePageResponse,
-  ImageSectionResponse,
-} from '@/features/image-pages/types';
+import type { ImagePageResponse, ImageSectionResponse } from '@/features/image-pages/types';
 
 /** @deprecated Use `ImageSectionResponse` de `@/features/image-pages`. */
 export type SectionData = ImageSectionResponse;

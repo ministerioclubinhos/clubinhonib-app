@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from 'react';
 
-import { useAbortController, useDebouncedValue } from "@/hooks";
-import { extractErrorMessage, isCancelledRequest } from "@/utils/apiError";
+import { useAbortController, useDebouncedValue } from '@/hooks';
+import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
 
 import {
   apiDeleteComment,
@@ -9,13 +9,9 @@ import {
   apiPublishComment,
   apiUnpublishComment,
   apiUpdateComment,
-} from "./api";
-import { COMMENTS_DEFAULT_LIMIT } from "./constants";
-import type {
-  CommentFilters,
-  CommentResponse,
-  UpdateCommentRequest,
-} from "./types";
+} from './api';
+import { COMMENTS_DEFAULT_LIMIT } from './constants';
+import type { CommentFilters, CommentResponse, UpdateCommentRequest } from './types';
 
 /**
  * Página de comentários da administração.
@@ -29,10 +25,10 @@ export function useComments() {
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(COMMENTS_DEFAULT_LIMIT);
-  const [search, setSearch] = useState("");
-  const [filters, setFilters] = useState<Omit<CommentFilters, "searchString">>({});
+  const [search, setSearch] = useState('');
+  const [filters, setFilters] = useState<Omit<CommentFilters, 'searchString'>>({});
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
 
   const debouncedSearch = useDebouncedValue(search);
@@ -45,7 +41,7 @@ export function useComments() {
 
     const run = async () => {
       setLoading(true);
-      setError("");
+      setError('');
       try {
         const data = await apiFetchComments(
           {
@@ -53,13 +49,13 @@ export function useComments() {
             limit: pageSize,
             filters: { ...filters, searchString: debouncedSearch || undefined },
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setItems(Array.isArray(data?.data) ? data.data : []);
         setTotal(Number(data?.total ?? 0));
       } catch (err: unknown) {
         if (isCancelledRequest(err)) return;
-        setError(extractErrorMessage(err, "Erro ao carregar os comentários"));
+        setError(extractErrorMessage(err, 'Erro ao carregar os comentários'));
         setItems([]);
         setTotal(0);
       } finally {
@@ -93,12 +89,12 @@ export function useComments() {
 /** Ações da listagem. Cada uma devolve se deu certo. */
 export function useCommentMutations(refresh: () => void) {
   const [actionLoading, setActionLoading] = useState(false);
-  const [actionError, setActionError] = useState("");
+  const [actionError, setActionError] = useState('');
 
   const run = useCallback(
     async (action: () => Promise<void>, fallbackMessage: string) => {
       setActionLoading(true);
-      setActionError("");
+      setActionError('');
       try {
         await action();
         refresh();
@@ -110,31 +106,31 @@ export function useCommentMutations(refresh: () => void) {
         setActionLoading(false);
       }
     },
-    [refresh],
+    [refresh]
   );
 
   const setPublished = useCallback(
     (id: string, published: boolean) =>
       run(async () => {
         await (published ? apiPublishComment(id) : apiUnpublishComment(id));
-      }, "Erro ao alterar a publicação do comentário"),
-    [run],
+      }, 'Erro ao alterar a publicação do comentário'),
+    [run]
   );
 
   const update = useCallback(
     (id: string, payload: UpdateCommentRequest) =>
       run(async () => {
         await apiUpdateComment(id, payload);
-      }, "Erro ao salvar o comentário"),
-    [run],
+      }, 'Erro ao salvar o comentário'),
+    [run]
   );
 
   const remove = useCallback(
     (id: string) =>
       run(async () => {
         await apiDeleteComment(id);
-      }, "Erro ao excluir o comentário"),
-    [run],
+      }, 'Erro ao excluir o comentário'),
+    [run]
   );
 
   return {

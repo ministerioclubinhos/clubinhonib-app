@@ -37,7 +37,13 @@ export default function ExceptionDeleteDialog({
   const theme = useTheme();
 
   return (
-    <Dialog data-testid="club-control-exception-delete-dialog" open={open} onClose={onCancel} maxWidth="sm" fullWidth>
+    <Dialog
+      data-testid="club-control-exception-delete-dialog"
+      open={open}
+      onClose={onCancel}
+      maxWidth="sm"
+      fullWidth
+    >
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
         <Warning sx={{ color: theme.palette.warning.main, fontSize: 28 }} />
         Confirmar Exclusão
@@ -52,8 +58,8 @@ export default function ExceptionDeleteDialog({
           </Typography>
           <Typography variant="caption" display="block">
             A data voltará a ser considerada como <strong>dia normal de funcionamento</strong> para
-            <strong> TODOS os clubinhos</strong> que funcionam neste dia da semana.
-            As pagelas desta data voltarão a ser cobradas normalmente.
+            <strong> TODOS os clubinhos</strong> que funcionam neste dia da semana. As pagelas desta
+            data voltarão a ser cobradas normalmente.
           </Typography>
         </Alert>
       </DialogContent>

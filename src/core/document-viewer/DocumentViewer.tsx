@@ -62,7 +62,8 @@ export default function DocumentViewer({ target }: Props) {
     };
   }, [target.url]);
 
-  const fail = () => setState({ status: 'failed', message: 'Não foi possível exibir este documento aqui.' });
+  const fail = () =>
+    setState({ status: 'failed', message: 'Não foi possível exibir este documento aqui.' });
 
   if (state.status === 'loading') {
     return (
@@ -76,13 +77,31 @@ export default function DocumentViewer({ target }: Props) {
   if (state.status === 'failed') {
     return (
       <Box data-testid="document-viewer-error" sx={centered} role="alert">
-        <Typography variant="h6" fontWeight={600}>{state.message}</Typography>
-        <Typography variant="body2">Você ainda pode abrir o arquivo em uma nova aba ou baixá-lo.</Typography>
+        <Typography variant="h6" fontWeight={600}>
+          {state.message}
+        </Typography>
+        <Typography variant="body2">
+          Você ainda pode abrir o arquivo em uma nova aba ou baixá-lo.
+        </Typography>
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Button component="a" href={target.url} target="_blank" rel="noopener noreferrer" variant="contained" startIcon={<OpenInNewIcon />} sx={{ textTransform: 'none', fontWeight: 700 }}>
+          <Button
+            component="a"
+            href={target.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="contained"
+            startIcon={<OpenInNewIcon />}
+            sx={{ textTransform: 'none', fontWeight: 700 }}
+          >
             Abrir em nova aba
           </Button>
-          <Button component="a" href={target.url} download={target.fileName} startIcon={<DownloadIcon />} sx={{ textTransform: 'none', fontWeight: 600 }}>
+          <Button
+            component="a"
+            href={target.url}
+            download={target.fileName}
+            startIcon={<DownloadIcon />}
+            sx={{ textTransform: 'none', fontWeight: 600 }}
+          >
             Baixar
           </Button>
         </Box>
@@ -98,7 +117,14 @@ export default function DocumentViewer({ target }: Props) {
         : PptxRenderer;
 
   return (
-    <Suspense data-testid="document-viewer-content" fallback={<Box sx={centered}><CircularProgress /></Box>}>
+    <Suspense
+      data-testid="document-viewer-content"
+      fallback={
+        <Box sx={centered}>
+          <CircularProgress />
+        </Box>
+      }
+    >
       <Box sx={{ height: '100%' }} data-testid={`document-viewer-${target.format}`}>
         <Renderer bytes={state.bytes} objectUrl={state.objectUrl} onError={fail} />
       </Box>

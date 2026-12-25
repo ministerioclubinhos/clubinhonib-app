@@ -1,4 +1,4 @@
-import * as React from "react";
+import * as React from 'react';
 import {
   Card,
   CardContent,
@@ -11,26 +11,26 @@ import {
   Box,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import { Delete, Edit, EventNote } from "@mui/icons-material";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import SpaIcon from "@mui/icons-material/Spa";
-import MenuBookIcon from "@mui/icons-material/MenuBook";
-import type { Pagela } from "../types";
-import { toLabelWeek } from "../utils";
-import { authorshipLine } from "@/features/children/utils";
-import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+} from '@mui/material';
+import { Delete, Edit, EventNote } from '@mui/icons-material';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import SpaIcon from '@mui/icons-material/Spa';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
+import type { Pagela } from '../types';
+import { toLabelWeek } from '../utils';
+import { authorshipLine } from '@/features/children/utils';
+import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
 
 function formatPtBrDate(iso: string | null | undefined) {
-  if (!iso) return "—";
-  const [y, m, d] = iso.split("-").map(Number);
+  if (!iso) return '—';
+  const [y, m, d] = iso.split('-').map(Number);
   if (!y || !m || !d) return iso;
   const dt = new Date(Date.UTC(y, m - 1, d));
-  return new Intl.DateTimeFormat("pt-BR", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
   }).format(dt);
 }
 
@@ -50,57 +50,58 @@ export default function PagelaCard({
   onDelete: (r: Pagela) => Promise<void>;
 }) {
   const theme = useTheme();
-  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+  const isXs = useMediaQuery(theme.breakpoints.down('sm'));
 
   const [confirmOpen, setConfirmOpen] = React.useState(false);
   // Quem lançou e, se outra pessoa mexeu depois, quem alterou.
   const authorship = authorshipLine({
     createdBy: row.createdBy,
     updatedBy: row.updatedBy,
-    createdVerb: "Lançada",
-    updatedVerb: "alterada",
+    createdVerb: 'Lançada',
+    updatedVerb: 'alterada',
   });
   const [busy, setBusy] = React.useState(false);
 
   const chipMobileSx = {
-    width: "100%",
+    width: '100%',
     px: 0.5,
     height: 28,
     borderRadius: 2,
-    "& .MuiChip-label": {
+    '& .MuiChip-label': {
       px: 0.5,
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      whiteSpace: 'nowrap',
       fontWeight: 700,
-      fontSize: "0.75rem",
+      fontSize: '0.75rem',
     },
-    "& .MuiChip-icon": { mr: 0.5 },
+    '& .MuiChip-icon': { mr: 0.5 },
   } as const;
 
   const Chips = () =>
     isXs ? (
-      <Box data-testid="pagela-teacher-pagela-card-chips"
+      <Box
+        data-testid="pagela-teacher-pagela-card-chips"
         sx={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
           columnGap: 0.5,
-          width: "100%",
+          width: '100%',
         }}
       >
-        <Tooltip title={row.present ? "Presente" : "Ausente"}>
+        <Tooltip title={row.present ? 'Presente' : 'Ausente'}>
           <Chip
             size="small"
-            color={row.present ? "success" : "default"}
+            color={row.present ? 'success' : 'default'}
             icon={<CheckCircleIcon sx={{ fontSize: 16 }} />}
-            label={row.present ? "Pres." : "Aus."}
+            label={row.present ? 'Pres.' : 'Aus.'}
             sx={chipMobileSx}
           />
         </Tooltip>
         <Tooltip title="Meditação">
           <Chip
             size="small"
-            color={row.didMeditation ? "success" : "default"}
+            color={row.didMeditation ? 'success' : 'default'}
             icon={<SpaIcon sx={{ fontSize: 16 }} />}
             label="Med."
             sx={chipMobileSx}
@@ -109,7 +110,7 @@ export default function PagelaCard({
         <Tooltip title="Versículo">
           <Chip
             size="small"
-            color={row.recitedVerse ? "success" : "default"}
+            color={row.recitedVerse ? 'success' : 'default'}
             icon={<MenuBookIcon sx={{ fontSize: 16 }} />}
             label="Vers."
             sx={chipMobileSx}
@@ -117,24 +118,29 @@ export default function PagelaCard({
         </Tooltip>
       </Box>
     ) : (
-      <Stack data-testid="pagela-teacher-pagela-card-chips" direction="row" spacing={0.75} flexWrap="wrap">
+      <Stack
+        data-testid="pagela-teacher-pagela-card-chips"
+        direction="row"
+        spacing={0.75}
+        flexWrap="wrap"
+      >
         <Chip
           size="small"
-          color={row.present ? "success" : "default"}
+          color={row.present ? 'success' : 'default'}
           icon={<CheckCircleIcon sx={{ fontSize: 16 }} />}
-          label={row.present ? "Presente" : "Ausente"}
+          label={row.present ? 'Presente' : 'Ausente'}
           sx={{ fontWeight: 700 }}
         />
         <Chip
           size="small"
-          color={row.didMeditation ? "success" : "default"}
+          color={row.didMeditation ? 'success' : 'default'}
           icon={<SpaIcon sx={{ fontSize: 16 }} />}
           label="Meditação"
           sx={{ fontWeight: 700 }}
         />
         <Chip
           size="small"
-          color={row.recitedVerse ? "success" : "default"}
+          color={row.recitedVerse ? 'success' : 'default'}
           icon={<MenuBookIcon sx={{ fontSize: 16 }} />}
           label="Versículo"
           sx={{ fontWeight: 700 }}
@@ -146,34 +152,34 @@ export default function PagelaCard({
 
   return (
     <>
-      <Card data-testid="pagela-teacher-pagela-card"
+      <Card
+        data-testid="pagela-teacher-pagela-card"
         variant="outlined"
         sx={{
           borderRadius: 4,
-          height: "100%",
-          overflow: "hidden",
-          transition: "transform .12s ease, box-shadow .12s ease",
-          "&:hover": { transform: "translateY(-2px)", boxShadow: 4 },
+          height: '100%',
+          overflow: 'hidden',
+          transition: 'transform .12s ease, box-shadow .12s ease',
+          '&:hover': { transform: 'translateY(-2px)', boxShadow: 4 },
         }}
       >
         <Box
           sx={{
             height: 6,
-            display: { xs: "none", sm: "block" },
-            background:
-              "linear-gradient(90deg, #a0e3a2 0%, #b8d6ff 50%, #ffb8e6 100%)",
+            display: { xs: 'none', sm: 'block' },
+            background: 'linear-gradient(90deg, #a0e3a2 0%, #b8d6ff 50%, #ffb8e6 100%)',
           }}
         />
-        <CardContent sx={{ p: { xs: 1.5, md: 2 }, "&:last-child": { pb: { xs: 1.5, md: 2 } } }}>
+        <CardContent sx={{ p: { xs: 1.5, md: 2 }, '&:last-child': { pb: { xs: 1.5, md: 2 } } }}>
           <Stack spacing={{ xs: 0.75, sm: 1.25 }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center">
               <Typography
                 fontWeight={900}
                 sx={{
-                  display: "-webkit-box",
+                  display: '-webkit-box',
                   WebkitLineClamp: 1,
-                  WebkitBoxOrient: "vertical",
-                  overflow: "hidden",
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
                 }}
                 title={weekTitle}
               >
@@ -183,14 +189,14 @@ export default function PagelaCard({
               <Stack direction="row" spacing={0} sx={{ mr: -1, mt: -1 }}>
                 <Tooltip title="Editar">
                   <span>
-                  <IconButton
-                    disabled={!canEdit}
-                    onClick={() => onEdit(row)}
-                    aria-label="Editar pagela"
-                    sx={TOUCH_SX}
-                  >
-                    <Edit fontSize="small" />
-                  </IconButton>
+                    <IconButton
+                      disabled={!canEdit}
+                      onClick={() => onEdit(row)}
+                      aria-label="Editar pagela"
+                      sx={TOUCH_SX}
+                    >
+                      <Edit fontSize="small" />
+                    </IconButton>
                   </span>
                 </Tooltip>
                 <Tooltip title="Excluir">
@@ -209,7 +215,7 @@ export default function PagelaCard({
               direction="row"
               spacing={0.75}
               alignItems="center"
-              sx={{ color: "text.secondary" }}
+              sx={{ color: 'text.secondary' }}
             >
               <EventNote fontSize="small" />
               <Typography variant="caption">
@@ -218,16 +224,12 @@ export default function PagelaCard({
             </Stack>
 
             {authorship && (
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                data-testid="pagela-authorship"
-              >
+              <Typography variant="caption" color="text.secondary" data-testid="pagela-authorship">
                 {authorship}
               </Typography>
             )}
 
-            <Divider sx={{ display: { xs: "none", sm: "block" } }} />
+            <Divider sx={{ display: { xs: 'none', sm: 'block' } }} />
 
             <Chips />
 
@@ -240,7 +242,8 @@ export default function PagelaCard({
         </CardContent>
       </Card>
 
-      <DeleteConfirmDialog data-testid="pagela-teacher-delete-dialog"
+      <DeleteConfirmDialog
+        data-testid="pagela-teacher-delete-dialog"
         open={confirmOpen}
         title={weekTitle}
         onClose={() => (busy ? null : setConfirmOpen(false))}

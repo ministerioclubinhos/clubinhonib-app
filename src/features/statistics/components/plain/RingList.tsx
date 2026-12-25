@@ -13,7 +13,12 @@ const MEDALS = ['#F5B301', '#9AA5B1', '#CD7F32'];
  * (verde, amarelo, vermelho); os três primeiros ganham medalha quando é um
  * "top". Substitui a lista de barras onde o que importa é quem é quem.
  */
-export const RingList: React.FC<{ items: BarItem[]; emptyText: string; medals?: boolean; rank?: boolean }> = ({ items, emptyText, medals = false, rank = false }) => {
+export const RingList: React.FC<{
+  items: BarItem[];
+  emptyText: string;
+  medals?: boolean;
+  rank?: boolean;
+}> = ({ items, emptyText, medals = false, rank = false }) => {
   const [ref, seen] = useInView<HTMLUListElement>();
   const colorOf = useToneColor();
 
@@ -28,7 +33,12 @@ export const RingList: React.FC<{ items: BarItem[]; emptyText: string; medals?: 
   }
 
   return (
-    <Box ref={ref} component="ul" data-testid="statistics-plain-ring-list" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1 }}>
+    <Box
+      ref={ref}
+      component="ul"
+      data-testid="statistics-plain-ring-list"
+      sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1 }}
+    >
       {items.map((item, index) => {
         const color = colorOf(item.tone);
         return (
@@ -51,11 +61,32 @@ export const RingList: React.FC<{ items: BarItem[]; emptyText: string; medals?: 
             }}
           >
             <Box sx={{ position: 'relative' }}>
-              <Ring percent={rank ? (item.value / leader) * 100 : item.value} color={color} size={52} center={rank ? `${index + 1}º` : item.display.length <= 5 ? item.display : '—'} active={seen} delayMs={index * STAGGER_MS} />
+              <Ring
+                percent={rank ? (item.value / leader) * 100 : item.value}
+                color={color}
+                size={52}
+                center={rank ? `${index + 1}º` : item.display.length <= 5 ? item.display : '—'}
+                active={seen}
+                delayMs={index * STAGGER_MS}
+              />
               {medals && index < 3 && (
                 <Box
                   aria-hidden
-                  sx={{ position: 'absolute', top: -6, left: -6, width: 20, height: 20, borderRadius: '50%', bgcolor: MEDALS[index], color: '#fff', fontSize: 11, fontWeight: 900, display: 'grid', placeItems: 'center', boxShadow: 1 }}
+                  sx={{
+                    position: 'absolute',
+                    top: -6,
+                    left: -6,
+                    width: 20,
+                    height: 20,
+                    borderRadius: '50%',
+                    bgcolor: MEDALS[index],
+                    color: '#fff',
+                    fontSize: 11,
+                    fontWeight: 900,
+                    display: 'grid',
+                    placeItems: 'center',
+                    boxShadow: 1,
+                  }}
                 >
                   {index + 1}
                 </Box>
@@ -66,7 +97,12 @@ export const RingList: React.FC<{ items: BarItem[]; emptyText: string; medals?: 
                 {item.label}
               </Typography>
               {(rank || item.display.length > 5) && (
-                <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ display: 'block' }}>
+                <Typography
+                  variant="caption"
+                  fontWeight={700}
+                  color="text.secondary"
+                  sx={{ display: 'block' }}
+                >
                   {item.display}
                 </Typography>
               )}

@@ -38,9 +38,11 @@ export const STATISTICS_TAB_LABELS: Record<StatisticsTab, string> = {
 };
 
 export const STATISTICS_TAB_INTRO: Record<StatisticsTab, string> = {
-  [StatisticsTab.Summary]: 'O retrato geral: quantas crianças, como está a presença e o que merece atenção.',
+  [StatisticsTab.Summary]:
+    'O retrato geral: quantas crianças, como está a presença e o que merece atenção.',
   [StatisticsTab.Children]: 'Quem são as crianças, quem mais vem e quem está sumido.',
-  [StatisticsTab.Clubs]: 'Como cada clubinho está: presença, tamanho e se lançou a pagela da semana.',
+  [StatisticsTab.Clubs]:
+    'Como cada clubinho está: presença, tamanho e se lançou a pagela da semana.',
   [StatisticsTab.Teachers]: 'Quem está lançando as pagelas e em quais clubinhos.',
   [StatisticsTab.Coordinators]: 'Quantos clubinhos cada coordenador cuida e como eles estão indo.',
 };
@@ -57,10 +59,22 @@ export const presencePhrase = (outOfTen: number): string =>
 
 /** Com o que o cartão de variação compara, por período. */
 const GROWTH_COMPARISON: Partial<Record<PeriodShortcut, { title: string; than: string }>> = {
-  [PeriodShortcut.THIS_WEEK]: { title: 'Em relação à semana passada', than: 'do que na semana passada' },
-  [PeriodShortcut.THIS_MONTH]: { title: 'Em relação ao mês passado', than: 'do que no mês passado' },
-  [PeriodShortcut.LAST_30_DAYS]: { title: 'Em relação aos 30 dias antes', than: 'do que nos 30 dias antes' },
-  [PeriodShortcut.THIS_YEAR]: { title: 'Em relação ao ano passado', than: 'do que no ano passado, até esta data' },
+  [PeriodShortcut.THIS_WEEK]: {
+    title: 'Em relação à semana passada',
+    than: 'do que na semana passada',
+  },
+  [PeriodShortcut.THIS_MONTH]: {
+    title: 'Em relação ao mês passado',
+    than: 'do que no mês passado',
+  },
+  [PeriodShortcut.LAST_30_DAYS]: {
+    title: 'Em relação aos 30 dias antes',
+    than: 'do que nos 30 dias antes',
+  },
+  [PeriodShortcut.THIS_YEAR]: {
+    title: 'Em relação ao ano passado',
+    than: 'do que no ano passado, até esta data',
+  },
 };
 
 export const SUMMARY_TEXTS = {
@@ -77,7 +91,8 @@ export const SUMMARY_TEXTS = {
   verseHint: (n: number) => `${n} de cada 10 recitaram o versículo`,
   newTitle: 'Crianças novas',
   newHint: 'Chegaram há menos de 3 meses',
-  growthTitle: (period: PeriodShortcut) => GROWTH_COMPARISON[period]?.title ?? 'Em relação ao período anterior',
+  growthTitle: (period: PeriodShortcut) =>
+    GROWTH_COMPARISON[period]?.title ?? 'Em relação ao período anterior',
   growthThan: (period: PeriodShortcut) => GROWTH_COMPARISON[period]?.than ?? 'no período anterior',
   growthUp: (n: string, than: string) => `Mais ${n}% de presenças ${than}`,
   growthDown: (n: string, than: string) => `Menos ${n}% de presenças ${than}`,
@@ -146,10 +161,12 @@ export const CLUBS_TEXTS = {
   attentionTitle: 'O que merece atenção',
   attentionNone: 'Todos os clubinhos estão em dia.',
   lastWeekTitle: 'Pagela da semana passada',
-  thisWeekHelp: 'Na segunda-feira ainda é cedo: quem tem o dia depois aparece como "Ainda não é o dia".',
+  thisWeekHelp:
+    'Na segunda-feira ainda é cedo: quem tem o dia depois aparece como "Ainda não é o dia".',
   weekdaysTitle: 'Em que dia acontecem',
   lastPagela: (when: string) => `Última pagela: ${when}`,
-  clubName: (number: number, city?: string) => (city ? `Clubinho ${number} · ${city}` : `Clubinho ${number}`),
+  clubName: (number: number, city?: string) =>
+    city ? `Clubinho ${number} · ${city}` : `Clubinho ${number}`,
   children: (n: number) => `${n} ${n === 1 ? 'criança' : 'crianças'}`,
 } as const;
 
@@ -164,7 +181,8 @@ export const TEACHERS_TEXTS = {
   topHelp: 'Quem lançou mais pagelas. O anel mostra quanto cada um lançou em relação ao primeiro.',
   byClubTitle: 'Professores em cada clubinho',
   attentionTitle: 'O que merece atenção',
-  idleAlert: (n: number) => `${n} ${n === 1 ? 'professor ainda não lançou' : 'professores ainda não lançaram'} pagela no período`,
+  idleAlert: (n: number) =>
+    `${n} ${n === 1 ? 'professor ainda não lançou' : 'professores ainda não lançaram'} pagela no período`,
   idleTitle: 'Sem pagela no período',
   idleHelp: 'Pode ser alguém novo, de férias ou que precisa de ajuda com o sistema.',
   idleMore: (n: number) => `e mais ${n}`,
@@ -229,14 +247,18 @@ export const ALERT_TEXTS = {
   partial: (n: number) =>
     `${n} ${n === 1 ? 'clubinho lançou' : 'clubinhos lançaram'} só parte das pagelas`,
   weekRange: (start: string, end: string) => `Semana de ${start} a ${end}`,
-  lowPresence: (n: number) => `${n} ${n === 1 ? 'clubinho está' : 'clubinhos estão'} com pouca presença`,
+  lowPresence: (n: number) =>
+    `${n} ${n === 1 ? 'clubinho está' : 'clubinhos estão'} com pouca presença`,
   lowPresenceDetail: 'Menos de 6 em cada 10 crianças esperadas vieram.',
   stale: (n: number, days: number) =>
     `${n} ${n === 1 ? 'clubinho está' : 'clubinhos estão'} há mais de ${days} dias sem lançar pagela`,
-  noChildren: (n: number) => `${n} ${n === 1 ? 'clubinho está' : 'clubinhos estão'} sem nenhuma criança ativa`,
+  noChildren: (n: number) =>
+    `${n} ${n === 1 ? 'clubinho está' : 'clubinhos estão'} sem nenhuma criança ativa`,
   noTeacher: (n: number) => `${n} ${n === 1 ? 'clubinho está' : 'clubinhos estão'} sem professor`,
-  noCoordinator: (n: number) => `${n} ${n === 1 ? 'clubinho está' : 'clubinhos estão'} sem coordenador`,
-  lowChildren: (n: number) => `${n} ${n === 1 ? 'criança vem' : 'crianças vêm'} pouco aos encontros`,
+  noCoordinator: (n: number) =>
+    `${n} ${n === 1 ? 'clubinho está' : 'clubinhos estão'} sem coordenador`,
+  lowChildren: (n: number) =>
+    `${n} ${n === 1 ? 'criança vem' : 'crianças vêm'} pouco aos encontros`,
   lowChildrenDetail: 'Vale conversar com a família.',
   coordinatorPending: (n: number) =>
     `${n} ${n === 1 ? 'coordenador tem' : 'coordenadores têm'} clubinho sem pagela da semana passada`,

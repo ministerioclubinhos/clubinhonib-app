@@ -130,9 +130,7 @@ const Login: React.FC = () => {
     }
   };
 
-  const handleGoogleSuccess = async (
-    credentialResponse: CredentialResponse,
-  ) => {
+  const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
     setLoading(true);
     clearError();
     log('[Login] Login com Google bem-sucedido:', credentialResponse);
@@ -295,7 +293,9 @@ const Login: React.FC = () => {
 
             {verificationNeeded && verificationMessage && (
               <Alert severity="info" sx={{ mt: 3 }}>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, alignItems: 'center' }}>
+                <Box
+                  sx={{ display: 'flex', flexDirection: 'column', gap: 1, alignItems: 'center' }}
+                >
                   <Typography variant="body2" component="span" align="center">
                     {verificationMessage}
                   </Typography>
@@ -311,8 +311,8 @@ const Login: React.FC = () => {
                       p: 0,
                       '&:hover': {
                         textDecoration: 'underline',
-                        backgroundColor: 'transparent'
-                      }
+                        backgroundColor: 'transparent',
+                      },
                     }}
                   >
                     Clique aqui para mais instruções

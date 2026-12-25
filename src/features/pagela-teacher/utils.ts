@@ -3,7 +3,7 @@ import {
   MIN_ISO_WEEK,
   PAGELA_FILTER_MIN_YEAR,
   PAGELA_FILTER_YEAR_DIGITS,
-} from "./constants";
+} from './constants';
 
 /**
  * Regras puras da área do professor.
@@ -11,7 +11,7 @@ import {
  * `BRAND_GREEN` saiu daqui para `constants.ts`, e continua reexportado porque
  * os componentes já a importavam deste caminho.
  */
-export { BRAND_GREEN } from "./constants";
+export { BRAND_GREEN } from './constants';
 
 /**
  * Data de hoje em `YYYY-MM-DD`, pelos componentes locais.
@@ -21,8 +21,8 @@ export { BRAND_GREEN } from "./constants";
  */
 export function todayISO(): string {
   const hoje = new Date();
-  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-  const dia = String(hoje.getDate()).padStart(2, "0");
+  const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+  const dia = String(hoje.getDate()).padStart(2, '0');
 
   return `${hoje.getFullYear()}-${mes}-${dia}`;
 }
@@ -34,7 +34,7 @@ export function clampWeek(week: number): number {
 
 /** Rótulo de ano e semana, como a barra de navegação mostra. */
 export function toLabelWeek(year: number, week: number): string {
-  return `Ano: ${year} Semana: ${String(week).padStart(2, "0")}`;
+  return `Ano: ${year} Semana: ${String(week).padStart(2, '0')}`;
 }
 
 /**
@@ -44,16 +44,12 @@ export function toLabelWeek(year: number, week: number): string {
  * quando a virada de ano cai no meio dela.
  */
 export function getISOWeekYear(date: Date): { year: number; week: number } {
-  const quinta = new Date(
-    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()),
-  );
+  const quinta = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
   quinta.setUTCDate(quinta.getUTCDate() + 4 - (quinta.getUTCDay() || 7));
 
   const year = quinta.getUTCFullYear();
   const inicioDoAno = new Date(Date.UTC(year, 0, 1));
-  const week = Math.ceil(
-    ((quinta.getTime() - inicioDoAno.getTime()) / 86400000 + 1) / 7,
-  );
+  const week = Math.ceil(((quinta.getTime() - inicioDoAno.getTime()) / 86400000 + 1) / 7);
 
   return { year, week };
 }
@@ -64,16 +60,15 @@ export function getISOWeekYear(date: Date): { year: number; week: number } {
  * Fora do período letivo não há nenhuma. A ordem é decrescente porque quase
  * todo lançamento é da semana atual ou da anterior.
  */
-export function launchableWeeks(window: {
-  open: boolean;
-  currentWeek: number | null;
-} | null): number[] {
+export function launchableWeeks(
+  window: {
+    open: boolean;
+    currentWeek: number | null;
+  } | null
+): number[] {
   if (!window?.open || !window.currentWeek) return [];
 
-  return Array.from(
-    { length: window.currentWeek },
-    (_, index) => window.currentWeek! - index,
-  );
+  return Array.from({ length: window.currentWeek }, (_, index) => window.currentWeek! - index);
 }
 
 /**
@@ -83,8 +78,8 @@ export function launchableWeeks(window: {
  * nada, para a lista não recarregar a cada dígito.
  */
 export function parseYearFilter(text: string): number | undefined | null {
-  const digits = text.replace(/\D+/g, "");
-  if (digits === "") return undefined;
+  const digits = text.replace(/\D+/g, '');
+  if (digits === '') return undefined;
   if (digits.length !== PAGELA_FILTER_YEAR_DIGITS) return null;
 
   return Math.max(PAGELA_FILTER_MIN_YEAR, Number(digits));
@@ -92,8 +87,8 @@ export function parseYearFilter(text: string): number | undefined | null {
 
 /** Igual a `parseYearFilter`, para a semana; zero ainda é incompleto. */
 export function parseWeekFilter(text: string): number | undefined | null {
-  const digits = text.replace(/\D+/g, "");
-  if (digits === "") return undefined;
+  const digits = text.replace(/\D+/g, '');
+  if (digits === '') return undefined;
 
   const week = Number(digits);
   if (week < MIN_ISO_WEEK) return null;

@@ -93,7 +93,9 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
         cameraInputRef.current.setAttribute('capture', cameraFacingMode);
         cameraInputRef.current.click();
       } else {
-        onError('Seu navegador não suporta acesso à câmera. Tente usar a opção de selecionar da galeria.');
+        onError(
+          'Seu navegador não suporta acesso à câmera. Tente usar a opção de selecionar da galeria.'
+        );
       }
       return;
     }
@@ -101,29 +103,30 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
     try {
       const videoConstraints: MediaTrackConstraints = device.isMobile
         ? {
-          facingMode: { ideal: cameraFacingMode },
-          width: { ideal: 720 },
-          height: { ideal: 1280 }
-        }
+            facingMode: { ideal: cameraFacingMode },
+            width: { ideal: 720 },
+            height: { ideal: 1280 },
+          }
         : {
-          width: { ideal: 1280 },
-          height: { ideal: 720 }
-        };
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+          };
 
       const stream = await navigator.mediaDevices.getUserMedia({
         video: videoConstraints,
-        audio: false
+        audio: false,
       });
       let activeStream: MediaStream = stream;
       let activeFacingMode: 'environment' | 'user' = cameraFacingMode;
-      let activeDeviceId: string | undefined =
-        activeStream.getVideoTracks?.()?.[0]?.getSettings?.()?.deviceId;
+      let activeDeviceId: string | undefined = activeStream
+        .getVideoTracks?.()?.[0]
+        ?.getSettings?.()?.deviceId;
 
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
 
       if (!ctx) {
-        stream.getTracks().forEach(track => track.stop());
+        stream.getTracks().forEach((track) => track.stop());
         throw new Error('Não foi possível criar o contexto do canvas');
       }
 
@@ -201,12 +204,12 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
         box-shadow: 0 4px 16px rgba(25, 118, 210, 0.4);
       `;
       const captureIconContainer = document.createElement('span');
-      captureIconContainer.style.cssText = 'display: flex; align-items: center; justify-content: center;';
+      captureIconContainer.style.cssText =
+        'display: flex; align-items: center; justify-content: center;';
       captureButton.appendChild(captureIconContainer);
       createRoot(captureIconContainer).render(
         React.createElement(CameraAltIcon, { sx: { fontSize: 42, color: 'white' } })
       );
-
 
       const closeButton = document.createElement('button');
       closeButton.type = 'button';
@@ -231,7 +234,8 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
         box-shadow: 0 12px 28px rgba(0,0,0,0.55);
       `;
       const closeIconContainer = document.createElement('span');
-      closeIconContainer.style.cssText = 'display: flex; align-items: center; justify-content: center;';
+      closeIconContainer.style.cssText =
+        'display: flex; align-items: center; justify-content: center;';
       closeButton.appendChild(closeIconContainer);
       createRoot(closeIconContainer).render(
         React.createElement(CloseIcon, { sx: { fontSize: 42, color: 'white' } })
@@ -260,7 +264,8 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
         box-shadow: 0 12px 28px rgba(0,0,0,0.55);
       `;
       const switchIconContainer = document.createElement('span');
-      switchIconContainer.style.cssText = 'display: flex; align-items: center; justify-content: center;';
+      switchIconContainer.style.cssText =
+        'display: flex; align-items: center; justify-content: center;';
       switchCameraIconButton.appendChild(switchIconContainer);
       createRoot(switchIconContainer).render(
         React.createElement(CameraswitchIcon, { sx: { fontSize: 42, color: 'white' } })
@@ -312,7 +317,7 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
       });
 
       const cleanup = () => {
-        activeStream.getTracks().forEach(track => {
+        activeStream.getTracks().forEach((track) => {
           track.stop();
         });
         const existingModal = document.getElementById('camera-modal');
@@ -329,15 +334,19 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
 
         try {
           ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
-          canvas.toBlob((blob) => {
-            if (blob) {
-              const file = new File([blob], `camera-${Date.now()}.jpg`, { type: 'image/jpeg' });
-              setSelectedFile(file);
-              setPreview(URL.createObjectURL(blob));
-            } else {
-              onError('Erro ao processar a imagem');
-            }
-          }, 'image/jpeg', 0.9);
+          canvas.toBlob(
+            (blob) => {
+              if (blob) {
+                const file = new File([blob], `camera-${Date.now()}.jpg`, { type: 'image/jpeg' });
+                setSelectedFile(file);
+                setPreview(URL.createObjectURL(blob));
+              } else {
+                onError('Erro ao processar a imagem');
+              }
+            },
+            'image/jpeg',
+            0.9
+          );
 
           cleanup();
         } catch {
@@ -352,9 +361,10 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
 
       switchCameraIconButton.onclick = async () => {
         if (!device.isMobile) return;
-        const nextFacingMode: 'environment' | 'user' = activeFacingMode === 'environment' ? 'user' : 'environment';
+        const nextFacingMode: 'environment' | 'user' =
+          activeFacingMode === 'environment' ? 'user' : 'environment';
         try {
-          activeStream.getTracks().forEach(track => track.stop());
+          activeStream.getTracks().forEach((track) => track.stop());
           videoReady = false;
 
           let nextStream: MediaStream | null = null;
@@ -371,7 +381,9 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
                 wantFront ? frontRegex.test(d.label) : backRegex.test(d.label)
               );
 
-              const fallbackOther = videoInputs.find((d) => d.deviceId && d.deviceId !== activeDeviceId);
+              const fallbackOther = videoInputs.find(
+                (d) => d.deviceId && d.deviceId !== activeDeviceId
+              );
               const chosen = preferred ?? fallbackOther;
 
               if (chosen?.deviceId) {
@@ -407,10 +419,16 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
           activeDeviceId = activeStream.getVideoTracks?.()?.[0]?.getSettings?.()?.deviceId;
           videoElement.srcObject = activeStream;
         } catch {
-          onError('Não foi possível trocar a câmera. Seu dispositivo pode não ter câmera frontal ou o navegador bloqueou.');
+          onError(
+            'Não foi possível trocar a câmera. Seu dispositivo pode não ter câmera frontal ou o navegador bloqueou.'
+          );
           try {
             const fallbackStream = await navigator.mediaDevices.getUserMedia({
-              video: { facingMode: { ideal: activeFacingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+              video: {
+                facingMode: { ideal: activeFacingMode },
+                width: { ideal: 1280 },
+                height: { ideal: 720 },
+              },
               audio: false,
             });
             activeStream = fallbackStream;
@@ -433,21 +451,26 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
       document.body.appendChild(modal);
 
       videoElement.onerror = () => {
-        onError('Erro ao carregar a câmera. Tente novamente ou use a opção de selecionar da galeria.');
+        onError(
+          'Erro ao carregar a câmera. Tente novamente ou use a opção de selecionar da galeria.'
+        );
         cleanup();
       };
-
     } catch (err: unknown) {
       const errorName = (err as { name?: string })?.name;
       let errorMessage = 'Erro ao acessar a câmera. ';
 
       if (errorName === 'NotAllowedError' || errorName === 'PermissionDeniedError') {
-        errorMessage += 'Permissão negada. Por favor, permita o acesso à câmera nas configurações do navegador.';
+        errorMessage +=
+          'Permissão negada. Por favor, permita o acesso à câmera nas configurações do navegador.';
       } else if (errorName === 'NotFoundError' || errorName === 'DevicesNotFoundError') {
         errorMessage += 'Nenhuma câmera encontrada.';
       } else if (errorName === 'NotReadableError' || errorName === 'TrackStartError') {
         errorMessage += 'A câmera está sendo usada por outro aplicativo.';
-      } else if (errorName === 'OverconstrainedError' || errorName === 'ConstraintNotSatisfiedError') {
+      } else if (
+        errorName === 'OverconstrainedError' ||
+        errorName === 'ConstraintNotSatisfiedError'
+      ) {
         errorMessage += 'Configurações da câmera não suportadas.';
       } else {
         errorMessage += 'Tente usar a opção de selecionar da galeria.';
@@ -474,12 +497,15 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
     setIsSubmitting(true);
     try {
       const formData = new FormData();
-      formData.append('imageData', JSON.stringify({
-        title: 'Foto de Perfil',
-        description: 'Foto de perfil do usuário',
-        uploadType: 'UPLOAD',
-        isLocalFile: true,
-      }));
+      formData.append(
+        'imageData',
+        JSON.stringify({
+          title: 'Foto de Perfil',
+          description: 'Foto de perfil do usuário',
+          uploadType: 'UPLOAD',
+          isLocalFile: true,
+        })
+      );
       formData.append('file', selectedFile);
 
       const updatedProfile = await apiUpdateProfileImage(formData);
@@ -516,7 +542,8 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
   };
 
   return (
-    <motion.div data-testid="profile-profile-image-upload"
+    <motion.div
+      data-testid="profile-profile-image-upload"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
@@ -538,10 +565,12 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
                 mb: 2,
                 cursor: canPreview ? 'pointer' : 'default',
                 transition: 'transform 0.2s, box-shadow 0.2s',
-                '&:hover': canPreview ? {
-                  transform: 'scale(1.05)',
-                  boxShadow: '0 12px 32px rgba(25, 118, 210, 0.4)',
-                } : {},
+                '&:hover': canPreview
+                  ? {
+                      transform: 'scale(1.05)',
+                      boxShadow: '0 12px 32px rgba(25, 118, 210, 0.4)',
+                    }
+                  : {},
               }}
             >
               {!imageToShow && 'U'}
@@ -615,7 +644,8 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
           {selectedFile && (
             <Box sx={{ mt: 2, textAlign: 'center' }}>
               <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-                Arquivo selecionado: {selectedFile.name} ({(selectedFile.size / 1024 / 1024).toFixed(2)} MB)
+                Arquivo selecionado: {selectedFile.name} (
+                {(selectedFile.size / 1024 / 1024).toFixed(2)} MB)
               </Typography>
               <Button
                 variant="text"
@@ -654,7 +684,9 @@ const ProfileImageUpload: React.FC<ProfileImageUploadProps> = ({
             fullWidth
             onClick={handleSubmit}
             disabled={isSubmitting || !selectedFile}
-            startIcon={isSubmitting ? <CircularProgress size={20} color="inherit" /> : <PhotoCameraIcon />}
+            startIcon={
+              isSubmitting ? <CircularProgress size={20} color="inherit" /> : <PhotoCameraIcon />
+            }
             sx={{
               maxWidth: { xs: '100%', sm: 200 },
               py: 1.5,

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Badge,
   Box,
@@ -16,13 +16,13 @@ import {
   Tooltip,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import ClearIcon from "@mui/icons-material/Clear";
-import FilterListIcon from "@mui/icons-material/FilterList";
-import RefreshIcon from "@mui/icons-material/Refresh";
-import SearchIcon from "@mui/icons-material/Search";
+} from '@mui/material';
+import ClearIcon from '@mui/icons-material/Clear';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import SearchIcon from '@mui/icons-material/Search';
 
-import type { ListingFilter } from "./types";
+import type { ListingFilter } from './types';
 
 type Props = {
   searchValue: string;
@@ -70,25 +70,21 @@ export default function ListingToolbar({
   onClearFilters,
 }: Props) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const activeFilterCount =
-    filters.filter((filter) => filter.value !== "").length + extraFilterCount;
+    filters.filter((filter) => filter.value !== '').length + extraFilterCount;
   const showFilters = !isMobile || filtersOpen;
   const hasFilters = filters.length > 0 || !!extraFilters;
 
   const clearAll = () => {
-    filters.forEach((filter) => filter.onChange(""));
+    filters.forEach((filter) => filter.onChange(''));
     onClearFilters?.();
   };
 
   const filterFields = filters.map((filter) => (
-    <FormControl
-      key={filter.id}
-      size="small"
-      sx={{ minWidth: { xs: "100%", md: 170 } }}
-    >
+    <FormControl key={filter.id} size="small" sx={{ minWidth: { xs: '100%', md: 170 } }}>
       <InputLabel id={`listing-filter-${filter.id}`}>{filter.label}</InputLabel>
       <Select
         labelId={`listing-filter-${filter.id}`}
@@ -106,24 +102,25 @@ export default function ListingToolbar({
   ));
 
   return (
-    <Paper data-testid="listing-listing-toolbar"
+    <Paper
+      data-testid="listing-listing-toolbar"
       elevation={0}
       sx={{
         p: { xs: 1.5, md: 2 },
         mb: 2,
         borderRadius: 3,
         border: 1,
-        borderColor: "divider",
+        borderColor: 'divider',
       }}
     >
       {/* No desktop a barra quebra de linha quando não cabe. Numa linha só, a
           busca era a única que encolhia e chegava a 20px de largura. */}
       <Stack
-        direction={{ xs: "column", md: "row" }}
+        direction={{ xs: 'column', md: 'row' }}
         spacing={{ xs: 1.5, md: 2 }}
         useFlexGap
-        sx={{ flexWrap: { md: "wrap" } }}
-        alignItems={{ xs: "stretch", md: "center" }}
+        sx={{ flexWrap: { md: 'wrap' } }}
+        alignItems={{ xs: 'stretch', md: 'center' }}
       >
         <Stack
           data-testid="listing-toolbar-search"
@@ -139,7 +136,7 @@ export default function ListingToolbar({
             size="small"
             fullWidth
             // Numa busca estreita o texto de exemplo termina em reticências.
-            sx={{ "& input": { textOverflow: "ellipsis" } }}
+            sx={{ '& input': { textOverflow: 'ellipsis' } }}
             value={searchValue}
             placeholder={searchPlaceholder}
             onChange={(event) => onSearchChange(event.target.value)}
@@ -155,7 +152,7 @@ export default function ListingToolbar({
                     <IconButton
                       aria-label="Limpar busca"
                       size="small"
-                      onClick={() => onSearchChange("")}
+                      onClick={() => onSearchChange('')}
                       sx={{ width: 44, height: 44, mr: -1 }}
                     >
                       <ClearIcon fontSize="small" />
@@ -175,7 +172,7 @@ export default function ListingToolbar({
                     onClick={() => setFiltersOpen((open) => !open)}
                     aria-label="Filtros"
                     aria-expanded={filtersOpen}
-                    color={activeFilterCount > 0 ? "primary" : "default"}
+                    color={activeFilterCount > 0 ? 'primary' : 'default'}
                     sx={{ minWidth: TOUCH_TARGET, minHeight: TOUCH_TARGET }}
                   >
                     <Badge badgeContent={activeFilterCount} color="primary">
@@ -209,7 +206,7 @@ export default function ListingToolbar({
                     onClick={() => setFiltersOpen((open) => !open)}
                     aria-label="Mais filtros"
                     aria-expanded={filtersOpen}
-                    color={extraFilterCount > 0 ? "primary" : "default"}
+                    color={extraFilterCount > 0 ? 'primary' : 'default'}
                   >
                     <Badge badgeContent={extraFilterCount} color="primary">
                       <FilterListIcon />

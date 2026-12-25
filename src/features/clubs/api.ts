@@ -1,6 +1,6 @@
-import api from "@/config/axiosConfig";
+import api from '@/config/axiosConfig';
 
-import { DEFAULT_CLUB_SORT } from "./constants";
+import { DEFAULT_CLUB_SORT } from './constants';
 import type {
   ApiMessage,
   ClubFilters,
@@ -12,7 +12,7 @@ import type {
   CreateClubRequest,
   Paginated,
   UpdateClubRequest,
-} from "./types";
+} from './types';
 
 /** Página de clubinhos, com filtros e ordenação aplicados pela API. */
 export async function apiFetchClubs(args: {
@@ -31,11 +31,11 @@ export async function apiFetchClubs(args: {
     limit,
     searchString: filters?.searchString?.trim() || undefined,
     isActive: filters?.isActive,
-    sort: active?.id ?? "number",
-    order: active?.desc ? "DESC" : "ASC",
+    sort: active?.id ?? 'number',
+    order: active?.desc ? 'DESC' : 'ASC',
   };
 
-  const { data } = await api.get<Paginated<ClubResponse>>("/clubs", {
+  const { data } = await api.get<Paginated<ClubResponse>>('/clubs', {
     params,
     signal,
   });
@@ -51,27 +51,22 @@ export async function apiFetchClub(id: string): Promise<ClubResponse> {
 
 /** Todos os clubinhos visíveis, sem paginação, para listas leves. */
 export async function apiFetchAllClubs(): Promise<ClubSimpleResponse[]> {
-  const { data } = await api.get<ClubSimpleResponse[]>("/clubs/all");
+  const { data } = await api.get<ClubSimpleResponse[]>('/clubs/all');
   return data;
 }
 
 /** Opções prontas para os seletores de clubinho. */
 export async function apiFetchClubOptions(): Promise<ClubSelectOption[]> {
-  const { data } = await api.get<ClubSelectOption[]>("/clubs/simple-options");
+  const { data } = await api.get<ClubSelectOption[]>('/clubs/simple-options');
   return data;
 }
 
-export async function apiCreateClub(
-  payload: CreateClubRequest,
-): Promise<ClubResponse> {
-  const { data } = await api.post<ClubResponse>("/clubs", payload);
+export async function apiCreateClub(payload: CreateClubRequest): Promise<ClubResponse> {
+  const { data } = await api.post<ClubResponse>('/clubs', payload);
   return data;
 }
 
-export async function apiUpdateClub(
-  id: string,
-  payload: UpdateClubRequest,
-): Promise<ClubResponse> {
+export async function apiUpdateClub(id: string, payload: UpdateClubRequest): Promise<ClubResponse> {
   const { data } = await api.patch<ClubResponse>(`/clubs/${id}`, payload);
   return data;
 }

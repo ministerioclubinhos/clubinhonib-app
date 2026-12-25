@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
-import type { ClubAddress, Weekday } from "@/features/clubs/types";
-import { WEEKDAY_LABELS } from "@/features/clubs/constants";
-import { EMPTY_VALUE } from "@/features/pagelas/constants";
+import type { ClubAddress, Weekday } from '@/features/clubs/types';
+import { WEEKDAY_LABELS } from '@/features/clubs/constants';
+import { EMPTY_VALUE } from '@/features/pagelas/constants';
 
-import { SEARCH_DEBOUNCE_MS } from "./constants";
-import type { PagelaViewerScope } from "./types";
+import { SEARCH_DEBOUNCE_MS } from './constants';
+import type { PagelaViewerScope } from './types';
 
 /** Rótulos dos dias, reaproveitados do dono do contrato de clubinhos. */
 export { WEEKDAY_LABELS };
@@ -17,7 +17,7 @@ export function formatWeekday(weekday?: Weekday | null): string {
 
 /** Frase do dia do encontro, como aparece no card do clubinho. */
 export function formatMeetingDay(weekday?: Weekday | null): string {
-  return weekday ? `Dia de ${WEEKDAY_LABELS[weekday]}` : "Dia não informado";
+  return weekday ? `Dia de ${WEEKDAY_LABELS[weekday]}` : 'Dia não informado';
 }
 
 /**
@@ -30,10 +30,10 @@ export function formatDate(value?: string | null): string {
   const raw = value?.trim();
   if (!raw) return EMPTY_VALUE;
 
-  const [year, month, day] = raw.slice(0, 10).split("-").map(Number);
+  const [year, month, day] = raw.slice(0, 10).split('-').map(Number);
   if (!year || !month || !day) return raw;
 
-  return `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`;
+  return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
 }
 
 /**
@@ -43,17 +43,17 @@ export function formatDate(value?: string | null): string {
  * `– /` que aparecia quando faltava tudo.
  */
 export function formatClubLocation(address?: ClubAddress | null): string {
-  const city = [address?.city, address?.state].filter(Boolean).join("/");
+  const city = [address?.city, address?.state].filter(Boolean).join('/');
   const parts = [address?.district, city].filter(Boolean);
 
-  return parts.length ? parts.join(" – ") : "Endereço não informado";
+  return parts.length ? parts.join(' – ') : 'Endereço não informado';
 }
 
 /** Telefone em `(00) 00000-0000`, ou como veio quando não dá para formatar. */
 export function formatPhone(phone?: string | null): string {
   if (!phone) return EMPTY_VALUE;
 
-  const digits = phone.replace(/\D/g, "");
+  const digits = phone.replace(/\D/g, '');
   if (digits.length >= 11) {
     return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7, 11)}`;
   }
@@ -67,15 +67,15 @@ export function formatPhone(phone?: string | null): string {
 /** Iniciais do nome, para o avatar. */
 export function initialsFromName(name?: string | null): string {
   const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
-  if (!parts.length) return "?";
+  if (!parts.length) return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 
-  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
 }
 
 /** Alcance de quem está olhando, a partir do papel. */
 export function viewerScopeOf(isAdmin: boolean): PagelaViewerScope {
-  return isAdmin ? "all" : "own";
+  return isAdmin ? 'all' : 'own';
 }
 
 /**

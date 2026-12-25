@@ -51,7 +51,7 @@ test.describe('Materiais semanais: detalhes da página', () => {
         videos: [linkMedia('Aula da semana')],
         documents: [uploadMedia('doc', 'Roteiro do encontro', MediaType.DOCUMENT)],
       },
-      { doc: pngFile('roteiro.pdf') },
+      { doc: pngFile('roteiro.pdf') }
     );
     created.push(material.id);
 
@@ -90,13 +90,19 @@ test.describe('Materiais semanais: detalhes da página', () => {
     await expect(videoRow).toContainText('Link · YouTube');
     // A URL crua saiu da tela; quem precisa dela usa "Abrir" ou "Copiar".
     await expect(videoRow).not.toContainText(video.url);
-    await expect(videoRow.getByRole('link', { name: 'Abrir Aula da semana' })).toHaveAttribute('href', video.url);
+    await expect(videoRow.getByRole('link', { name: 'Abrir Aula da semana' })).toHaveAttribute(
+      'href',
+      video.url
+    );
 
     await modal.getByRole('tab', { name: 'Documentos: 1' }).click();
     const docRow = modal.getByTestId(`week-materials-week-material-media-${documento.id}`);
     await expect(docRow).toContainText('Roteiro do encontro');
     await expect(docRow).toContainText('Arquivo enviado');
-    await expect(docRow.getByRole('link', { name: 'Abrir Roteiro do encontro' })).toHaveAttribute('href', documento.url);
+    await expect(docRow.getByRole('link', { name: 'Abrir Roteiro do encontro' })).toHaveAttribute(
+      'href',
+      documento.url
+    );
   });
 
   test('copiar o link avisa que copiou', async ({ page }) => {
@@ -118,7 +124,9 @@ test.describe('Materiais semanais: detalhes da página', () => {
     const reaberto = await openDetails(page, material.id, `E2E Detalhes ${suffix}`);
     await reaberto.getByRole('button', { name: 'Abrir página' }).click();
     await expect(page).not.toHaveURL(new RegExp(LISTING_ROUTE));
-    await expect(page.getByRole('heading', { name: `E2E Detalhes ${suffix}` }).first()).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: `E2E Detalhes ${suffix}` }).first()
+    ).toBeVisible();
   });
 
   test('página sem material nenhum explica o vazio, sem abas', async ({ page }) => {
@@ -129,7 +137,9 @@ test.describe('Materiais semanais: detalhes da página', () => {
     await expect(modal.getByRole('tab')).toHaveCount(0);
   });
 
-  test('o diálogo abre no clique e mostra esqueleto enquanto a página carrega', async ({ page }) => {
+  test('o diálogo abre no clique e mostra esqueleto enquanto a página carrega', async ({
+    page,
+  }) => {
     await page.goto(LISTING_ROUTE);
     await searchListing(page, `E2E Detalhes ${suffix}`);
 

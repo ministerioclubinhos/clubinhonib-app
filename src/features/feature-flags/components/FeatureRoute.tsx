@@ -22,7 +22,8 @@ export default function FeatureRoute({ flag, redirectTo = '/' }: Props) {
 
   if (loading) {
     return (
-      <Box data-testid="feature-flags-feature-route"
+      <Box
+        data-testid="feature-flags-feature-route"
         sx={{
           minHeight: '50vh',
           display: 'flex',
@@ -37,7 +38,8 @@ export default function FeatureRoute({ flag, redirectTo = '/' }: Props) {
 
   if (!isEnabled(flag)) {
     return (
-      <Navigate data-testid="feature-flags-feature-route"
+      <Navigate
+        data-testid="feature-flags-feature-route"
         to={redirectTo}
         state={{ from: location, error: 'Recurso indisponível' }}
         replace

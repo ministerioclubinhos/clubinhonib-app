@@ -1,12 +1,4 @@
-import { 
-  Box, 
-  Typography, 
-  Paper, 
-  useTheme, 
-  useMediaQuery,
-  Chip,
-  Alert,
-} from '@mui/material';
+import { Box, Typography, Paper, useTheme, useMediaQuery, Chip, Alert } from '@mui/material';
 import { motion } from 'framer-motion';
 import MusicNoteIcon from '@mui/icons-material/MusicNote';
 import DownloadButton from './DownloadButton';
@@ -25,7 +17,7 @@ export default function WeekAudioPlayerView({ audio, compact = false }: Props) {
     url.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace(/\?dl=\d.*$/, '?raw=1');
 
   const getGoogleDrivePreviewUrl = (url: string): string | null => {
-  const match = url.match(/\/d\/(.*?)\//);
+    const match = url.match(/\/d\/(.*?)\//);
     if (match && match[1]) {
       return `https://drive.google.com/file/d/${match[1]}/preview`;
     }
@@ -112,7 +104,8 @@ export default function WeekAudioPlayerView({ audio, compact = false }: Props) {
   const fileSize = audio.size ? `${(audio.size / 1024 / 1024).toFixed(1)} MB` : null;
 
   return (
-    <motion.div data-testid="page-view-week-material-view-page-week-audio-player-view"
+    <motion.div
+      data-testid="page-view-week-material-view-page-week-audio-player-view"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={compact ? undefined : { y: -2 }}
@@ -136,13 +129,7 @@ export default function WeekAudioPlayerView({ audio, compact = false }: Props) {
           },
         }}
       >
-        
-        <Box
-          display="flex"
-          alignItems="center"
-          gap={compact ? 1 : 2}
-          mb={compact ? 1 : 3}
-        >
+        <Box display="flex" alignItems="center" gap={compact ? 1 : 2} mb={compact ? 1 : 3}>
           <Box
             sx={{
               width: compact ? 34 : 'auto',
@@ -158,7 +145,7 @@ export default function WeekAudioPlayerView({ audio, compact = false }: Props) {
           >
             <MusicNoteIcon sx={{ fontSize: compact ? '1.25rem' : { xs: '1.5rem', md: '2rem' } }} />
           </Box>
-          
+
           <Box flex={1}>
             <Typography
               variant="h6"
@@ -177,7 +164,7 @@ export default function WeekAudioPlayerView({ audio, compact = false }: Props) {
             >
               {audio.title}
             </Typography>
-            
+
             {fileSize && !compact && (
               <Chip
                 label={fileSize}
@@ -192,9 +179,7 @@ export default function WeekAudioPlayerView({ audio, compact = false }: Props) {
           </Box>
         </Box>
 
-        <Box sx={{ mb: compact ? 1 : 3 }}>
-          {renderAudioPlayer()}
-        </Box>
+        <Box sx={{ mb: compact ? 1 : 3 }}>{renderAudioPlayer()}</Box>
 
         {audio.description && (
           <Typography

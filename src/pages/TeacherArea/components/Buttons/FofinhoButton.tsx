@@ -328,7 +328,15 @@ const ButtonSection: React.FC<ButtonSectionProps> = ({ references }) => {
       data-testid="teacher-area-buttons-fofinho-button-button-section"
       sx={{ mb: { xs: 3, md: 4 } }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5, px: 0.5 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          mb: 1.5,
+          px: 0.5,
+        }}
+      >
         <Typography
           variant="overline"
           sx={{
@@ -343,7 +351,15 @@ const ButtonSection: React.FC<ButtonSectionProps> = ({ references }) => {
       </Box>
       <Grid container spacing={1.5} alignItems="stretch">
         {buttonsToRender.map((button) => (
-          <Grid item xs={12} sm={6} md={4} lg={12 / Math.min(buttonsToRender.length, 4)} key={button.to} sx={{ display: 'flex' }}>
+          <Grid
+            item
+            xs={12}
+            sm={6}
+            md={4}
+            lg={12 / Math.min(buttonsToRender.length, 4)}
+            key={button.to}
+            sx={{ display: 'flex' }}
+          >
             <FofinhoButton {...button} fullWidth />
           </Grid>
         ))}

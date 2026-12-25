@@ -1,4 +1,14 @@
-import { Box, Typography, useTheme, useMediaQuery, Tooltip, IconButton, Dialog, DialogContent, Slide } from '@mui/material';
+import {
+  Box,
+  Typography,
+  useTheme,
+  useMediaQuery,
+  Tooltip,
+  IconButton,
+  Dialog,
+  DialogContent,
+  Slide,
+} from '@mui/material';
 import { motion } from 'framer-motion';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
@@ -17,9 +27,16 @@ const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
     children: React.ReactElement;
   },
-  ref: React.Ref<unknown>,
+  ref: React.Ref<unknown>
 ) {
-  return <Slide data-testid="page-view-ideas-material-viewpage-ideas-video-player-view-transition" direction="up" ref={ref} {...props} />;
+  return (
+    <Slide
+      data-testid="page-view-ideas-material-viewpage-ideas-video-player-view-transition"
+      direction="up"
+      ref={ref}
+      {...props}
+    />
+  );
 });
 
 export default function IdeasVideoPlayerView({ video }: Props) {
@@ -64,33 +81,38 @@ export default function IdeasVideoPlayerView({ video }: Props) {
     const height = isInModal ? '100%' : 200;
     const borderRadius = isInModal ? 0 : 2;
 
-    if (!video.url) return (
-      <Box sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: height,
-        minHeight: isInModal ? '50vh' : undefined,
-        backgroundColor: 'grey.100',
-        borderRadius: borderRadius,
-      }}>
-        <Typography color="error" align="center">
-          Vídeo não disponível
-        </Typography>
-      </Box>
-    );
+    if (!video.url)
+      return (
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            height: height,
+            minHeight: isInModal ? '50vh' : undefined,
+            backgroundColor: 'grey.100',
+            borderRadius: borderRadius,
+          }}
+        >
+          <Typography color="error" align="center">
+            Vídeo não disponível
+          </Typography>
+        </Box>
+      );
 
     if (!shouldRenderVideo()) {
       return (
-        <Box sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          height: height,
-          minHeight: isInModal ? '50vh' : undefined,
-          backgroundColor: 'grey.100',
-          borderRadius: borderRadius,
-        }}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            height: height,
+            minHeight: isInModal ? '50vh' : undefined,
+            backgroundColor: 'grey.100',
+            borderRadius: borderRadius,
+          }}
+        >
           <Typography color="error" align="center">
             Vídeo não pode ser renderizado
           </Typography>
@@ -100,17 +122,19 @@ export default function IdeasVideoPlayerView({ video }: Props) {
 
     if (video.isLocalFile || video.uploadType === MediaUploadType.UPLOAD) {
       return (
-        <Box sx={{
-          position: 'relative',
-          borderRadius: borderRadius,
-          overflow: 'hidden',
-          boxShadow: isInModal ? 'none' : '0 4px 12px rgba(0,0,0,0.1)',
-          height: isInModal ? '100%' : 'auto',
-          width: '100%',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}>
+        <Box
+          sx={{
+            position: 'relative',
+            borderRadius: borderRadius,
+            overflow: 'hidden',
+            boxShadow: isInModal ? 'none' : '0 4px 12px rgba(0,0,0,0.1)',
+            height: isInModal ? '100%' : 'auto',
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
           <video
             controls
             style={{
@@ -134,14 +158,16 @@ export default function IdeasVideoPlayerView({ video }: Props) {
         case MediaPlatform.YOUTUBE: {
           const embedUrl = getYouTubeEmbedUrl(video.url);
           return embedUrl ? (
-            <Box sx={{
-              position: 'relative',
-              borderRadius: borderRadius,
-              overflow: 'hidden',
-              boxShadow: isInModal ? 'none' : '0 4px 12px rgba(0,0,0,0.1)',
-              height: isInModal ? '100%' : 'auto',
-              width: '100%',
-            }}>
+            <Box
+              sx={{
+                position: 'relative',
+                borderRadius: borderRadius,
+                overflow: 'hidden',
+                boxShadow: isInModal ? 'none' : '0 4px 12px rgba(0,0,0,0.1)',
+                height: isInModal ? '100%' : 'auto',
+                width: '100%',
+              }}
+            >
               <iframe
                 src={embedUrl}
                 title={video.title}
@@ -156,14 +182,16 @@ export default function IdeasVideoPlayerView({ video }: Props) {
               />
             </Box>
           ) : (
-            <Box sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: height,
-              backgroundColor: 'grey.100',
-              borderRadius: borderRadius,
-            }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: height,
+                backgroundColor: 'grey.100',
+                borderRadius: borderRadius,
+              }}
+            >
               <Typography color="error" align="center">
                 URL do YouTube inválida
               </Typography>
@@ -174,14 +202,16 @@ export default function IdeasVideoPlayerView({ video }: Props) {
         case MediaPlatform.GOOGLE_DRIVE: {
           const previewUrl = getMediaPreviewUrl(video);
           return previewUrl ? (
-            <Box sx={{
-              position: 'relative',
-              borderRadius: borderRadius,
-              overflow: 'hidden',
-              boxShadow: isInModal ? 'none' : '0 4px 12px rgba(0,0,0,0.1)',
-              height: isInModal ? '100%' : 'auto',
-              width: '100%',
-            }}>
+            <Box
+              sx={{
+                position: 'relative',
+                borderRadius: borderRadius,
+                overflow: 'hidden',
+                boxShadow: isInModal ? 'none' : '0 4px 12px rgba(0,0,0,0.1)',
+                height: isInModal ? '100%' : 'auto',
+                width: '100%',
+              }}
+            >
               <iframe
                 src={previewUrl}
                 title={video.title}
@@ -196,14 +226,16 @@ export default function IdeasVideoPlayerView({ video }: Props) {
               />
             </Box>
           ) : (
-            <Box sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: height,
-              backgroundColor: 'grey.100',
-              borderRadius: borderRadius,
-            }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: height,
+                backgroundColor: 'grey.100',
+                borderRadius: borderRadius,
+              }}
+            >
               <Typography color="error" align="center">
                 URL do Google Drive inválida
               </Typography>
@@ -213,14 +245,16 @@ export default function IdeasVideoPlayerView({ video }: Props) {
 
         default:
           return (
-            <Box sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: height,
-              backgroundColor: 'grey.100',
-              borderRadius: borderRadius,
-            }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: height,
+                backgroundColor: 'grey.100',
+                borderRadius: borderRadius,
+              }}
+            >
               <Typography color="error" align="center">
                 Plataforma não suportada
               </Typography>
@@ -230,14 +264,16 @@ export default function IdeasVideoPlayerView({ video }: Props) {
     }
 
     return (
-      <Box sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: height,
-        backgroundColor: 'grey.100',
-        borderRadius: borderRadius,
-      }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: height,
+          backgroundColor: 'grey.100',
+          borderRadius: borderRadius,
+        }}
+      >
         <Typography color="error" align="center">
           Tipo de vídeo não suportado
         </Typography>
@@ -247,23 +283,34 @@ export default function IdeasVideoPlayerView({ video }: Props) {
 
   return (
     <>
-      <Box data-testid="page-view-ideas-material-viewpage-ideas-video-player-view" sx={{
-        width: '100%',
-        p: { xs: 1.5, sm: 2, md: 3 },
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-      }}>
+      <Box
+        data-testid="page-view-ideas-material-viewpage-ideas-video-player-view"
+        sx={{
+          width: '100%',
+          p: { xs: 1.5, sm: 2, md: 3 },
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3 }}
           style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
         >
-
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: { xs: 1.5, sm: 2 } }}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              mb: { xs: 1.5, sm: 2 },
+            }}
+          >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 } }}>
-              <PlayCircleOutlineIcon sx={{ color: theme.palette.error.main, fontSize: { xs: '1.2rem', sm: '1.5rem' } }} />
+              <PlayCircleOutlineIcon
+                sx={{ color: theme.palette.error.main, fontSize: { xs: '1.2rem', sm: '1.5rem' } }}
+              />
               <Typography
                 variant="subtitle1"
                 fontWeight="bold"
@@ -277,15 +324,14 @@ export default function IdeasVideoPlayerView({ video }: Props) {
               <IconButton
                 onClick={() => setOpenModal(true)}
                 sx={{ color: theme.palette.text.secondary, width: 44, height: 44 }}
-               aria-label={`Expandir ${video.title || 'vídeo'}`}>
+                aria-label={`Expandir ${video.title || 'vídeo'}`}
+              >
                 <FullscreenIcon />
               </IconButton>
             </Tooltip>
           </Box>
 
-          <Box sx={{ mb: { xs: 1.5, sm: 2 }, flex: 1 }}>
-            {renderVideo()}
-          </Box>
+          <Box sx={{ mb: { xs: 1.5, sm: 2 }, flex: 1 }}>{renderVideo()}</Box>
 
           {video.description && (
             <Typography
@@ -312,7 +358,8 @@ export default function IdeasVideoPlayerView({ video }: Props) {
       </Box>
 
       {/* Expanded Video Modal */}
-      <Dialog data-testid="page-view-ideas-material-viewpage-ideas-video-player-view"
+      <Dialog
+        data-testid="page-view-ideas-material-viewpage-ideas-video-player-view"
         open={openModal}
         slots={{ transition: Transition }}
         keepMounted
@@ -325,22 +372,28 @@ export default function IdeasVideoPlayerView({ video }: Props) {
               bgcolor: 'black',
               color: 'white',
               borderRadius: { xs: 0, sm: 2 },
-              overflow: 'hidden'
-            }
-          }
+              overflow: 'hidden',
+            },
+          },
         }}
       >
-        <Box sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          p: 2,
-          borderBottom: '1px solid rgba(255,255,255,0.1)'
-        }}>
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            p: 2,
+            borderBottom: '1px solid rgba(255,255,255,0.1)',
+          }}
+        >
           <Typography variant="h6" component="div">
             {video.title}
           </Typography>
-          <IconButton onClick={() => setOpenModal(false)} sx={{ color: 'white' }} aria-label="Fechar">
+          <IconButton
+            onClick={() => setOpenModal(false)}
+            sx={{ color: 'white' }}
+            aria-label="Fechar"
+          >
             <CloseIcon />
           </IconButton>
         </Box>

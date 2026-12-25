@@ -1,24 +1,15 @@
-import React from "react";
-import { Typography } from "@mui/material";
-import GroupsIcon from "@mui/icons-material/Groups";
-import LinkIcon from "@mui/icons-material/Link";
-import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
-import SchoolIcon from "@mui/icons-material/School";
-import VisibilityIcon from "@mui/icons-material/Visibility";
+import React from 'react';
+import { Typography } from '@mui/material';
+import GroupsIcon from '@mui/icons-material/Groups';
+import LinkIcon from '@mui/icons-material/Link';
+import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
+import SchoolIcon from '@mui/icons-material/School';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
-import {
-  CardActionButton,
-  ListingCard,
-  type ListingBadge,
-} from "@/components/common/listing";
+import { CardActionButton, ListingCard, type ListingBadge } from '@/components/common/listing';
 
-import {
-  coordinatorInitials,
-  coordinatorName,
-  coordinatorTeachers,
-  formatPhone,
-} from "../utils";
-import type { CoordinatorResponse } from "../types";
+import { coordinatorInitials, coordinatorName, coordinatorTeachers, formatPhone } from '../utils';
+import type { CoordinatorResponse } from '../types';
 
 type Props = {
   coordinator: CoordinatorResponse;
@@ -48,31 +39,32 @@ export default function CoordinatorCard({
 
   const badges: ListingBadge[] = [
     coordinator.active
-      ? { label: "Ativo", color: "success" }
-      : { label: "Inativo", color: "warning" },
+      ? { label: 'Ativo', color: 'success' }
+      : { label: 'Inativo', color: 'warning' },
   ];
 
   if (clubs.length === 0) {
-    badges.push({ label: "Sem clubinho", color: "default" });
+    badges.push({ label: 'Sem clubinho', color: 'default' });
   } else {
-    clubs.slice(0, MAX_CLUB_BADGES).forEach((club) =>
-      badges.push({ label: `Clubinho ${club.number}`, color: "secondary" }),
-    );
+    clubs
+      .slice(0, MAX_CLUB_BADGES)
+      .forEach((club) => badges.push({ label: `Clubinho ${club.number}`, color: 'secondary' }));
 
     if (clubs.length > MAX_CLUB_BADGES) {
       badges.push({
         label: `+${clubs.length - MAX_CLUB_BADGES}`,
-        color: "default",
+        color: 'default',
       });
     }
   }
 
   return (
-    <ListingCard data-testid={`coordinators-coordinator-card-${coordinator.id}`}
+    <ListingCard
+      data-testid={`coordinators-coordinator-card-${coordinator.id}`}
       avatar={coordinatorInitials(name)}
       title={name}
       subtitle={coordinator.user?.email}
-      accent={clubs.length > 0 ? "secondary" : "default"}
+      accent={clubs.length > 0 ? 'secondary' : 'default'}
       onClick={onView}
       badges={badges}
       meta={[
@@ -91,9 +83,7 @@ export default function CoordinatorCard({
       ]}
       footer={
         <Typography variant="caption" color="text.secondary" noWrap>
-          {clubs.length > 0
-            ? "Responsável por turmas"
-            : "Aguardando clubinho"}
+          {clubs.length > 0 ? 'Responsável por turmas' : 'Aguardando clubinho'}
         </Typography>
       }
       actions={
@@ -103,7 +93,7 @@ export default function CoordinatorCard({
           </CardActionButton>
 
           <CardActionButton
-            label={canManage ? "Gerenciar clubinhos" : "Ver clubinhos"}
+            label={canManage ? 'Gerenciar clubinhos' : 'Ver clubinhos'}
             color="info"
             disabled={disabled}
             onClick={onManageClubs}

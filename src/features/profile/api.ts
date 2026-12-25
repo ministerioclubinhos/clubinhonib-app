@@ -1,4 +1,4 @@
-import api from "@/config/axiosConfig";
+import api from '@/config/axiosConfig';
 
 import type {
   ApiMessage,
@@ -13,28 +13,24 @@ import type {
   UpdateCompleteProfileRequest,
   UpdateMyAccountRequest,
   UpdateProfileImageRequest,
-} from "./types";
+} from './types';
 
 /* ------------------------------------------------------------------ *
  * A conta de quem está logado — `/profile`
  * ------------------------------------------------------------------ */
 
 export async function apiFetchMyProfile(): Promise<MyProfile> {
-  const { data } = await api.get<MyProfile>("/profile");
+  const { data } = await api.get<MyProfile>('/profile');
   return data;
 }
 
-export async function apiUpdateMyAccount(
-  payload: UpdateMyAccountRequest,
-): Promise<MyProfile> {
-  const { data } = await api.patch<MyProfile>("/profile", payload);
+export async function apiUpdateMyAccount(payload: UpdateMyAccountRequest): Promise<MyProfile> {
+  const { data } = await api.patch<MyProfile>('/profile', payload);
   return data;
 }
 
-export async function apiChangePassword(
-  payload: ChangePasswordRequest,
-): Promise<ApiMessage> {
-  const { data } = await api.patch<ApiMessage>("/profile/password", payload);
+export async function apiChangePassword(payload: ChangePasswordRequest): Promise<ApiMessage> {
+  const { data } = await api.patch<ApiMessage>('/profile/password', payload);
   return data;
 }
 
@@ -46,13 +42,13 @@ export async function apiChangePassword(
  * declarar o próprio tipo.
  */
 export async function apiUpdateProfileImage(
-  payload: FormData | UpdateProfileImageRequest,
+  payload: FormData | UpdateProfileImageRequest
 ): Promise<MyProfile> {
-  const { data } = await api.patch<MyProfile>("/profile/image", payload, {
+  const { data } = await api.patch<MyProfile>('/profile/image', payload, {
     headers:
       payload instanceof FormData
-        ? { "Content-Type": "multipart/form-data" }
-        : { "Content-Type": "application/json" },
+        ? { 'Content-Type': 'multipart/form-data' }
+        : { 'Content-Type': 'application/json' },
   });
 
   return data;
@@ -63,21 +59,21 @@ export async function apiUpdateProfileImage(
  * ------------------------------------------------------------------ */
 
 export async function apiFetchMyCompleteProfile(): Promise<CompleteProfile> {
-  const { data } = await api.get<CompleteProfile>("/profiles/me");
+  const { data } = await api.get<CompleteProfile>('/profiles/me');
   return data;
 }
 
 export async function apiCreateMyCompleteProfile(
-  payload: CreateCompleteProfileRequest,
+  payload: CreateCompleteProfileRequest
 ): Promise<CompleteProfile> {
-  const { data } = await api.post<CompleteProfile>("/profiles", payload);
+  const { data } = await api.post<CompleteProfile>('/profiles', payload);
   return data;
 }
 
 export async function apiUpdateMyCompleteProfile(
-  payload: UpdateCompleteProfileRequest,
+  payload: UpdateCompleteProfileRequest
 ): Promise<CompleteProfile> {
-  const { data } = await api.put<CompleteProfile>("/profiles/me", payload);
+  const { data } = await api.put<CompleteProfile>('/profiles/me', payload);
   return data;
 }
 
@@ -87,18 +83,18 @@ export async function apiUpdateMyCompleteProfile(
 
 export async function apiFetchProfiles(
   params?: ProfilesQueryParams,
-  options?: { signal?: AbortSignal },
+  options?: { signal?: AbortSignal }
 ): Promise<PaginatedProfilesResponse> {
   // Parâmetro vazio vira filtro vazio no back; melhor nem enviar.
   const cleaned: Record<string, string | number> = {};
 
   Object.entries(params ?? {}).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== "") {
+    if (value !== undefined && value !== null && value !== '') {
       cleaned[key] = value as string | number;
     }
   });
 
-  const { data } = await api.get<PaginatedProfilesResponse>("/profiles", {
+  const { data } = await api.get<PaginatedProfilesResponse>('/profiles', {
     params: cleaned,
     signal: options?.signal,
   });
@@ -108,7 +104,7 @@ export async function apiFetchProfiles(
 
 /** Totais por papel, aniversariantes do mês e perfis incompletos. */
 export async function apiFetchProfilesSummary(): Promise<ProfilesSummary> {
-  const { data } = await api.get<ProfilesSummary>("/profiles/summary");
+  const { data } = await api.get<ProfilesSummary>('/profiles/summary');
   return data;
 }
 
@@ -120,7 +116,7 @@ export async function apiFetchProfilesSummary(): Promise<ProfilesSummary> {
  * mostra.
  */
 export async function apiFetchProfileBirthdays(): Promise<ProfileBirthday[]> {
-  const { data } = await api.get<ProfileBirthday[]>("/profiles/birthdays");
+  const { data } = await api.get<ProfileBirthday[]>('/profiles/birthdays');
   return data;
 }
 
@@ -131,7 +127,7 @@ export async function apiFetchProfileById(id: string): Promise<CompleteProfile> 
 
 export async function apiUpdateProfileById(
   id: string,
-  payload: UpdateCompleteProfileRequest,
+  payload: UpdateCompleteProfileRequest
 ): Promise<CompleteProfile> {
   const { data } = await api.put<CompleteProfile>(`/profiles/${id}`, payload);
   return data;

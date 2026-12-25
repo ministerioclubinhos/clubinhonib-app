@@ -26,13 +26,26 @@ export const PersonList: React.FC<PersonListProps> = ({ rows, emptyText }) => {
   }
 
   return (
-    <Box data-testid="statistics-plain-person-list" component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1.25 }}>
+    <Box
+      data-testid="statistics-plain-person-list"
+      component="ul"
+      sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1.25 }}
+    >
       {rows.map((row) => (
         <Box
           component="li"
           key={row.key}
           data-testid="statistics-plain-person-list-row"
-          sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, alignItems: 'baseline', minHeight: 44, borderBottom: 1, borderColor: 'divider', pb: 1 }}
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            gap: 1,
+            alignItems: 'baseline',
+            minHeight: 44,
+            borderBottom: 1,
+            borderColor: 'divider',
+            pb: 1,
+          }}
         >
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="body2" fontWeight={700} sx={{ overflowWrap: 'anywhere' }}>

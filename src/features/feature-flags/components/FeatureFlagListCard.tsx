@@ -9,13 +9,7 @@ import { ListingCard } from '@/components/common/listing';
 import type { ListingBadge, ListingMeta } from '@/components/common/listing';
 
 import type { FeatureFlagResponse } from '../types';
-import {
-  audienceInfo,
-  flagInitials,
-  formatDate,
-  profileRuleLabel,
-  profileRuleOf,
-} from '../utils';
+import { audienceInfo, flagInitials, formatDate, profileRuleLabel, profileRuleOf } from '../utils';
 
 interface Props {
   flag: FeatureFlagResponse;
@@ -38,9 +32,7 @@ export default function FeatureFlagListCard({
   const audience = audienceInfo(flag.audience);
 
   const badges: ListingBadge[] = [
-    flag.enabled
-      ? { label: 'Ligada', color: 'success' }
-      : { label: 'Desligada', color: 'default' },
+    flag.enabled ? { label: 'Ligada', color: 'success' } : { label: 'Desligada', color: 'default' },
     { label: audience.label, color: audience.color },
   ];
 
@@ -61,7 +53,8 @@ export default function FeatureFlagListCard({
   ];
 
   return (
-    <ListingCard data-testid={`feature-flags-feature-flag-list-card-${flag.id}`}
+    <ListingCard
+      data-testid={`feature-flags-feature-flag-list-card-${flag.id}`}
       avatar={flagInitials(flag.key)}
       title={flag.name}
       subtitle={flag.key}

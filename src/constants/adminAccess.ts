@@ -1,4 +1,4 @@
-import { FEATURE, type FeatureKey } from "@/features/feature-flags";
+import { FEATURE, type FeatureKey } from '@/features/feature-flags';
 
 /**
  * Rotas de `/adm` que um coordenador enxerga.
@@ -18,12 +18,12 @@ import { FEATURE, type FeatureKey } from "@/features/feature-flags";
  * pode ver = regra de perfil E flag ligada (quando o item tem flag).
  */
 export const COORDINATOR_ADMIN_ROUTES: ReadonlyArray<string> = [
-  "/adm/criancas",
-  "/adm/professores",
-  "/adm/clubinhos",
-  "/adm/pagelas",
-  "/adm/resumo-semanal",
-  "/adm/perfis",
+  '/adm/criancas',
+  '/adm/professores',
+  '/adm/clubinhos',
+  '/adm/pagelas',
+  '/adm/resumo-semanal',
+  '/adm/perfis',
 ];
 
 /**
@@ -34,18 +34,16 @@ export const COORDINATOR_ADMIN_ROUTES: ReadonlyArray<string> = [
  * menu dele. É uma combinação deliberada de regra de perfil e flag.
  */
 export const COORDINATOR_ROUTE_FLAGS: Readonly<Record<string, FeatureKey>> = {
-  "/adm/criancas": FEATURE.CHILDREN_AREA,
-  "/adm/resumo-semanal": FEATURE.CLUB_WEEKLY_SUMMARY,
+  '/adm/criancas': FEATURE.CHILDREN_AREA,
+  '/adm/resumo-semanal': FEATURE.CLUB_WEEKLY_SUMMARY,
 };
 
 /** As rotas que o coordenador vê: regra de perfil E flags ligadas. */
-export function coordinatorAllowedRoutes(
-  flags: Record<FeatureKey, boolean>,
-): Set<string> {
+export function coordinatorAllowedRoutes(flags: Record<FeatureKey, boolean>): Set<string> {
   return new Set(
     COORDINATOR_ADMIN_ROUTES.filter((path) => {
       const flag = COORDINATOR_ROUTE_FLAGS[path];
       return !flag || flags[flag];
-    }),
+    })
   );
 }

@@ -1,6 +1,6 @@
-import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { gradients } from "@/theme";
-import { extractErrorMessage } from "@/utils/apiError";
+import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { gradients } from '@/theme';
+import { extractErrorMessage } from '@/utils/apiError';
 import {
   Alert,
   Box,
@@ -16,24 +16,24 @@ import {
   ToggleButtonGroup,
   Typography,
   CircularProgress,
-} from "@mui/material";
+} from '@mui/material';
 
-import EventIcon from "@mui/icons-material/Event";
-import ViewModuleIcon from "@mui/icons-material/ViewModule";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import DeleteIcon from "@mui/icons-material/Delete";
+import EventIcon from '@mui/icons-material/Event';
+import ViewModuleIcon from '@mui/icons-material/ViewModule';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import DeleteIcon from '@mui/icons-material/Delete';
 
-import { motion } from "framer-motion";
+import { motion } from 'framer-motion';
 
-import dayjs from "dayjs";
-import "dayjs/locale/pt-br";
-dayjs.locale("pt-br");
+import dayjs from 'dayjs';
+import 'dayjs/locale/pt-br';
+dayjs.locale('pt-br');
 
-import api from "@/config/axiosConfig";
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@/store/slices";
-import { setEvents } from "@/store/slices/events/eventsSlice";
-import { UserRole } from "@/types/shared";
+import api from '@/config/axiosConfig';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@/store/slices';
+import { setEvents } from '@/store/slices/events/eventsSlice';
+import { UserRole } from '@/types/shared';
 import {
   apiListEvents,
   buildEventCalendarQuery,
@@ -42,14 +42,14 @@ import {
   EventCardsPeriod,
   EventsViewMode,
   type AppEvent,
-} from "@/features/events";
+} from '@/features/events';
 
-import EventDetailsModal from "./EventDetailsModal";
-import EventFormModal from "./EventFormModal";
-import EventsCardsView from "./EventsCardsView";
-import EventsCalendarView from "./EventsCalendarView";
+import EventDetailsModal from './EventDetailsModal';
+import EventFormModal from './EventFormModal';
+import EventsCardsView from './EventsCardsView';
+import EventsCalendarView from './EventsCalendarView';
 
-type AddEditMode = "add" | "edit";
+type AddEditMode = 'add' | 'edit';
 
 /**
  * O evento como a API o devolve, antes do recuo de data.
@@ -85,15 +85,13 @@ const mapEventsForDisplay = (raw: RawEvent[]): AppEvent[] =>
 export default function EventosPage() {
   const dispatch = useDispatch();
 
-  const { isAuthenticated, user } = useSelector(
-    (state: RootState) => state.auth,
-  );
+  const { isAuthenticated, user } = useSelector((state: RootState) => state.auth);
 
   const isAdmin = Boolean(isAuthenticated && user?.role === UserRole.ADMIN);
 
   const [viewMode, setViewMode] = useState(EventsViewMode.CALENDAR);
   const [cardsPeriod, setCardsPeriod] = useState(EventCardsPeriod.WEEK);
-  const [calendarMonth, setCalendarMonth] = useState(dayjs().format("YYYY-MM-DD"));
+  const [calendarMonth, setCalendarMonth] = useState(dayjs().format('YYYY-MM-DD'));
 
   const [eventos, setEventosState] = useState<AppEvent[]>([]);
   const [loading, setLoading] = useState(true);
@@ -103,19 +101,19 @@ export default function EventosPage() {
   const [eventoSelecionado, setEventoSelecionado] = useState<AppEvent | null>(null);
 
   const [dialogAddEditOpen, setDialogAddEditOpen] = useState(false);
-  const [dialogAddEditMode, setDialogAddEditMode] = useState<AddEditMode>("add");
+  const [dialogAddEditMode, setDialogAddEditMode] = useState<AddEditMode>('add');
   const [currentEditEvent, setCurrentEditEvent] = useState<AppEvent | undefined>(undefined);
 
   const [dialogDeleteOpen, setDialogDeleteOpen] = useState(false);
   const [deleteTargetEvent, setDeleteTargetEvent] = useState<AppEvent | null>(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   const eventQuery = useMemo(
     () =>
       viewMode === EventsViewMode.CARDS
         ? buildEventCardsQuery(cardsPeriod)
         : buildEventCalendarQuery(calendarMonth),
-    [calendarMonth, cardsPeriod, viewMode],
+    [calendarMonth, cardsPeriod, viewMode]
   );
 
   const fetchEventos = useCallback(async () => {
@@ -127,12 +125,12 @@ export default function EventosPage() {
       if (requestId !== latestRequestId.current) return;
       dispatch(setEvents(mapped));
       setEventosState(mapped);
-      setError("");
+      setError('');
     } catch (err: unknown) {
       if (requestId !== latestRequestId.current) return;
       // Sem isto a falha virava uma agenda vazia, indistinguível de não haver
       // evento nenhum.
-      setError(extractErrorMessage(err, "Erro ao carregar a agenda"));
+      setError(extractErrorMessage(err, 'Erro ao carregar a agenda'));
       setEventosState([]);
     } finally {
       if (requestId === latestRequestId.current) {
@@ -155,13 +153,13 @@ export default function EventosPage() {
   }, [eventos]);
 
   const openAddModal = () => {
-    setDialogAddEditMode("add");
+    setDialogAddEditMode('add');
     setCurrentEditEvent(undefined);
     setDialogAddEditOpen(true);
   };
 
   const openEditModal = (evento: AppEvent) => {
-    setDialogAddEditMode("edit");
+    setDialogAddEditMode('edit');
     setCurrentEditEvent(evento);
     setDialogAddEditOpen(true);
   };
@@ -184,19 +182,20 @@ export default function EventosPage() {
       await fetchEventos();
     } catch (err: unknown) {
       // O modal fica aberto: o evento continua lá, e a pessoa precisa saber.
-      setError(extractErrorMessage(err, "Erro ao excluir o evento"));
+      setError(extractErrorMessage(err, 'Erro ao excluir o evento'));
     }
   };
 
   if (loading && !hasLoaded) {
     return (
-      <Box data-testid="event-eventos-page"
+      <Box
+        data-testid="event-eventos-page"
         sx={{
-          minHeight: "100vh",
-          background: "linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 50%, #ffffff 100%)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 50%, #ffffff 100%)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
       >
         <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }}>
@@ -205,12 +204,12 @@ export default function EventosPage() {
             sx={{
               p: 6,
               borderRadius: 4,
-              textAlign: "center",
-              background: "rgba(255, 255, 255, 0.95)",
-              backdropFilter: "blur(10px)",
+              textAlign: 'center',
+              background: 'rgba(255, 255, 255, 0.95)',
+              backdropFilter: 'blur(10px)',
             }}
           >
-            <EventIcon sx={{ fontSize: 64, color: "primary.main", mb: 2 }} />
+            <EventIcon sx={{ fontSize: 64, color: 'primary.main', mb: 2 }} />
             <Typography variant="h5" fontWeight={700} sx={{ mb: 2 }}>
               Carregando Eventos
             </Typography>
@@ -223,19 +222,21 @@ export default function EventosPage() {
 
   return (
     <Fragment>
-      <Box data-testid="event-eventos-page" sx={{ minHeight: "100vh", background: gradients.subtle.greenWhiteSoft }}>
-
+      <Box
+        data-testid="event-eventos-page"
+        sx={{ minHeight: '100vh', background: gradients.subtle.greenWhiteSoft }}
+      >
         <Container
           maxWidth={false}
           sx={{
-            width: { xs: "98%", md: "95%" },
-            mx: "auto",
+            width: { xs: '98%', md: '95%' },
+            mx: 'auto',
             py: { xs: 2, sm: 2.5, md: 4 },
             px: { xs: 1.5, sm: 2, md: 3 },
           }}
         >
           {error ? (
-            <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>
+            <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError('')}>
               {error}
             </Alert>
           ) : null}
@@ -243,24 +244,32 @@ export default function EventosPage() {
           <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }}>
             <Box
               sx={{
-                display: "flex",
-                flexDirection: { xs: "column", md: "row" },
-                justifyContent: "space-between",
-                alignItems: { xs: "center", md: "flex-start" },
+                display: 'flex',
+                flexDirection: { xs: 'column', md: 'row' },
+                justifyContent: 'space-between',
+                alignItems: { xs: 'center', md: 'flex-start' },
                 gap: { xs: 1.5, sm: 2, md: 0 },
                 mb: { xs: 2, sm: 2.5, md: 3 },
               }}
             >
-              <Box sx={{ textAlign: { xs: "center", md: "left" } }}>
-                <Box sx={{ display: "flex", alignItems: "center", justifyContent: { xs: "center", md: "flex-start" }, gap: { xs: 1, sm: 1.5 }, mb: { xs: 0.5, sm: 1 } }}>
-                  <EventIcon sx={{ fontSize: { xs: 18, sm: 24, md: 40 }, color: "#009933" }} />
+              <Box sx={{ textAlign: { xs: 'center', md: 'left' } }}>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: { xs: 'center', md: 'flex-start' },
+                    gap: { xs: 1, sm: 1.5 },
+                    mb: { xs: 0.5, sm: 1 },
+                  }}
+                >
+                  <EventIcon sx={{ fontSize: { xs: 18, sm: 24, md: 40 }, color: '#009933' }} />
                   <Typography
                     variant="h3"
                     fontWeight={900}
                     sx={{
-                      fontSize: { xs: "0.95rem", sm: "1.35rem", md: "2.5rem" },
+                      fontSize: { xs: '0.95rem', sm: '1.35rem', md: '2.5rem' },
                       lineHeight: 1.2,
-                      color: "#000000",
+                      color: '#000000',
                     }}
                   >
                     Eventos do Clubinho
@@ -270,8 +279,8 @@ export default function EventosPage() {
                 <Typography
                   variant="h6"
                   sx={{
-                    color: "#333333",
-                    fontSize: { xs: "0.7rem", sm: "0.85rem", md: "1.1rem" },
+                    color: '#333333',
+                    fontSize: { xs: '0.7rem', sm: '0.85rem', md: '1.1rem' },
                     fontWeight: 400,
                     lineHeight: 1.4,
                   }}
@@ -282,12 +291,12 @@ export default function EventosPage() {
 
               <Box
                 sx={{
-                  display: "flex",
-                  flexDirection: { xs: "column", sm: "row" },
+                  display: 'flex',
+                  flexDirection: { xs: 'column', sm: 'row' },
                   gap: { xs: 1, sm: 1.5 },
-                  alignItems: "center",
-                  width: { xs: "100%", md: "auto" },
-                  justifyContent: { xs: "center", md: "flex-end" },
+                  alignItems: 'center',
+                  width: { xs: '100%', md: 'auto' },
+                  justifyContent: { xs: 'center', md: 'flex-end' },
                 }}
               >
                 <ToggleButtonGroup
@@ -299,21 +308,21 @@ export default function EventosPage() {
                     if (nextMode) setViewMode(nextMode);
                   }}
                   sx={{
-                    width: { xs: "100%", sm: "auto" },
-                    bgcolor: "rgba(255,255,255,0.75)",
+                    width: { xs: '100%', sm: 'auto' },
+                    bgcolor: 'rgba(255,255,255,0.75)',
                     borderRadius: 2.5,
                     p: 0.5,
-                    backdropFilter: "blur(10px)",
-                    "& .MuiToggleButton-root": {
+                    backdropFilter: 'blur(10px)',
+                    '& .MuiToggleButton-root': {
                       minHeight: 44,
-                      flex: { xs: 1, sm: "initial" },
+                      flex: { xs: 1, sm: 'initial' },
                       border: 0,
                       borderRadius: 1.75,
                       px: { xs: 1.2, sm: 2 },
                       py: { xs: 0.5, sm: 0.75 },
-                      textTransform: "none",
+                      textTransform: 'none',
                       fontWeight: 700,
-                      fontSize: { xs: "0.75rem", sm: "0.9rem" },
+                      fontSize: { xs: '0.75rem', sm: '0.9rem' },
                     },
                   }}
                 >
@@ -341,8 +350,8 @@ export default function EventosPage() {
 
         <Box
           sx={{
-            width: { xs: "98%", md: "95%" },
-            mx: "auto",
+            width: { xs: '98%', md: '95%' },
+            mx: 'auto',
             pb: { xs: 4, md: 6 },
             px: { xs: 0.5, md: 1 },
           }}
@@ -361,8 +370,8 @@ export default function EventosPage() {
             aria-busy={loading}
             sx={{
               opacity: loading ? 0.55 : 1,
-              pointerEvents: loading ? "none" : "auto",
-              transition: "opacity 160ms ease",
+              pointerEvents: loading ? 'none' : 'auto',
+              transition: 'opacity 160ms ease',
             }}
           >
             {viewMode === EventsViewMode.CALENDAR ? (
@@ -415,30 +424,30 @@ export default function EventosPage() {
           maxWidth="xs"
           fullWidth
           sx={{
-            "& .MuiDialog-paper": {
+            '& .MuiDialog-paper': {
               borderRadius: 4,
-              boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
-              overflow: "hidden",
+              boxShadow: '0 20px 40px rgba(0,0,0,0.15)',
+              overflow: 'hidden',
             },
           }}
         >
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
             <DialogTitle
               sx={{
-                background: "linear-gradient(135deg, #fef2f2 0%, #ffffff 100%)",
-                borderBottom: "1px solid #fee2e2",
+                background: 'linear-gradient(135deg, #fef2f2 0%, #ffffff 100%)',
+                borderBottom: '1px solid #fee2e2',
                 py: 3,
-                textAlign: "center",
+                textAlign: 'center',
               }}
             >
-              <DeleteIcon sx={{ fontSize: 48, color: "error.main", mb: 1 }} />
+              <DeleteIcon sx={{ fontSize: 48, color: 'error.main', mb: 1 }} />
               <Typography variant="h6" fontWeight={800} color="error.main">
                 Confirmar Exclusão
               </Typography>
             </DialogTitle>
 
-            <DialogContent sx={{ p: 4, textAlign: "center" }}>
-              <Typography variant="body1" sx={{ mb: 2, color: "#6b7280" }}>
+            <DialogContent sx={{ p: 4, textAlign: 'center' }}>
+              <Typography variant="body1" sx={{ mb: 2, color: '#6b7280' }}>
                 Tem certeza que deseja excluir este evento?
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -455,10 +464,10 @@ export default function EventosPage() {
                   borderRadius: 3,
                   py: 1.4,
                   fontWeight: 700,
-                  textTransform: "none",
-                  borderColor: "#d1d5db",
-                  color: "#6b7280",
-                  "&:hover": { borderColor: "#9ca3af", backgroundColor: "#f9fafb" },
+                  textTransform: 'none',
+                  borderColor: '#d1d5db',
+                  color: '#6b7280',
+                  '&:hover': { borderColor: '#9ca3af', backgroundColor: '#f9fafb' },
                 }}
               >
                 Cancelar
@@ -473,15 +482,15 @@ export default function EventosPage() {
                   borderRadius: 3,
                   py: 1.4,
                   fontWeight: 800,
-                  textTransform: "none",
-                  background: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)",
-                  boxShadow: "0 4px 14px rgba(239, 68, 68, 0.4)",
-                  "&:hover": {
-                    background: "linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)",
-                    boxShadow: "0 6px 20px rgba(239, 68, 68, 0.6)",
-                    transform: "translateY(-1px)",
+                  textTransform: 'none',
+                  background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+                  boxShadow: '0 4px 14px rgba(239, 68, 68, 0.4)',
+                  '&:hover': {
+                    background: 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)',
+                    boxShadow: '0 6px 20px rgba(239, 68, 68, 0.6)',
+                    transform: 'translateY(-1px)',
                   },
-                  transition: "all 0.25s ease",
+                  transition: 'all 0.25s ease',
                 }}
               >
                 Excluir Evento

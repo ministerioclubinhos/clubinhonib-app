@@ -48,7 +48,11 @@ const AcademicCalendarContent: React.FC = () => {
           border: `1px solid ${theme.palette.primary.main}40`,
         }}
       >
-        <Typography variant="h1" fontWeight={800} sx={{ fontSize: { xs: '1.25rem', sm: '1.75rem' } }}>
+        <Typography
+          variant="h1"
+          fontWeight={800}
+          sx={{ fontSize: { xs: '1.25rem', sm: '1.75rem' } }}
+        >
           {ACADEMIC_CALENDAR_TEXTS.title}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>

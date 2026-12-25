@@ -1,17 +1,17 @@
-import React from "react";
-import { Avatar, Box, Chip, Paper, Stack, Typography, alpha } from "@mui/material";
-import CakeIcon from "@mui/icons-material/Cake";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import React from 'react';
+import { Avatar, Box, Chip, Paper, Stack, Typography, alpha } from '@mui/material';
+import CakeIcon from '@mui/icons-material/Cake';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 
-import type { CompleteProfile } from "../types";
+import type { CompleteProfile } from '../types';
 import {
   calculateAge,
   formatBirthDateShort,
   getBirthdayStatus,
   getInitials,
   isProfileIncomplete,
-} from "../utils";
-import { getGenderStyle, roleConfig } from "./profileStyles";
+} from '../utils';
+import { getGenderStyle, roleConfig } from './profileStyles';
 
 interface ProfileListRowProps {
   profile: CompleteProfile;
@@ -24,7 +24,7 @@ const ProfileListRow: React.FC<ProfileListRowProps> = ({ profile, onClick }) => 
   const genderStyle = getGenderStyle(profile.personalData?.gender);
   const birthDate = profile.personalData?.birthDate;
   const age = calculateAge(birthDate);
-  const isBirthdayToday = getBirthdayStatus(birthDate) === "today";
+  const isBirthdayToday = getBirthdayStatus(birthDate) === 'today';
   const incomplete = isProfileIncomplete(profile);
 
   return (
@@ -35,24 +35,24 @@ const ProfileListRow: React.FC<ProfileListRowProps> = ({ profile, onClick }) => 
       tabIndex={0}
       onClick={onClick}
       onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
+        if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           onClick();
         }
       }}
       sx={{
-        display: "flex",
-        alignItems: "center",
+        display: 'flex',
+        alignItems: 'center',
         gap: 1.5,
         px: { xs: 1.5, sm: 2 },
         py: 1.25,
         borderRadius: 3,
         border: 1,
-        borderColor: isBirthdayToday ? "#f6416c" : "divider",
-        cursor: "pointer",
-        transition: "all .2s ease",
-        "&:hover, &:focus-visible": {
-          outline: "none",
+        borderColor: isBirthdayToday ? '#f6416c' : 'divider',
+        cursor: 'pointer',
+        transition: 'all .2s ease',
+        '&:hover, &:focus-visible': {
+          outline: 'none',
           borderColor: genderStyle.color,
           bgcolor: alpha(genderStyle.color, 0.05),
           boxShadow: `0 6px 18px ${alpha(genderStyle.color, 0.14)}`,
@@ -66,7 +66,7 @@ const ProfileListRow: React.FC<ProfileListRowProps> = ({ profile, onClick }) => 
           width: 42,
           height: 42,
           fontWeight: 800,
-          background: profile.image?.url ? "transparent" : genderStyle.gradient,
+          background: profile.image?.url ? 'transparent' : genderStyle.gradient,
         }}
       >
         {!profile.image?.url && getInitials(profile.name)}
@@ -76,7 +76,7 @@ const ProfileListRow: React.FC<ProfileListRowProps> = ({ profile, onClick }) => 
         <Typography variant="subtitle2" fontWeight={800} noWrap title={profile.name}>
           {profile.name}
         </Typography>
-        <Typography variant="caption" color="text.secondary" noWrap sx={{ display: "block" }}>
+        <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>
           {profile.email}
         </Typography>
       </Box>
@@ -85,23 +85,29 @@ const ProfileListRow: React.FC<ProfileListRowProps> = ({ profile, onClick }) => 
         direction="row"
         spacing={1}
         alignItems="center"
-        sx={{ display: { xs: "none", sm: "flex" }, flexShrink: 0 }}
+        sx={{ display: { xs: 'none', sm: 'flex' }, flexShrink: 0 }}
       >
         {birthDate ? (
           <Chip
             size="small"
-            icon={<CakeIcon sx={{ fontSize: "14px !important" }} />}
-            label={`${formatBirthDateShort(birthDate)}${age !== null ? ` · ${age}` : ""}`}
+            icon={<CakeIcon sx={{ fontSize: '14px !important' }} />}
+            label={`${formatBirthDateShort(birthDate)}${age !== null ? ` · ${age}` : ''}`}
             sx={{
               height: 24,
               fontWeight: 600,
-              bgcolor: isBirthdayToday ? alpha("#f6416c", 0.12) : "action.hover",
-              color: isBirthdayToday ? "#f6416c" : "text.secondary",
+              bgcolor: isBirthdayToday ? alpha('#f6416c', 0.12) : 'action.hover',
+              color: isBirthdayToday ? '#f6416c' : 'text.secondary',
             }}
           />
         ) : null}
         {incomplete ? (
-          <Chip size="small" color="warning" variant="outlined" label="Incompleto" sx={{ height: 24 }} />
+          <Chip
+            size="small"
+            color="warning"
+            variant="outlined"
+            label="Incompleto"
+            sx={{ height: 24 }}
+          />
         ) : null}
       </Stack>
 
@@ -116,7 +122,7 @@ const ProfileListRow: React.FC<ProfileListRowProps> = ({ profile, onClick }) => 
           flexShrink: 0,
         }}
       />
-      <ChevronRightIcon fontSize="small" sx={{ color: "text.disabled" }} />
+      <ChevronRightIcon fontSize="small" sx={{ color: 'text.disabled' }} />
     </Paper>
   );
 };

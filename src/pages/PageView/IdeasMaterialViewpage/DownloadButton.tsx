@@ -10,12 +10,12 @@ interface DownloadButtonProps {
   fullWidth?: boolean;
 }
 
-export default function DownloadButton({ 
-  url, 
-  filename, 
+export default function DownloadButton({
+  url,
+  filename,
   disabled = false,
   size = 'small',
-  fullWidth = false 
+  fullWidth = false,
 }: DownloadButtonProps) {
   const [loading, setLoading] = useState(false);
   const mountedRef = useRef(true);
@@ -65,7 +65,8 @@ export default function DownloadButton({
   };
 
   return (
-    <Button data-testid="page-view-ideas-material-viewpage-download-button"
+    <Button
+      data-testid="page-view-ideas-material-viewpage-download-button"
       variant="contained"
       color="primary"
       startIcon={loading ? <CircularProgress size={14} color="inherit" /> : <DownloadIcon />}

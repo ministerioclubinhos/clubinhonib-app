@@ -1,9 +1,4 @@
-import type {
-  MediaItem,
-  MediaPlatform,
-  MediaType,
-  MediaUploadType,
-} from '@/store/slices/types';
+import type { MediaItem, MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
 import type { RouteData } from '@/store/slices/route/routeSlice';
 
 export enum MaterialGalleryCategory {

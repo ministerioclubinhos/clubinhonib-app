@@ -1,25 +1,21 @@
-import React, { useMemo, useState } from "react";
-import { Button, Grid2 } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
+import React, { useMemo, useState } from 'react';
+import { Button, Grid2 } from '@mui/material';
+import AddIcon from '@mui/icons-material/Add';
 
-import {
-  ListingLayout,
-  ListingToolbar,
-  type ListingFilter,
-} from "@/components/common/listing";
-import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
-import { useAuthRole } from "@/utils/useAuthRole";
-import ToggleActiveConfirmDialog from "@/components/common/modal/ToggleActiveConfirmDialog";
-import { ToggleActiveSubject } from "@/components/common/modal/types";
+import { ListingLayout, ListingToolbar, type ListingFilter } from '@/components/common/listing';
+import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
+import { useAuthRole } from '@/utils/useAuthRole';
+import ToggleActiveConfirmDialog from '@/components/common/modal/ToggleActiveConfirmDialog';
+import { ToggleActiveSubject } from '@/components/common/modal/types';
 
-import ChildCard from "./components/ChildCard";
-import ChildFormDialog from "./components/ChildFormDialog";
-import ChildrenDateFilters from "./components/ChildrenDateFilters";
-import ChildViewDialog from "./components/ChildViewDialog";
-import { useChildMutations, useChildren } from "./hooks";
-import { ANY_FILTER, CHILDREN_PAGE_SIZE_OPTIONS } from "./constants";
-import { childToForm, emptyChildForm } from "./utils";
-import type { ChildFormValues, ChildResponse } from "./types";
+import ChildCard from './components/ChildCard';
+import ChildFormDialog from './components/ChildFormDialog';
+import ChildrenDateFilters from './components/ChildrenDateFilters';
+import ChildViewDialog from './components/ChildViewDialog';
+import { useChildMutations, useChildren } from './hooks';
+import { ANY_FILTER, CHILDREN_PAGE_SIZE_OPTIONS } from './constants';
+import { childToForm, emptyChildForm } from './utils';
+import type { ChildFormValues, ChildResponse } from './types';
 
 export default function ChildrenManager() {
   // Excluir criança é só do administrador; a API recusa os outros papéis.
@@ -57,28 +53,27 @@ export default function ChildrenManager() {
   const [confirmDelete, setConfirmDelete] = useState<ChildResponse | null>(null);
   const [confirmToggle, setConfirmToggle] = useState<ChildResponse | null>(null);
 
-  const formMode = form?.id ? "edit" : "create";
+  const formMode = form?.id ? 'edit' : 'create';
 
   const toolbarFilters = useMemo<ListingFilter[]>(
     () => [
       {
-        id: "isActive",
-        label: "Situação",
-        value:
-          filters.isActive === undefined ? ANY_FILTER : String(filters.isActive),
+        id: 'isActive',
+        label: 'Situação',
+        value: filters.isActive === undefined ? ANY_FILTER : String(filters.isActive),
         options: [
-          { value: ANY_FILTER, label: "Ativas e inativas" },
-          { value: "true", label: "Ativas" },
-          { value: "false", label: "Inativas" },
+          { value: ANY_FILTER, label: 'Ativas e inativas' },
+          { value: 'true', label: 'Ativas' },
+          { value: 'false', label: 'Inativas' },
         ],
         onChange: (value) =>
           setFilters((current) => ({
             ...current,
-            isActive: value === ANY_FILTER ? undefined : value === "true",
+            isActive: value === ANY_FILTER ? undefined : value === 'true',
           })),
       },
     ],
-    [filters, setFilters],
+    [filters, setFilters]
   );
 
   /** Quantos filtros da área expansível estão preenchidos. */
@@ -88,19 +83,17 @@ export default function ChildrenManager() {
     filters.birthDateTo,
     filters.joinedFrom,
     filters.joinedTo,
-  ].filter((value) => value !== undefined && value !== "").length;
+  ].filter((value) => value !== undefined && value !== '').length;
 
   const closeForm = () => {
     setForm(null);
-    setActionError("");
+    setActionError('');
   };
 
   const handleSubmit = async () => {
     if (!form) return;
 
-    const ok = form.id
-      ? await updateChild(form.id, form)
-      : await createChild(form);
+    const ok = form.id ? await updateChild(form.id, form) : await createChild(form);
 
     if (ok) {
       closeForm();
@@ -129,12 +122,11 @@ export default function ChildrenManager() {
   };
 
   return (
-    <ListingLayout data-testid="children-children-manager"
+    <ListingLayout
+      data-testid="children-children-manager"
       title="Crianças"
       summary={
-        total > 0
-          ? `${total} criança(s) encontrada(s)`
-          : "Nenhuma criança para os filtros atuais"
+        total > 0 ? `${total} criança(s) encontrada(s)` : 'Nenhuma criança para os filtros atuais'
       }
       toolbar={
         <ListingToolbar
@@ -142,9 +134,7 @@ export default function ChildrenManager() {
           searchPlaceholder="Buscar por nome, responsável ou telefone…"
           onSearchChange={setSearch}
           filters={toolbarFilters}
-          extraFilters={
-            <ChildrenDateFilters filters={filters} onChange={setFilters} />
-          }
+          extraFilters={<ChildrenDateFilters filters={filters} onChange={setFilters} />}
           extraFilterCount={extraFilterCount}
           onClearFilters={() => setFilters({})}
           onRefresh={refresh}
@@ -164,8 +154,8 @@ export default function ChildrenManager() {
       loading={loading}
       error={error || actionError}
       onDismissError={() => {
-        setError("");
-        setActionError("");
+        setError('');
+        setActionError('');
       }}
       itemCount={items.length}
       emptyTitle="Nenhuma criança encontrada"
@@ -204,7 +194,7 @@ export default function ChildrenManager() {
 
           <DeleteConfirmDialog
             open={!!confirmDelete}
-            title={confirmDelete?.name ?? ""}
+            title={confirmDelete?.name ?? ''}
             loading={actionLoading}
             onClose={() => setConfirmDelete(null)}
             onConfirm={handleDelete}
@@ -213,7 +203,7 @@ export default function ChildrenManager() {
           <ToggleActiveConfirmDialog
             subject={ToggleActiveSubject.Child}
             open={!!confirmToggle}
-            title={confirmToggle?.name ?? ""}
+            title={confirmToggle?.name ?? ''}
             isActive={confirmToggle?.isActive ?? false}
             loading={actionLoading}
             onClose={() => setConfirmToggle(null)}

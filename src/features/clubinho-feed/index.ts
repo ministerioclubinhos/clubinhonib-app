@@ -12,10 +12,6 @@ export { FeedLightboxDialog } from './components/FeedLightboxDialog';
 export { FeedMediaFrame } from './components/FeedMediaFrame';
 export { FeedPhotoWall } from './components/FeedPhotoWall';
 export { FeedPostCard } from './components/FeedPostCard';
-export {
-  FeedEmptyState,
-  FeedErrorState,
-  FeedLoadingSkeleton,
-} from './components/FeedStates';
+export { FeedEmptyState, FeedErrorState, FeedLoadingSkeleton } from './components/FeedStates';
 export { FeedStoriesStrip } from './components/FeedStoriesStrip';
 export { FeedTimelineRail } from './components/FeedTimelineRail';

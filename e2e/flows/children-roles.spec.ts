@@ -12,7 +12,12 @@ import {
   type LaunchWindow,
   type SeededChild,
 } from '../support/children';
-import { COORDINATOR_EMAIL, COORDINATOR_PASSWORD, TEACHER_EMAIL, TEACHER_PASSWORD } from '../support/env';
+import {
+  COORDINATOR_EMAIL,
+  COORDINATOR_PASSWORD,
+  TEACHER_EMAIL,
+  TEACHER_PASSWORD,
+} from '../support/env';
 import { loginAs } from '../support/session';
 
 /**
@@ -79,11 +84,14 @@ for (const role of ROLES) {
       ownClubId = ownClubs[0].id;
 
       window = await launchWindow(admin);
-      const weekly = await admin.get<{ clubs: { clubId: string }[] }>('/statistics/attendance/week', {
-        year: window.year ?? new Date().getFullYear(),
-        week: window.currentWeek ?? 1,
-        limit: 50,
-      });
+      const weekly = await admin.get<{ clubs: { clubId: string }[] }>(
+        '/statistics/attendance/week',
+        {
+          year: window.year ?? new Date().getFullYear(),
+          week: window.currentWeek ?? 1,
+          limit: 50,
+        }
+      );
       const own = new Set(ownClubs.map((club) => club.id));
       otherClubId = weekly.clubs.find((club) => !own.has(club.clubId))?.clubId ?? null;
 
@@ -115,9 +123,10 @@ for (const role of ROLES) {
 
     test('a criança que ele cadastra fica com ele como autor', async () => {
       const child = await seedOwn();
-      const saved = await admin.get<{ createdBy: { id: string; name: string } | null; club: { id: string } | null }>(
-        `/children/${child.id}`,
-      );
+      const saved = await admin.get<{
+        createdBy: { id: string; name: string } | null;
+        club: { id: string } | null;
+      }>(`/children/${child.id}`);
 
       expect(saved.createdBy).toEqual({ id: me.id, name: me.name });
       expect(saved.club?.id).toBe(ownClubId);
@@ -147,7 +156,7 @@ for (const role of ROLES) {
       const child = await seedOwn();
       const created = await scoped.post<{ id: string; teacherProfileId: string | null }>(
         '/pagelas',
-        pagelaBody(child.id, window, { teacherProfileId: me.teacherProfile?.id }),
+        pagelaBody(child.id, window, { teacherProfileId: me.teacherProfile?.id })
       );
       // O administrador corrige a pagela: o autor e o professor continuam os mesmos.
       await admin.patch(`/pagelas/${created.id}`, { notes: 'Corrigida pela administração' });
@@ -182,7 +191,10 @@ for (const role of ROLES) {
       expect(decision.createdBy).toEqual({ id: me.id, name: me.name });
 
       // E as regras valem para ele também.
-      const second = await scoped.send('POST', '/accepted-christs', { childId: child.id, decision: 'ACCEPTED' });
+      const second = await scoped.send('POST', '/accepted-christs', {
+        childId: child.id,
+        decision: 'ACCEPTED',
+      });
       expect(second).toMatchObject({ status: 409, code: 'CHILD_7005' });
     });
 
@@ -192,14 +204,22 @@ for (const role of ROLES) {
       await expect(page.getByText(child.name)).toBeVisible();
 
       await page.getByRole('switch', { name: 'Desativar criança' }).click();
-      await page.getByRole('dialog').getByRole('button', { name: /^Desativar/ }).click();
+      await page
+        .getByRole('dialog')
+        .getByRole('button', { name: /^Desativar/ })
+        .click();
       await expect(page.getByText('Criança desativada com sucesso')).toBeVisible();
       expect((await childInList(admin, child)).isActive).toBe(false);
 
-      const updated = await admin.get<{ updatedBy: { id: string } | null }>(`/children/${child.id}`);
+      const updated = await admin.get<{ updatedBy: { id: string } | null }>(
+        `/children/${child.id}`
+      );
       expect(updated.updatedBy?.id).toBe(me.id);
 
-      const decision = await scoped.send('POST', '/accepted-christs', { childId: child.id, decision: 'ACCEPTED' });
+      const decision = await scoped.send('POST', '/accepted-christs', {
+        childId: child.id,
+        decision: 'ACCEPTED',
+      });
       expect(decision).toMatchObject({ status: 409, code: 'CHILD_7003' });
       if (window.open) {
         const pagela = await scoped.send('POST', '/pagelas', pagelaBody(child.id, window));
@@ -223,7 +243,10 @@ for (const role of ROLES) {
       await expect(page.getByRole('button', { name: /Salvar/ })).toHaveCount(0);
 
       expect((await scoped.send('GET', `/children/${outsider.id}`)).status).toBe(404);
-      const decision = await scoped.send('POST', '/accepted-christs', { childId: outsider.id, decision: 'ACCEPTED' });
+      const decision = await scoped.send('POST', '/accepted-christs', {
+        childId: outsider.id,
+        decision: 'ACCEPTED',
+      });
       expect(decision.status).toBe(404);
       if (window.open) {
         const pagela = await scoped.send('POST', '/pagelas', pagelaBody(outsider.id, window));
@@ -234,13 +257,21 @@ for (const role of ROLES) {
     });
 
     test('não cadastra sem clubinho nem em clubinho que não é dele', async () => {
-      const body = { name: 'E2E Recusada', birthDate: '2018-05-10', guardianName: 'Responsável E2E', gender: 'F' };
+      const body = {
+        name: 'E2E Recusada',
+        birthDate: '2018-05-10',
+        guardianName: 'Responsável E2E',
+        gender: 'F',
+      };
 
       const semClubinho = await scoped.send('POST', '/children', body);
       expect(semClubinho).toMatchObject({ status: 403, code: 'CHILD_7002' });
 
       test.skip(!otherClubId, 'não há outro clubinho ativo neste banco');
-      const outroClubinho = await scoped.send('POST', '/children', { ...body, clubId: otherClubId });
+      const outroClubinho = await scoped.send('POST', '/children', {
+        ...body,
+        clubId: otherClubId,
+      });
       expect([403, 404]).toContain(outroClubinho.status);
     });
 

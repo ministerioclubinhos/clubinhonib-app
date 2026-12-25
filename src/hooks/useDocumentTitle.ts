@@ -12,7 +12,7 @@ import { resolveDocumentTitle, resolveRestoredTitle } from '@/utils/documentTitl
  */
 export function useDocumentTitle(
   title?: string | null,
-  options: UseDocumentTitleOptions = {},
+  options: UseDocumentTitleOptions = {}
 ): void {
   const { restoreOnUnmount = true, defaultTitle = DEFAULT_APP_TITLE } = options;
 

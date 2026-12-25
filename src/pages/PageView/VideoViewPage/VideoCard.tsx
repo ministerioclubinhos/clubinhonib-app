@@ -1,24 +1,15 @@
-import { Fragment, useState, useMemo } from "react";
-import { 
-  Typography, 
-  Box, 
-  Dialog, 
-  IconButton,
-  Paper,
-  useTheme,
-  Chip,
-  Zoom,
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
-import VideoFileIcon from "@mui/icons-material/VideoFile";
-import { motion } from "framer-motion";
-import VideoPlayer from "./VideoPlayer";
-import { MediaItem, MediaUploadType } from "@/store/slices/types";
-import { getPreferredThumb } from "@/utils/video";
+import { Fragment, useState, useMemo } from 'react';
+import { Typography, Box, Dialog, IconButton, Paper, useTheme, Chip, Zoom } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import VideoFileIcon from '@mui/icons-material/VideoFile';
+import { motion } from 'framer-motion';
+import VideoPlayer from './VideoPlayer';
+import { MediaItem, MediaUploadType } from '@/store/slices/types';
+import { getPreferredThumb } from '@/utils/video';
 
-interface Props { 
-  video: MediaItem 
+interface Props {
+  video: MediaItem;
 }
 
 const VideoCard = ({ video }: Props) => {
@@ -30,9 +21,10 @@ const VideoCard = ({ video }: Props) => {
 
   return (
     <Fragment>
-      <motion.div data-testid="page-view-video-view-page-video-card"
-        initial={{ opacity: 0, y: 16 }} 
-        animate={{ opacity: 1, y: 0 }} 
+      <motion.div
+        data-testid="page-view-video-view-page-video-card"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
         whileHover={{ y: -2 }}
       >
@@ -56,11 +48,10 @@ const VideoCard = ({ video }: Props) => {
             },
           }}
         >
-          
-          <Box 
-            sx={{ 
-              position: 'relative', 
-              borderRadius: { xs: 2, md: 3 }, 
+          <Box
+            sx={{
+              position: 'relative',
+              borderRadius: { xs: 2, md: 3 },
               overflow: 'hidden',
               mb: 2,
               bgcolor: 'grey.100',
@@ -92,8 +83,8 @@ const VideoCard = ({ video }: Props) => {
                 }}
               />
             ) : (
-              <Box 
-                sx={{ 
+              <Box
+                sx={{
                   height: { xs: 160, md: 200 },
                   display: 'flex',
                   alignItems: 'center',
@@ -105,13 +96,13 @@ const VideoCard = ({ video }: Props) => {
               </Box>
             )}
 
-            <Box 
-              sx={{ 
-                position: 'absolute', 
-                inset: 0, 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center', 
+            <Box
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
                 background: 'linear-gradient(180deg, rgba(0,0,0,.0) 0%, rgba(0,0,0,.35) 100%)',
                 '&:hover': {
                   background: 'linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.45) 100%)',
@@ -134,19 +125,18 @@ const VideoCard = ({ video }: Props) => {
                   },
                 }}
               >
-                <PlayArrowIcon 
-                  sx={{ 
-                    fontSize: { xs: '2rem', md: '2.5rem' }, 
+                <PlayArrowIcon
+                  sx={{
+                    fontSize: { xs: '2rem', md: '2.5rem' },
                     color: 'primary.main',
-                    ml: 0.5, 
-                  }} 
+                    ml: 0.5,
+                  }}
                 />
               </Box>
             </Box>
           </Box>
 
           <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-            
             <Box display="flex" alignItems="center" gap={1} mb={1}>
               <VideoFileIcon sx={{ fontSize: '1rem', color: 'primary.main' }} />
               {fileSize && (
@@ -162,8 +152,8 @@ const VideoCard = ({ video }: Props) => {
               )}
             </Box>
 
-            <Typography 
-              variant="h6" 
+            <Typography
+              variant="h6"
               fontWeight="bold"
               sx={{
                 fontSize: { xs: '1rem', md: '1.1rem' },
@@ -174,10 +164,10 @@ const VideoCard = ({ video }: Props) => {
             >
               {video.title}
             </Typography>
-            
+
             {video.description && (
-              <Typography 
-                variant="body2" 
+              <Typography
+                variant="body2"
                 color="text.secondary"
                 sx={{
                   fontSize: { xs: '0.85rem', md: '0.9rem' },
@@ -192,22 +182,23 @@ const VideoCard = ({ video }: Props) => {
         </Paper>
       </motion.div>
 
-      <Dialog data-testid="page-view-video-view-page-video-card"
-        fullWidth 
-        maxWidth="lg" 
-        open={open} 
-        onClose={() => setOpen(false)} 
-        PaperProps={{ 
-          sx: { 
+      <Dialog
+        data-testid="page-view-video-view-page-video-card"
+        fullWidth
+        maxWidth="lg"
+        open={open}
+        onClose={() => setOpen(false)}
+        PaperProps={{
+          sx: {
             borderRadius: { xs: 3, md: 4 },
             bgcolor: 'transparent',
             boxShadow: 'none',
-          } 
+          },
         }}
       >
         <Box sx={{ position: 'relative' }}>
-          <IconButton 
-            onClick={() => setOpen(false)} 
+          <IconButton
+            onClick={() => setOpen(false)}
             aria-label="Fechar"
             sx={{
               position: 'absolute',
@@ -223,7 +214,7 @@ const VideoCard = ({ video }: Props) => {
           >
             <CloseIcon />
           </IconButton>
-          
+
           <Box sx={{ px: { xs: 2, md: 3 }, pb: 3 }}>
             <Zoom in={open} timeout={300}>
               <Box>

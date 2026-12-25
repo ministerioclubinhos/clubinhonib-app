@@ -6,7 +6,15 @@ import { cardOf, searchListing } from '../support/ui';
 type WeekPage = { id: string; title: string; currentWeek: boolean };
 type Paged = { data: WeekPage[] };
 
-const video = { title: 'Link', description: 'yt', uploadType: 'link', mediaType: 'video', isLocalFile: false, url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', platformType: 'youtube' };
+const video = {
+  title: 'Link',
+  description: 'yt',
+  uploadType: 'link',
+  mediaType: 'video',
+  isLocalFile: false,
+  url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+  platformType: 'youtube',
+};
 
 /**
  * Listagem de materiais semanais (`/adm/paginas-materiais-semanais`) e o
@@ -21,14 +29,24 @@ test.describe('Materiais semanais: listagem e API', () => {
 
   test.beforeAll(async () => {
     api = await ApiClient.login();
-    previousCurrent = await api.get<WeekPage | null>('/week-material-pages/current-week').catch(() => null);
+    previousCurrent = await api
+      .get<WeekPage | null>('/week-material-pages/current-week')
+      .catch(() => null);
     created = await api.postMultipart<WeekPage>('/week-material-pages', {
-      weekMaterialsPageData: JSON.stringify({ pageTitle: `E2E Lista ${suffix}`, pageSubtitle: 'Sub', pageDescription: 'Desc', videos: [video] }),
+      weekMaterialsPageData: JSON.stringify({
+        pageTitle: `E2E Lista ${suffix}`,
+        pageSubtitle: 'Sub',
+        pageDescription: 'Desc',
+        videos: [video],
+      }),
     });
   });
 
   test.afterAll(async () => {
-    if (previousCurrent?.id) await api.post(`/week-material-pages/current-week/${previousCurrent.id}`).catch(() => undefined);
+    if (previousCurrent?.id)
+      await api
+        .post(`/week-material-pages/current-week/${previousCurrent.id}`)
+        .catch(() => undefined);
     if (created) await api.delete(`/week-material-pages/${created.id}`).catch(() => undefined);
     await api.dispose();
   });
@@ -37,7 +55,8 @@ test.describe('Materiais semanais: listagem e API', () => {
     const listRequests: URL[] = [];
     page.on('request', (request) => {
       const url = new URL(request.url());
-      if (request.method() === 'GET' && url.pathname === '/week-material-pages') listRequests.push(url);
+      if (request.method() === 'GET' && url.pathname === '/week-material-pages')
+        listRequests.push(url);
     });
 
     await page.goto('/adm/paginas-materiais-semanais');
@@ -51,10 +70,14 @@ test.describe('Materiais semanais: listagem e API', () => {
     expect(first.searchParams.has('searchString')).toBe(false);
 
     await searchListing(page, suffix);
-    await expect(cardOf(page, 'week-materials', 'week-material-list-card', created.id)).toBeVisible();
+    await expect(
+      cardOf(page, 'week-materials', 'week-material-list-card', created.id)
+    ).toBeVisible();
     // A busca é debounced: a requisição com `searchString` chega logo depois de digitar.
     await expect
-      .poll(() => listRequests.some((url) => url.searchParams.get('searchString') === suffix), { message: 'a busca não chegou à API como searchString' })
+      .poll(() => listRequests.some((url) => url.searchParams.get('searchString') === suffix), {
+        message: 'a busca não chegou à API como searchString',
+      })
       .toBe(true);
   });
 
@@ -64,15 +87,25 @@ test.describe('Materiais semanais: listagem e API', () => {
     const card = cardOf(page, 'week-materials', 'week-material-list-card', created.id);
     await expect(card).toBeVisible();
 
-    const request = page.waitForRequest((req) => req.method() === 'POST' && req.url().endsWith(`/week-material-pages/current-week/${created.id}`));
+    const request = page.waitForRequest(
+      (req) =>
+        req.method() === 'POST' &&
+        req.url().endsWith(`/week-material-pages/current-week/${created.id}`)
+    );
     await card.getByTestId(`week-materials-card-set-current-${created.id}`).click();
     const dialog = page.getByTestId('week-materials-set-current-week-confirm-dialog');
     await expect(dialog).toBeVisible();
     await dialog.getByTestId('week-materials-set-current-week-confirm-dialog-confirm').click();
     await request;
 
-    await expect.poll(async () => (await api.get<WeekPage>(`/week-material-pages/${created.id}`)).currentWeek).toBe(true);
-    const list = await api.get<Paged>('/week-material-pages', { page: 1, limit: 100, currentWeek: true });
+    await expect
+      .poll(async () => (await api.get<WeekPage>(`/week-material-pages/${created.id}`)).currentWeek)
+      .toBe(true);
+    const list = await api.get<Paged>('/week-material-pages', {
+      page: 1,
+      limit: 100,
+      currentWeek: true,
+    });
     expect(list.data.map((p) => p.id)).toEqual([created.id]);
   });
 });

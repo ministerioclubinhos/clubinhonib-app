@@ -1,10 +1,4 @@
-import {
-  EventNote,
-  Lightbulb,
-  MenuBook,
-  PhotoLibrary,
-  VideoLibrary,
-} from '@mui/icons-material';
+import { EventNote, Lightbulb, MenuBook, PhotoLibrary, VideoLibrary } from '@mui/icons-material';
 
 import { IdeasPageForm } from '@/features/ideas-pages';
 import { ImagePageForm } from '@/features/image-pages';
@@ -25,8 +19,7 @@ export const PAGE_TEMPLATES: readonly PageTemplateDefinition[] = [
   {
     id: PageTemplateId.WEEK_MATERIALS,
     title: 'Materiais da Semana',
-    description:
-      'Página da visita semanal, com vídeos, documentos, imagens e áudios.',
+    description: 'Página da visita semanal, com vídeos, documentos, imagens e áudios.',
     icon: <EventNote sx={{ fontSize: TEMPLATE_ICON_SIZE }} color="primary" />,
     render: () => <WeekMaterialPageForm fromTemplatePage={true} />,
   },

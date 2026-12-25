@@ -33,13 +33,17 @@ test.describe('Painel: menu lateral', () => {
       await page.goto(path);
       await expect(page.getByTestId('adm-admin-layout')).toBeVisible();
       await expect(section(page, title)).toHaveAttribute('aria-expanded', 'true');
-      for (const other of ['Operacional', 'Materiais', 'Conteúdo', 'Pessoas'].filter((t) => t !== title)) {
+      for (const other of ['Operacional', 'Materiais', 'Conteúdo', 'Pessoas'].filter(
+        (t) => t !== title
+      )) {
         await expect(section(page, other)).toHaveAttribute('aria-expanded', 'false');
       }
     });
   }
 
-  test('agrupa ideias com materiais e deixa Conteúdo com criação e publicações', async ({ page }) => {
+  test('agrupa ideias com materiais e deixa Conteúdo com criação e publicações', async ({
+    page,
+  }) => {
     await page.goto('/adm/paginas-ideias');
     const materiais = sectionItems(page, 'Materiais');
     await expect(materiais.getByText('Materiais semanais')).toBeVisible();

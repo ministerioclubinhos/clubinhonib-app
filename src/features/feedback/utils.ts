@@ -1,10 +1,6 @@
 import { FeedbackCategory, FeedbackCategoryLabels } from '@/store/slices/types';
 
-import {
-  EMPTY_VALUE,
-  FEEDBACKS_DEFAULT_ORDER,
-  FEEDBACKS_DEFAULT_SORT,
-} from './constants';
+import { EMPTY_VALUE, FEEDBACKS_DEFAULT_ORDER, FEEDBACKS_DEFAULT_SORT } from './constants';
 import type {
   CreateFeedbackRequest,
   FeedbackFilters,
@@ -17,9 +13,7 @@ import type {
 } from './types';
 
 /** Quais campos obrigatórios ficaram pendentes. */
-export const validateFeedbackForm = (
-  values: FeedbackFormValues,
-): FeedbackFormErrors => ({
+export const validateFeedbackForm = (values: FeedbackFormValues): FeedbackFormErrors => ({
   rating: values.rating === null,
   comment: values.comment.trim() === '',
   category: values.category === '',
@@ -32,9 +26,7 @@ export const validateFeedbackForm = (
  * servidor assina a avaliação com o perfil. Campos do servidor no corpo fazem
  * a validação global recusar a requisição inteira.
  */
-export const buildFeedbackRequest = (
-  values: FeedbackFormValues,
-): CreateFeedbackRequest => ({
+export const buildFeedbackRequest = (values: FeedbackFormValues): CreateFeedbackRequest => ({
   rating: values.rating as number,
   comment: values.comment.trim(),
   category: values.category as FeedbackCategory,
@@ -59,9 +51,7 @@ export const feedbackInitials = (name?: string | null): string => {
  * Verde a partir de 4, âmbar no 3, vermelho abaixo disso — a mesma escala das
  * outras listagens administrativas.
  */
-export const ratingAccent = (
-  rating: number,
-): 'success' | 'warning' | 'error' => {
+export const ratingAccent = (rating: number): 'success' | 'warning' | 'error' => {
   if (rating >= 4) return 'success';
   if (rating === 3) return 'warning';
   return 'error';

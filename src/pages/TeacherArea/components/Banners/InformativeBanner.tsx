@@ -31,8 +31,7 @@ const InformativeBanner: React.FC = () => {
   const informativeRoutes = useMemo(
     () =>
       routes.filter(
-        (route) =>
-          route.entityType === MediaTargetType.Informative && route.public === true
+        (route) => route.entityType === MediaTargetType.Informative && route.public === true
       ),
     [routes]
   );
@@ -87,7 +86,9 @@ const InformativeBanner: React.FC = () => {
             gap: { xs: 1.5, md: 2 },
           }}
         >
-          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 1.25 }}>
+          <Box
+            sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 1.25 }}
+          >
             <Chip
               icon={<CampaignIcon sx={{ color: '#fff !important', fontSize: '1.05rem' }} />}
               label="Aviso da Liderança"

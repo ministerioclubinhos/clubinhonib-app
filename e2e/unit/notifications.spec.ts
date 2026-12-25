@@ -140,7 +140,10 @@ test.describe('preferências', () => {
 
   test('ida e volta preservam as escolhas', () => {
     const raw = serializePreferences({ soundEnabled: true, browserNotificationsEnabled: false });
-    expect(parsePreferences(raw)).toEqual({ soundEnabled: true, browserNotificationsEnabled: false });
+    expect(parsePreferences(raw)).toEqual({
+      soundEnabled: true,
+      browserNotificationsEnabled: false,
+    });
     expect(JSON.parse(raw)).toMatchObject({ version: 1 });
   });
 
@@ -149,9 +152,9 @@ test.describe('preferências', () => {
     expect(parsePreferences(JSON.stringify({ version: 2, soundEnabled: true }))).toEqual(
       parsePreferences(null)
     );
-    expect(
-      parsePreferences(JSON.stringify({ version: 1, soundEnabled: 'yes' })).soundEnabled
-    ).toBe(false);
+    expect(parsePreferences(JSON.stringify({ version: 1, soundEnabled: 'yes' })).soundEnabled).toBe(
+      false
+    );
   });
 });
 
@@ -161,7 +164,9 @@ test.describe('canal de alerta', () => {
   test('aba visível toca; com a central aberta, não toca', () => {
     expect(chooseAlertChannel(base)).toBe(NotificationAlertChannel.SOUND);
     expect(chooseAlertChannel({ ...base, centerOpen: true })).toBe(NotificationAlertChannel.NONE);
-    expect(chooseAlertChannel({ ...base, soundAllowed: false })).toBe(NotificationAlertChannel.NONE);
+    expect(chooseAlertChannel({ ...base, soundAllowed: false })).toBe(
+      NotificationAlertChannel.NONE
+    );
   });
 
   test('aba oculta usa o aviso do navegador e não soma o toque', () => {
@@ -201,7 +206,9 @@ test.describe('polling e retry', () => {
     expect(summaryPollInterval({ visible: false, hiddenChannelReady: false, stopped: false })).toBe(
       false
     );
-    expect(summaryPollInterval({ visible: true, hiddenChannelReady: true, stopped: true })).toBe(false);
+    expect(summaryPollInterval({ visible: true, hiddenChannelReady: true, stopped: true })).toBe(
+      false
+    );
   });
 
   test('autorização e ausência não se repetem; falhas transitórias têm backoff limitado', () => {
@@ -334,7 +341,9 @@ test.describe('pendências do perfil', () => {
 
   test('vínculo só para professor sem clubinho e com a flag ligada', () => {
     const ids = (role: UserRole, hasClub: boolean, clubLinkEnabled: boolean) =>
-      toPendingItems({ alerts: [], role, hasClub, clubLinkEnabled, onLinkClub }).map((item) => item.id);
+      toPendingItems({ alerts: [], role, hasClub, clubLinkEnabled, onLinkClub }).map(
+        (item) => item.id
+      );
     expect(ids(UserRole.TEACHER, false, true)).toEqual([PendingItemId.LINK_CLUB]);
     expect(ids(UserRole.TEACHER, true, true)).toEqual([]);
     expect(ids(UserRole.TEACHER, false, false)).toEqual([]);
@@ -377,7 +386,9 @@ test.describe('retorno pós-login', () => {
       resolvePostLoginDestination(UserRole.TEACHER, { pathname: '//evil.example/notificacoes' })
     ).toBe('/area-do-professor');
     expect(resolvePostLoginDestination(UserRole.COORDINATOR, undefined)).toBe('/adm');
-    expect(resolvePostLoginDestination(UserRole.TEACHER, 'notificacoes')).toBe('/area-do-professor');
+    expect(resolvePostLoginDestination(UserRole.TEACHER, 'notificacoes')).toBe(
+      '/area-do-professor'
+    );
     expect(
       resolvePostLoginDestination(UserRole.TEACHER, { pathname: '/notificacoes', search: 5 })
     ).toBe('/area-do-professor');

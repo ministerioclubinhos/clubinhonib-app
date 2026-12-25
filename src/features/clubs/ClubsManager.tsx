@@ -1,43 +1,30 @@
-import React, { useCallback, useMemo, useState } from "react";
-import { Button, Grid2 } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
-import { useSelector } from "react-redux";
+import React, { useCallback, useMemo, useState } from 'react';
+import { Button, Grid2 } from '@mui/material';
+import AddIcon from '@mui/icons-material/Add';
+import { useSelector } from 'react-redux';
 
-import {
-  ListingLayout,
-  ListingToolbar,
-  type ListingFilter,
-} from "@/components/common/listing";
-import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
-import ToggleActiveConfirmDialog from "@/components/common/modal/ToggleActiveConfirmDialog";
-import { ToggleActiveSubject } from "@/components/common/modal/types";
-import type { RootState } from "@/store/slices";
-import { clubLinkPermissionsOf } from "@/utils/clubLinkPermissions";
+import { ListingLayout, ListingToolbar, type ListingFilter } from '@/components/common/listing';
+import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
+import ToggleActiveConfirmDialog from '@/components/common/modal/ToggleActiveConfirmDialog';
+import { ToggleActiveSubject } from '@/components/common/modal/types';
+import type { RootState } from '@/store/slices';
+import { clubLinkPermissionsOf } from '@/utils/clubLinkPermissions';
 
-import ClubCard from "./components/ClubCard";
-import ClubCoordinatorDialog from "./components/ClubCoordinatorDialog";
-import ClubFormDialog from "./components/ClubFormDialog";
-import ClubTeachersDialog from "./components/ClubTeachersDialog";
-import ClubViewDialog from "./components/ClubViewDialog";
-import {
-  useClubDetails,
-  useClubFormOptions,
-  useClubMutations,
-  useClubs,
-} from "./hooks";
+import ClubCard from './components/ClubCard';
+import ClubCoordinatorDialog from './components/ClubCoordinatorDialog';
+import ClubFormDialog from './components/ClubFormDialog';
+import ClubTeachersDialog from './components/ClubTeachersDialog';
+import ClubViewDialog from './components/ClubViewDialog';
+import { useClubDetails, useClubFormOptions, useClubMutations, useClubs } from './hooks';
 import {
   ANY_FILTER,
   DEFAULT_CLUB_SORT,
   DEFAULT_PAGE_SIZE,
   EMPTY_CLUB_FORM,
   PAGE_SIZE_OPTIONS,
-} from "./constants";
-import {
-  buildCreateClubRequest,
-  buildUpdateClubRequest,
-  toClubFormValues,
-} from "./utils";
-import type { ClubFilters, ClubFormValues, ClubResponse } from "./types";
+} from './constants';
+import { buildCreateClubRequest, buildUpdateClubRequest, toClubFormValues } from './utils';
+import type { ClubFilters, ClubFormValues, ClubResponse } from './types';
 
 /**
  * A tela de clubinhos, sobre a casca compartilhada.
@@ -51,7 +38,7 @@ export default function ClubsManager() {
   const role = useSelector((state: RootState) => state.auth.user?.role);
   const permissoes = clubLinkPermissionsOf(role);
 
-  const [filters, setFilters] = useState<ClubFilters>({ searchString: "" });
+  const [filters, setFilters] = useState<ClubFilters>({ searchString: '' });
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [pageIndex, setPageIndex] = useState(0);
 
@@ -59,17 +46,11 @@ export default function ClubsManager() {
     pageIndex,
     pageSize,
     DEFAULT_CLUB_SORT,
-    filters,
+    filters
   );
 
-  const {
-    viewing,
-    setViewing,
-    loading: viewingLoading,
-    fetchClub,
-  } = useClubDetails();
-  const { coordinators, teachers, reloadOptions } =
-    useClubFormOptions();
+  const { viewing, setViewing, loading: viewingLoading, fetchClub } = useClubDetails();
+  const { coordinators, teachers, reloadOptions } = useClubFormOptions();
 
   const refresh = useCallback(async () => {
     await fetchPage();
@@ -94,44 +75,40 @@ export default function ClubsManager() {
     initialCoordinatorProfileId: string | null;
   } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<ClubResponse | null>(null);
-  const [confirmToggleActive, setConfirmToggleActive] =
-    useState<ClubResponse | null>(null);
-  const [managingTeachers, setManagingTeachers] =
-    useState<ClubResponse | null>(null);
-  const [managingCoordinator, setManagingCoordinator] =
-    useState<ClubResponse | null>(null);
+  const [confirmToggleActive, setConfirmToggleActive] = useState<ClubResponse | null>(null);
+  const [managingTeachers, setManagingTeachers] = useState<ClubResponse | null>(null);
+  const [managingCoordinator, setManagingCoordinator] = useState<ClubResponse | null>(null);
 
   const toolbarFilters = useMemo<ListingFilter[]>(
     () => [
       {
-        id: "isActive",
-        label: "Situação",
-        value:
-          filters.isActive === undefined ? ANY_FILTER : String(filters.isActive),
+        id: 'isActive',
+        label: 'Situação',
+        value: filters.isActive === undefined ? ANY_FILTER : String(filters.isActive),
         options: [
-          { value: ANY_FILTER, label: "Ativos e inativos" },
-          { value: "true", label: "Ativos" },
-          { value: "false", label: "Inativos" },
+          { value: ANY_FILTER, label: 'Ativos e inativos' },
+          { value: 'true', label: 'Ativos' },
+          { value: 'false', label: 'Inativos' },
         ],
         onChange: (value) => {
           setFilters((atual) => ({
             ...atual,
-            isActive: value === ANY_FILTER ? undefined : value === "true",
+            isActive: value === ANY_FILTER ? undefined : value === 'true',
           }));
           setPageIndex(0);
         },
       },
     ],
-    [filters],
+    [filters]
   );
 
   const openCreate = () => {
-    setDialogError("");
+    setDialogError('');
     setCreating({ ...EMPTY_CLUB_FORM, address: { ...EMPTY_CLUB_FORM.address } });
   };
 
   const startEdit = (club: ClubResponse) => {
-    setDialogError("");
+    setDialogError('');
     const values = toClubFormValues(club);
     setEditing({
       id: club.id,
@@ -150,10 +127,7 @@ export default function ClubsManager() {
 
   const submitEdit = async () => {
     if (!editing) return;
-    const ok = await updateClub(
-      editing.id,
-      buildUpdateClubRequest(editing.values),
-    );
+    const ok = await updateClub(editing.id, buildUpdateClubRequest(editing.values));
     if (ok) setEditing(null);
   };
 
@@ -176,10 +150,7 @@ export default function ClubsManager() {
    * só, então mandar o clubinho inteiro com a lista nova evita uma segunda
    * rota que faria a mesma coisa pela metade.
    */
-  const salvarVinculos = async (
-    club: ClubResponse,
-    mudanca: Partial<ClubFormValues>,
-  ) => {
+  const salvarVinculos = async (club: ClubResponse, mudanca: Partial<ClubFormValues>) => {
     const values = { ...toClubFormValues(club), ...mudanca };
     return updateClub(club.id, buildUpdateClubRequest(values));
   };
@@ -225,16 +196,15 @@ export default function ClubsManager() {
   };
 
   return (
-    <ListingLayout data-testid="clubs-clubs-manager"
+    <ListingLayout
+      data-testid="clubs-clubs-manager"
       title="Clubinhos"
       summary={
-        total > 0
-          ? `${total} clubinho(s) encontrado(s)`
-          : "Nenhum clubinho para os filtros atuais"
+        total > 0 ? `${total} clubinho(s) encontrado(s)` : 'Nenhum clubinho para os filtros atuais'
       }
       toolbar={
         <ListingToolbar
-          searchValue={filters.searchString ?? ""}
+          searchValue={filters.searchString ?? ''}
           searchPlaceholder="Buscar por número, cidade ou bairro…"
           onSearchChange={(value) => {
             setFilters((atual) => ({ ...atual, searchString: value }));
@@ -242,7 +212,7 @@ export default function ClubsManager() {
           }}
           filters={toolbarFilters}
           onClearFilters={() => {
-            setFilters({ searchString: "" });
+            setFilters({ searchString: '' });
             setPageIndex(0);
           }}
           onRefresh={() => void fetchPage()}
@@ -262,8 +232,8 @@ export default function ClubsManager() {
       loading={loading}
       error={error || dialogError}
       onDismissError={() => {
-        setError("");
-        setDialogError("");
+        setError('');
+        setDialogError('');
       }}
       itemCount={rows.length}
       emptyTitle="Nenhum clubinho encontrado"
@@ -295,7 +265,7 @@ export default function ClubsManager() {
             onChange={setCreating}
             onCancel={() => {
               setCreating(null);
-              setDialogError("");
+              setDialogError('');
             }}
             onSubmit={submitCreate}
             error={dialogError}
@@ -308,12 +278,10 @@ export default function ClubsManager() {
             mode="edit"
             open={!!editing}
             value={editing?.values ?? null}
-            onChange={(values) =>
-              setEditing((atual) => (atual ? { ...atual, values } : atual))
-            }
+            onChange={(values) => setEditing((atual) => (atual ? { ...atual, values } : atual))}
             onCancel={() => {
               setEditing(null);
-              setDialogError("");
+              setDialogError('');
             }}
             onSubmit={submitEdit}
             error={dialogError}
@@ -321,9 +289,7 @@ export default function ClubsManager() {
             coordinatorOptions={coordinators}
             teacherOptions={teachers}
             clubId={editing?.id ?? null}
-            initialCoordinatorProfileId={
-              editing?.initialCoordinatorProfileId ?? null
-            }
+            initialCoordinatorProfileId={editing?.initialCoordinatorProfileId ?? null}
           />
 
           <ClubTeachersDialog
@@ -338,7 +304,7 @@ export default function ClubsManager() {
             onUnlink={(teacher) => void desvincularProfessor(teacher)}
             onClose={() => {
               setManagingTeachers(null);
-              setDialogError("");
+              setDialogError('');
             }}
           />
 
@@ -354,13 +320,13 @@ export default function ClubsManager() {
             onUnlink={() => void desvincularCoordenador()}
             onClose={() => {
               setManagingCoordinator(null);
-              setDialogError("");
+              setDialogError('');
             }}
           />
 
           <DeleteConfirmDialog
             open={!!confirmDelete}
-            title={confirmDelete ? `Clubinho ${confirmDelete.number}` : ""}
+            title={confirmDelete ? `Clubinho ${confirmDelete.number}` : ''}
             loading={dialogLoading}
             onClose={() => setConfirmDelete(null)}
             onConfirm={submitDelete}
@@ -369,9 +335,7 @@ export default function ClubsManager() {
           <ToggleActiveConfirmDialog
             subject={ToggleActiveSubject.Club}
             open={!!confirmToggleActive}
-            title={
-              confirmToggleActive ? `Clubinho ${confirmToggleActive.number}` : ""
-            }
+            title={confirmToggleActive ? `Clubinho ${confirmToggleActive.number}` : ''}
             isActive={confirmToggleActive?.isActive ?? false}
             loading={dialogLoading}
             onClose={() => setConfirmToggleActive(null)}
@@ -395,11 +359,11 @@ export default function ClubsManager() {
             onToggleActive={() => setConfirmToggleActive(club)}
             onDelete={() => setConfirmDelete(club)}
             onManageTeachers={() => {
-              setDialogError("");
+              setDialogError('');
               setManagingTeachers(club);
             }}
             onManageCoordinator={() => {
-              setDialogError("");
+              setDialogError('');
               setManagingCoordinator(club);
             }}
           />

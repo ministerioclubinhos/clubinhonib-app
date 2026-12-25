@@ -28,7 +28,10 @@ export const PUBLIC_MEDIA_KIND_BY_ENTITY: Partial<Record<string, PublicMediaKind
   [MediaTargetType.VideosPage]: PublicMediaKind.Videos,
 };
 
-export const PUBLIC_MEDIA_KIND_LABEL: Record<PublicMediaKind, { singular: string; plural: string }> = {
+export const PUBLIC_MEDIA_KIND_LABEL: Record<
+  PublicMediaKind,
+  { singular: string; plural: string }
+> = {
   [PublicMediaKind.Photos]: { singular: 'Álbum de fotos', plural: 'Fotos' },
   [PublicMediaKind.Videos]: { singular: 'Galeria de vídeos', plural: 'Vídeos' },
 };

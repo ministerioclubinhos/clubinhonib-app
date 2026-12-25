@@ -5,10 +5,7 @@ import {
   apiGetOpenAiModels,
   apiSaveAiProviderSettings,
 } from './api';
-import {
-  AI_PROVIDER_MODELS_STALE_TIME_MS,
-  AI_PROVIDER_SETTINGS_STALE_TIME_MS,
-} from './constants';
+import { AI_PROVIDER_MODELS_STALE_TIME_MS, AI_PROVIDER_SETTINGS_STALE_TIME_MS } from './constants';
 import type { SaveAiProviderSettingsRequest } from './types';
 
 export const useAiProvidersKeys = {

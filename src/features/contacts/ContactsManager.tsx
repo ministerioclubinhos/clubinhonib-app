@@ -1,21 +1,17 @@
-import React, { useMemo, useState } from "react";
-import { Grid2 } from "@mui/material";
+import React, { useMemo, useState } from 'react';
+import { Grid2 } from '@mui/material';
 
-import {
-  ListingLayout,
-  ListingToolbar,
-  type ListingFilter,
-} from "@/components/common/listing";
-import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import { ListingLayout, ListingToolbar, type ListingFilter } from '@/components/common/listing';
+import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
 
-import ContactCard from "./components/ContactCard";
-import ContactDetailsModal from "./components/ContactDetailsModal";
-import { useContactMutations, useContacts } from "./hooks";
-import { CONTACTS_PAGE_SIZE_OPTIONS } from "./constants";
-import type { ContactResponse } from "./types";
+import ContactCard from './components/ContactCard';
+import ContactDetailsModal from './components/ContactDetailsModal';
+import { useContactMutations, useContacts } from './hooks';
+import { CONTACTS_PAGE_SIZE_OPTIONS } from './constants';
+import type { ContactResponse } from './types';
 
 /** Valor usado quando o filtro está sem seleção. */
-const ANY = "";
+const ANY = '';
 
 export default function ContactsManager() {
   const {
@@ -39,29 +35,27 @@ export default function ContactsManager() {
     useContactMutations(refresh);
 
   const [viewing, setViewing] = useState<ContactResponse | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState<ContactResponse | null>(
-    null,
-  );
+  const [confirmDelete, setConfirmDelete] = useState<ContactResponse | null>(null);
 
   const toolbarFilters = useMemo<ListingFilter[]>(
     () => [
       {
-        id: "read",
-        label: "Situação",
+        id: 'read',
+        label: 'Situação',
         value: filters.read === undefined ? ANY : String(filters.read),
         options: [
-          { value: ANY, label: "Todos" },
-          { value: "false", label: "Não lidos" },
-          { value: "true", label: "Lidos" },
+          { value: ANY, label: 'Todos' },
+          { value: 'false', label: 'Não lidos' },
+          { value: 'true', label: 'Lidos' },
         ],
         onChange: (value) =>
           setFilters((current) => ({
             ...current,
-            read: value === ANY ? undefined : value === "true",
+            read: value === ANY ? undefined : value === 'true',
           })),
       },
     ],
-    [filters, setFilters],
+    [filters, setFilters]
   );
 
   const handleToggleRead = async (contact: ContactResponse) => {
@@ -80,12 +74,13 @@ export default function ContactsManager() {
   };
 
   return (
-    <ListingLayout data-testid="contacts-contacts-manager"
+    <ListingLayout
+      data-testid="contacts-contacts-manager"
       title="Mensagens de contato"
       summary={
         total > 0
           ? `${total} mensagem(ns) encontrada(s)`
-          : "Nenhuma mensagem para os filtros atuais"
+          : 'Nenhuma mensagem para os filtros atuais'
       }
       toolbar={
         <ListingToolbar
@@ -99,8 +94,8 @@ export default function ContactsManager() {
       loading={loading}
       error={error || actionError}
       onDismissError={() => {
-        setError("");
-        setActionError("");
+        setError('');
+        setActionError('');
       }}
       itemCount={items.length}
       emptyTitle="Nenhuma mensagem encontrada"
@@ -126,7 +121,7 @@ export default function ContactsManager() {
 
           <DeleteConfirmDialog
             open={!!confirmDelete}
-            title={confirmDelete ? `mensagem de ${confirmDelete.name}` : ""}
+            title={confirmDelete ? `mensagem de ${confirmDelete.name}` : ''}
             onClose={() => setConfirmDelete(null)}
             onConfirm={handleDelete}
           />

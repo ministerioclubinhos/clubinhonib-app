@@ -1,16 +1,29 @@
 import {
-  Alert, Box, Button, IconButton, Dialog, DialogActions, DialogContent, DialogTitle,
-  FormControlLabel, Stack, Switch, TextField, Typography, useMediaQuery, useTheme
-} from "@mui/material";
-import { useEffect, useState } from "react";
-import { apiCreateAcceptedChrist, apiDeleteAcceptedChrist } from "../api";
-import { DECISION_LABELS, DECISION_NOTES_MAX_LENGTH, DECISION_TEXTS } from "../constants";
-import { hasAcceptedChrist } from "@/features/children/utils";
-import { extractErrorMessage } from "@/utils/apiError";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
-import type { ChildListItem } from "@/features/children/types";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import FavoriteIcon from "@mui/icons-material/Favorite";
+  Alert,
+  Box,
+  Button,
+  IconButton,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  FormControlLabel,
+  Stack,
+  Switch,
+  TextField,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from '@mui/material';
+import { useEffect, useState } from 'react';
+import { apiCreateAcceptedChrist, apiDeleteAcceptedChrist } from '../api';
+import { DECISION_LABELS, DECISION_NOTES_MAX_LENGTH, DECISION_TEXTS } from '../constants';
+import { hasAcceptedChrist } from '@/features/children/utils';
+import { extractErrorMessage } from '@/utils/apiError';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import type { ChildListItem } from '@/features/children/types';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import FavoriteIcon from '@mui/icons-material/Favorite';
 
 interface Props {
   open: boolean;
@@ -21,20 +34,20 @@ interface Props {
 
 export default function DecisionModal({ open, onClose, child, onSuccess }: Props) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   // Mesma conta do filtro da lista: registro antigo sem tipo não é aceitação.
   const alreadyAccepted = hasAcceptedChrist(child.acceptedChrists);
   const inactive = !child.isActive;
   const title = alreadyAccepted ? DECISION_TEXTS.reconcileTitle : DECISION_TEXTS.acceptTitle;
   const history = [...(child.acceptedChrists ?? [])].sort((a, b) =>
-    b.createdAt.localeCompare(a.createdAt),
+    b.createdAt.localeCompare(a.createdAt)
   );
 
   const [decision, setDecision] = useState(false);
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
 
   const canSubmit = decision && !inactive;
@@ -42,8 +55,8 @@ export default function DecisionModal({ open, onClose, child, onSuccess }: Props
   const handleClose = () => {
     if (loading) return;
     setDecision(false);
-    setNotes("");
-    setError("");
+    setNotes('');
+    setError('');
     setConfirmingId(null);
     onClose();
   };
@@ -51,8 +64,8 @@ export default function DecisionModal({ open, onClose, child, onSuccess }: Props
   useEffect(() => {
     if (!open) {
       setDecision(false);
-      setNotes("");
-      setError("");
+      setNotes('');
+      setError('');
       setConfirmingId(null);
     }
   }, [open]);
@@ -60,11 +73,11 @@ export default function DecisionModal({ open, onClose, child, onSuccess }: Props
   const handleSubmit = async () => {
     if (!canSubmit || loading) return;
     setLoading(true);
-    setError("");
+    setError('');
     try {
       await apiCreateAcceptedChrist({
         childId: child.id,
-        decision: alreadyAccepted ? "RECONCILED" : "ACCEPTED",
+        decision: alreadyAccepted ? 'RECONCILED' : 'ACCEPTED',
         notes: notes.trim() || null,
       });
       if (onSuccess) await onSuccess();
@@ -79,14 +92,14 @@ export default function DecisionModal({ open, onClose, child, onSuccess }: Props
 
   const handleCloseAfterSuccess = () => {
     setDecision(false);
-    setNotes("");
+    setNotes('');
     onClose();
   };
 
   const handleDelete = async (id: string) => {
     if (loading) return;
     setLoading(true);
-    setError("");
+    setError('');
     try {
       await apiDeleteAcceptedChrist(id);
       setConfirmingId(null);
@@ -99,18 +112,34 @@ export default function DecisionModal({ open, onClose, child, onSuccess }: Props
   };
 
   return (
-    <Dialog data-testid="pagela-teacher-decision-modal" open={open} onClose={handleClose} fullWidth maxWidth="xs" fullScreen={isMobile}>
-      <DialogTitle sx={{ fontSize: { xs: "1rem", sm: "1.1rem" }, fontWeight: 800 }}>{title}</DialogTitle>
-      <DialogContent sx={{ position: "relative", overflow: "hidden auto" }}>
-        <Box sx={{
-          position: "absolute", top: -30, right: -20,
-          opacity: 0.12, transform: "rotate(15deg)",
-          fontSize: 160, color: theme.palette.error.main, pointerEvents: "none"
-        }}>
+    <Dialog
+      data-testid="pagela-teacher-decision-modal"
+      open={open}
+      onClose={handleClose}
+      fullWidth
+      maxWidth="xs"
+      fullScreen={isMobile}
+    >
+      <DialogTitle sx={{ fontSize: { xs: '1rem', sm: '1.1rem' }, fontWeight: 800 }}>
+        {title}
+      </DialogTitle>
+      <DialogContent sx={{ position: 'relative', overflow: 'hidden auto' }}>
+        <Box
+          sx={{
+            position: 'absolute',
+            top: -30,
+            right: -20,
+            opacity: 0.12,
+            transform: 'rotate(15deg)',
+            fontSize: 160,
+            color: theme.palette.error.main,
+            pointerEvents: 'none',
+          }}
+        >
           <FavoriteIcon fontSize="inherit" />
         </Box>
 
-        <Typography sx={{ mb: 2, fontSize: { xs: "0.85rem", sm: "1rem" } }}>
+        <Typography sx={{ mb: 2, fontSize: { xs: '0.85rem', sm: '1rem' } }}>
           Criança: <strong>{child.name}</strong>
         </Typography>
 
@@ -140,7 +169,12 @@ export default function DecisionModal({ open, onClose, child, onSuccess }: Props
         />
 
         {error && (
-          <Alert severity="error" sx={{ mt: 1 }} data-testid="decision-error" onClose={() => setError("")}>
+          <Alert
+            severity="error"
+            sx={{ mt: 1 }}
+            data-testid="decision-error"
+            onClose={() => setError('')}
+          >
             {error}
           </Alert>
         )}
@@ -158,15 +192,15 @@ export default function DecisionModal({ open, onClose, child, onSuccess }: Props
                   alignItems="center"
                   justifyContent="space-between"
                   spacing={1}
-                  sx={{ px: 1, py: 0.5, borderRadius: 2, bgcolor: "action.hover" }}
+                  sx={{ px: 1, py: 0.5, borderRadius: 2, bgcolor: 'action.hover' }}
                 >
                   <Box sx={{ minWidth: 0 }}>
                     <Typography variant="body2" fontWeight={700}>
-                      {DECISION_LABELS[item.decision ?? "UNSPECIFIED"]}
+                      {DECISION_LABELS[item.decision ?? 'UNSPECIFIED']}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
-                      {new Date(item.createdAt).toLocaleDateString("pt-BR")}
-                      {item.createdBy ? ` · por ${item.createdBy.name}` : ""}
+                      {new Date(item.createdAt).toLocaleDateString('pt-BR')}
+                      {item.createdBy ? ` · por ${item.createdBy.name}` : ''}
                     </Typography>
                   </Box>
                   {confirmingId === item.id ? (
@@ -187,7 +221,7 @@ export default function DecisionModal({ open, onClose, child, onSuccess }: Props
                   ) : (
                     <IconButton
                       size="small"
-                      aria-label={`Excluir registro: ${DECISION_LABELS[item.decision ?? "UNSPECIFIED"]}`}
+                      aria-label={`Excluir registro: ${DECISION_LABELS[item.decision ?? 'UNSPECIFIED']}`}
                       onClick={() => setConfirmingId(item.id)}
                       disabled={loading}
                     >
@@ -202,13 +236,11 @@ export default function DecisionModal({ open, onClose, child, onSuccess }: Props
       </DialogContent>
 
       <DialogActions>
-        <Button onClick={handleClose} disabled={loading}>Fechar</Button>
-        <Button
-          onClick={handleSubmit}
-          disabled={!canSubmit || loading}
-          variant="contained"
-        >
-          {loading ? "Salvando..." : "Salvar"}
+        <Button onClick={handleClose} disabled={loading}>
+          Fechar
+        </Button>
+        <Button onClick={handleSubmit} disabled={!canSubmit || loading} variant="contained">
+          {loading ? 'Salvando...' : 'Salvar'}
         </Button>
       </DialogActions>
     </Dialog>
@@ -227,12 +259,13 @@ function RowSwitch({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <FormControlLabel data-testid="pagela-teacher-decision-modal-row-switch"
+    <FormControlLabel
+      data-testid="pagela-teacher-decision-modal-row-switch"
       control={<Switch checked={checked} onChange={(_, v) => onChange(v)} />}
       label={
         <Stack direction="row" spacing={0.75} alignItems="center">
-          <Box sx={{ "& svg": { fontSize: 18, opacity: 0.9 } }}>{icon}</Box>
-          <Typography fontWeight={800} sx={{ fontSize: { xs: "0.9rem", sm: "1rem" } }}>
+          <Box sx={{ '& svg': { fontSize: 18, opacity: 0.9 } }}>{icon}</Box>
+          <Typography fontWeight={800} sx={{ fontSize: { xs: '0.9rem', sm: '1rem' } }}>
             {label}
           </Typography>
         </Stack>
@@ -243,7 +276,7 @@ function RowSwitch({
         px: 1,
         py: 0.5,
         borderRadius: 2,
-        justifyContent: "space-between",
+        justifyContent: 'space-between',
         bgcolor: (theme) => theme.palette.action.selected,
       }}
     />

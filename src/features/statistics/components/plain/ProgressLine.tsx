@@ -30,7 +30,9 @@ export const ProgressLine: React.FC<ProgressLineProps> = ({ title, done, total, 
 
   return (
     <Box ref={ref} data-testid="statistics-plain-progress-line">
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, alignItems: 'baseline' }}>
+      <Box
+        sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, alignItems: 'baseline' }}
+      >
         <Typography variant="body2" fontWeight={800} sx={{ minWidth: 0 }}>
           {title}
         </Typography>
@@ -44,7 +46,13 @@ export const ProgressLine: React.FC<ProgressLineProps> = ({ title, done, total, 
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percent)}
-        sx={{ height: 16, borderRadius: 8, mt: 0.75, bgcolor: alpha(color, 0.15), overflow: 'hidden' }}
+        sx={{
+          height: 16,
+          borderRadius: 8,
+          mt: 0.75,
+          bgcolor: alpha(color, 0.15),
+          overflow: 'hidden',
+        }}
       >
         <Box
           sx={{
@@ -60,10 +68,14 @@ export const ProgressLine: React.FC<ProgressLineProps> = ({ title, done, total, 
               content: '""',
               position: 'absolute',
               inset: 0,
-              backgroundImage: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)',
+              backgroundImage:
+                'linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)',
               animation: `${shimmer} 2.2s ${EASE} 1`,
             },
-            '@media (prefers-reduced-motion: reduce)': { transition: 'none', '&::after': { animation: 'none' } },
+            '@media (prefers-reduced-motion: reduce)': {
+              transition: 'none',
+              '&::after': { animation: 'none' },
+            },
           }}
         />
       </Box>

@@ -115,7 +115,8 @@ export function IdeaShareForm() {
     );
 
   return (
-    <TeacherPageCard data-testid="ideas-sections-share-form"
+    <TeacherPageCard
+      data-testid="ideas-sections-share-form"
       icon={<ShareOutlined sx={{ fontSize: 22 }} />}
       accent="#7c3aed"
       title="Compartilhar Ideia"

@@ -55,7 +55,7 @@ const storedUpload: MeditationMediaResponse = {
 
 const day = (
   weekDay: MeditationWeekDay,
-  overrides: Partial<MeditationDayDraft> = {},
+  overrides: Partial<MeditationDayDraft> = {}
 ): MeditationDayDraft => ({
   day: weekDay,
   verse: `Verso ${weekDay}`,
@@ -105,10 +105,7 @@ test.describe('meditation utils', () => {
 
   test.describe('sortDays', () => {
     test('ordena de segunda a sexta sem mutar a entrada', () => {
-      const unordered = [
-        day(MeditationWeekDay.Friday),
-        day(MeditationWeekDay.Monday),
-      ];
+      const unordered = [day(MeditationWeekDay.Friday), day(MeditationWeekDay.Monday)];
 
       expect(sortDays(unordered).map((item) => item.day)).toEqual([
         MeditationWeekDay.Monday,
@@ -191,7 +188,7 @@ test.describe('meditation utils', () => {
           storedMedia: storedUpload,
         },
         fullWeek,
-        'm-1',
+        'm-1'
       );
 
       expect(payload.media).toMatchObject({
@@ -214,7 +211,7 @@ test.describe('meditation utils', () => {
           storedMedia: storedUpload,
         },
         fullWeek,
-        'm-1',
+        'm-1'
       );
 
       expect(payload.media).toMatchObject({
@@ -233,7 +230,7 @@ test.describe('meditation utils', () => {
           storedMedia: storedUpload,
         },
         fullWeek,
-        'm-1',
+        'm-1'
       );
 
       expect(payload.media).toMatchObject({
@@ -246,7 +243,7 @@ test.describe('meditation utils', () => {
     test('não manda id na criação, que não tem mídia guardada', () => {
       const payload = buildMeditationPayload(
         { ...values, uploadType: MediaUploadType.UPLOAD },
-        fullWeek,
+        fullWeek
       );
 
       expect(payload.media.id).toBeUndefined();
@@ -257,9 +254,7 @@ test.describe('meditation utils', () => {
   test.describe('buildMeditationFormData', () => {
     test('envia o id apenas na edição', () => {
       expect(readPayload(buildMeditationFormData(values, fullWeek)).id).toBeUndefined();
-      expect(
-        readPayload(buildMeditationFormData(values, fullWeek, 'm-1')).id,
-      ).toBe('m-1');
+      expect(readPayload(buildMeditationFormData(values, fullWeek, 'm-1')).id).toBe('m-1');
     });
 
     test('monta a mídia de link com a plataforma escolhida', () => {
@@ -278,7 +273,7 @@ test.describe('meditation utils', () => {
       const file = new File(['x'], 'meditacao.pdf');
       const formData = buildMeditationFormData(
         { ...values, uploadType: MediaUploadType.UPLOAD, file },
-        fullWeek,
+        fullWeek
       );
       const payload = readPayload(formData);
 
@@ -292,9 +287,7 @@ test.describe('meditation utils', () => {
     });
 
     test('envia os cinco dias ordenados e sem os ids locais', () => {
-      const payload = readPayload(
-        buildMeditationFormData(values, [...fullWeek].reverse()),
-      );
+      const payload = readPayload(buildMeditationFormData(values, [...fullWeek].reverse()));
 
       expect(payload.days).toHaveLength(5);
       expect(payload.days[0].day).toBe(MeditationWeekDay.Monday);
@@ -314,12 +307,8 @@ test.describe('apresentação da listagem', () => {
     const hoje = todayAsDateOnly();
 
     expect(periodStatus({ startDate: hoje, endDate: hoje })).toBe('current');
-    expect(
-      periodStatus({ startDate: '2999-01-01', endDate: '2999-01-05' }),
-    ).toBe('upcoming');
-    expect(
-      periodStatus({ startDate: '2000-01-03', endDate: '2000-01-07' }),
-    ).toBe('past');
+    expect(periodStatus({ startDate: '2999-01-01', endDate: '2999-01-05' })).toBe('upcoming');
+    expect(periodStatus({ startDate: '2000-01-03', endDate: '2000-01-07' })).toBe('past');
   });
 
   test('divide a opção de ordenação em campo e direção', () => {

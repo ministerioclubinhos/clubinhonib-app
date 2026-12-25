@@ -1,22 +1,17 @@
-import React from "react";
-import { IconButton, Rating, Tooltip, Typography } from "@mui/material";
-import DeleteIcon from "@mui/icons-material/Delete";
-import MarkEmailReadIcon from "@mui/icons-material/MarkEmailRead";
-import MarkEmailUnreadIcon from "@mui/icons-material/MarkEmailUnread";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import CategoryIcon from "@mui/icons-material/Category";
-import ScheduleIcon from "@mui/icons-material/Schedule";
+import React from 'react';
+import { IconButton, Rating, Tooltip, Typography } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
+import MarkEmailUnreadIcon from '@mui/icons-material/MarkEmailUnread';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import CategoryIcon from '@mui/icons-material/Category';
+import ScheduleIcon from '@mui/icons-material/Schedule';
 
-import { ListingCard } from "@/components/common/listing";
+import { ListingCard } from '@/components/common/listing';
 
-import { FEEDBACK_MAX_RATING } from "../constants";
-import {
-  feedbackCategoryLabel,
-  feedbackInitials,
-  formatDateTime,
-  ratingAccent,
-} from "../utils";
-import type { FeedbackResponse } from "../types";
+import { FEEDBACK_MAX_RATING } from '../constants';
+import { feedbackCategoryLabel, feedbackInitials, formatDateTime, ratingAccent } from '../utils';
+import type { FeedbackResponse } from '../types';
 
 type Props = {
   feedback: FeedbackResponse;
@@ -37,7 +32,8 @@ export default function FeedbackCard({
   disabled,
 }: Props) {
   return (
-    <ListingCard data-testid={`feedback-feedback-card-${feedback.id}`}
+    <ListingCard
+      data-testid={`feedback-feedback-card-${feedback.id}`}
       avatar={feedbackInitials(feedback.name)}
       title={feedback.name}
       subtitle={feedback.email ?? undefined}
@@ -45,8 +41,8 @@ export default function FeedbackCard({
       onClick={onView}
       badges={[
         feedback.read
-          ? { label: "Lida", color: "success" }
-          : { label: "Não lida", color: "warning" },
+          ? { label: 'Lida', color: 'success' }
+          : { label: 'Não lida', color: 'warning' },
       ]}
       excerpt={feedback.comment}
       meta={[
@@ -59,14 +55,7 @@ export default function FeedbackCard({
           label: formatDateTime(feedback.createdAt),
         },
       ]}
-      footer={
-        <Rating
-          value={feedback.rating}
-          max={FEEDBACK_MAX_RATING}
-          readOnly
-          size="small"
-        />
-      }
+      footer={<Rating value={feedback.rating} max={FEEDBACK_MAX_RATING} readOnly size="small" />}
       actions={
         <>
           <Tooltip title="Ver detalhes">
@@ -83,15 +72,13 @@ export default function FeedbackCard({
             </IconButton>
           </Tooltip>
 
-          <Tooltip title={feedback.read ? "Marcar como não lida" : "Marcar como lida"}>
+          <Tooltip title={feedback.read ? 'Marcar como não lida' : 'Marcar como lida'}>
             <span>
               <IconButton
                 size="small"
-                color={feedback.read ? "default" : "success"}
+                color={feedback.read ? 'default' : 'success'}
                 disabled={disabled}
-                aria-label={
-                  feedback.read ? "Marcar como não lida" : "Marcar como lida"
-                }
+                aria-label={feedback.read ? 'Marcar como não lida' : 'Marcar como lida'}
                 onClick={(event) => {
                   event.stopPropagation();
                   onToggleRead();
@@ -131,7 +118,11 @@ export default function FeedbackCard({
 /** Nota em texto, para quem usa leitor de tela. */
 export function FeedbackRatingLabel({ rating }: { rating: number }) {
   return (
-    <Typography data-testid="feedback-feedback-card-feedback-rating-label" variant="caption" color="text.secondary">
+    <Typography
+      data-testid="feedback-feedback-card-feedback-rating-label"
+      variant="caption"
+      color="text.secondary"
+    >
       {rating} de {FEEDBACK_MAX_RATING}
     </Typography>
   );

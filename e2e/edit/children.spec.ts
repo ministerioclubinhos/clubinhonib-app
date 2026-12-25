@@ -1,10 +1,24 @@
 import { expect, test } from '@playwright/test';
 
 import { ApiClient, uniqueSuffix } from '../support/api';
-import { cardOf, confirmToggleActive, replaceText, searchListing, selectMuiOption } from '../support/ui';
+import {
+  cardOf,
+  confirmToggleActive,
+  replaceText,
+  searchListing,
+  selectMuiOption,
+} from '../support/ui';
 
 type Club = { id: string; number: number };
-type Child = { id: string; name: string; guardianName: string; gender: string; isActive: boolean; club: { id: string } | null; address: { street: string; city: string } | null };
+type Child = {
+  id: string;
+  name: string;
+  guardianName: string;
+  gender: string;
+  isActive: boolean;
+  club: { id: string } | null;
+  address: { street: string; city: string } | null;
+};
 
 /** Edição de criança pelo painel (`/adm/criancas`). */
 test.describe('Crianças: edição', () => {
@@ -15,7 +29,11 @@ test.describe('Crianças: edição', () => {
 
   test.beforeAll(async () => {
     api = await ApiClient.login();
-    club = await api.post<Club>('/clubs', { number: 5000 + Math.floor(Math.random() * 999), weekday: 'friday', address: { district: 'Centro', city: 'Campinas', state: 'SP' } });
+    club = await api.post<Club>('/clubs', {
+      number: 5000 + Math.floor(Math.random() * 999),
+      weekday: 'friday',
+      address: { district: 'Centro', city: 'Campinas', state: 'SP' },
+    });
     child = await api.post<Child>('/children', {
       name: `E2E Criança ${suffix}`,
       birthDate: '2016-05-10',
@@ -24,7 +42,13 @@ test.describe('Crianças: edição', () => {
       guardianPhone: '11988887777',
       joinedAt: '2024-02-05',
       clubId: club.id,
-      address: { street: 'Rua Original', district: 'Centro', city: 'Campinas', state: 'SP', postalCode: '13000000' },
+      address: {
+        street: 'Rua Original',
+        district: 'Centro',
+        city: 'Campinas',
+        state: 'SP',
+        postalCode: '13000000',
+      },
     });
   });
 
@@ -44,7 +68,10 @@ test.describe('Crianças: edição', () => {
 
     const dialog = page.getByTestId('children-child-form-dialog');
     await expect(dialog).toBeVisible();
-    await replaceText(dialog.getByRole('textbox', { name: 'Nome', exact: true }), `E2E Criança Editada ${suffix}`);
+    await replaceText(
+      dialog.getByRole('textbox', { name: 'Nome', exact: true }),
+      `E2E Criança Editada ${suffix}`
+    );
     await selectMuiOption(page, dialog.getByRole('combobox', { name: 'Sexo' }), 'Menina');
     await replaceText(dialog.getByLabel('Responsável'), 'Responsável Editado');
     await replaceText(dialog.getByLabel('Rua'), 'Rua Editada');
@@ -52,12 +79,14 @@ test.describe('Crianças: edição', () => {
     await dialog.getByRole('button', { name: 'Salvar' }).click();
     await expect(dialog).toBeHidden();
 
-    await expect.poll(async () => api.get<Child>(`/children/${child.id}`)).toMatchObject({
-      name: `E2E Criança Editada ${suffix}`,
-      gender: 'F',
-      guardianName: 'Responsável Editado',
-      address: expect.objectContaining({ street: 'Rua Editada', city: 'Sorocaba' }),
-    });
+    await expect
+      .poll(async () => api.get<Child>(`/children/${child.id}`))
+      .toMatchObject({
+        name: `E2E Criança Editada ${suffix}`,
+        gender: 'F',
+        guardianName: 'Responsável Editado',
+        address: expect.objectContaining({ street: 'Rua Editada', city: 'Sorocaba' }),
+      });
   });
 
   test('inativa e reativa pelo botão do card', async ({ page }) => {
@@ -66,9 +95,13 @@ test.describe('Crianças: edição', () => {
     const card = cardOf(page, 'children', 'child-card', child.id);
     await card.getByRole('button', { name: 'Inativar' }).click();
     await confirmToggleActive(page);
-    await expect.poll(async () => (await api.get<Child>(`/children/${child.id}`)).isActive).toBe(false);
+    await expect
+      .poll(async () => (await api.get<Child>(`/children/${child.id}`)).isActive)
+      .toBe(false);
     await card.getByRole('button', { name: 'Reativar' }).click();
     await confirmToggleActive(page);
-    await expect.poll(async () => (await api.get<Child>(`/children/${child.id}`)).isActive).toBe(true);
+    await expect
+      .poll(async () => (await api.get<Child>(`/children/${child.id}`)).isActive)
+      .toBe(true);
   });
 });

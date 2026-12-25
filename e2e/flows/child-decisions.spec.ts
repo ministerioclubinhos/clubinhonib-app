@@ -1,7 +1,13 @@
 import { expect, Page, test } from '@playwright/test';
 
 import { ApiClient } from '../support/api';
-import { childInList, currentUser, removeChild, seedChild, type SeededChild } from '../support/children';
+import {
+  childInList,
+  currentUser,
+  removeChild,
+  seedChild,
+  type SeededChild,
+} from '../support/children';
 
 /**
  * Decisões no cartão da criança (`/area-das-criancas`), contra a API real.
@@ -38,7 +44,9 @@ const decisionsOf = async (target: SeededChild) =>
   (await childInList(api, target)).acceptedChrists.map((item) => item.decision).sort();
 
 test.describe('Decisões da criança', () => {
-  test('aceita pela tela, depois só oferece reconciliação, e o histórico aparece', async ({ page }) => {
+  test('aceita pela tela, depois só oferece reconciliação, e o histórico aparece', async ({
+    page,
+  }) => {
     child = await seedChild(api);
     await openModal(page, child);
 
@@ -51,7 +59,10 @@ test.describe('Decisões da criança', () => {
 
     // Fica gravado quem registrou a decisão, e o histórico mostra o nome.
     const me = await currentUser(api);
-    expect((await childInList(api, child)).acceptedChrists[0].createdBy).toEqual({ id: me.id, name: me.name });
+    expect((await childInList(api, child)).acceptedChrists[0].createdBy).toEqual({
+      id: me.id,
+      name: me.name,
+    });
 
     await page.getByRole('button', { name: 'Registrar decisão' }).click();
     await expect(page.getByText('A criança quer se reconciliar com Jesus?')).toBeVisible();
@@ -66,12 +77,21 @@ test.describe('Decisões da criança', () => {
   test('a API recusa segunda aceitação e reconciliação de quem nunca aceitou', async () => {
     child = await seedChild(api);
 
-    const early = await api.send('POST', '/accepted-christs', { childId: child.id, decision: 'RECONCILED' });
+    const early = await api.send('POST', '/accepted-christs', {
+      childId: child.id,
+      decision: 'RECONCILED',
+    });
     expect(early).toMatchObject({ status: 409, code: 'CHILD_7005' });
 
-    const first = await api.send('POST', '/accepted-christs', { childId: child.id, decision: 'ACCEPTED' });
+    const first = await api.send('POST', '/accepted-christs', {
+      childId: child.id,
+      decision: 'ACCEPTED',
+    });
     expect(first.status).toBe(201);
-    const second = await api.send('POST', '/accepted-christs', { childId: child.id, decision: 'ACCEPTED' });
+    const second = await api.send('POST', '/accepted-christs', {
+      childId: child.id,
+      decision: 'ACCEPTED',
+    });
     expect(second).toMatchObject({ status: 409, code: 'CHILD_7005' });
 
     const untyped = await api.send('POST', '/accepted-christs', { childId: child.id });
@@ -79,15 +99,23 @@ test.describe('Decisões da criança', () => {
 
     // Reconciliar pode se repetir.
     for (let round = 0; round < 2; round += 1) {
-      const again = await api.send('POST', '/accepted-christs', { childId: child.id, decision: 'RECONCILED' });
+      const again = await api.send('POST', '/accepted-christs', {
+        childId: child.id,
+        decision: 'RECONCILED',
+      });
       expect(again.status).toBe(201);
     }
     expect(await decisionsOf(child)).toEqual(['ACCEPTED', 'RECONCILED', 'RECONCILED']);
   });
 
-  test('registro lançado por engano é excluído pela tela; a aceitação só sai depois das reconciliações', async ({ page }) => {
+  test('registro lançado por engano é excluído pela tela; a aceitação só sai depois das reconciliações', async ({
+    page,
+  }) => {
     child = await seedChild(api);
-    const accepted = await api.post<{ id: string }>('/accepted-christs', { childId: child.id, decision: 'ACCEPTED' });
+    const accepted = await api.post<{ id: string }>('/accepted-christs', {
+      childId: child.id,
+      decision: 'ACCEPTED',
+    });
     await api.post('/accepted-christs', { childId: child.id, decision: 'RECONCILED' });
 
     const blocked = await api.send('DELETE', `/accepted-christs/${accepted.id}`);
@@ -111,7 +139,10 @@ test.describe('Decisões da criança', () => {
   test('criança desativada não recebe decisão, na tela e na API', async ({ page }) => {
     child = await seedChild(api, { isActive: false });
 
-    const refused = await api.send('POST', '/accepted-christs', { childId: child.id, decision: 'ACCEPTED' });
+    const refused = await api.send('POST', '/accepted-christs', {
+      childId: child.id,
+      decision: 'ACCEPTED',
+    });
     expect(refused).toMatchObject({ status: 409, code: 'CHILD_7003' });
 
     await openModal(page, child);

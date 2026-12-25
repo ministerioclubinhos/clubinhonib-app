@@ -13,7 +13,12 @@ import { ListingCard } from '@/components/common/listing';
 import type { ListingBadge, ListingMeta } from '@/components/common/listing';
 
 import type { WeekMaterialSummary } from '../types';
-import { formatDate, isSpecialMaterialDescription, cleanMaterialDescription, totalMediaCount } from '../utils';
+import {
+  formatDate,
+  isSpecialMaterialDescription,
+  cleanMaterialDescription,
+  totalMediaCount,
+} from '../utils';
 
 interface Props {
   material: WeekMaterialSummary;
@@ -70,7 +75,8 @@ export default function WeekMaterialListCard({
   ];
 
   return (
-    <ListingCard data-testid={`week-materials-week-material-list-card-${material.id}`}
+    <ListingCard
+      data-testid={`week-materials-week-material-list-card-${material.id}`}
       avatar={<EventNoteOutlinedIcon fontSize="small" />}
       title={material.title}
       subtitle={material.subtitle || undefined}
@@ -112,7 +118,7 @@ export default function WeekMaterialListCard({
               <IconButton
                 size="small"
                 data-testid={`week-materials-card-set-current-${material.id}`}
-              aria-label="Publicar como material da semana"
+                aria-label="Publicar como material da semana"
                 color={material.currentWeek ? 'success' : 'default'}
                 disabled={material.currentWeek}
                 onClick={(event) => {

@@ -51,9 +51,7 @@ const newImage = (name: string): MediaItem => ({
   file: new File(['x'], name),
 });
 
-const section = (
-  overrides: Partial<ImageSectionDraft> = {},
-): ImageSectionDraft => ({
+const section = (overrides: Partial<ImageSectionDraft> = {}): ImageSectionDraft => ({
   caption: 'Abertura',
   description: 'Fotos da abertura',
   public: true,
@@ -83,7 +81,7 @@ test.describe('image page utils', () => {
         countMedia([
           section({ mediaItems: [storedImage, storedImage] }),
           section({ mediaItems: [storedImage] }),
-        ]),
+        ])
       ).toBe(3);
     });
   });
@@ -118,7 +116,7 @@ test.describe('image page utils', () => {
       const formData = buildImagePageFormData(
         values,
         [section({ id: 's1', mediaItems: [storedImage] })],
-        'p1',
+        'p1'
       );
       const payload = readPayload(formData);
 
@@ -154,7 +152,7 @@ test.describe('image page utils', () => {
       const formData = buildImagePageFormData(
         values,
         [section({ id: 's1', mediaItems: [storedImage, newImage('nova.png')] })],
-        'p1',
+        'p1'
       );
       const payload = readPayload(formData);
 
@@ -167,9 +165,7 @@ test.describe('image page utils', () => {
     });
 
     test('seção removida simplesmente não vai no payload', () => {
-      const payload = readPayload(
-        buildImagePageFormData(values, [section({ id: 's2' })], 'p1'),
-      );
+      const payload = readPayload(buildImagePageFormData(values, [section({ id: 's2' })], 'p1'));
 
       expect(payload.sections).toHaveLength(1);
       expect(payload.sections[0].id).toBe('s2');

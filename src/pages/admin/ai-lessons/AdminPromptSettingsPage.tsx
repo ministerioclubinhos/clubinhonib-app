@@ -176,7 +176,10 @@ export const AdminPromptSettingsPage: React.FC = () => {
     : false;
   const isPromptValid = isValidComplementaryPrompt(value);
   const dirty = Boolean(drafts[stage]);
-  const dirtyCount = Object.values(categoryDrafts).reduce((total, items) => total + Object.keys(items).length, 0);
+  const dirtyCount = Object.values(categoryDrafts).reduce(
+    (total, items) => total + Object.keys(items).length,
+    0
+  );
   const leaveGuard = useStudioUnsavedChanges(dirtyCount > 0);
   const draftOutdated = isPromptDraftOutdated(drafts[stage], preference);
   const discardCurrentDraft = () => {
@@ -207,7 +210,12 @@ export const AdminPromptSettingsPage: React.FC = () => {
   };
   const save = useMutation({
     mutationFn: ({ item, draft }: SavePromptVariables) =>
-      aiLessonsService.savePromptPreference(item.stage, draft.value.trim(), draft.base.lockVersion, category),
+      aiLessonsService.savePromptPreference(
+        item.stage,
+        draft.value.trim(),
+        draft.base.lockVersion,
+        category
+      ),
     onSuccess: (saved, sent) => {
       client.setQueryData<AdminPromptPreference[]>(preferencesKey, (items = []) =>
         items.map((item) => (item.stage === saved.stage ? saved : item))
@@ -344,7 +352,13 @@ export const AdminPromptSettingsPage: React.FC = () => {
       <Paper
         component="header"
         elevation={0}
-        sx={{ p: { xs: 2, sm: 2.5 }, mb: 2, borderRadius: 4, border: '1px solid', borderColor: 'divider' }}
+        sx={{
+          p: { xs: 2, sm: 2.5 },
+          mb: 2,
+          borderRadius: 4,
+          border: '1px solid',
+          borderColor: 'divider',
+        }}
       >
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
@@ -424,7 +438,11 @@ export const AdminPromptSettingsPage: React.FC = () => {
       </ToggleButtonGroup>
 
       {query.isLoading ? (
-        <Box data-testid="admin-prompts-loading" aria-busy="true" aria-label="Carregando orientações">
+        <Box
+          data-testid="admin-prompts-loading"
+          aria-busy="true"
+          aria-label="Carregando orientações"
+        >
           <Skeleton variant="rounded" height={48} sx={{ borderRadius: 3, mb: 2 }} />
           <Skeleton variant="rounded" height={420} sx={{ borderRadius: 4 }} />
         </Box>
@@ -434,7 +452,12 @@ export const AdminPromptSettingsPage: React.FC = () => {
           severity="error"
           sx={{ borderRadius: 3 }}
           action={
-            <Button data-testid="admin-prompts-retry" color="inherit" size="small" onClick={() => void query.refetch()}>
+            <Button
+              data-testid="admin-prompts-retry"
+              color="inherit"
+              size="small"
+              onClick={() => void query.refetch()}
+            >
               Tentar novamente
             </Button>
           }
@@ -469,7 +492,12 @@ export const AdminPromptSettingsPage: React.FC = () => {
               component="section"
               elevation={0}
               aria-labelledby="admin-prompts-stage-title"
-              sx={{ p: { xs: 2, sm: 3 }, borderRadius: 4, border: '1px solid', borderColor: 'divider' }}
+              sx={{
+                p: { xs: 2, sm: 3 },
+                borderRadius: 4,
+                border: '1px solid',
+                borderColor: 'divider',
+              }}
             >
               <Stack
                 direction={{ xs: 'column', sm: 'row' }}
@@ -502,10 +530,18 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     sx={{ fontWeight: 800, borderRadius: 1.5 }}
                   />
                   {dirty && (
-                    <Chip color="warning" label={PROMPT_TEXTS.pending} sx={{ fontWeight: 700, borderRadius: 1.5 }} />
+                    <Chip
+                      color="warning"
+                      label={PROMPT_TEXTS.pending}
+                      sx={{ fontWeight: 700, borderRadius: 1.5 }}
+                    />
                   )}
                   {savedLabel && (
-                    <Typography data-testid="admin-prompts-saved-at" variant="caption" color="text.secondary">
+                    <Typography
+                      data-testid="admin-prompts-saved-at"
+                      variant="caption"
+                      color="text.secondary"
+                    >
                       {savedLabel}
                     </Typography>
                   )}
@@ -576,15 +612,17 @@ export const AdminPromptSettingsPage: React.FC = () => {
                         data-testid="admin-prompts-strip-duplicated-base"
                         color="inherit"
                         size="small"
-                        onClick={() => changePrompt(stripDuplicatedBasePrompt(value, preference.basePrompt))}
+                        onClick={() =>
+                          changePrompt(stripDuplicatedBasePrompt(value, preference.basePrompt))
+                        }
                         sx={{ fontWeight: 700, minHeight: 44 }}
                       >
                         Remover o trecho repetido
                       </Button>
                     }
                   >
-                    Há trechos das regras oficiais dentro da sua orientação. Elas já são enviadas à IA:
-                    deixe aqui só o que é seu, para não repetir nem estourar o limite.
+                    Há trechos das regras oficiais dentro da sua orientação. Elas já são enviadas à
+                    IA: deixe aqui só o que é seu, para não repetir nem estourar o limite.
                   </Alert>
                 )}
                 {recovered && (
@@ -630,7 +668,11 @@ export const AdminPromptSettingsPage: React.FC = () => {
                   </Alert>
                 )}
                 {feedback && (
-                  <Alert data-testid="admin-prompts-feedback" severity={feedback.severity} sx={{ borderRadius: 2.5 }}>
+                  <Alert
+                    data-testid="admin-prompts-feedback"
+                    severity={feedback.severity}
+                    sx={{ borderRadius: 2.5 }}
+                  >
                     {feedback.text}
                   </Alert>
                 )}
@@ -647,7 +689,12 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     data-testid="admin-prompts-discard-draft"
                     disabled={busy}
                     onClick={discardCurrentDraft}
-                    sx={{ borderRadius: 2.5, minHeight: 44, fontWeight: 600, textTransform: 'none' }}
+                    sx={{
+                      borderRadius: 2.5,
+                      minHeight: 44,
+                      fontWeight: 600,
+                      textTransform: 'none',
+                    }}
                   >
                     {PROMPT_TEXTS.discard}
                   </Button>
@@ -660,7 +707,12 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     startIcon={<RestartAlt />}
                     disabled={!preference.customPrompt || busy}
                     onClick={() => setResetOpen(true)}
-                    sx={{ borderRadius: 2.5, minHeight: 44, fontWeight: 600, textTransform: 'none' }}
+                    sx={{
+                      borderRadius: 2.5,
+                      minHeight: 44,
+                      fontWeight: 600,
+                      textTransform: 'none',
+                    }}
                   >
                     {PROMPT_TEXTS.restore}
                   </Button>
@@ -673,7 +725,13 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     startIcon={<RestartAlt />}
                     disabled={busy}
                     onClick={() => setResetOpen(true)}
-                    sx={{ borderRadius: 2.5, minHeight: 44, px: 3, fontWeight: 700, textTransform: 'none' }}
+                    sx={{
+                      borderRadius: 2.5,
+                      minHeight: 44,
+                      px: 3,
+                      fontWeight: 700,
+                      textTransform: 'none',
+                    }}
                   >
                     {PROMPT_TEXTS.remove}
                   </Button>
@@ -684,7 +742,13 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     startIcon={<Save />}
                     disabled={!canSave}
                     onClick={saveCurrentPrompt}
-                    sx={{ borderRadius: 2.5, minHeight: 44, px: 3, fontWeight: 700, textTransform: 'none' }}
+                    sx={{
+                      borderRadius: 2.5,
+                      minHeight: 44,
+                      px: 3,
+                      fontWeight: 700,
+                      textTransform: 'none',
+                    }}
                   >
                     {save.isPending ? PROMPT_TEXTS.saving : PROMPT_TEXTS.save}
                   </Button>

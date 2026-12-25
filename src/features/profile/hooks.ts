@@ -1,22 +1,18 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useSelector } from "react-redux";
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { useAbortController, useDebouncedValue } from "@/hooks";
-import type { RootState } from "@/store/slices";
-import { extractErrorMessage, isCancelledRequest } from "@/utils/apiError";
+import { useAbortController, useDebouncedValue } from '@/hooks';
+import type { RootState } from '@/store/slices';
+import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
 
-import {
-  apiFetchProfileBirthdays,
-  apiFetchProfiles,
-  apiFetchProfilesSummary,
-} from "./api";
+import { apiFetchProfileBirthdays, apiFetchProfiles, apiFetchProfilesSummary } from './api';
 import {
   PROFILES_DEFAULT_LIMIT,
   PROFILES_DEFAULT_SORT,
   PROFILE_REQUIRED_PERSONAL_DATA,
   PROFILE_REQUIRED_PREFERENCES,
-} from "./constants";
-import { splitBirthdaysByProximity } from "./utils";
+} from './constants';
+import { splitBirthdaysByProximity } from './utils';
 import type {
   CompleteProfile,
   MyProfile,
@@ -26,7 +22,7 @@ import type {
   ProfilesQueryParams,
   ProfilesSummary,
   UserPreferences,
-} from "./types";
+} from './types';
 
 /** Pendência do perfil, com o atalho para onde resolvê-la. */
 export interface ProfileAlert {
@@ -39,7 +35,7 @@ export interface ProfileAlert {
 /** Um bloco está incompleto quando falta qualquer um dos campos exigidos. */
 function isIncomplete<T extends PersonalData | UserPreferences>(
   block: T | undefined,
-  requiredFields: readonly (keyof T)[],
+  requiredFields: readonly (keyof T)[]
 ): boolean {
   if (!block) return true;
   return requiredFields.some((field) => !block[field]);
@@ -49,12 +45,7 @@ function isIncomplete<T extends PersonalData | UserPreferences>(
 function accountIsIncomplete(profile: MyProfile): boolean {
   const nameParts = profile.name?.trim().split(/\s+/) ?? [];
 
-  return (
-    nameParts.length < 3 ||
-    !profile.email ||
-    !profile.phone ||
-    !profile.cpf
-  );
+  return nameParts.length < 3 || !profile.email || !profile.phone || !profile.cpf;
 }
 
 /**
@@ -64,7 +55,7 @@ function accountIsIncomplete(profile: MyProfile): boolean {
  */
 export function useProfileAlerts(): ProfileAlert[] {
   const emailVerificationAlert = useSelector(
-    (state: RootState) => state.auth.emailVerificationAlert,
+    (state: RootState) => state.auth.emailVerificationAlert
   );
   const user = useSelector((state: RootState) => state.auth.user);
 
@@ -73,8 +64,8 @@ export function useProfileAlerts(): ProfileAlert[] {
 
     if (emailVerificationAlert?.verificationEmailSent) {
       alerts.push({
-        id: "email-verification",
-        message: "Confirme seu e-mail para ativar a conta.",
+        id: 'email-verification',
+        message: 'Confirme seu e-mail para ativar a conta.',
       });
     }
 
@@ -82,33 +73,33 @@ export function useProfileAlerts(): ProfileAlert[] {
 
     if (!user.image?.url) {
       alerts.push({
-        id: "missing-photo",
-        message: "Adicione uma foto ao seu perfil.",
-        to: "/meu-perfil#foto",
+        id: 'missing-photo',
+        message: 'Adicione uma foto ao seu perfil.',
+        to: '/meu-perfil#foto',
       });
     }
 
     if (accountIsIncomplete(user)) {
       alerts.push({
-        id: "incomplete-account-info",
+        id: 'incomplete-account-info',
         message: "Complete 'Informações da sua conta'.",
-        to: "/meu-perfil",
+        to: '/meu-perfil',
       });
     }
 
     if (isIncomplete(user.personalData, PROFILE_REQUIRED_PERSONAL_DATA)) {
       alerts.push({
-        id: "missing-personaldata",
-        message: "Complete seus dados pessoais.",
-        to: "/meu-perfil#pessoais",
+        id: 'missing-personaldata',
+        message: 'Complete seus dados pessoais.',
+        to: '/meu-perfil#pessoais',
       });
     }
 
     if (isIncomplete(user.preferences, PROFILE_REQUIRED_PREFERENCES)) {
       alerts.push({
-        id: "missing-preferences",
-        message: "Complete suas preferências.",
-        to: "/meu-perfil#preferencias",
+        id: 'missing-preferences',
+        message: 'Complete suas preferências.',
+        to: '/meu-perfil#preferencias',
       });
     }
 
@@ -119,16 +110,11 @@ export function useProfileAlerts(): ProfileAlert[] {
 /** Filtros da listagem administrativa de perfis. */
 export type ProfilesFilters = Pick<
   ProfilesQueryParams,
-  | "role"
-  | "loveLanguages"
-  | "temperaments"
-  | "favoriteColor"
-  | "gender"
-  | "birthMonth"
+  'role' | 'loveLanguages' | 'temperaments' | 'favoriteColor' | 'gender' | 'birthMonth'
 >;
 
 /** Ordenação da listagem administrativa de perfis. */
-export type ProfilesSort = Pick<ProfilesQueryParams, "sortBy" | "order">;
+export type ProfilesSort = Pick<ProfilesQueryParams, 'sortBy' | 'order'>;
 
 /** Página de perfis, com busca e filtros resolvidos pela API. */
 export function useProfiles() {
@@ -136,14 +122,14 @@ export function useProfiles() {
   const [meta, setMeta] = useState<ProfilesPaginationMeta | null>(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(PROFILES_DEFAULT_LIMIT);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [filters, setFilters] = useState<ProfilesFilters>({});
   const [sort, setSort] = useState<ProfilesSort>({
     sortBy: PROFILES_DEFAULT_SORT,
-    order: "ASC",
+    order: 'ASC',
   });
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
 
   const debouncedSearch = useDebouncedValue(search);
@@ -156,7 +142,7 @@ export function useProfiles() {
 
     const run = async () => {
       setLoading(true);
-      setError("");
+      setError('');
       try {
         const data = await apiFetchProfiles(
           {
@@ -166,13 +152,13 @@ export function useProfiles() {
             ...filters,
             ...sort,
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setItems(data.items);
         setMeta(data.meta);
       } catch (err: unknown) {
         if (isCancelledRequest(err)) return;
-        setError(extractErrorMessage(err, "Erro ao carregar os perfis"));
+        setError(extractErrorMessage(err, 'Erro ao carregar os perfis'));
         setItems([]);
         setMeta(null);
       } finally {
@@ -181,15 +167,7 @@ export function useProfiles() {
     };
 
     void run();
-  }, [
-    page,
-    pageSize,
-    debouncedSearch,
-    filters,
-    sort,
-    reloadToken,
-    nextController,
-  ]);
+  }, [page, pageSize, debouncedSearch, filters, sort, reloadToken, nextController]);
 
   const refresh = useCallback(() => setReloadToken((token) => token + 1), []);
 
@@ -243,10 +221,7 @@ export function useProfileBirthdays(reloadToken = 0) {
     };
   }, [reloadToken]);
 
-  const groups = useMemo(
-    () => splitBirthdaysByProximity(birthdays),
-    [birthdays],
-  );
+  const groups = useMemo(() => splitBirthdaysByProximity(birthdays), [birthdays]);
 
   return { ...groups, loading };
 }

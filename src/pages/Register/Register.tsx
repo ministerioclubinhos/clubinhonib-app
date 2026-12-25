@@ -34,12 +34,16 @@ type RoleChoice = '' | 'teacher' | 'coordinator';
 const getSchema = (commonUser: boolean) =>
   Yup.object({
     name: Yup.string().required(FORM_VALIDATION_MESSAGES.REQUIRED_FIELD),
-    email: Yup.string().email(FORM_VALIDATION_MESSAGES.INVALID_EMAIL).required(FORM_VALIDATION_MESSAGES.REQUIRED_FIELD),
+    email: Yup.string()
+      .email(FORM_VALIDATION_MESSAGES.INVALID_EMAIL)
+      .required(FORM_VALIDATION_MESSAGES.REQUIRED_FIELD),
     ...(commonUser && {
       confirmEmail: Yup.string()
         .oneOf([Yup.ref('email')], 'Os emails não coincidem')
         .required('Confirme o email'),
-      password: Yup.string().min(6, FORM_VALIDATION_MESSAGES.PASSWORD_TOO_SHORT).required(FORM_VALIDATION_MESSAGES.REQUIRED_FIELD),
+      password: Yup.string()
+        .min(6, FORM_VALIDATION_MESSAGES.PASSWORD_TOO_SHORT)
+        .required(FORM_VALIDATION_MESSAGES.REQUIRED_FIELD),
       confirmPassword: Yup.string()
         .oneOf([Yup.ref('password')], FORM_VALIDATION_MESSAGES.PASSWORDS_DONT_MATCH)
         .required('Confirme a senha'),
@@ -107,16 +111,19 @@ const Register: React.FC<RegisterProps> = ({ commonUser }) => {
     const endpoint = commonUser ? '/auth/register' : '/auth/complete-register';
 
     try {
-      const response = await api.post(endpoint, {
-        name: data.name,
-        email: data.email,
-        phone: extractPhoneDigits(data.phone),
-        password: commonUser ? data.password : undefined,
-        role: data.role || undefined,
-        registrationToken: commonUser ? undefined : googleUser?.registrationToken,
-      },
-      // A tela já mostra o motivo; sem isto o toast global repetia o erro.
-      { skipGlobalError: true });
+      const response = await api.post(
+        endpoint,
+        {
+          name: data.name,
+          email: data.email,
+          phone: extractPhoneDigits(data.phone),
+          password: commonUser ? data.password : undefined,
+          role: data.role || undefined,
+          registrationToken: commonUser ? undefined : googleUser?.registrationToken,
+        },
+        // A tela já mostra o motivo; sem isto o toast global repetia o erro.
+        { skipGlobalError: true }
+      );
 
       if (response.data?.emailVerification?.message) {
         setVerificationMessage(response.data.emailVerification.message);
@@ -137,7 +144,10 @@ const Register: React.FC<RegisterProps> = ({ commonUser }) => {
   }
 
   return (
-    <Box data-testid="register" sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <Box
+      data-testid="register"
+      sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}
+    >
       <Box sx={{ flex: '1 0 auto' }}>
         <Container
           maxWidth="sm"
@@ -171,7 +181,15 @@ const Register: React.FC<RegisterProps> = ({ commonUser }) => {
             )}
 
             {success ? (
-              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mt: 3, gap: 3 }}>
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  mt: 3,
+                  gap: 3,
+                }}
+              >
                 <Alert
                   severity="success"
                   sx={{
@@ -184,7 +202,14 @@ const Register: React.FC<RegisterProps> = ({ commonUser }) => {
                   }}
                 >
                   {verificationMessage ? (
-                    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 1,
+                      }}
+                    >
                       <Typography variant="body1" component="span" sx={{ fontWeight: 'inherit' }}>
                         {verificationMessage}
                       </Typography>
@@ -290,7 +315,9 @@ const Register: React.FC<RegisterProps> = ({ commonUser }) => {
                       fullWidth
                       margin="normal"
                       error={!!errors.role}
-                      helperText={errors.role?.message || 'Informe se você é Professor ou Coordenador'}
+                      helperText={
+                        errors.role?.message || 'Informe se você é Professor ou Coordenador'
+                      }
                     >
                       <MenuItem value="">
                         <em>Selecione</em>

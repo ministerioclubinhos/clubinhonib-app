@@ -59,13 +59,17 @@ test.describe('Contatos e avaliações: lido / não lido', () => {
     await readBtn.click();
 
     // Aguarda atualização na API e a transição visual do botão no DOM
-    await expect.poll(async () => (await api.get<Contact>(`/contact/${contact!.id}`)).read).toBe(true);
+    await expect
+      .poll(async () => (await api.get<Contact>(`/contact/${contact!.id}`)).read)
+      .toBe(true);
     const unreadBtn = card.getByRole('button', { name: 'Marcar como não lido' });
     await expect(unreadBtn).toBeVisible();
 
     // 2. Marcar como não lido
     await unreadBtn.click();
-    await expect.poll(async () => (await api.get<Contact>(`/contact/${contact!.id}`)).read).toBe(false);
+    await expect
+      .poll(async () => (await api.get<Contact>(`/contact/${contact!.id}`)).read)
+      .toBe(false);
   });
 
   test('marca uma avaliação como lida e depois como não lida', async ({ page }) => {
@@ -83,12 +87,16 @@ test.describe('Contatos e avaliações: lido / não lido', () => {
     await readBtn.click();
 
     // Aguarda atualização na API e transição do botão no DOM
-    await expect.poll(async () => (await api.get<Feedback>(`/site-feedbacks/${feedback.id}`)).read).toBe(true);
+    await expect
+      .poll(async () => (await api.get<Feedback>(`/site-feedbacks/${feedback.id}`)).read)
+      .toBe(true);
     const unreadBtn = card.getByRole('button', { name: 'Marcar como não lida' });
     await expect(unreadBtn).toBeVisible();
 
     // 2. Marcar como não lida
     await unreadBtn.click();
-    await expect.poll(async () => (await api.get<Feedback>(`/site-feedbacks/${feedback.id}`)).read).toBe(false);
+    await expect
+      .poll(async () => (await api.get<Feedback>(`/site-feedbacks/${feedback.id}`)).read)
+      .toBe(false);
   });
 });

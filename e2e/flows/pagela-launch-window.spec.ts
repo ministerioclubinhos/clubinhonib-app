@@ -1,7 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 import { ApiClient } from '../support/api';
-import { createButton, openCreateForm, pagelaCards, pagelaForm, saveButton } from '../support/pagela-ui';
+import {
+  createButton,
+  openCreateForm,
+  pagelaCards,
+  pagelaForm,
+  saveButton,
+} from '../support/pagela-ui';
 import {
   currentUser,
   launchWindow,
@@ -47,7 +53,10 @@ test.afterAll(async () => {
 });
 
 const requireOpen = () =>
-  test.skip(!window.open, `período letivo fechado hoje (${window.reason}): ${window.message ?? ''}`);
+  test.skip(
+    !window.open,
+    `período letivo fechado hoje (${window.reason}): ${window.message ?? ''}`
+  );
 
 test.describe('Pagela: dentro do período letivo', () => {
   test('lança na semana letiva atual e grava o que a tela mostra', async ({ page }) => {
@@ -84,7 +93,7 @@ test.describe('Pagela: dentro do período letivo', () => {
     child = await seedChild(api);
     const created = await api.post<{ id: string; referenceDate: string }>(
       '/pagelas',
-      pagelaBody(child.id, window, { notes: 'Original' }),
+      pagelaBody(child.id, window, { notes: 'Original' })
     );
     await page.goto(`/area-das-criancas/${child.id}`);
 
@@ -94,7 +103,9 @@ test.describe('Pagela: dentro do período letivo', () => {
     await expect(saveButton(page)).toBeDisabled();
     await page.getByTestId('pagela-week-taken').getByRole('button').click();
 
-    await expect(page.getByTestId('pagela-editor-week')).toContainText(`Semana ${window.currentWeek}`);
+    await expect(page.getByTestId('pagela-editor-week')).toContainText(
+      `Semana ${window.currentWeek}`
+    );
     await expect(form.getByLabel('Observações')).toHaveValue('Original');
     await form.getByRole('checkbox', { name: /Recitou o versículo/ }).check();
     await form.getByLabel('Observações').fill('Corrigida');
@@ -136,8 +147,12 @@ test.describe('Pagela: dentro do período letivo', () => {
 
     await form.getByRole('combobox', { name: /Semana/ }).click();
     await expect(page.getByRole('option')).toHaveCount(window.currentWeek ?? 0);
-    await expect(page.getByRole('option', { name: `Semana ${window.currentWeek} (atual)` })).toBeVisible();
-    await expect(page.getByRole('option', { name: `Semana ${(window.currentWeek ?? 0) + 1}`, exact: true })).toHaveCount(0);
+    await expect(
+      page.getByRole('option', { name: `Semana ${window.currentWeek} (atual)` })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('option', { name: `Semana ${(window.currentWeek ?? 0) + 1}`, exact: true })
+    ).toHaveCount(0);
   });
 
   test('a API recusa semana futura, outro ano, data futura e segunda pagela na semana', async () => {
@@ -145,13 +160,25 @@ test.describe('Pagela: dentro do período letivo', () => {
     child = await seedChild(api);
     const current = window.currentWeek ?? 1;
 
-    const futureWeek = await api.send('POST', '/pagelas', pagelaBody(child.id, window, { week: current + 1 }));
+    const futureWeek = await api.send(
+      'POST',
+      '/pagelas',
+      pagelaBody(child.id, window, { week: current + 1 })
+    );
     expect(futureWeek).toMatchObject({ status: 400, code: 'VAL_4005' });
 
-    const otherYear = await api.send('POST', '/pagelas', pagelaBody(child.id, window, { year: (window.year ?? 0) - 1 }));
+    const otherYear = await api.send(
+      'POST',
+      '/pagelas',
+      pagelaBody(child.id, window, { year: (window.year ?? 0) - 1 })
+    );
     expect(otherYear).toMatchObject({ status: 400, code: 'VAL_4005' });
 
-    const futureDate = await api.send('POST', '/pagelas', pagelaBody(child.id, window, { referenceDate: '2999-01-01' }));
+    const futureDate = await api.send(
+      'POST',
+      '/pagelas',
+      pagelaBody(child.id, window, { referenceDate: '2999-01-01' })
+    );
     expect(futureDate).toMatchObject({ status: 400, code: 'VAL_4005' });
 
     const first = await api.send('POST', '/pagelas', pagelaBody(child.id, window));
@@ -168,19 +195,27 @@ test.describe('Pagela: dentro do período letivo', () => {
 });
 
 test.describe('Pagela: quem lançou e quem alterou', () => {
-  test('a edição por outra pessoa registra quem alterou, sem trocar quem lançou', async ({ page }) => {
+  test('a edição por outra pessoa registra quem alterou, sem trocar quem lançou', async ({
+    page,
+  }) => {
     requireOpen();
     const { COORDINATOR_EMAIL, COORDINATOR_PASSWORD } = await import('../support/env');
-    const login = await page.request.post(`${process.env.E2E_API_URL ?? 'http://localhost:3000'}/auth/login`, {
-      data: { email: COORDINATOR_EMAIL, password: COORDINATOR_PASSWORD },
-    });
+    const login = await page.request.post(
+      `${process.env.E2E_API_URL ?? 'http://localhost:3000'}/auth/login`,
+      {
+        data: { email: COORDINATOR_EMAIL, password: COORDINATOR_PASSWORD },
+      }
+    );
     test.skip(!login.ok(), 'usuário de automação (coordenador) não existe neste banco');
 
     // Criança sem clubinho: fica ao alcance do coordenador também.
     child = await seedChild(api);
     const coordinator = await ApiClient.login(COORDINATOR_EMAIL, COORDINATOR_PASSWORD);
     const author = await currentUser(coordinator);
-    const created = await coordinator.post<{ id: string }>('/pagelas', pagelaBody(child.id, window));
+    const created = await coordinator.post<{ id: string }>(
+      '/pagelas',
+      pagelaBody(child.id, window)
+    );
     await coordinator.dispose();
 
     const me = await currentUser(api);
@@ -192,7 +227,7 @@ test.describe('Pagela: quem lançou e quem alterou', () => {
 
     await page.goto(`/area-das-criancas/${child.id}`);
     await expect(page.getByTestId('pagela-authorship')).toHaveText(
-      `Lançada por ${author.name} · alterada por ${me.name}`,
+      `Lançada por ${author.name} · alterada por ${me.name}`
     );
   });
 });
@@ -235,7 +270,9 @@ test.describe('Pagela: fora do período letivo', () => {
     period = null;
   });
 
-  test('a tela mostra o motivo, some com o formulário e a API recusa criar e editar', async ({ page }) => {
+  test('a tela mostra o motivo, some com o formulário e a API recusa criar e editar', async ({
+    page,
+  }) => {
     requireOpen();
     child = await seedChild(api);
     const created = await api.post<{ id: string }>('/pagelas', pagelaBody(child.id, window));
@@ -248,7 +285,9 @@ test.describe('Pagela: fora do período letivo', () => {
     expect(closed.message).toBeTruthy();
 
     await page.goto(`/area-das-criancas/${child.id}`);
-    await expect(page.getByTestId('pagela-launch-closed-banner')).toContainText(closed.message ?? '');
+    await expect(page.getByTestId('pagela-launch-closed-banner')).toContainText(
+      closed.message ?? ''
+    );
     await expect(createButton(page)).toBeDisabled();
     await expect(pagelaCards(page)).toHaveCount(1);
 

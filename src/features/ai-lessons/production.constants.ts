@@ -143,7 +143,8 @@ export const LESSON_VERSE_TEXTS = {
   referenceLabel: 'Referência',
   referenceHelper: 'Livro capítulo:versículo, por exemplo João 3:16',
   versionChip: 'NVI',
-  acknowledge: 'Entendo que o item 1 volta para produção e que os itens acima precisam ser gerados de novo.',
+  acknowledge:
+    'Entendo que o item 1 volta para produção e que os itens acima precisam ser gerados de novo.',
   confirm: 'Alterar versículo',
   saving: 'Alterando…',
   cancel: 'Cancelar',

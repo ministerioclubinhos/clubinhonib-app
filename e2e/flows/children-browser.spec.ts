@@ -1,7 +1,14 @@
 import { expect, test } from '@playwright/test';
 
 import { ApiClient, uniqueSuffix } from '../support/api';
-import { childInList, launchWindow, pagelaBody, removeChild, seedChild, type SeededChild } from '../support/children';
+import {
+  childInList,
+  launchWindow,
+  pagelaBody,
+  removeChild,
+  seedChild,
+  type SeededChild,
+} from '../support/children';
 
 /**
  * Lista da área das crianças (`/area-das-criancas`), contra a API real.
@@ -72,13 +79,18 @@ test.describe('Área das crianças: lista', () => {
     await expect(page).not.toHaveURL(/pagina=/);
   });
 
-  test('desativar pela tela grava na API e o filtro de desativadas a encontra', async ({ page }) => {
+  test('desativar pela tela grava na API e o filtro de desativadas a encontra', async ({
+    page,
+  }) => {
     child = await seedChild(api);
     await page.goto(`/area-das-criancas?busca=${encodeURIComponent(child.name)}`);
     await expect(page.getByText(child.name)).toBeVisible();
 
     await page.getByRole('switch', { name: 'Desativar criança' }).click();
-    await page.getByRole('dialog').getByRole('button', { name: /^Desativar/ }).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /^Desativar/ })
+      .click();
     await expect(page.getByText('Criança desativada com sucesso')).toBeVisible();
 
     expect((await childInList(api, child)).isActive).toBe(false);
@@ -90,7 +102,10 @@ test.describe('Área das crianças: lista', () => {
 
     // Reativar pela mesma tela devolve a situação.
     await page.getByRole('switch', { name: 'Ativar criança' }).click();
-    await page.getByRole('dialog').getByRole('button', { name: /^Ativar/ }).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /^Ativar/ })
+      .click();
     await expect(page.getByText('Criança ativada com sucesso')).toBeVisible();
     expect((await childInList(api, child)).isActive).toBe(true);
   });
@@ -101,7 +116,8 @@ test.describe('Área das crianças: lista', () => {
  * computador e no celular. Usam um prefixo único: a busca por ele isola as
  * crianças do teste do resto do banco.
  */
-const cards = (page: import('@playwright/test').Page) => page.getByTestId('pagela-teacher-child-card');
+const cards = (page: import('@playwright/test').Page) =>
+  page.getByTestId('pagela-teacher-child-card');
 
 async function seedGroup(count: number): Promise<{ prefix: string; kids: SeededChild[] }> {
   const prefix = `E2E Lista ${uniqueSuffix()}`;
@@ -126,7 +142,9 @@ test.describe('Área das crianças: celular', () => {
     try {
       await page.goto(`/area-das-criancas?busca=${encodeURIComponent(prefix)}`);
       await expect(cards(page)).toHaveCount(6);
-      await expect(page.getByRole('navigation').getByRole('button', { name: /2/ }).first()).toBeVisible();
+      await expect(
+        page.getByRole('navigation').getByRole('button', { name: /2/ }).first()
+      ).toBeVisible();
 
       await page.getByRole('navigation').getByRole('button', { name: /2/ }).first().click();
       await expect(page).toHaveURL(/pagina=2/);
@@ -177,7 +195,9 @@ test.describe('Área das crianças: celular', () => {
         expect(box!.width).toBeGreaterThanOrEqual(43.5);
         expect(box!.height).toBeGreaterThanOrEqual(43.5);
       }
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth
+      );
       expect(overflow).toBeLessThanOrEqual(0);
     } finally {
       await removeGroup(kids);
@@ -198,13 +218,17 @@ test.describe('Área das crianças: celular', () => {
 test.describe('Área das crianças: computador', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('mostra até 10 por página, com o botão no cabeçalho e os filtros à vista', async ({ page }) => {
+  test('mostra até 10 por página, com o botão no cabeçalho e os filtros à vista', async ({
+    page,
+  }) => {
     const { prefix, kids } = await seedGroup(4);
     try {
       await page.goto(`/area-das-criancas?busca=${encodeURIComponent(prefix)}`);
       await expect(cards(page)).toHaveCount(4);
       await expect(page.getByRole('navigation')).toHaveCount(0);
-      await expect(page.getByTestId('children-browser-add-button')).toContainText('Adicionar criança');
+      await expect(page.getByTestId('children-browser-add-button')).toContainText(
+        'Adicionar criança'
+      );
       await expect(page.getByTestId('children-browser-add-fab')).toHaveCount(0);
       await expect(page.getByRole('combobox', { name: 'Status' })).toBeVisible();
     } finally {
@@ -214,22 +238,32 @@ test.describe('Área das crianças: computador', () => {
 });
 
 test.describe('Área das crianças: ordem por assiduidade', () => {
-  test('as mais assíduas vêm primeiro, quem nunca veio por último e o empate segue o nome', async ({ page }) => {
+  test('as mais assíduas vêm primeiro, quem nunca veio por último e o empate segue o nome', async ({
+    page,
+  }) => {
     const launch = await launchWindow(api);
-    test.skip(!launch.open || (launch.currentWeek ?? 0) < 3, 'precisa de período aberto com 3 semanas');
+    test.skip(
+      !launch.open || (launch.currentWeek ?? 0) < 3,
+      'precisa de período aberto com 3 semanas'
+    );
     const week = launch.currentWeek ?? 3;
 
     // Nomes em ordem alfabética contrária à assiduidade: A nunca veio, D veio 3 vezes.
     const { prefix, kids } = await seedGroup(4);
     try {
       const [never, absent, once, often] = kids;
-      for (const w of [week, week - 1, week - 2]) await api.post('/pagelas', pagelaBody(often.id, launch, { week: w }));
+      for (const w of [week, week - 1, week - 2])
+        await api.post('/pagelas', pagelaBody(often.id, launch, { week: w }));
       await api.post('/pagelas', pagelaBody(once.id, launch));
       // Pagela com falta não conta como presença.
       await api.post('/pagelas', pagelaBody(absent.id, launch, { present: false }));
       await api.post('/pagelas', pagelaBody(absent.id, launch, { week: week - 1, present: false }));
 
-      const apiPage = await api.get<{ data: { id: string }[] }>('/children/simple', { searchString: prefix, page: 1, limit: 10 });
+      const apiPage = await api.get<{ data: { id: string }[] }>('/children/simple', {
+        searchString: prefix,
+        page: 1,
+        limit: 10,
+      });
       expect(apiPage.data.map((row) => row.id)).toEqual([often.id, once.id, never.id, absent.id]);
 
       await page.goto(`/area-das-criancas?busca=${encodeURIComponent(prefix)}`);
@@ -250,9 +284,21 @@ test.describe('Área das crianças: ordem por assiduidade', () => {
     const { prefix, kids } = await seedGroup(3);
     try {
       await api.post('/pagelas', pagelaBody(kids[2].id, launch));
-      const first = await api.get<{ data: { id: string }[] }>('/children/simple', { searchString: prefix, page: 1, limit: 2 });
-      const second = await api.get<{ data: { id: string }[] }>('/children/simple', { searchString: prefix, page: 2, limit: 2 });
-      expect([...first.data, ...second.data].map((row) => row.id)).toEqual([kids[2].id, kids[0].id, kids[1].id]);
+      const first = await api.get<{ data: { id: string }[] }>('/children/simple', {
+        searchString: prefix,
+        page: 1,
+        limit: 2,
+      });
+      const second = await api.get<{ data: { id: string }[] }>('/children/simple', {
+        searchString: prefix,
+        page: 2,
+        limit: 2,
+      });
+      expect([...first.data, ...second.data].map((row) => row.id)).toEqual([
+        kids[2].id,
+        kids[0].id,
+        kids[1].id,
+      ]);
     } finally {
       await removeGroup(kids);
     }
@@ -260,12 +306,18 @@ test.describe('Área das crianças: ordem por assiduidade', () => {
 });
 
 test.describe('Área das crianças: busca, filtros e estados', () => {
-  test('busca sem resultado mostra o estado vazio e limpar filtros devolve a lista', async ({ page }) => {
+  test('busca sem resultado mostra o estado vazio e limpar filtros devolve a lista', async ({
+    page,
+  }) => {
     await page.goto('/area-das-criancas');
-    await expect(cards(page).first()).toBeVisible().catch(() => undefined);
+    await expect(cards(page).first())
+      .toBeVisible()
+      .catch(() => undefined);
 
     await page.getByPlaceholder(search).fill(`nao-existe-${uniqueSuffix()}`);
-    await expect(page.getByTestId('children-browser-empty')).toContainText('Nenhuma criança encontrada');
+    await expect(page.getByTestId('children-browser-empty')).toContainText(
+      'Nenhuma criança encontrada'
+    );
     await expect(page.getByTestId('children-browser-clear-filters')).toBeEnabled();
 
     await page.getByTestId('children-browser-clear-filters').click();
@@ -324,7 +376,10 @@ test.describe('Área das crianças: cadastro, edição e exclusão', () => {
     await form.getByRole('combobox', { name: 'Sexo' }).click();
     await page.getByRole('option').first().click();
     // A data é digitada seção a seção: o primeiro campo de data é o Nascimento.
-    await form.getByRole('spinbutton', { name: /^(Dia|Day)/ }).first().click();
+    await form
+      .getByRole('spinbutton', { name: /^(Dia|Day)/ })
+      .first()
+      .click();
     await page.keyboard.type('10052018');
     await form.getByLabel('Responsável').fill('Responsável do cadastro');
     await form.getByLabel('Bairro').fill('Centro');
@@ -335,11 +390,14 @@ test.describe('Área das crianças: cadastro, edição e exclusão', () => {
     await expect(page.getByText('Criança cadastrada com sucesso!')).toBeVisible();
     await expect(form).toBeHidden();
 
-    const found = await api.get<{ data: { id: string; name: string; guardianName: string }[] }>('/children/simple', {
-      searchString: name,
-      page: 1,
-      limit: 5,
-    });
+    const found = await api.get<{ data: { id: string; name: string; guardianName: string }[] }>(
+      '/children/simple',
+      {
+        searchString: name,
+        page: 1,
+        limit: 5,
+      }
+    );
     expect(found.data).toHaveLength(1);
     expect(found.data[0].guardianName).toBe('Responsável do cadastro');
     await api.delete(`/children/${found.data[0].id}`);
@@ -360,7 +418,9 @@ test.describe('Área das crianças: cadastro, edição e exclusão', () => {
     expect((await api.get<{ name: string }>(`/children/${child.id}`)).name).toBe(renamed);
   });
 
-  test('administrador exclui só depois de confirmar; cancelar mantém a criança', async ({ page }) => {
+  test('administrador exclui só depois de confirmar; cancelar mantém a criança', async ({
+    page,
+  }) => {
     child = await seedChild(api);
     await page.goto(`/area-das-criancas?busca=${encodeURIComponent(child.name)}`);
 
