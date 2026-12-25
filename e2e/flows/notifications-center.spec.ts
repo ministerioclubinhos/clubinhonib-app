@@ -10,7 +10,10 @@ import {
   type FeedCommentTestSection,
   type FeedCommentTestUser,
 } from '../support/feedPhotoComments';
-import { PhotoCommentStatus, type OwnPhotoCommentResponse } from '../../src/features/feed-photo-comments/types';
+import {
+  PhotoCommentStatus,
+  type OwnPhotoCommentResponse,
+} from '../../src/features/feed-photo-comments/types';
 import type {
   NotificationDetailDto,
   NotificationsPageDto,
@@ -145,9 +148,9 @@ test.describe('Central de notificações (sininho)', () => {
     const guest = await request.newContext({ baseURL: API_URL });
     try {
       expect((await guest.get('/notifications/me/summary')).status()).toBe(401);
-      expect(
-        (await guest.get('/notifications/me', { params: { unexpected: 'x' } })).status()
-      ).toBe(401);
+      expect((await guest.get('/notifications/me', { params: { unexpected: 'x' } })).status()).toBe(
+        401
+      );
     } finally {
       await guest.dispose();
     }
@@ -190,14 +193,19 @@ test.describe('Central de notificações (sininho)', () => {
       await expect(page.getByTestId('notifications-detail-reason')).toContainText(REASON);
       await page.getByTestId('notifications-detail-back').click();
       await expect(page.getByTestId(`notifications-item-unread-${noticeIds[0]}`)).toBeVisible();
-      expect((await author.get<NotificationSummaryDto>('/notifications/me/summary')).unreadCount).toBe(2);
+      expect(
+        (await author.get<NotificationSummaryDto>('/notifications/me/summary')).unreadCount
+      ).toBe(2);
 
       // “Entendi” persiste e o filtro de não lidas reflete.
       await page.getByTestId('notifications-filter-unread').click();
       await page.getByTestId(`notifications-item-open-${noticeIds[0]}`).click();
       await page.getByTestId('notifications-detail-read').click();
       await expect(page.getByTestId(`notifications-item-${noticeIds[0]}`)).toHaveCount(0);
-      await expect(page.getByTestId('notifications-filter-unread')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByTestId('notifications-filter-unread')).toHaveAttribute(
+        'aria-pressed',
+        'true'
+      );
       await expect(bell).toHaveAttribute('aria-label', /1 aviso não lido/);
 
       // Pendências do perfil continuam (usuário de teste sem foto).
@@ -223,11 +231,17 @@ test.describe('Central de notificações (sininho)', () => {
       await expect(email).toBeChecked();
       await email.uncheck();
       await expect
-        .poll(async () => (await author.get<{ noticesEnabled: boolean }>('/email-preferences/me')).noticesEnabled)
+        .poll(
+          async () =>
+            (await author.get<{ noticesEnabled: boolean }>('/email-preferences/me')).noticesEnabled
+        )
         .toBe(false);
       await email.check();
       await expect
-        .poll(async () => (await author.get<{ noticesEnabled: boolean }>('/email-preferences/me')).noticesEnabled)
+        .poll(
+          async () =>
+            (await author.get<{ noticesEnabled: boolean }>('/email-preferences/me')).noticesEnabled
+        )
         .toBe(true);
       await page.getByTestId('notifications-back').click();
 
@@ -237,7 +251,9 @@ test.describe('Central de notificações (sininho)', () => {
       await expect(page.getByTestId('notifications-mark-all-confirm')).toBeVisible();
       await page.getByTestId('notifications-mark-all-submit').click();
       await expect(page.getByTestId('notifications-mark-all-result')).toBeVisible();
-      expect((await author.get<NotificationSummaryDto>('/notifications/me/summary')).unreadCount).toBe(0);
+      expect(
+        (await author.get<NotificationSummaryDto>('/notifications/me/summary')).unreadCount
+      ).toBe(0);
 
       // Escape fecha e devolve o foco ao sino.
       await page.keyboard.press('Escape');
@@ -248,7 +264,9 @@ test.describe('Central de notificações (sininho)', () => {
     }
   });
 
-  test('celular: gaveta inferior do tamanho do conteúdo e página de histórico', async ({ browser }) => {
+  test('celular: gaveta inferior do tamanho do conteúdo e página de histórico', async ({
+    browser,
+  }) => {
     test.setTimeout(90_000);
     const context = await newContext(browser, 390, 844);
     const page = await context.newPage();
@@ -360,7 +378,9 @@ test.describe('Central de notificações (sininho)', () => {
     try {
       await login(page, user.email);
       await expect(page.getByTestId('nav-bar-notifications-bell')).toBeVisible();
-      await page.waitForResponse((response) => response.url().includes('/notifications/me/summary'));
+      await page.waitForResponse((response) =>
+        response.url().includes('/notifications/me/summary')
+      );
       expect(await plays()).toBe(0);
 
       await rejectNewComment('Terceiro');
@@ -371,7 +391,9 @@ test.describe('Central de notificações (sininho)', () => {
         /1 aviso não lido/
       );
       await page.reload();
-      await page.waitForResponse((response) => response.url().includes('/notifications/me/summary'));
+      await page.waitForResponse((response) =>
+        response.url().includes('/notifications/me/summary')
+      );
       await page.waitForTimeout(1_000);
       expect(await plays()).toBe(0);
     } finally {

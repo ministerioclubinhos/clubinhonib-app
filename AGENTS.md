@@ -47,7 +47,7 @@ The frontend best-practices document is the canonical detailed guide. This file 
 3. Search for reusable components, hooks, types, query keys, and utilities.
 4. Implement the smallest cohesive change with loading, empty, success, error, and permission states.
 5. Add or update tests and documentation.
-6. Run checks proportional to the change and inspect the final diff.
+6. Run the mandatory pre-push verification below (unit tests, type-check, lint, and Prettier) locally after every change, before committing/pushing, and inspect the final diff.
 
 When existing code conflicts with the canonical guide, do not spread the inconsistency and do not perform an unrelated mass refactor. Apply the standard within scope and report remaining debt.
 
@@ -66,15 +66,19 @@ $LIMIT env NODE_OPTIONS='--max-old-space-size=2048' npx playwright test e2e/flow
 - If `systemd-run` is unavailable, fall back to `nice -n 19` + `taskset -c 0,1` + `NODE_OPTIONS=--max-old-space-size=2048`.
 - Do not skip the limits "just this once": an unlimited run is what freezes the machine.
 
-## Verification
+## Mandatory pre-push verification (do not break the workflows)
+
+After **every** change, and **before** committing/pushing, run all four checks locally — the same ones the GitHub Actions workflows run — so the push does not break CI. Run them one at a time, under the CPU/RAM limits in the section above (`$LIMIT` + `NODE_OPTIONS='--max-old-space-size=2048'`):
 
 ```bash
-NODE_OPTIONS='--max-old-space-size=2048' npm run type-check
-NODE_OPTIONS='--max-old-space-size=2048' npm run lint
-NODE_OPTIONS='--max-old-space-size=2048' npm run check:test-ids
-NODE_OPTIONS='--max-old-space-size=2048' npm run test:unit
-npm run test:e2e   # needs the app and the API running locally
-NODE_OPTIONS='--max-old-space-size=2048' npm run build
+npm run test:unit
+npm run type-check
+npm run lint
+npx prettier --check "src/**/*.{ts,tsx,js,jsx,css,json}" "e2e/**/*.{ts,tsx,js}" "scripts/**/*.{js,mjs}"
 ```
 
-A change is incomplete if its relevant tests, type-check, lint, or build fail.
+- **Prettier:** the repository is fully formatted (the 675 pre-existing unformatted files were formatted in the `style: format 675 files with Prettier` commit on the CI workflows branch), so the full `--check` above must pass with zero files reported. Format changed files with `prettier --write` before pushing; do not mass-reformat unrelated files.
+- **E2E is not required locally by default** (`npm run test:e2e` needs the app and the API running locally and is complicated in Actions); run it only when the change touches flows it covers or when explicitly requested.
+- Additional checks when relevant to the change: `npm run check:test-ids` and `npm run build`.
+
+A change is incomplete — and must not be pushed — if unit tests, type-check, or lint fail, or if it introduces a new Prettier error in a changed file.

@@ -80,16 +80,20 @@ test.describe('Galeria de materiais do professor', () => {
   test('a busca sem resultados permite limpar os filtros', async ({ page }) => {
     await page.goto(GALLERY_URL);
     await page.getByTestId('week-material-gallery-filter-special').click();
-    await page.getByTestId('week-material-gallery-search').locator('input').fill(`sem-resultados-${suffix}`);
+    await page
+      .getByTestId('week-material-gallery-search')
+      .locator('input')
+      .fill(`sem-resultados-${suffix}`);
     await expect(page.getByTestId('week-material-gallery-empty')).toBeVisible();
     await expect(page.getByTestId('week-material-gallery-results')).toHaveText(
       '0 materiais encontrados'
     );
     await page.getByTestId('week-material-gallery-reset-filters').click();
     await expect(page.getByTestId('week-material-gallery-search').locator('input')).toHaveValue('');
-    await expect(
-      page.getByTestId('week-material-gallery-filter-all')
-    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('week-material-gallery-filter-all')).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
     await expect(page.getByTestId('week-material-gallery-grid')).toBeVisible();
   });
 
@@ -99,7 +103,9 @@ test.describe('Galeria de materiais do professor', () => {
     const labels = page.getByTestId('teacher-area-sidebar-label');
     await expect(labels.filter({ hasText: 'Documentos Importantes' }).first()).toBeVisible();
     const clipped = await labels.evaluateAll((items) =>
-      items.filter((item) => item.scrollWidth > item.clientWidth + 1).map((item) => item.textContent)
+      items
+        .filter((item) => item.scrollWidth > item.clientWidth + 1)
+        .map((item) => item.textContent)
     );
     expect(clipped).toEqual([]);
   });

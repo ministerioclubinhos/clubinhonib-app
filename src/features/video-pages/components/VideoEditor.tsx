@@ -188,7 +188,9 @@ export default function VideoEditor({
   };
 
   const updatePlay = (index: number, changes: VideoPlayAttributes) => {
-    onChange(videos.map((video, current) => (current === index ? { ...video, ...changes } : video)));
+    onChange(
+      videos.map((video, current) => (current === index ? { ...video, ...changes } : video))
+    );
   };
 
   const confirmRemove = () => {

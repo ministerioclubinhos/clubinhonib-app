@@ -7,7 +7,13 @@ interface Props {
 
 export default function MediaPreviewDialog({ mediaUrl, onClose }: Props) {
   return (
-    <Dialog data-testid="meditations-media-preview-dialog" open={!!mediaUrl} onClose={onClose} fullWidth maxWidth="xl">
+    <Dialog
+      data-testid="meditations-media-preview-dialog"
+      open={!!mediaUrl}
+      onClose={onClose}
+      fullWidth
+      maxWidth="xl"
+    >
       <DialogTitle>Meditação da Semana</DialogTitle>
       <DialogContent>
         <Box sx={{ width: '70vw', height: '70vh', mx: 'auto' }}>
@@ -21,7 +27,9 @@ export default function MediaPreviewDialog({ mediaUrl, onClose }: Props) {
           />
         </Box>
       </DialogContent>
-      <DialogActions><Button onClick={onClose}>Fechar</Button></DialogActions>
+      <DialogActions>
+        <Button onClick={onClose}>Fechar</Button>
+      </DialogActions>
     </Dialog>
   );
 }

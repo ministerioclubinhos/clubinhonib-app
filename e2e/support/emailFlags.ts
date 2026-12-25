@@ -52,7 +52,7 @@ export function assertLocalApi(): void {
 
   throw new Error(
     `Recusando desligar as flags de e-mail em ${API_URL}: a mudança sobrevive à rodada. ` +
-      'Aponte a suíte para a API local, ou passe E2E_ALLOW_REMOTE_FLAGS=1 se for mesmo o que você quer.',
+      'Aponte a suíte para a API local, ou passe E2E_ALLOW_REMOTE_FLAGS=1 se for mesmo o que você quer.'
   );
 }
 
@@ -86,9 +86,7 @@ async function listAllFlags(api: Pick<ApiClient, 'get'>): Promise<FeatureFlag[]>
  * restauração no fim da rodada não liga o que alguém havia desligado por
  * decisão própria.
  */
-export function selectEmailFlagsToDisable(
-  flags: readonly FeatureFlag[],
-): string[] {
+export function selectEmailFlagsToDisable(flags: readonly FeatureFlag[]): string[] {
   return flags
     .filter((flag) => flag.key.startsWith(EMAIL_FLAG_PREFIX) && flag.enabled)
     .map((flag) => flag.key);
@@ -130,7 +128,9 @@ export function readDisabledFlags(): string[] {
   if (!fs.existsSync(EMAIL_FLAGS_STATE)) return [];
 
   const parsed: unknown = JSON.parse(fs.readFileSync(EMAIL_FLAGS_STATE, 'utf8'));
-  return Array.isArray(parsed) ? parsed.filter((key): key is string => typeof key === 'string') : [];
+  return Array.isArray(parsed)
+    ? parsed.filter((key): key is string => typeof key === 'string')
+    : [];
 }
 
 /** Apaga o registro depois de restaurar. */

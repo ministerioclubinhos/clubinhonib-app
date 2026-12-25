@@ -28,8 +28,5 @@ const ideasSlice = createSlice({
   },
 });
 
-export const {
-  setIdeasData,
-  clearIdeasData,
-} = ideasSlice.actions;
+export const { setIdeasData, clearIdeasData } = ideasSlice.actions;
 export default ideasSlice.reducer;

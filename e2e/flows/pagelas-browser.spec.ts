@@ -8,7 +8,9 @@ import { expect, test } from '@playwright/test';
  * de pagelas enquanto não há criança escolhida.
  */
 test.describe('Pagelas: navegação', () => {
-  test('busca os clubinhos uma vez só e não busca pagela sem criança escolhida', async ({ page }) => {
+  test('busca os clubinhos uma vez só e não busca pagela sem criança escolhida', async ({
+    page,
+  }) => {
     const clubRequests: string[] = [];
     const pagelaRequests: string[] = [];
     page.on('request', (request) => {

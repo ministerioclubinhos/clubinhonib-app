@@ -1,4 +1,4 @@
-import type { Weekday } from "@/features/clubs/types";
+import type { Weekday } from '@/features/clubs/types';
 
 /**
  * Contratos de coordenadores.
@@ -59,9 +59,9 @@ export type PageResponse<T> = {
 };
 
 /** Campo de ordenação aceito pela API (`CoordinatorSortField`). */
-export type CoordinatorSortField = "name" | "createdAt" | "updatedAt";
+export type CoordinatorSortField = 'name' | 'createdAt' | 'updatedAt';
 
-export type CoordinatorSortOrder = "asc" | "desc";
+export type CoordinatorSortOrder = 'asc' | 'desc';
 
 /** Filtros da listagem, tal como a tela os mantém. */
 export type CoordinatorFilters = {

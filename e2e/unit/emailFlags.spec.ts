@@ -24,18 +24,13 @@ test.describe('selectEmailFlagsToDisable', () => {
       flag('statistics', true),
     ]);
 
-    expect(chaves).toEqual([
-      'email_week_material_announcement',
-      'email_event_created',
-    ]);
+    expect(chaves).toEqual(['email_week_material_announcement', 'email_event_created']);
   });
 
   test('não toca no que já estava desligado', () => {
     // Religar no fim da rodada o que alguém desligou de propósito seria pior
     // que não restaurar nada.
-    expect(
-      selectEmailFlagsToDisable([flag('email_password_recovery', false)]),
-    ).toEqual([]);
+    expect(selectEmailFlagsToDisable([flag('email_password_recovery', false)])).toEqual([]);
   });
 
   test('não confunde uma flag de recurso com uma de envio', () => {
@@ -70,7 +65,9 @@ test('o setup reprova se a flag da última página continuar ligada após o PATC
     },
   };
 
-  await expect(disableEmailFlags(api)).rejects.toThrow('Ainda há flags de e-mail ligadas: email_last_page');
+  await expect(disableEmailFlags(api)).rejects.toThrow(
+    'Ainda há flags de e-mail ligadas: email_last_page'
+  );
   expect(requestedPages).toEqual([1, 2, 1, 2]);
   expect(patched).toEqual(['/feature-flags/email_last_page']);
 });

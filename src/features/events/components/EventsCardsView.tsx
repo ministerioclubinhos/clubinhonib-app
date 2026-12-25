@@ -20,17 +20,10 @@ import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
 import { motion } from 'framer-motion';
 
-import {
-  EVENT_CARDS_PERIOD_DESCRIPTIONS,
-  EVENT_CARDS_PERIOD_LABELS,
-} from '../constants';
+import { EVENT_CARDS_PERIOD_DESCRIPTIONS, EVENT_CARDS_PERIOD_LABELS } from '../constants';
 import { EventCardStatus, EventCardsPeriod } from '../types';
 import type { EventsCardsViewProps } from '../types';
-import {
-  formatEventCount,
-  getEventCardStatus,
-  groupEventsForCards,
-} from '../utils';
+import { formatEventCount, getEventCardStatus, groupEventsForCards } from '../utils';
 import EventCard from './EventCard';
 
 /** Visualização da agenda em cards, organizada por relevância temporal. */

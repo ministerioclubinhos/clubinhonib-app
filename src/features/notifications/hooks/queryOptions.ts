@@ -5,5 +5,4 @@ import { notificationsRetryDelay, shouldRetryNotifications } from '../utils';
 export const notificationRetry = (failureCount: number, error: Error): boolean =>
   shouldRetryNotifications(failureCount, getHttpStatus(error));
 
-export const notificationRetryDelay = (attempt: number): number =>
-  notificationsRetryDelay(attempt);
+export const notificationRetryDelay = (attempt: number): number => notificationsRetryDelay(attempt);

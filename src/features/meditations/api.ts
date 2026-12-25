@@ -2,11 +2,7 @@ import type { AxiosRequestConfig } from 'axios';
 
 import api from '@/config/axiosConfig';
 import { MEDITATIONS_ENDPOINT, MULTIPART_HEADERS } from './constants';
-import {
-  MeditationQuery,
-  MeditationResponse,
-  PaginatedMeditations,
-} from './types';
+import { MeditationQuery, MeditationResponse, PaginatedMeditations } from './types';
 
 /**
  * Lista as meditações.
@@ -16,7 +12,7 @@ import {
  */
 export async function listMeditations(
   query: MeditationQuery,
-  config?: AxiosRequestConfig,
+  config?: AxiosRequestConfig
 ): Promise<PaginatedMeditations> {
   const { data } = await api.get<PaginatedMeditations>(MEDITATIONS_ENDPOINT, {
     ...config,
@@ -28,20 +24,15 @@ export async function listMeditations(
 /** Carrega uma meditação pelo id. */
 export async function getMeditation(
   id: string,
-  config?: AxiosRequestConfig,
+  config?: AxiosRequestConfig
 ): Promise<MeditationResponse> {
-  const { data } = await api.get<MeditationResponse>(
-    `${MEDITATIONS_ENDPOINT}/${id}`,
-    config,
-  );
+  const { data } = await api.get<MeditationResponse>(`${MEDITATIONS_ENDPOINT}/${id}`, config);
   return data;
 }
 
 /** Meditação que cobre a data de hoje, quando existir. */
 export async function getThisWeekMeditation(): Promise<MeditationResponse | null> {
-  const { data } = await api.get<MeditationResponse | null>(
-    `${MEDITATIONS_ENDPOINT}/this-week`,
-  );
+  const { data } = await api.get<MeditationResponse | null>(`${MEDITATIONS_ENDPOINT}/this-week`);
   return data;
 }
 
@@ -51,26 +42,20 @@ export async function deleteMeditation(id: string): Promise<void> {
 }
 
 /** Cria uma meditação a partir do corpo multipart. */
-export async function createMeditation(
-  formData: FormData,
-): Promise<MeditationResponse> {
-  const { data } = await api.post<MeditationResponse>(
-    MEDITATIONS_ENDPOINT,
-    formData,
-    { headers: MULTIPART_HEADERS },
-  );
+export async function createMeditation(formData: FormData): Promise<MeditationResponse> {
+  const { data } = await api.post<MeditationResponse>(MEDITATIONS_ENDPOINT, formData, {
+    headers: MULTIPART_HEADERS,
+  });
   return data;
 }
 
 /** Atualiza uma meditação a partir do corpo multipart. */
 export async function updateMeditation(
   id: string,
-  formData: FormData,
+  formData: FormData
 ): Promise<MeditationResponse> {
-  const { data } = await api.patch<MeditationResponse>(
-    `${MEDITATIONS_ENDPOINT}/${id}`,
-    formData,
-    { headers: MULTIPART_HEADERS },
-  );
+  const { data } = await api.patch<MeditationResponse>(`${MEDITATIONS_ENDPOINT}/${id}`, formData, {
+    headers: MULTIPART_HEADERS,
+  });
   return data;
 }

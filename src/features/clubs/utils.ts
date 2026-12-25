@@ -1,4 +1,4 @@
-import { CLUB_TIME_PATTERN, EMPTY_VALUE, WEEKDAY_LABELS } from "./constants";
+import { CLUB_TIME_PATTERN, EMPTY_VALUE, WEEKDAY_LABELS } from './constants';
 import type {
   ClubAddress,
   ClubAddressInput,
@@ -7,7 +7,7 @@ import type {
   ClubUserMini,
   CreateClubRequest,
   UpdateClubRequest,
-} from "./types";
+} from './types';
 
 /** Nome do dia da semana, ou o próprio valor quando vier algo inesperado. */
 export function formatWeekday(weekday: string): string {
@@ -28,13 +28,13 @@ export function formatUserLabel(user?: ClubUserMini | null): string {
 export function formatClubAddress(address?: ClubAddress | null): string {
   if (!address) return EMPTY_VALUE;
 
-  const street = [address.street, address.number].filter(Boolean).join(", ");
-  const city = [address.city, address.state].filter(Boolean).join(" - ");
-  const parts = [street, address.district, city, address.postalCode].filter(
-    (part) => Boolean(part && String(part).trim()),
+  const street = [address.street, address.number].filter(Boolean).join(', ');
+  const city = [address.city, address.state].filter(Boolean).join(' - ');
+  const parts = [street, address.district, city, address.postalCode].filter((part) =>
+    Boolean(part && String(part).trim())
   );
 
-  return parts.length ? parts.join(" · ") : EMPTY_VALUE;
+  return parts.length ? parts.join(' · ') : EMPTY_VALUE;
 }
 
 /**
@@ -44,7 +44,7 @@ export function formatClubAddress(address?: ClubAddress | null): string {
  * propriedade desconhecida: reenviá-lo na edição devolveria 400.
  */
 export function toClubAddressInput(
-  address?: ClubAddress | ClubAddressInput | null,
+  address?: ClubAddress | ClubAddressInput | null
 ): ClubAddressInput {
   if (!address) return {};
 
@@ -69,9 +69,7 @@ export function isEmptyAddress(address: ClubAddressInput): boolean {
 /** Lista de ids sem vazios e sem repetição. */
 export function sanitizeIds(ids: ReadonlyArray<string | null | undefined>): string[] {
   return Array.from(
-    new Set(
-      ids.filter((id): id is string => typeof id === "string" && id.trim() !== ""),
-    ),
+    new Set(ids.filter((id): id is string => typeof id === 'string' && id.trim() !== ''))
   );
 }
 
@@ -95,16 +93,16 @@ export function toClubFormValues(club: ClubResponse): ClubFormValues {
  * além do dia, que já vem preenchido.
  */
 export function validateClubForm(
-  values: ClubFormValues,
+  values: ClubFormValues
 ): Partial<Record<keyof ClubFormValues, string>> {
   const errors: Partial<Record<keyof ClubFormValues, string>> = {};
 
   if (values.number === null || !Number.isInteger(values.number) || values.number < 1) {
-    errors.number = "Informe o número do clubinho.";
+    errors.number = 'Informe o número do clubinho.';
   }
 
   if (values.time && !CLUB_TIME_PATTERN.test(values.time)) {
-    errors.time = "Horário deve estar entre 0:00 e 23:59.";
+    errors.time = 'Horário deve estar entre 0:00 e 23:59.';
   }
 
   return errors;

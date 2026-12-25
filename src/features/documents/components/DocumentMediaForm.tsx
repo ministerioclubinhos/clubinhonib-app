@@ -64,7 +64,11 @@ const DocumentMediaForm: React.FC<Props> = ({
   return (
     <Fragment>
       <Grid data-testid="documents-document-media-form" item xs={12} sm={6}>
-        <FormControl fullWidth size="small" sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}>
+        <FormControl
+          fullWidth
+          size="small"
+          sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+        >
           <InputLabel>Tipo de upload</InputLabel>
           <Select
             value={uploadType}
@@ -100,18 +104,39 @@ const DocumentMediaForm: React.FC<Props> = ({
                   border: '1px solid',
                 }}
               >
-                <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ display: 'block', mb: 1 }}>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  fontWeight={600}
+                  sx={{ display: 'block', mb: 1 }}
+                >
                   Link atual vinculado
                 </Typography>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
                   <LinkIcon sx={{ color: 'primary.main', fontSize: 28 }} />
-                  <Typography variant="body2" fontWeight={500} color="text.primary" sx={{ wordBreak: 'break-all' }}>
+                  <Typography
+                    variant="body2"
+                    fontWeight={500}
+                    color="text.primary"
+                    sx={{ wordBreak: 'break-all' }}
+                  >
                     {existingMedia.url}
                   </Typography>
-                  <Chip label="Link" size="small" color="primary" variant="outlined" sx={{ borderRadius: 1 }} />
+                  <Chip
+                    label="Link"
+                    size="small"
+                    color="primary"
+                    variant="outlined"
+                    sx={{ borderRadius: 1 }}
+                  />
                 </Box>
-                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
-                  Para trocar, informe outro link abaixo ou mude o tipo para Upload e escolha um arquivo.
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ display: 'block', mt: 1 }}
+                >
+                  Para trocar, informe outro link abaixo ou mude o tipo para Upload e escolha um
+                  arquivo.
                 </Typography>
               </Paper>
             </Grid>
@@ -129,7 +154,11 @@ const DocumentMediaForm: React.FC<Props> = ({
             />
           </Grid>
           <Grid data-testid="documents-document-media-form" item xs={12} sm={6}>
-            <FormControl fullWidth size="small" sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}>
+            <FormControl
+              fullWidth
+              size="small"
+              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+            >
               <InputLabel>Plataforma</InputLabel>
               <Select
                 value={platformType}
@@ -159,7 +188,12 @@ const DocumentMediaForm: React.FC<Props> = ({
                 border: '1px solid',
               }}
             >
-              <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ display: 'block', mb: 1 }}>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                fontWeight={600}
+                sx={{ display: 'block', mb: 1 }}
+              >
                 Documento atual vinculado
               </Typography>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
@@ -167,14 +201,21 @@ const DocumentMediaForm: React.FC<Props> = ({
                 <Typography variant="body2" fontWeight={600} color="text.primary">
                   {existingMedia.fileName}
                 </Typography>
-                <Chip label="Arquivo enviado" size="small" color="primary" variant="outlined" sx={{ borderRadius: 1 }} />
+                <Chip
+                  label="Arquivo enviado"
+                  size="small"
+                  color="primary"
+                  variant="outlined"
+                  sx={{ borderRadius: 1 }}
+                />
               </Box>
               <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
-                Para trocar, escolha um novo arquivo abaixo: ao salvar, o arquivo atual é removido e substituído pelo novo.
+                Para trocar, escolha um novo arquivo abaixo: ao salvar, o arquivo atual é removido e
+                substituído pelo novo.
               </Typography>
             </Paper>
           )}
-          {(
+          {
             <Paper
               component="label"
               variant="outlined"
@@ -221,7 +262,9 @@ const DocumentMediaForm: React.FC<Props> = ({
                   width: '100%',
                 }}
               >
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 1 }}>
+                <Box
+                  sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 1 }}
+                >
                   <CloudUploadOutlinedIcon
                     sx={{
                       fontSize: 40,
@@ -230,19 +273,27 @@ const DocumentMediaForm: React.FC<Props> = ({
                     }}
                   />
                 </Box>
-                <Typography variant="body2" color={file ? 'primary.main' : 'text.secondary'} fontWeight={600}>
+                <Typography
+                  variant="body2"
+                  color={file ? 'primary.main' : 'text.secondary'}
+                  fontWeight={600}
+                >
                   {file
                     ? file.name
                     : hasCurrentAttachment && existingMedia?.type === 'upload'
                       ? 'Arraste um novo arquivo ou clique para trocar'
                       : 'Arraste um arquivo ou clique para selecionar'}
                 </Typography>
-                <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: 'block' }}>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ mt: 0.5, display: 'block' }}
+                >
                   {ACCEPTED_DOCUMENT_LABEL}
                 </Typography>
               </Box>
             </Paper>
-          )}
+          }
         </Grid>
       )}
     </Fragment>

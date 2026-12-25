@@ -6,9 +6,15 @@ import type { ReviewStageTabsProps } from '../../review.types';
 import { LessonStageStatus, type LessonStageType } from '../../types';
 
 /** One tab per package item, with its review status. */
-export function ReviewStageTabs({ lesson, stageOrder, selectedType, onSelect }: ReviewStageTabsProps) {
+export function ReviewStageTabs({
+  lesson,
+  stageOrder,
+  selectedType,
+  onSelect,
+}: ReviewStageTabsProps) {
   return (
-    <Paper data-testid="ai-lessons-review-stage-tabs"
+    <Paper
+      data-testid="ai-lessons-review-stage-tabs"
       elevation={0}
       sx={{
         mb: 2,

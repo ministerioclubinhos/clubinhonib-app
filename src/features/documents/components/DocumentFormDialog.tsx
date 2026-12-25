@@ -51,9 +51,7 @@ export default function DocumentFormDialog({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const [values, setValues] = useState<DocumentFormValues>(() =>
-    toFormValues(document),
-  );
+  const [values, setValues] = useState<DocumentFormValues>(() => toFormValues(document));
   const [errors, setErrors] = useState(NO_ERRORS);
 
   const isEditing = Boolean(document?.id);
@@ -82,10 +80,8 @@ export default function DocumentFormDialog({
     dismissError.current();
   }, [open, document]);
 
-  const setValue = <K extends keyof DocumentFormValues>(
-    key: K,
-    value: DocumentFormValues[K],
-  ) => setValues((previous) => ({ ...previous, [key]: value }));
+  const setValue = <K extends keyof DocumentFormValues>(key: K, value: DocumentFormValues[K]) =>
+    setValues((previous) => ({ ...previous, [key]: value }));
 
   const handleSubmit = async () => {
     const nextErrors = validateForm(values);
@@ -99,7 +95,8 @@ export default function DocumentFormDialog({
   const storedMedia = values.storedMedia;
 
   return (
-    <Dialog data-testid="documents-document-form-dialog"
+    <Dialog
+      data-testid="documents-document-form-dialog"
       open={open}
       onClose={saving ? undefined : onClose}
       maxWidth="md"
@@ -158,18 +155,13 @@ export default function DocumentFormDialog({
               value={values.description}
               onChange={(event) => setValue('description', event.target.value)}
               error={errors.description}
-              helperText={
-                errors.description ? FORM_VALIDATION_MESSAGES.REQUIRED_FIELD : ' '
-              }
+              helperText={errors.description ? FORM_VALIDATION_MESSAGES.REQUIRED_FIELD : ' '}
               disabled={saving}
             />
           </Grid2>
         </Grid2>
 
-        <Paper
-          variant="outlined"
-          sx={{ mt: 1, p: { xs: 1.5, sm: 2.5 }, borderRadius: 2 }}
-        >
+        <Paper variant="outlined" sx={{ mt: 1, p: { xs: 1.5, sm: 2.5 }, borderRadius: 2 }}>
           <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 0.5 }}>
             Arquivo ou link
           </Typography>
@@ -215,11 +207,7 @@ export default function DocumentFormDialog({
             onClick={() => void handleSubmit()}
             disabled={saving}
             startIcon={
-              saving ? (
-                <CircularProgress size={18} color="inherit" />
-              ) : (
-                <SaveOutlinedIcon />
-              )
+              saving ? <CircularProgress size={18} color="inherit" /> : <SaveOutlinedIcon />
             }
             fullWidth={isMobile}
             sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}

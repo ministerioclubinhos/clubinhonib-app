@@ -76,8 +76,20 @@ export const ChildrenView: React.FC<ChildrenViewProps> = ({ period }) => {
   const pagelas = usePagelasStats({ period });
   const newcomers = useChildren({ period, isActive: true, isNewcomer: true, limit: RANKING_SIZE });
 
-  const isLoading = top.isLoading || low.isLoading || overview.isLoading || decisions.isLoading || pagelas.isLoading || newcomers.isLoading;
-  const isError = top.isError || low.isError || overview.isError || decisions.isError || pagelas.isError || newcomers.isError;
+  const isLoading =
+    top.isLoading ||
+    low.isLoading ||
+    overview.isLoading ||
+    decisions.isLoading ||
+    pagelas.isLoading ||
+    newcomers.isLoading;
+  const isError =
+    top.isError ||
+    low.isError ||
+    overview.isError ||
+    decisions.isError ||
+    pagelas.isError ||
+    newcomers.isError;
   const retry = () => {
     void top.refetch();
     void low.refetch();
@@ -91,31 +103,50 @@ export const ChildrenView: React.FC<ChildrenViewProps> = ({ period }) => {
   const distribution = top.data?.distribution;
 
   const gender = (distribution?.byGender ?? []).map((row) =>
-    share(row.gender === 'M' ? CHILDREN_TEXTS.male : CHILDREN_TEXTS.female, row.count, row.percentage, row.gender),
+    share(
+      row.gender === 'M' ? CHILDREN_TEXTS.male : CHILDREN_TEXTS.female,
+      row.count,
+      row.percentage,
+      row.gender
+    )
   );
   const inOrder = <T,>(rows: T[], order: readonly string[], key: (row: T) => string) =>
     [...rows].sort((a, b) => order.indexOf(key(a)) - order.indexOf(key(b)));
-  const ages = inOrder(distribution?.byAgeGroup ?? [], AGE_GROUPS, (row) => row.ageGroup).map((row) =>
-    share(AGE_GROUP_LABELS[row.ageGroup] ?? row.ageGroup, row.count, row.percentage, row.ageGroup),
+  const ages = inOrder(distribution?.byAgeGroup ?? [], AGE_GROUPS, (row) => row.ageGroup).map(
+    (row) =>
+      share(AGE_GROUP_LABELS[row.ageGroup] ?? row.ageGroup, row.count, row.percentage, row.ageGroup)
   );
-  const time = inOrder(distribution?.byParticipationTime ?? [], PARTICIPATION_TIME_RANGES, (row) => row.timeRange).map((row) =>
-    share(PARTICIPATION_LABELS[row.timeRange] ?? row.timeRange, row.count, row.percentage, row.timeRange),
+  const time = inOrder(
+    distribution?.byParticipationTime ?? [],
+    PARTICIPATION_TIME_RANGES,
+    (row) => row.timeRange
+  ).map((row) =>
+    share(
+      PARTICIPATION_LABELS[row.timeRange] ?? row.timeRange,
+      row.count,
+      row.percentage,
+      row.timeRange
+    )
   );
-  const decisionRows = Object.entries(decisions.data?.overall.byDecisionType ?? {}).map(([type, count]) => ({
-    key: type,
-    label: DECISION_LABELS[type as DecisionType] ?? type,
-    value: count ?? 0,
-    display: String(count ?? 0),
-  }));
+  const decisionRows = Object.entries(decisions.data?.overall.byDecisionType ?? {}).map(
+    ([type, count]) => ({
+      key: type,
+      label: DECISION_LABELS[type as DecisionType] ?? type,
+      value: count ?? 0,
+      display: String(count ?? 0),
+    })
+  );
   const inactive = overview.data?.summary.inactiveChildren ?? 0;
   const meditation = pagelas.data?.overall.averageMeditationRate;
   const verse = pagelas.data?.overall.averageVerseRecitationRate;
-  const recentDecisions = (decisions.data?.recentDecisions ?? []).slice(0, RANKING_SIZE).map((decision) => ({
-    key: decision.id,
-    name: decision.childName,
-    caption: dayjs(decision.createdAt).format('DD/MM/YYYY'),
-    badge: decision.decision ? DECISION_LABELS[decision.decision as DecisionType] : undefined,
-  }));
+  const recentDecisions = (decisions.data?.recentDecisions ?? [])
+    .slice(0, RANKING_SIZE)
+    .map((decision) => ({
+      key: decision.id,
+      name: decision.childName,
+      caption: dayjs(decision.createdAt).format('DD/MM/YYYY'),
+      badge: decision.decision ? DECISION_LABELS[decision.decision as DecisionType] : undefined,
+    }));
   const newcomerRows = (newcomers.data?.children ?? []).map((child) => ({
     key: child.childId,
     name: child.name,
@@ -123,7 +154,12 @@ export const ChildrenView: React.FC<ChildrenViewProps> = ({ period }) => {
   }));
 
   return (
-    <DataState data-testid="statistics-children-view" isLoading={isLoading} isError={isError} onRetry={retry}>
+    <DataState
+      data-testid="statistics-children-view"
+      isLoading={isLoading}
+      isError={isError}
+      onRetry={retry}
+    >
       <>
         <StatTileGrid>
           <StatTile
@@ -163,7 +199,11 @@ export const ChildrenView: React.FC<ChildrenViewProps> = ({ period }) => {
             tone={rateToTone(meditation)}
             title={CHILDREN_TEXTS.meditationTitle}
             value={formatPercent(meditation) ?? STATISTICS_TEXTS.noValue}
-            hint={outOfTen(meditation) === null ? undefined : CHILDREN_TEXTS.ofTen(outOfTen(meditation) ?? 0)}
+            hint={
+              outOfTen(meditation) === null
+                ? undefined
+                : CHILDREN_TEXTS.ofTen(outOfTen(meditation) ?? 0)
+            }
           />
           <StatTile
             testId="statistics-children-verse"
@@ -176,20 +216,51 @@ export const ChildrenView: React.FC<ChildrenViewProps> = ({ period }) => {
         </StatTileGrid>
 
         <SectionGrid>
-          <Section testId="statistics-children-low" tone={Tone.Error} title={CHILDREN_TEXTS.lowTitle} help={`${CHILDREN_TEXTS.lowHelp} ${CHILDREN_TEXTS.needsPagelas}`}>
-            <RingList items={(low.data?.children ?? []).map(childRow)} emptyText={STATISTICS_TEXTS.empty} />
+          <Section
+            testId="statistics-children-low"
+            tone={Tone.Error}
+            title={CHILDREN_TEXTS.lowTitle}
+            help={`${CHILDREN_TEXTS.lowHelp} ${CHILDREN_TEXTS.needsPagelas}`}
+          >
+            <RingList
+              items={(low.data?.children ?? []).map(childRow)}
+              emptyText={STATISTICS_TEXTS.empty}
+            />
           </Section>
-          <Section testId="statistics-children-top" tone={Tone.Success} title={CHILDREN_TEXTS.topTitle} help={`${CHILDREN_TEXTS.topHelp} ${CHILDREN_TEXTS.needsPagelas}`}>
-            <RingList medals items={(top.data?.children ?? []).map(childRow)} emptyText={STATISTICS_TEXTS.empty} />
+          <Section
+            testId="statistics-children-top"
+            tone={Tone.Success}
+            title={CHILDREN_TEXTS.topTitle}
+            help={`${CHILDREN_TEXTS.topHelp} ${CHILDREN_TEXTS.needsPagelas}`}
+          >
+            <RingList
+              medals
+              items={(top.data?.children ?? []).map(childRow)}
+              emptyText={STATISTICS_TEXTS.empty}
+            />
           </Section>
-          <Section testId="statistics-children-newcomers" tone={Tone.Info} title={CHILDREN_TEXTS.newcomersTitle} help={CHILDREN_TEXTS.newcomersHelp}>
+          <Section
+            testId="statistics-children-newcomers"
+            tone={Tone.Info}
+            title={CHILDREN_TEXTS.newcomersTitle}
+            help={CHILDREN_TEXTS.newcomersHelp}
+          >
             <PersonList rows={newcomerRows} emptyText={STATISTICS_TEXTS.empty} />
           </Section>
-          <Section testId="statistics-children-recent-decisions" tone={Tone.Success} title={CHILDREN_TEXTS.recentTitle}>
+          <Section
+            testId="statistics-children-recent-decisions"
+            tone={Tone.Success}
+            title={CHILDREN_TEXTS.recentTitle}
+          >
             <PersonList rows={recentDecisions} emptyText={STATISTICS_TEXTS.empty} />
           </Section>
           <Section testId="statistics-children-gender" title={CHILDREN_TEXTS.genderTitle}>
-            <DonutChart items={gender} centerValue={String(summary?.totalChildren ?? '')} centerLabel="crianças" emptyText={STATISTICS_TEXTS.empty} />
+            <DonutChart
+              items={gender}
+              centerValue={String(summary?.totalChildren ?? '')}
+              centerLabel="crianças"
+              emptyText={STATISTICS_TEXTS.empty}
+            />
           </Section>
           <Section testId="statistics-children-ages" title={CHILDREN_TEXTS.agesTitle}>
             <ColumnChart items={ages} emptyText={STATISTICS_TEXTS.empty} />
@@ -197,8 +268,17 @@ export const ChildrenView: React.FC<ChildrenViewProps> = ({ period }) => {
           <Section testId="statistics-children-time" title={CHILDREN_TEXTS.timeTitle}>
             <StackedBar items={time} emptyText={STATISTICS_TEXTS.empty} />
           </Section>
-          <Section testId="statistics-children-decisions" tone={Tone.Success} title={CHILDREN_TEXTS.decisionsTitle}>
-            <DonutChart items={decisionRows} centerValue={String(decisionRows.reduce((sum, row) => sum + row.value, 0))} centerLabel="decisões" emptyText={STATISTICS_TEXTS.empty} />
+          <Section
+            testId="statistics-children-decisions"
+            tone={Tone.Success}
+            title={CHILDREN_TEXTS.decisionsTitle}
+          >
+            <DonutChart
+              items={decisionRows}
+              centerValue={String(decisionRows.reduce((sum, row) => sum + row.value, 0))}
+              centerLabel="decisões"
+              emptyText={STATISTICS_TEXTS.empty}
+            />
           </Section>
         </SectionGrid>
       </>

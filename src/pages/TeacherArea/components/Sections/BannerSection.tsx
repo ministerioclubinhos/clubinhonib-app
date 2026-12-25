@@ -20,7 +20,15 @@ const BannerSection: React.FC<BannerSectionProps> = ({ showMeditationBanner }) =
 
   return (
     <Box data-testid="teacher-area-banner" sx={{ mb: { xs: 3, md: 4 } }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5, px: 0.5 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          mb: 1.5,
+          px: 0.5,
+        }}
+      >
         <Typography
           variant="overline"
           sx={{

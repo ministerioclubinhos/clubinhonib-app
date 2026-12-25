@@ -1,7 +1,7 @@
-import api from "@/config/axiosConfig";
+import api from '@/config/axiosConfig';
 
-import { EMAIL_PREFERENCES_ENDPOINT } from "./constants";
-import type { EmailPreferencesResponse } from "./types";
+import { EMAIL_PREFERENCES_ENDPOINT } from './constants';
+import type { EmailPreferencesResponse } from './types';
 
 /**
  * Tira a pessoa da lista de avisos.
@@ -10,14 +10,12 @@ import type { EmailPreferencesResponse } from "./types";
  * para checagem antes de a pessoa clicar, e um `GET` que já cancela
  * descadastraria quem nunca tocou no link.
  */
-export async function apiUnsubscribeFromNotices(
-  token: string,
-): Promise<EmailPreferencesResponse> {
+export async function apiUnsubscribeFromNotices(token: string): Promise<EmailPreferencesResponse> {
   const { data } = await api.post<EmailPreferencesResponse>(
     `${EMAIL_PREFERENCES_ENDPOINT}/unsubscribe`,
     { token },
     // A pessoa não está logada, e a falha é mostrada na própria página.
-    { skipGlobalError: true },
+    { skipGlobalError: true }
   );
 
   return data;

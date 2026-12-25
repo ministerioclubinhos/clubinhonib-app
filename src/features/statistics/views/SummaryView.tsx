@@ -19,7 +19,13 @@ import { Section, SectionGrid } from '../components/plain/Section';
 import { StatTile, StatTileGrid } from '../components/plain/StatTile';
 import { WeekColumns } from '../components/plain/WeekColumns';
 import { MIN_PAGELAS_FOR_RANKING, RANKING_SIZE, StatisticsTab, Tone } from '../constants';
-import { useAcceptedChristsStats, useChildren, useOverview, usePagelasStats, usePeriodGrowth } from '../hooks';
+import {
+  useAcceptedChristsStats,
+  useChildren,
+  useOverview,
+  usePagelasStats,
+  usePeriodGrowth,
+} from '../hooks';
 import {
   ALERT_TEXTS,
   DECISION_LABELS,
@@ -65,7 +71,8 @@ export const SummaryView: React.FC<SummaryViewProps> = ({ period, onGoToTab }) =
   const weekly = usePeriodGrowth(period);
   const alerts = useClubAlerts({ period, onGoToClubs: () => onGoToTab(StatisticsTab.Clubs) });
 
-  const isLoading = overview.isLoading || pagelas.isLoading || decisions.isLoading || alerts.isLoading;
+  const isLoading =
+    overview.isLoading || pagelas.isLoading || decisions.isLoading || alerts.isLoading;
   const isError = overview.isError || pagelas.isError || decisions.isError || alerts.isError;
   const retry = () => {
     void overview.refetch();
@@ -84,7 +91,9 @@ export const SummaryView: React.FC<SummaryViewProps> = ({ period, onGoToTab }) =
   const columns = toWeekColumns(pagelas.data?.byWeek);
   const delta = weekDelta(columns);
   const growthRate = weekly.rate;
-  const newCount = newcomers.data?.distribution.byParticipationTime.find((row) => row.timeRange === '0-3 meses')?.count ?? 0;
+  const newCount =
+    newcomers.data?.distribution.byParticipationTime.find((row) => row.timeRange === '0-3 meses')
+      ?.count ?? 0;
 
   const attention: AttentionItem[] = [...alerts.items];
   const lowList = lowChildren.data?.children ?? [];
@@ -106,17 +115,26 @@ export const SummaryView: React.FC<SummaryViewProps> = ({ period, onGoToTab }) =
   const thisWeek = alerts.current;
   const previousRange = alerts.weeks.previousQuery.data?.weekRange;
   const rangeText = (range?: { start: string | null; end: string | null }) =>
-    range?.start && range.end ? `${dayjs(range.start).format('DD/MM')} a ${dayjs(range.end).format('DD/MM')}` : undefined;
+    range?.start && range.end
+      ? `${dayjs(range.start).format('DD/MM')} a ${dayjs(range.end).format('DD/MM')}`
+      : undefined;
 
-  const decisionRows = (decisions.data?.recentDecisions ?? []).slice(0, RECENT_DECISIONS_SHOWN).map((decision) => ({
-    key: decision.id,
-    name: decision.childName,
-    caption: dayjs(decision.createdAt).format('DD/MM/YYYY'),
-    badge: decision.decision ? DECISION_LABELS[decision.decision as DecisionType] : undefined,
-  }));
+  const decisionRows = (decisions.data?.recentDecisions ?? [])
+    .slice(0, RECENT_DECISIONS_SHOWN)
+    .map((decision) => ({
+      key: decision.id,
+      name: decision.childName,
+      caption: dayjs(decision.createdAt).format('DD/MM/YYYY'),
+      badge: decision.decision ? DECISION_LABELS[decision.decision as DecisionType] : undefined,
+    }));
 
   return (
-    <DataState data-testid="statistics-summary-view" isLoading={isLoading} isError={isError} onRetry={retry}>
+    <DataState
+      data-testid="statistics-summary-view"
+      isLoading={isLoading}
+      isError={isError}
+      onRetry={retry}
+    >
       <StatTileGrid>
         <StatTile
           testId="statistics-summary-children"
@@ -179,7 +197,11 @@ export const SummaryView: React.FC<SummaryViewProps> = ({ period, onGoToTab }) =
           icon={<TrendingUpIcon />}
           tone={deltaTone(growthRate)}
           title={SUMMARY_TEXTS.growthTitle(period)}
-          value={growthRate !== undefined ? `${growthRate > 0 ? '+' : ''}${growthRate.toFixed(1).replace('.', ',').replace(',0', '')}%` : STATISTICS_TEXTS.noValue}
+          value={
+            growthRate !== undefined
+              ? `${growthRate > 0 ? '+' : ''}${growthRate.toFixed(1).replace('.', ',').replace(',0', '')}%`
+              : STATISTICS_TEXTS.noValue
+          }
           hint={growthHint(growthRate, period)}
         />
       </StatTileGrid>
@@ -211,46 +233,79 @@ export const SummaryView: React.FC<SummaryViewProps> = ({ period, onGoToTab }) =
           display: 'grid',
           gap: 2,
           alignItems: 'start',
-          gridTemplateColumns: { xs: '1fr', md: attention.length > 0 ? 'repeat(2, minmax(0, 1fr))' : '1fr' },
+          gridTemplateColumns: {
+            xs: '1fr',
+            md: attention.length > 0 ? 'repeat(2, minmax(0, 1fr))' : '1fr',
+          },
         }}
       >
-      <Section testId="statistics-summary-attention" title={SUMMARY_TEXTS.attentionTitle} tone={overallTone}>
-        <AttentionList items={attention} allGoodText={SUMMARY_TEXTS.attentionNone} />
-      </Section>
+        <Section
+          testId="statistics-summary-attention"
+          title={SUMMARY_TEXTS.attentionTitle}
+          tone={overallTone}
+        >
+          <AttentionList items={attention} allGoodText={SUMMARY_TEXTS.attentionNone} />
+        </Section>
 
-      <Section
-        testId="statistics-summary-pagelas"
-        title={SUMMARY_TEXTS.pagelasTitle}
-        help={SUMMARY_TEXTS.pagelasHelp}
-        tone={lastWeek.expected === 0 ? Tone.Info : lastWeek.launched >= lastWeek.expected ? Tone.Success : Tone.Error}
-      >
-        <Box sx={{ display: 'grid', gap: 2 }}>
-          <ProgressLine
-            title={SUMMARY_TEXTS.lastWeek}
-            done={lastWeek.launched}
-            total={lastWeek.expected}
-            caption={rangeText(previousRange)}
-          />
-          <ProgressLine
-            title={SUMMARY_TEXTS.thisWeek}
-            done={thisWeek.launched}
-            total={thisWeek.expected}
-            caption={thisWeek.expected === 0 ? SUMMARY_TEXTS.thisWeekWaiting : rangeText(alerts.weeks.currentQuery.data?.weekRange)}
-          />
-        </Box>
-      </Section>
+        <Section
+          testId="statistics-summary-pagelas"
+          title={SUMMARY_TEXTS.pagelasTitle}
+          help={SUMMARY_TEXTS.pagelasHelp}
+          tone={
+            lastWeek.expected === 0
+              ? Tone.Info
+              : lastWeek.launched >= lastWeek.expected
+                ? Tone.Success
+                : Tone.Error
+          }
+        >
+          <Box sx={{ display: 'grid', gap: 2 }}>
+            <ProgressLine
+              title={SUMMARY_TEXTS.lastWeek}
+              done={lastWeek.launched}
+              total={lastWeek.expected}
+              caption={rangeText(previousRange)}
+            />
+            <ProgressLine
+              title={SUMMARY_TEXTS.thisWeek}
+              done={thisWeek.launched}
+              total={thisWeek.expected}
+              caption={
+                thisWeek.expected === 0
+                  ? SUMMARY_TEXTS.thisWeekWaiting
+                  : rangeText(alerts.weeks.currentQuery.data?.weekRange)
+              }
+            />
+          </Box>
+        </Section>
       </Box>
 
       <SectionGrid>
-        <Section testId="statistics-summary-weeks" title={SUMMARY_TEXTS.weeksTitle} help={SUMMARY_TEXTS.weeksHelp}>
+        <Section
+          testId="statistics-summary-weeks"
+          title={SUMMARY_TEXTS.weeksTitle}
+          help={SUMMARY_TEXTS.weeksHelp}
+        >
           <WeekColumns columns={columns} emptyText={STATISTICS_TEXTS.empty} />
           {delta !== null && (
-            <Box data-testid="statistics-summary-weeks-delta" sx={{ mt: 1.5, typography: 'body2', color: 'text.secondary' }}>
-              {delta > 0 ? SUMMARY_TEXTS.weekUp(delta) : delta < 0 ? SUMMARY_TEXTS.weekDown(Math.abs(delta)) : SUMMARY_TEXTS.weekSame}
+            <Box
+              data-testid="statistics-summary-weeks-delta"
+              sx={{ mt: 1.5, typography: 'body2', color: 'text.secondary' }}
+            >
+              {delta > 0
+                ? SUMMARY_TEXTS.weekUp(delta)
+                : delta < 0
+                  ? SUMMARY_TEXTS.weekDown(Math.abs(delta))
+                  : SUMMARY_TEXTS.weekSame}
             </Box>
           )}
         </Section>
-        <Section testId="statistics-summary-decisions-list" tone={Tone.Success} title={SUMMARY_TEXTS.decisionsListTitle} help={SUMMARY_TEXTS.decisionsListHelp}>
+        <Section
+          testId="statistics-summary-decisions-list"
+          tone={Tone.Success}
+          title={SUMMARY_TEXTS.decisionsListTitle}
+          help={SUMMARY_TEXTS.decisionsListHelp}
+        >
           <PersonList rows={decisionRows} emptyText={SUMMARY_TEXTS.decisionsEmpty} />
         </Section>
       </SectionGrid>

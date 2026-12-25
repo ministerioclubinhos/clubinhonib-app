@@ -44,7 +44,7 @@ export function weekStatusDescription(status: ClubWeekStatus): string {
 
 /** Gravidade da situação, no vocabulário do MUI. */
 export function weekStatusSeverity(
-  status: ClubWeekStatus,
+  status: ClubWeekStatus
 ): 'success' | 'warning' | 'error' | 'info' | 'default' {
   return WEEK_STATUS_SEVERITY[status] ?? 'default';
 }
@@ -73,11 +73,9 @@ export function weekHasPendency(week: ClubWeeklySummaryWeek): boolean {
  */
 export function visibleWeeks(
   weeks: readonly ClubWeeklySummaryWeek[],
-  includeFuture: boolean,
+  includeFuture: boolean
 ): ClubWeeklySummaryWeek[] {
-  return weeks.filter(
-    (week) => includeFuture || week.timeline !== ClubWeekTimeline.Future,
-  );
+  return weeks.filter((week) => includeFuture || week.timeline !== ClubWeekTimeline.Future);
 }
 
 /** Rótulo curto da semana, para o eixo do gráfico. */
@@ -108,9 +106,7 @@ export function formatCount(value: number): string {
  * diferentes no mesmo eixo não se comparam. Quantidade de crianças tem o seu
  * lugar no quadro, abaixo.
  */
-export function buildCoverageSeries(
-  weeks: readonly ClubWeeklySummaryWeek[],
-): WeekCoveragePoint[] {
+export function buildCoverageSeries(weeks: readonly ClubWeeklySummaryWeek[]): WeekCoveragePoint[] {
   return weeks.map((week) => ({
     week: week.week,
     label: weekShortLabel(week.week),
@@ -126,10 +122,7 @@ export function buildCoverageSeries(
  * pelo conjunto inteiro que a sessão enxerga, e mandar a palavra `all` seria
  * um id inválido.
  */
-export function buildSummaryQuery(
-  year: number | null,
-  clubId: string,
-): ClubWeeklySummaryQuery {
+export function buildSummaryQuery(year: number | null, clubId: string): ClubWeeklySummaryQuery {
   const query: ClubWeeklySummaryQuery = {};
 
   if (year !== null) query.year = year;
@@ -152,8 +145,7 @@ export function weekOverallStatus(week: ClubWeeklySummaryWeek): ClubWeekStatus {
   const present = new Set(week.clubs.map((cell) => cell.status));
 
   return (
-    WEEK_STATUS_SEVERITY_ORDER.find((status) => present.has(status)) ??
-    ClubWeekStatus.OutOfPeriod
+    WEEK_STATUS_SEVERITY_ORDER.find((status) => present.has(status)) ?? ClubWeekStatus.OutOfPeriod
   );
 }
 
@@ -172,16 +164,14 @@ export function weekPendencyCount(week: ClubWeeklySummaryWeek): number {
  * porque um clubinho pode ter sido desativado no meio do ano e quem coordena
  * precisa achar o histórico dele.
  */
-export function onlyActiveClubs(
-  clubs: readonly ClubWeeklySummaryClub[],
-): ClubWeeklySummaryClub[] {
+export function onlyActiveClubs(clubs: readonly ClubWeeklySummaryClub[]): ClubWeeklySummaryClub[] {
   return clubs.filter((club) => club.isActive);
 }
 
 /** As mesmas semanas, sem as células dos clubinhos ocultos. */
 export function keepClubs(
   weeks: readonly ClubWeeklySummaryWeek[],
-  clubs: readonly ClubWeeklySummaryClub[],
+  clubs: readonly ClubWeeklySummaryClub[]
 ): ClubWeeklySummaryWeek[] {
   const visible = new Set(clubs.map((club) => club.clubId));
 
@@ -206,18 +196,10 @@ export function completionRateOf(part: number, total: number): number {
  *
  * Nunca a média dos percentuais: 1 de 1 somado a 0 de 9 é 10%, não 50%.
  */
-export function sumCounts(
-  parts: readonly ClubWeeklySummaryCounts[],
-): ClubWeeklySummaryCounts {
+export function sumCounts(parts: readonly ClubWeeklySummaryCounts[]): ClubWeeklySummaryCounts {
   const children = parts.reduce((total, part) => total + part.children, 0);
-  const withPagela = parts.reduce(
-    (total, part) => total + part.childrenWithPagela,
-    0,
-  );
-  const present = parts.reduce(
-    (total, part) => total + part.childrenPresent,
-    0,
-  );
+  const withPagela = parts.reduce((total, part) => total + part.childrenWithPagela, 0);
+  const present = parts.reduce((total, part) => total + part.childrenPresent, 0);
 
   return {
     children,
@@ -261,7 +243,7 @@ function monthLabel(startDate: string): string {
 export function buildRanges(
   weeks: readonly ClubWeeklySummaryWeek[],
   granularity: RangeGranularity,
-  year: number,
+  year: number
 ): WeekRange[] {
   if (weeks.length === 0) return [];
 
@@ -321,13 +303,13 @@ export function buildRanges(
  */
 export function currentRangeIndex(
   ranges: readonly WeekRange[],
-  currentWeek: number | null,
+  currentWeek: number | null
 ): number {
   if (ranges.length === 0) return 0;
 
   if (currentWeek !== null) {
     const index = ranges.findIndex((range) =>
-      range.weeks.some((week) => week.week === currentWeek),
+      range.weeks.some((week) => week.week === currentWeek)
     );
     if (index >= 0) return index;
   }
@@ -359,17 +341,15 @@ function isMeeting(status: ClubWeekStatus): boolean {
 export function rangeTotals(weeks: readonly ClubWeeklySummaryWeek[]): RangeTotals {
   const cells = cellsOf(weeks);
   const counts = sumCounts(cells.map((cell) => cell.counts));
-  const rated = weeks.filter((week) =>
-    week.clubs.some((cell) => cell.counts.children > 0),
-  );
+  const rated = weeks.filter((week) => week.clubs.some((cell) => cell.counts.children > 0));
 
   const best = rated.reduce<ClubWeeklySummaryWeek | null>(
     (chosen, week) => (!chosen || coverageOf(week) > coverageOf(chosen) ? week : chosen),
-    null,
+    null
   );
   const worst = rated.reduce<ClubWeeklySummaryWeek | null>(
     (chosen, week) => (!chosen || coverageOf(week) < coverageOf(chosen) ? week : chosen),
-    null,
+    null
   );
 
   return {
@@ -398,14 +378,12 @@ function coverageOf(week: ClubWeeklySummaryWeek): number {
  */
 export function aggregateByClub(
   weeks: readonly ClubWeeklySummaryWeek[],
-  clubs: readonly ClubWeeklySummaryClub[],
+  clubs: readonly ClubWeeklySummaryClub[]
 ): ClubRangeSummary[] {
   const single = weeks.length === 1;
 
   return clubs.map((club) => {
-    const cells = weeks
-      .flatMap((week) => week.clubs)
-      .filter((cell) => cell.clubId === club.clubId);
+    const cells = weeks.flatMap((week) => week.clubs).filter((cell) => cell.clubId === club.clubId);
     const only = single ? (cells[0] ?? null) : null;
 
     return {

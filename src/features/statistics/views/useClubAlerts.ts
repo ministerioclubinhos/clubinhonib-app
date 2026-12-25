@@ -52,12 +52,23 @@ export function useClubAlerts({ period, onGoToClubs }: ClubAlertsOptions) {
     });
   }
   if (previous.partial.length > 0) {
-    items.push({ key: 'partial-last-week', title: ALERT_TEXTS.partial(previous.partial.length), names: previous.partial.map(clubLabel), ...action });
+    items.push({
+      key: 'partial-last-week',
+      title: ALERT_TEXTS.partial(previous.partial.length),
+      names: previous.partial.map(clubLabel),
+      ...action,
+    });
   }
 
   const current = weeklyPagelaStatus(weeks.currentQuery.data);
   if (current.missing.length > 0) {
-    items.push({ key: 'missing-this-week', severity: 'error', title: ALERT_TEXTS.missingThisWeek(current.missing.length), names: current.missing.map(clubLabel), ...action });
+    items.push({
+      key: 'missing-this-week',
+      severity: 'error',
+      title: ALERT_TEXTS.missingThisWeek(current.missing.length),
+      names: current.missing.map(clubLabel),
+      ...action,
+    });
   }
 
   const low = lowPresenceClubs(list);
@@ -66,7 +77,9 @@ export function useClubAlerts({ period, onGoToClubs }: ClubAlertsOptions) {
       key: 'low-presence',
       title: ALERT_TEXTS.lowPresence(low.length),
       detail: ALERT_TEXTS.lowPresenceDetail,
-      names: low.map((club) => `${clubLabel(club)} (${formatPercent(club.performance.presenceRate)})`),
+      names: low.map(
+        (club) => `${clubLabel(club)} (${formatPercent(club.performance.presenceRate)})`
+      ),
       ...action,
     });
   }
@@ -76,14 +89,22 @@ export function useClubAlerts({ period, onGoToClubs }: ClubAlertsOptions) {
     items.push({
       key: 'stale',
       title: ALERT_TEXTS.stale(stale.length, STALE_CLUB_DAYS),
-      names: stale.map((club) => `${clubLabel(club)} (${formatDaysAgo(daysSince(club.lastActivity?.date))})`),
+      names: stale.map(
+        (club) => `${clubLabel(club)} (${formatDaysAgo(daysSince(club.lastActivity?.date))})`
+      ),
       ...action,
     });
   }
 
   const empty = clubsWithoutChildren(list);
   if (empty.length > 0) {
-    items.push({ key: 'no-children', severity: 'info', title: ALERT_TEXTS.noChildren(empty.length), names: empty.map(clubLabel), ...action });
+    items.push({
+      key: 'no-children',
+      severity: 'info',
+      title: ALERT_TEXTS.noChildren(empty.length),
+      names: empty.map(clubLabel),
+      ...action,
+    });
   }
 
   return {

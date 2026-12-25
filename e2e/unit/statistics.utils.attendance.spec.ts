@@ -5,10 +5,7 @@ import {
   WEEKLY_CLUB_STATUS_LABELS,
 } from '@/features/statistics/constants';
 import { AttendanceWeekState, WeeklyClubStatus } from '@/features/statistics/types';
-import {
-  attendanceWeekState,
-  sortWeeksAscending,
-} from '@/features/statistics/utils/attendance';
+import { attendanceWeekState, sortWeeksAscending } from '@/features/statistics/utils/attendance';
 
 const week = (over: Partial<{ hasPagela: boolean; isException: boolean; isPending: boolean }>) => ({
   hasPagela: false,
@@ -29,14 +26,14 @@ test.describe('attendanceWeekState', () => {
 
   test('exceção vence o futuro: um feriado que ainda vai chegar é exceção', () => {
     expect(attendanceWeekState(week({ isException: true, isPending: true }))).toBe(
-      AttendanceWeekState.Exception,
+      AttendanceWeekState.Exception
     );
   });
 
   test('pagela lançada vence exceção e futuro', () => {
-    expect(
-      attendanceWeekState(week({ hasPagela: true, isException: true, isPending: true })),
-    ).toBe(AttendanceWeekState.WithPagela);
+    expect(attendanceWeekState(week({ hasPagela: true, isException: true, isPending: true }))).toBe(
+      AttendanceWeekState.WithPagela
+    );
   });
 
   test('só é falta a semana passada, sem exceção e sem pagela', () => {
@@ -76,7 +73,9 @@ test.describe('sortWeeksAscending', () => {
 test.describe('rótulos de frequência', () => {
   test('todo estado que a API devolve tem rótulo próprio', () => {
     // `pending` e `partial` caíam em "Desconhecido".
-    expect(WEEKLY_CLUB_STATUS_LABELS[WeeklyClubStatus.Pending]).toBe('Aguardando o dia do clubinho');
+    expect(WEEKLY_CLUB_STATUS_LABELS[WeeklyClubStatus.Pending]).toBe(
+      'Aguardando o dia do clubinho'
+    );
     expect(WEEKLY_CLUB_STATUS_LABELS[WeeklyClubStatus.Partial]).toBe('Parcial');
 
     for (const status of Object.values(WeeklyClubStatus)) {
@@ -88,8 +87,14 @@ test.describe('rótulos de frequência', () => {
   });
 
   test('os valores do enum são os do contrato da API', () => {
-    expect(Object.values(WeeklyClubStatus).sort()).toEqual(
-      ['inactive', 'missing', 'ok', 'out_of_period', 'partial', 'pending', 'vacation'],
-    );
+    expect(Object.values(WeeklyClubStatus).sort()).toEqual([
+      'inactive',
+      'missing',
+      'ok',
+      'out_of_period',
+      'partial',
+      'pending',
+      'vacation',
+    ]);
   });
 });

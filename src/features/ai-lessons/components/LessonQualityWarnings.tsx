@@ -57,11 +57,19 @@ export function LessonQualityWarnings({ document }: LessonQualityWarningsProps) 
           <Typography variant="body2" fontWeight={700} sx={{ flex: 1 }}>
             {summary}
           </Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ display: { xs: 'none', sm: 'block' } }}>
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ display: { xs: 'none', sm: 'block' } }}
+          >
             {open ? LESSON_QUALITY_TEXTS.hideDetails : LESSON_QUALITY_TEXTS.showDetails}
           </Typography>
           <ExpandMore
-            sx={{ fontSize: 20, transition: 'transform 150ms', transform: open ? 'rotate(180deg)' : 'none' }}
+            sx={{
+              fontSize: 20,
+              transition: 'transform 150ms',
+              transform: open ? 'rotate(180deg)' : 'none',
+            }}
           />
         </ButtonBase>
       </Tooltip>
@@ -70,7 +78,12 @@ export function LessonQualityWarnings({ document }: LessonQualityWarningsProps) 
         <Box id={detailsId} sx={{ px: 1.5, pb: 1.5 }}>
           <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
             {issues.map((issue) => (
-              <Box component="li" key={issue.kind} data-testid={`ai-lesson-quality-${issue.kind}`} sx={{ mb: 1 }}>
+              <Box
+                component="li"
+                key={issue.kind}
+                data-testid={`ai-lesson-quality-${issue.kind}`}
+                sx={{ mb: 1 }}
+              >
                 <Typography variant="body2" fontWeight={700}>
                   {lessonQualityIssueLabel(issue)}
                 </Typography>

@@ -123,7 +123,10 @@ test('dois prompts dirty preservam base e texto ao salvar/resetar um alvo', () =
 test('prompt complementar inicializa apenas customPrompt e limpa duplicação legada do basePrompt', () => {
   expect(resolvePromptDraftValue(undefined, preference)).toBe('');
   expect(
-    resolvePromptDraftValue(undefined, { ...preference, customPrompt: 'Foco em crianças de 6 anos' })
+    resolvePromptDraftValue(undefined, {
+      ...preference,
+      customPrompt: 'Foco em crianças de 6 anos',
+    })
   ).toBe('Foco em crianças de 6 anos');
   expect(composeEffectivePromptPreview('Base oficial', '')).toBe('Base oficial');
   // Same template the API uses in composeEffectivePrompt.
@@ -131,13 +134,17 @@ test('prompt complementar inicializa apenas customPrompt e limpa duplicação le
     `Base oficial\n\n${PROMPT_COMPLEMENTARY_HEADER}\nInstrução extra\n\n${PROMPT_COMPLEMENTARY_FOOTER}`
   );
   expect(PROMPT_COMPLEMENTARY_HEADER.endsWith(':')).toBe(false);
-  const saved = { ...preference, customPrompt: 'Texto salvo', effectivePrompt: 'COMPOSTO PELA API' };
+  const saved = {
+    ...preference,
+    customPrompt: 'Texto salvo',
+    effectivePrompt: 'COMPOSTO PELA API',
+  };
   expect(resolveEffectivePromptPreview(saved, 'Texto salvo')).toBe('COMPOSTO PELA API');
   expect(resolveEffectivePromptPreview(saved, 'Texto editado')).toContain('Texto editado');
   expect(isValidComplementaryPrompt('curto')).toBe(false);
-  expect(isValidComplementaryPrompt('Orientação pedagógica válida com mais de 10 caracteres.')).toBe(
-    true
-  );
+  expect(
+    isValidComplementaryPrompt('Orientação pedagógica válida com mais de 10 caracteres.')
+  ).toBe(true);
 
   const polluted = `Base oficial\n${PROMPT_OFFICIAL_QUALITY_MARKER}\n\n${PROMPT_COMPLEMENTARY_HEADER}\nManter linguagem acolhedora.`;
   expect(hasDuplicatedBasePrompt(polluted, 'Base oficial')).toBe(true);

@@ -15,7 +15,7 @@ import type { AttendanceTimelineWeek } from '../types';
  * que o back usa para contar `weeksMissing`.
  */
 export function attendanceWeekState(
-  week: Pick<AttendanceTimelineWeek, 'hasPagela' | 'isException' | 'isPending'>,
+  week: Pick<AttendanceTimelineWeek, 'hasPagela' | 'isException' | 'isPending'>
 ): AttendanceWeekState {
   if (week.hasPagela) return AttendanceWeekState.WithPagela;
   if (week.isException) return AttendanceWeekState.Exception;
@@ -31,7 +31,7 @@ export function attendanceWeekState(
  * ordem desenha a série de trás para frente.
  */
 export function sortWeeksAscending<T extends { year: number; week: number }>(
-  weeks: readonly T[],
+  weeks: readonly T[]
 ): T[] {
   return [...weeks].sort((a, b) => a.year - b.year || a.week - b.week);
 }

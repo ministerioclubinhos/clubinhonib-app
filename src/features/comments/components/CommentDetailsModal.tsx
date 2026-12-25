@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Box,
   Button,
@@ -13,18 +13,18 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
-import HomeWorkIcon from "@mui/icons-material/HomeWork";
-import PersonIcon from "@mui/icons-material/Person";
-import PublicIcon from "@mui/icons-material/Public";
-import PublicOffIcon from "@mui/icons-material/PublicOff";
-import ScheduleIcon from "@mui/icons-material/Schedule";
+} from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import HomeWorkIcon from '@mui/icons-material/HomeWork';
+import PersonIcon from '@mui/icons-material/Person';
+import PublicIcon from '@mui/icons-material/Public';
+import PublicOffIcon from '@mui/icons-material/PublicOff';
+import ScheduleIcon from '@mui/icons-material/Schedule';
 
-import { formatDateTime } from "../utils";
-import type { CommentResponse } from "../types";
+import { formatDateTime } from '../utils';
+import type { CommentResponse } from '../types';
 
 type Props = {
   comment: CommentResponse | null;
@@ -45,13 +45,18 @@ function DetailRow({
   children: React.ReactNode;
 }) {
   return (
-    <Stack data-testid="comments-comment-details-modal-detail-row" direction="row" spacing={1.25} alignItems="flex-start">
-      <Box sx={{ color: "text.secondary", mt: 0.25 }}>{icon}</Box>
+    <Stack
+      data-testid="comments-comment-details-modal-detail-row"
+      direction="row"
+      spacing={1.25}
+      alignItems="flex-start"
+    >
+      <Box sx={{ color: 'text.secondary', mt: 0.25 }}>{icon}</Box>
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="caption" color="text.secondary">
           {label}
         </Typography>
-        <Box sx={{ wordBreak: "break-word" }}>{children}</Box>
+        <Box sx={{ wordBreak: 'break-word' }}>{children}</Box>
       </Box>
     </Stack>
   );
@@ -65,12 +70,13 @@ export default function CommentDetailsModal({
   onDelete,
 }: Props) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   if (!comment) return null;
 
   return (
-    <Dialog data-testid="comments-comment-details-modal"
+    <Dialog
+      data-testid="comments-comment-details-modal"
       open
       onClose={onClose}
       maxWidth="sm"
@@ -84,7 +90,7 @@ export default function CommentDetailsModal({
         justifyContent="space-between"
         sx={{ p: 2, pb: 1 }}
       >
-        <DialogTitle sx={{ p: 0, fontSize: { xs: "1rem", md: "1.15rem" } }}>
+        <DialogTitle sx={{ p: 0, fontSize: { xs: '1rem', md: '1.15rem' } }}>
           Detalhes do comentário
         </DialogTitle>
         <IconButton onClick={onClose} aria-label="Fechar">
@@ -110,9 +116,9 @@ export default function CommentDetailsModal({
 
           <Chip
             size="small"
-            label={comment.published ? "Publicado" : "Aguardando publicação"}
-            color={comment.published ? "success" : "warning"}
-            sx={{ alignSelf: "flex-start" }}
+            label={comment.published ? 'Publicado' : 'Aguardando publicação'}
+            color={comment.published ? 'success' : 'warning'}
+            sx={{ alignSelf: 'flex-start' }}
           />
 
           <Divider />
@@ -121,7 +127,7 @@ export default function CommentDetailsModal({
             <Typography variant="caption" color="text.secondary">
               Comentário
             </Typography>
-            <Typography sx={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
+            <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
               {comment.comment}
             </Typography>
           </Box>
@@ -132,31 +138,26 @@ export default function CommentDetailsModal({
         sx={{
           p: 2,
           gap: 1,
-          flexDirection: { xs: "column-reverse", sm: "row" },
-          alignItems: { xs: "stretch", sm: "center" },
+          flexDirection: { xs: 'column-reverse', sm: 'row' },
+          alignItems: { xs: 'stretch', sm: 'center' },
         }}
       >
         <Button onClick={onClose} fullWidth={isMobile}>
           Fechar
         </Button>
 
-        <Button
-          onClick={onEdit}
-          variant="outlined"
-          fullWidth={isMobile}
-          startIcon={<EditIcon />}
-        >
+        <Button onClick={onEdit} variant="outlined" fullWidth={isMobile} startIcon={<EditIcon />}>
           Editar
         </Button>
 
         <Button
           onClick={onTogglePublished}
           variant="outlined"
-          color={comment.published ? "inherit" : "success"}
+          color={comment.published ? 'inherit' : 'success'}
           fullWidth={isMobile}
           startIcon={comment.published ? <PublicOffIcon /> : <PublicIcon />}
         >
-          {comment.published ? "Despublicar" : "Publicar"}
+          {comment.published ? 'Despublicar' : 'Publicar'}
         </Button>
 
         <Button

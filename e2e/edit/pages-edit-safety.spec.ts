@@ -34,7 +34,10 @@ async function clickSidebarMaterials(page: Page): Promise<void> {
   const layout = page.getByTestId('adm-admin-layout');
   const section = layout.getByRole('button', { name: 'Materiais', exact: true });
   if ((await section.getAttribute('aria-expanded')) !== 'true') await section.click();
-  await page.getByTestId('adm-admin-sidebar').getByRole('button', { name: 'Materiais semanais' }).click();
+  await page
+    .getByTestId('adm-admin-sidebar')
+    .getByRole('button', { name: 'Materiais semanais' })
+    .click();
 }
 
 test.describe('Edição de página: erro visível, saída avisada e exclusão sem clique duplo', () => {
@@ -56,13 +59,15 @@ test.describe('Edição de página: erro visível, saída avisada e exclusão se
       api,
       `E2E Segurança ${uniqueSuffix()}`,
       { videos: [linkMedia('Vídeo por link')] },
-      {},
+      {}
     );
     created.push(material.id);
     return material;
   }
 
-  test('o salvamento mostra a mensagem que a API devolveu, e não um texto fixo', async ({ page }) => {
+  test('o salvamento mostra a mensagem que a API devolveu, e não um texto fixo', async ({
+    page,
+  }) => {
     const material = await seedPage();
     const recusa = 'Arquivo ausente para a mídia "Vídeo por link".';
 
@@ -84,7 +89,9 @@ test.describe('Edição de página: erro visível, saída avisada e exclusão se
     await expect(page.getByRole('alert').filter({ hasText: recusa }).first()).toBeVisible();
   });
 
-  test('sair pelo menu com edição pendente pergunta antes, e "continuar editando" preserva o rascunho', async ({ page }) => {
+  test('sair pelo menu com edição pendente pergunta antes, e "continuar editando" preserva o rascunho', async ({
+    page,
+  }) => {
     const material = await seedPage();
     const rascunho = `${material.title} rascunho`;
 
@@ -106,7 +113,9 @@ test.describe('Edição de página: erro visível, saída avisada e exclusão se
     await expect(page).toHaveURL(new RegExp(`${LISTING_ROUTE}$`));
 
     // O rascunho foi descartado de propósito: a página segue como estava.
-    expect((await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).title).toBe(material.title);
+    expect(
+      (await api.get<WeekMaterialSeed>(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).title
+    ).toBe(material.title);
   });
 
   test('o botão "Voltar para a lista" sai direto quando não há o que perder', async ({ page }) => {

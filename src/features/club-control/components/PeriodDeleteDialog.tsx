@@ -37,7 +37,13 @@ export default function PeriodDeleteDialog({
   const theme = useTheme();
 
   return (
-    <Dialog data-testid="club-control-period-delete-dialog" open={open} onClose={onCancel} maxWidth="sm" fullWidth>
+    <Dialog
+      data-testid="club-control-period-delete-dialog"
+      open={open}
+      onClose={onCancel}
+      maxWidth="sm"
+      fullWidth
+    >
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
         <Warning sx={{ color: theme.palette.error.main, fontSize: 28 }} />
         Confirmar Exclusão
@@ -51,8 +57,8 @@ export default function PeriodDeleteDialog({
             ⚠️ Atenção: Esta ação não pode ser desfeita!
           </Typography>
           <Typography variant="caption" display="block">
-            A exclusão deste período afetará <strong>TODOS os clubinhos</strong> do sistema.
-            As semanas relacionadas a este período não serão mais monitoradas.
+            A exclusão deste período afetará <strong>TODOS os clubinhos</strong> do sistema. As
+            semanas relacionadas a este período não serão mais monitoradas.
           </Typography>
         </Alert>
       </DialogContent>

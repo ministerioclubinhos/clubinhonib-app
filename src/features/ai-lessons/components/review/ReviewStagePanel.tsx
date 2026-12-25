@@ -1,4 +1,14 @@
-import { Alert, Box, Button, Chip, CircularProgress, Divider, Paper, Stack, Typography } from '@mui/material';
+import {
+  Alert,
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  Divider,
+  Paper,
+  Stack,
+  Typography,
+} from '@mui/material';
 import { CheckCircle as ApproveIcon, PictureAsPdf } from '@mui/icons-material';
 import { lessonStageLabel } from '../../presentation.utils';
 import type { ReviewStagePanelProps } from '../../review.types';
@@ -21,7 +31,8 @@ export function ReviewStagePanel({
   newerUpstream,
 }: ReviewStagePanelProps) {
   return (
-    <Paper data-testid="ai-lessons-review-stage-panel"
+    <Paper
+      data-testid="ai-lessons-review-stage-panel"
       elevation={0}
       sx={{
         p: { xs: 1.5, sm: 3 },
@@ -69,7 +80,12 @@ export function ReviewStagePanel({
             Visualizar PDF do item
           </Button>
           {stage?.status === LessonStageStatus.APPROVED && (
-            <Chip icon={<ApproveIcon />} label="Item Aprovado" color="success" sx={{ fontWeight: 800 }} />
+            <Chip
+              icon={<ApproveIcon />}
+              label="Item Aprovado"
+              color="success"
+              sx={{ fontWeight: 800 }}
+            />
           )}
         </Stack>
       </Stack>
@@ -99,8 +115,8 @@ export function ReviewStagePanel({
 
       {newerUpstream && (
         <Alert data-testid="ai-lesson-review-upstream-changed" severity="info" sx={{ mb: 2 }}>
-          “{lessonStageLabel(newerUpstream, category)}” foi alterado depois desta versão;
-          confira se este item continua coerente com ele. Este aviso é apenas informativo.
+          “{lessonStageLabel(newerUpstream, category)}” foi alterado depois desta versão; confira se
+          este item continua coerente com ele. Este aviso é apenas informativo.
         </Alert>
       )}
 

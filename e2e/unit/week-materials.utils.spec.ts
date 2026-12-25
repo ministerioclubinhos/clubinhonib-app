@@ -64,9 +64,7 @@ const emptyMedia: WeekMaterialMediaDraft = {
 const readPayload = (formData: FormData): WeekMaterialPageRequest =>
   JSON.parse(formData.get(WEEK_MATERIAL_PAYLOAD_FIELD) as string) as WeekMaterialPageRequest;
 
-const material = (
-  overrides: Partial<WeekMaterialResponse> = {},
-): WeekMaterialResponse =>
+const material = (overrides: Partial<WeekMaterialResponse> = {}): WeekMaterialResponse =>
   ({
     id: 'page-1',
     title: 'Semana 12',
@@ -126,9 +124,7 @@ test.describe('week material utils', () => {
 
   test.describe('buildFileFieldName', () => {
     test('keeps the original extension', () => {
-      expect(buildFileFieldName(MediaType.VIDEO, 2, 'aula.final.mp4')).toBe(
-        'video_2.mp4',
-      );
+      expect(buildFileFieldName(MediaType.VIDEO, 2, 'aula.final.mp4')).toBe('video_2.mp4');
     });
 
     test('falls back when the file has no extension', () => {
@@ -182,7 +178,7 @@ test.describe('week material utils', () => {
         },
         1,
         MediaType.VIDEO,
-        formData,
+        formData
       );
 
       expect(request.fieldKey).toBe('video_1.mp4');
@@ -223,7 +219,7 @@ test.describe('week material utils', () => {
           images: [],
           audios: [audioNovo],
         },
-        'page-1',
+        'page-1'
       );
       const payload = readPayload(formData);
 
@@ -265,7 +261,7 @@ test.describe('week material utils', () => {
       const formData = buildWeekMaterialFormData(
         values,
         { ...emptyMedia, documents: [storedUpload] },
-        'page-1',
+        'page-1'
       );
       const payload = readPayload(formData);
 
@@ -282,9 +278,9 @@ test.describe('week material utils', () => {
   test.describe('buildWeekMaterialFormData', () => {
     test('sends the page id only when editing', () => {
       expect(readPayload(buildWeekMaterialFormData(values, emptyMedia)).id).toBeUndefined();
-      expect(
-        readPayload(buildWeekMaterialFormData(values, emptyMedia, 'page-1')).id,
-      ).toBe('page-1');
+      expect(readPayload(buildWeekMaterialFormData(values, emptyMedia, 'page-1')).id).toBe(
+        'page-1'
+      );
     });
 
     test('carries the four media groups and the page fields', () => {
@@ -292,8 +288,8 @@ test.describe('week material utils', () => {
         buildWeekMaterialFormData(
           values,
           { ...emptyMedia, videos: [linkedVideo], documents: [storedUpload] },
-          'page-1',
-        ),
+          'page-1'
+        )
       );
 
       expect(payload).toMatchObject({
@@ -408,7 +404,6 @@ test.describe('contrato do resumo de /week-material-pages', () => {
   });
 });
 
-
 /**
  * O que os detalhes da página mostram sobre cada mídia.
  *
@@ -439,7 +434,10 @@ test.describe('detalhes da página: mídias', () => {
     });
 
     test('descreve o arquivo enviado sem peso quando ele não veio', () => {
-      const item = { ...storedUpload, size: undefined } as WeekMaterialResponse['documents'][number];
+      const item = {
+        ...storedUpload,
+        size: undefined,
+      } as WeekMaterialResponse['documents'][number];
 
       expect(mediaSourceLabel(item)).toBe('Arquivo enviado');
     });
@@ -458,10 +456,7 @@ test.describe('detalhes da página: mídias', () => {
         documents: [{ ...storedUpload, id: 'd1' }] as WeekMaterialResponse['documents'],
       });
 
-      expect(mediaGroupsOf(page).map((group) => group.label)).toEqual([
-        'Vídeos',
-        'Documentos',
-      ]);
+      expect(mediaGroupsOf(page).map((group) => group.label)).toEqual(['Vídeos', 'Documentos']);
       expect(countMediaOf(page)).toBe(2);
     });
 

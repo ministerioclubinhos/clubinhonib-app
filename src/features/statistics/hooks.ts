@@ -124,7 +124,12 @@ export const useTeachers = (filters?: StatisticsQueryBag) => {
   });
 };
 
-export const useWeeklyAttendance = (params: { year: number; week: number; page?: number; limit?: number }) => {
+export const useWeeklyAttendance = (params: {
+  year: number;
+  week: number;
+  page?: number;
+  limit?: number;
+}) => {
   return useQuery({
     queryKey: [STATISTICS_QUERY_KEY, 'weeklyAttendance', params],
     queryFn: async () => {
@@ -148,8 +153,16 @@ export function useRecentWeeklyAttendance() {
   const current = overview.data?.indicators?.currentAcademicWeek ?? null;
   const previous = current ? previousWeek(current.year, current.week) : null;
 
-  const currentQuery = useWeeklyAttendance({ year: current?.year ?? 0, week: current?.week ?? 0, limit: LIST_FETCH_LIMIT });
-  const previousQuery = useWeeklyAttendance({ year: previous?.year ?? 0, week: previous?.week ?? 0, limit: LIST_FETCH_LIMIT });
+  const currentQuery = useWeeklyAttendance({
+    year: current?.year ?? 0,
+    week: current?.week ?? 0,
+    limit: LIST_FETCH_LIMIT,
+  });
+  const previousQuery = useWeeklyAttendance({
+    year: previous?.year ?? 0,
+    week: previous?.week ?? 0,
+    limit: LIST_FETCH_LIMIT,
+  });
 
   return { current, previous, currentQuery, previousQuery };
 }
@@ -212,7 +225,9 @@ export function usePeriodGrowth(period: PeriodShortcut): { rate: number | undefi
     useQuery({
       queryKey: [STATISTICS_QUERY_KEY, 'periodPresences', range],
       queryFn: async () => {
-        const response = await statisticsApi.getPagelas(toPagelasQuery({ ...range, groupBy: 'week' }));
+        const response = await statisticsApi.getPagelas(
+          toPagelasQuery({ ...range, groupBy: 'week' })
+        );
         return (response.data.byWeek ?? []).reduce((sum, row) => sum + row.presentCount, 0);
       },
       enabled: !!range,

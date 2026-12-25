@@ -93,7 +93,13 @@ export class IdeaAiScenarioFixture {
     const idea = await this.teacher.postMultipart<{ id: string }>(
       '/ideas-sections',
       // Toda ideia leva ao menos um material; o vídeo por link não vai para a IA.
-      { sectionData: JSON.stringify({ title, description, medias: medias.length ? medias : [VIDEO_LINK] }) },
+      {
+        sectionData: JSON.stringify({
+          title,
+          description,
+          medias: medias.length ? medias : [VIDEO_LINK],
+        }),
+      },
       files
     );
     this.ideas.push(idea.id);
@@ -110,7 +116,11 @@ export class IdeaAiScenarioFixture {
   }
 
   async chooseDestination(page: Page): Promise<void> {
-    await selectMuiOption(page, page.getByRole('combobox', { name: 'Página de destino' }), this.pageTitle);
+    await selectMuiOption(
+      page,
+      page.getByRole('combobox', { name: 'Página de destino' }),
+      this.pageTitle
+    );
     await selectMuiOption(page, page.getByRole('combobox', { name: 'Visibilidade' }), 'Pública');
   }
 
@@ -148,5 +158,10 @@ export async function scannedPdfUpload(page: Page): Promise<IdeaUpload> {
   );
   const buffer = await sheet.pdf({ format: 'A4', printBackground: true });
   await sheet.close();
-  return { mediaType: 'document', name: 'folha-digitalizada.pdf', mimeType: 'application/pdf', buffer };
+  return {
+    mediaType: 'document',
+    name: 'folha-digitalizada.pdf',
+    mimeType: 'application/pdf',
+    buffer,
+  };
 }

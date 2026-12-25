@@ -1,4 +1,4 @@
-import type { PagelaStatus } from "./types";
+import type { PagelaStatus } from './types';
 
 /** Faixa aceita pela API para semana e ano. */
 export const PAGELA_MIN_WEEK = 1;
@@ -24,10 +24,10 @@ export const SEARCH_DEBOUNCE_MS = 350;
 
 /** Rótulo de cada situação da semana. */
 export const PAGELA_STATUS_LABELS: Record<PagelaStatus, string> = {
-  complete: "Semana completa",
-  partial: "Semana parcial",
-  absent: "Ausente",
+  complete: 'Semana completa',
+  partial: 'Semana parcial',
+  absent: 'Ausente',
 };
 
 /** Texto exibido quando o campo não tem valor. */
-export const EMPTY_VALUE = "—";
+export const EMPTY_VALUE = '—';

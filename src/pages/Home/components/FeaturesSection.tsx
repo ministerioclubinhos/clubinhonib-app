@@ -5,7 +5,8 @@ import { FeaturesSectionProps } from '../types';
 
 const FeaturesSection: React.FC<FeaturesSectionProps> = ({ features }) => {
   return (
-    <Box data-testid="home-features-section"
+    <Box
+      data-testid="home-features-section"
       sx={{
         py: { xs: 6, md: 10 },
         background: '#ffffff',
@@ -79,10 +80,7 @@ const FeaturesSection: React.FC<FeaturesSectionProps> = ({ features }) => {
                   }}
                 >
                   <CardContent sx={{ p: { xs: 3, md: 4 }, textAlign: 'center' }}>
-                    <m.div
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                      transition={{ duration: 0.3 }}
-                    >
+                    <m.div whileHover={{ scale: 1.1, rotate: 5 }} transition={{ duration: 0.3 }}>
                       <Box
                         sx={{
                           mb: 3,

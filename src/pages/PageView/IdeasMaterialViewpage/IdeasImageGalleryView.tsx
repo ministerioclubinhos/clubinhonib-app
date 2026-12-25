@@ -1,4 +1,13 @@
-import { Box, Typography, useTheme, useMediaQuery, IconButton, Dialog, DialogContent, Slide } from '@mui/material';
+import {
+  Box,
+  Typography,
+  useTheme,
+  useMediaQuery,
+  IconButton,
+  Dialog,
+  DialogContent,
+  Slide,
+} from '@mui/material';
 import { motion } from 'framer-motion';
 import ImageIcon from '@mui/icons-material/Image';
 import ZoomInIcon from '@mui/icons-material/ZoomIn';
@@ -17,9 +26,16 @@ const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
     children: React.ReactElement;
   },
-  ref: React.Ref<unknown>,
+  ref: React.Ref<unknown>
 ) {
-  return <Slide data-testid="page-view-ideas-material-viewpage-ideas-image-gallery-view-transition" direction="up" ref={ref} {...props} />;
+  return (
+    <Slide
+      data-testid="page-view-ideas-material-viewpage-ideas-image-gallery-view-transition"
+      direction="up"
+      ref={ref}
+      {...props}
+    />
+  );
 });
 
 export default function IdeasImageGalleryView({ image }: Props) {
@@ -47,22 +63,33 @@ export default function IdeasImageGalleryView({ image }: Props) {
 
   return (
     <>
-      <Box data-testid="page-view-ideas-material-viewpage-ideas-image-gallery-view" sx={{
-        width: '100%',
-        p: { xs: 1.5, sm: 2, md: 3 },
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-      }}>
+      <Box
+        data-testid="page-view-ideas-material-viewpage-ideas-image-gallery-view"
+        sx={{
+          width: '100%',
+          p: { xs: 1.5, sm: 2, md: 3 },
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3 }}
           style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
         >
-
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 }, mb: { xs: 1.5, sm: 2 } }}>
-            <ImageIcon sx={{ color: theme.palette.warning.main, fontSize: { xs: '1.2rem', sm: '1.5rem' } }} />
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: { xs: 0.5, sm: 1 },
+              mb: { xs: 1.5, sm: 2 },
+            }}
+          >
+            <ImageIcon
+              sx={{ color: theme.palette.warning.main, fontSize: { xs: '1.2rem', sm: '1.5rem' } }}
+            />
             <Typography
               variant="subtitle1"
               fontWeight="bold"
@@ -84,10 +111,13 @@ export default function IdeasImageGalleryView({ image }: Props) {
               minHeight: { xs: 150, sm: 200 },
               maxHeight: { xs: 250, sm: 300 },
               cursor: canVisualize && finalUrl && !imageError ? 'pointer' : 'default',
-              '&:hover': canVisualize && finalUrl && !imageError ? {
-                transform: 'scale(1.02)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.15)',
-              } : {},
+              '&:hover':
+                canVisualize && finalUrl && !imageError
+                  ? {
+                      transform: 'scale(1.02)',
+                      boxShadow: '0 4px 16px rgba(0,0,0,0.15)',
+                    }
+                  : {},
               transition: 'all 0.3s ease',
             }}
             onClick={handleImageClick}
@@ -122,13 +152,15 @@ export default function IdeasImageGalleryView({ image }: Props) {
                 </Box>
               </>
             ) : (
-              <Box sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                height: '100%',
-                backgroundColor: 'grey.100',
-              }}>
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  height: '100%',
+                  backgroundColor: 'grey.100',
+                }}
+              >
                 <Box textAlign="center">
                   <ImageIcon sx={{ fontSize: '3rem', color: 'grey.400', mb: 1 }} />
                   <Typography color="error" variant="body2">
@@ -161,7 +193,8 @@ export default function IdeasImageGalleryView({ image }: Props) {
         </motion.div>
       </Box>
 
-      <Dialog data-testid="page-view-ideas-material-viewpage-ideas-image-gallery-view"
+      <Dialog
+        data-testid="page-view-ideas-material-viewpage-ideas-image-gallery-view"
         open={openModal}
         slots={{ transition: Transition }}
         keepMounted
@@ -175,8 +208,8 @@ export default function IdeasImageGalleryView({ image }: Props) {
               alignItems: 'center',
               justifyContent: 'center',
               position: 'relative',
-            }
-          }
+            },
+          },
         }}
       >
         <IconButton
@@ -190,9 +223,10 @@ export default function IdeasImageGalleryView({ image }: Props) {
             zIndex: 10,
             '&:hover': {
               bgcolor: 'rgba(0,0,0,0.8)',
-            }
+            },
           }}
-         aria-label="Fechar">
+          aria-label="Fechar"
+        >
           <CloseIcon />
         </IconButton>
 
@@ -204,7 +238,7 @@ export default function IdeasImageGalleryView({ image }: Props) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            overflow: 'hidden'
+            overflow: 'hidden',
           }}
           onClick={handleClose}
         >

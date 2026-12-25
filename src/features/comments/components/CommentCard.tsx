@@ -1,17 +1,17 @@
-import React from "react";
-import { IconButton, Tooltip, Typography } from "@mui/material";
-import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
-import HomeWorkIcon from "@mui/icons-material/HomeWork";
-import PublicIcon from "@mui/icons-material/Public";
-import PublicOffIcon from "@mui/icons-material/PublicOff";
-import ScheduleIcon from "@mui/icons-material/Schedule";
-import VisibilityIcon from "@mui/icons-material/Visibility";
+import React from 'react';
+import { IconButton, Tooltip, Typography } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import HomeWorkIcon from '@mui/icons-material/HomeWork';
+import PublicIcon from '@mui/icons-material/Public';
+import PublicOffIcon from '@mui/icons-material/PublicOff';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
-import { ListingCard } from "@/components/common/listing";
+import { ListingCard } from '@/components/common/listing';
 
-import { commentInitials, formatDateTime } from "../utils";
-import type { CommentResponse } from "../types";
+import { commentInitials, formatDateTime } from '../utils';
+import type { CommentResponse } from '../types';
 
 type Props = {
   comment: CommentResponse;
@@ -34,17 +34,18 @@ export default function CommentCard({
   disabled,
 }: Props) {
   return (
-    <ListingCard data-testid={`comments-comment-card-${comment.id}`}
+    <ListingCard
+      data-testid={`comments-comment-card-${comment.id}`}
       avatar={commentInitials(comment.name)}
       title={comment.name}
       subtitle={`Clubinho ${comment.clubinho}`}
       // Publicado descansa em verde; pendente chama atenção.
-      accent={comment.published ? "success" : "warning"}
+      accent={comment.published ? 'success' : 'warning'}
       onClick={onView}
       badges={[
         comment.published
-          ? { label: "Publicado", color: "success" }
-          : { label: "Aguardando publicação", color: "warning" },
+          ? { label: 'Publicado', color: 'success' }
+          : { label: 'Aguardando publicação', color: 'warning' },
       ]}
       excerpt={comment.comment}
       meta={[
@@ -59,7 +60,7 @@ export default function CommentCard({
       ]}
       footer={
         <Typography variant="caption" color="text.secondary" noWrap>
-          {comment.published ? "Visível no site" : "Fora do site"}
+          {comment.published ? 'Visível no site' : 'Fora do site'}
         </Typography>
       }
       actions={
@@ -95,13 +96,13 @@ export default function CommentCard({
             </span>
           </Tooltip>
 
-          <Tooltip title={comment.published ? "Despublicar" : "Publicar"}>
+          <Tooltip title={comment.published ? 'Despublicar' : 'Publicar'}>
             <span>
               <IconButton
                 size="small"
-                color={comment.published ? "default" : "success"}
+                color={comment.published ? 'default' : 'success'}
                 disabled={disabled}
-                aria-label={comment.published ? "Despublicar" : "Publicar"}
+                aria-label={comment.published ? 'Despublicar' : 'Publicar'}
                 onClick={(event) => {
                   event.stopPropagation();
                   onTogglePublished();

@@ -63,14 +63,21 @@ function VideoPageContent({ idToFetch, variant = 'teacher' }: VideoPageViewProps
   const videos = videoData.videos ?? [];
 
   return (
-    <TeacherPageCard data-testid="page-view-video-content"
+    <TeacherPageCard
+      data-testid="page-view-video-content"
       {...cardProps}
       title={videoData.title}
       count={videos.length}
     >
       {videoData.description && (
         <Typography
-          sx={{ mb: 2.5, maxWidth: 800, color: '#475569', fontSize: { xs: '0.95rem', md: '1rem' }, whiteSpace: 'pre-wrap' }}
+          sx={{
+            mb: 2.5,
+            maxWidth: 800,
+            color: '#475569',
+            fontSize: { xs: '0.95rem', md: '1rem' },
+            whiteSpace: 'pre-wrap',
+          }}
         >
           {videoData.description}
         </Typography>
@@ -85,7 +92,10 @@ function VideoPageContent({ idToFetch, variant = 'teacher' }: VideoPageViewProps
           ))}
         </Grid>
       ) : (
-        <Paper variant="outlined" sx={{ p: { xs: 3, md: 5 }, textAlign: 'center', borderRadius: 3, borderStyle: 'dashed' }}>
+        <Paper
+          variant="outlined"
+          sx={{ p: { xs: 3, md: 5 }, textAlign: 'center', borderRadius: 3, borderStyle: 'dashed' }}
+        >
           <Box>
             <Typography variant="body1" color="text.secondary">
               Os vídeos para esta página ainda não foram publicados.
@@ -99,7 +109,8 @@ function VideoPageContent({ idToFetch, variant = 'teacher' }: VideoPageViewProps
 
 /** Na versão pública a página ganha só uma moldura de largura; a casca é a do site. */
 export default function PageVideoView(props: VideoPageViewProps) {
-  if (props.variant !== 'public') return <VideoPageContent data-testid="page-view-video-embedded" {...props} />;
+  if (props.variant !== 'public')
+    return <VideoPageContent data-testid="page-view-video-embedded" {...props} />;
   return (
     <Box data-testid="page-view-video-public" sx={{ bgcolor: '#f4f6f9', py: { xs: 2, md: 4 } }}>
       <Container maxWidth={false} disableGutters sx={{ width: PUBLIC_MEDIA_PAGE_WIDTH }}>

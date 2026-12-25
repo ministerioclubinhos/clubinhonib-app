@@ -147,9 +147,10 @@ export function LessonDraftDialogs({
             color="error.main"
             sx={{ mt: 1.5, fontWeight: 600, fontSize: '0.875rem' }}
           >
-            Esta ação é irreversível. {lesson.stages.length === 1 ? 'A etapa' : `As ${lesson.stages.length} etapas`}
-            , as versões geradas, os comentários e os arquivos de imagem associados serão
-            permanentemente removidos.
+            Esta ação é irreversível.{' '}
+            {lesson.stages.length === 1 ? 'A etapa' : `As ${lesson.stages.length} etapas`}, as
+            versões geradas, os comentários e os arquivos de imagem associados serão permanentemente
+            removidos.
           </DialogContentText>
           {deleteError && (
             <Alert data-testid="ai-lesson-delete-error" severity="error" sx={{ mt: 2 }}>

@@ -31,7 +31,8 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({ open, onClose, ev
   const dataFormatada = dayjs(event.date).format('DD [de] MMMM');
 
   return (
-    <Dialog data-testid="event-event-details-modal"
+    <Dialog
+      data-testid="event-event-details-modal"
       open={open}
       onClose={onClose}
       maxWidth="sm"
@@ -83,7 +84,12 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({ open, onClose, ev
         </Box>
       </DialogContent>
       <DialogActions sx={{ justifyContent: 'center', pb: 2 }}>
-        <Button onClick={onClose} color="primary" variant="text" sx={{ fontFamily: 'Roboto, sans-serif' }}>
+        <Button
+          onClick={onClose}
+          color="primary"
+          variant="text"
+          sx={{ fontFamily: 'Roboto, sans-serif' }}
+        >
           Fechar
         </Button>
       </DialogActions>

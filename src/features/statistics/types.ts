@@ -59,14 +59,14 @@ export enum PeriodShortcut {
   LAST_7_DAYS = 'last_7_days',
   LAST_30_DAYS = 'last_30_days',
   THIS_YEAR = 'this_year',
-  CUSTOM = 'custom'
+  CUSTOM = 'custom',
 }
 
 export type GroupBy = 'day' | 'week' | 'month' | 'year';
 
 export enum DecisionType {
   ACCEPTED = 'ACCEPTED',
-  RECONCILED = 'RECONCILED'
+  RECONCILED = 'RECONCILED',
 }
 
 export interface PaginationInfo {
@@ -78,7 +78,8 @@ export interface PaginationInfo {
   hasPrevious: boolean;
 }
 
-export interface PaginationMeta { // Kept for compatibility if needed, but PaginationInfo is preferred by doc
+export interface PaginationMeta {
+  // Kept for compatibility if needed, but PaginationInfo is preferred by doc
   page: number;
   limit: number;
   total: number;
@@ -461,9 +462,30 @@ export interface PagelasChartDataDto {
     verseRecitationRate: number;
   }>;
   byClub?: Array<{ clubId: string; clubNumber: number; total: number; presenceRate: number }>;
-  byTeacher?: Array<{ teacherId: string; teacherName: string; total: number; presenceRate?: number }>;
-  byCity?: Array<{ city: string; state: string; total: number; uniqueChildren: number; presenceRate: number; meditationRate: number; verseRecitationRate: number }>;
-  byParticipationTime?: Array<{ timeRange: string; total: number; uniqueChildren: number; presenceRate: number; meditationRate: number; verseRecitationRate: number; avgMonthsParticipating: number }>;
+  byTeacher?: Array<{
+    teacherId: string;
+    teacherName: string;
+    total: number;
+    presenceRate?: number;
+  }>;
+  byCity?: Array<{
+    city: string;
+    state: string;
+    total: number;
+    uniqueChildren: number;
+    presenceRate: number;
+    meditationRate: number;
+    verseRecitationRate: number;
+  }>;
+  byParticipationTime?: Array<{
+    timeRange: string;
+    total: number;
+    uniqueChildren: number;
+    presenceRate: number;
+    meditationRate: number;
+    verseRecitationRate: number;
+    avgMonthsParticipating: number;
+  }>;
 }
 
 export interface AcceptedChristsChartDataDto {

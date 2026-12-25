@@ -87,13 +87,13 @@ export type PagelaFilters = {
 };
 
 /** Como a semana da criança foi cumprida. */
-export type PagelaStatus = "complete" | "partial" | "absent";
+export type PagelaStatus = 'complete' | 'partial' | 'absent';
 
 /** Por que o lançamento de pagelas está fechado. */
 export enum PagelaLaunchClosedReason {
-  NO_PERIOD = "NO_PERIOD",
-  NOT_STARTED = "NOT_STARTED",
-  ENDED = "ENDED",
+  NO_PERIOD = 'NO_PERIOD',
+  NOT_STARTED = 'NOT_STARTED',
+  ENDED = 'ENDED',
 }
 
 /**

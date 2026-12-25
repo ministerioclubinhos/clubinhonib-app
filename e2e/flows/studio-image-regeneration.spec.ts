@@ -67,7 +67,9 @@ test.beforeAll(async () => {
   const fresh = await api.get<LessonItem>(`/api/v1/lessons/${lesson.id}`);
   const stage = fresh.stages.find((entry) => entry.type === LessonStageType.LESSON_VISUALS)!;
   const assets = assetsOf(stage);
-  expect(EDITABLE_STAGE_STATUSES, 'visuais gerados fora de um estado editável').toContain(stage.status);
+  expect(EDITABLE_STAGE_STATUSES, 'visuais gerados fora de um estado editável').toContain(
+    stage.status
+  );
   expect(assets.length, 'a geração simulada deveria produzir várias imagens').toBeGreaterThan(1);
   expect(assets.every((asset) => Boolean(asset.url))).toBe(true);
   target = { lesson: fresh, stage, assets };
@@ -112,14 +114,17 @@ test('o diálogo lista as imagens do item, conta a seleção e cancela sem envia
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(`/adm/estudio/licoes/${lesson.id}?stage=${stage.type}`);
   // Regressão: os visuais da história mostravam dois botões para a mesma coisa.
-  const trigger = page.getByTestId('ai-story-visual-regenerate-button')
+  const trigger = page
+    .getByTestId('ai-story-visual-regenerate-button')
     .or(page.getByTestId('ai-lesson-regenerate-images-button'));
   await expect(trigger).toHaveCount(1);
   await trigger.click();
 
   const dialog = page.getByTestId('ai-lesson-image-regeneration-dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByTestId(/^ai-lesson-image-regeneration-option-/)).toHaveCount(assets.length);
+  await expect(dialog.getByTestId(/^ai-lesson-image-regeneration-option-/)).toHaveCount(
+    assets.length
+  );
   const confirm = page.getByTestId('ai-lesson-image-regeneration-confirm');
   await expect(confirm).toBeDisabled();
 
@@ -152,7 +157,8 @@ test('no celular o diálogo ocupa a tela e o botão de confirmar fica sempre vis
   await page.setViewportSize(viewport);
 
   await page.goto(`/adm/estudio/licoes/${lesson.id}?stage=${stage.type}`);
-  const trigger = page.getByTestId('ai-story-visual-regenerate-button')
+  const trigger = page
+    .getByTestId('ai-story-visual-regenerate-button')
     .or(page.getByTestId('ai-lesson-regenerate-images-button'));
   await expect(trigger).toHaveCount(1);
   await trigger.click();

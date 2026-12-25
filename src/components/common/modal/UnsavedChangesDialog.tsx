@@ -16,13 +16,10 @@ interface UnsavedChangesDialogProps {
  * menu do painel e o botão de voltar do próprio formulário — e dois textos
  * diferentes para a mesma perda seriam duas promessas diferentes.
  */
-export default function UnsavedChangesDialog({
-  open,
-  onStay,
-  onLeave,
-}: UnsavedChangesDialogProps) {
+export default function UnsavedChangesDialog({ open, onStay, onLeave }: UnsavedChangesDialogProps) {
   return (
-    <ConfirmDialog data-testid="modal-unsaved-changes-dialog"
+    <ConfirmDialog
+      data-testid="modal-unsaved-changes-dialog"
       open={open}
       title={UNSAVED_CHANGES_COPY.title}
       content={UNSAVED_CHANGES_COPY.content}

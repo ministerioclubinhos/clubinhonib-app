@@ -61,9 +61,7 @@ test.describe('TOGGLE_ACTIVE_COPY', () => {
   test('o texto do clubinho diz o que acontece com o calendário', () => {
     // É a consequência que a pessoa precisa saber antes de confirmar: os dias
     // do clubinho somem do calendário, e reativar os traz de volta.
-    const { deactivate, activate } = TOGGLE_ACTIVE_COPY[
-      ToggleActiveSubject.Club
-    ];
+    const { deactivate, activate } = TOGGLE_ACTIVE_COPY[ToggleActiveSubject.Club];
 
     expect(deactivate.consequence).toContain('calendário');
     expect(activate.consequence).toContain('calendário');

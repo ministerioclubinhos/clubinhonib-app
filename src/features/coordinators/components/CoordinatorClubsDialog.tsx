@@ -1,15 +1,11 @@
-import React, { useMemo } from "react";
+import React, { useMemo } from 'react';
 
-import {
-  LinkManagerDialog,
-  type LinkOption,
-  type LinkedItem,
-} from "@/components/common/linking";
-import type { ClubSelectOption } from "@/features/clubs/types";
-import { COORDINATOR_LINKS_ADMIN_ONLY } from "@/utils/clubLinkPermissions";
+import { LinkManagerDialog, type LinkOption, type LinkedItem } from '@/components/common/linking';
+import type { ClubSelectOption } from '@/features/clubs/types';
+import { COORDINATOR_LINKS_ADMIN_ONLY } from '@/utils/clubLinkPermissions';
 
-import { clubLabel, coordinatorName } from "../utils";
-import type { CoordinatorClub, CoordinatorResponse } from "../types";
+import { clubLabel, coordinatorName } from '../utils';
+import type { CoordinatorClub, CoordinatorResponse } from '../types';
 
 type Props = {
   open: boolean;
@@ -51,7 +47,7 @@ export default function CoordinatorClubsDialog({
         primary: clubLabel(club),
         secondary: `${club.teachers?.length ?? 0} professor(es)`,
       })),
-    [coordinator],
+    [coordinator]
   );
 
   const options = useMemo<LinkOption[]>(
@@ -60,21 +56,22 @@ export default function CoordinatorClubsDialog({
         id: club.id,
         label: club.label,
         blockedReason: club.coordinator
-          ? "Já tem coordenador — remova-o de lá primeiro"
+          ? 'Já tem coordenador — remova-o de lá primeiro'
           : undefined,
       })),
-    [clubs],
+    [clubs]
   );
 
   const clubById = useMemo(
     () => new Map((coordinator?.clubs ?? []).map((club) => [club.id, club])),
-    [coordinator],
+    [coordinator]
   );
 
   if (!coordinator) return null;
 
   return (
-    <LinkManagerDialog data-testid="coordinators-coordinator-clubs-dialog"
+    <LinkManagerDialog
+      data-testid="coordinators-coordinator-clubs-dialog"
       open={open}
       title="Clubinhos do coordenador"
       subjectName={coordinatorName(coordinator)}
@@ -87,12 +84,12 @@ export default function CoordinatorClubsDialog({
       readOnly={!canManage}
       readOnlyReason={COORDINATOR_LINKS_ADMIN_ONLY}
       labels={{
-        linkedTitle: "Vinculados",
-        emptyLinked: "Nenhum clubinho vinculado",
-        addLabel: "Vincular clubinho",
-        addPlaceholder: "Busque pelo número",
-        noOptions: "Nenhum clubinho disponível",
-        submit: "Vincular",
+        linkedTitle: 'Vinculados',
+        emptyLinked: 'Nenhum clubinho vinculado',
+        addLabel: 'Vincular clubinho',
+        addPlaceholder: 'Busque pelo número',
+        noOptions: 'Nenhum clubinho disponível',
+        submit: 'Vincular',
         unlink: (item) => `Desvincular ${item.primary}`,
       }}
       onAdd={onAssign}

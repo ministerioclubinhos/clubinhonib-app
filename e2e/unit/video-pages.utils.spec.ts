@@ -86,9 +86,7 @@ test.describe('video page utils', () => {
     });
 
     test('mantém link com a plataforma escolhida', () => {
-      const payload = readPayload(
-        buildVideoPageFormData(values, [linkedVideo], 'p1'),
-      );
+      const payload = readPayload(buildVideoPageFormData(values, [linkedVideo], 'p1'));
 
       expect(payload.videos[0]).toMatchObject({
         id: 'video-1',
@@ -151,10 +149,7 @@ test.describe('video page utils', () => {
         },
       ]);
 
-      expect(Array.from(formData.keys()).sort()).toEqual([
-        'video-1',
-        VIDEO_PAGE_PAYLOAD_FIELD,
-      ]);
+      expect(Array.from(formData.keys()).sort()).toEqual(['video-1', VIDEO_PAGE_PAYLOAD_FIELD]);
     });
   });
 });

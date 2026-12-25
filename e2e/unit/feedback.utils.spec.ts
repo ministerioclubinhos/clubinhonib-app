@@ -49,9 +49,7 @@ test.describe('utils de avaliação do site', () => {
     });
 
     test('acusa os campos obrigatórios em branco', () => {
-      expect(
-        validateFeedbackForm({ rating: null, comment: '   ', category: '' }),
-      ).toEqual({
+      expect(validateFeedbackForm({ rating: null, comment: '   ', category: '' })).toEqual({
         rating: true,
         comment: true,
         category: true,
@@ -74,16 +72,7 @@ test.describe('listagem administrativa de avaliações', () => {
     });
 
     expect(Object.keys(params).sort()).toEqual(
-      [
-        'category',
-        'limit',
-        'order',
-        'page',
-        'rating',
-        'read',
-        'searchString',
-        'sort',
-      ].sort(),
+      ['category', 'limit', 'order', 'page', 'rating', 'read', 'searchString', 'sort'].sort()
     );
     expect(params.searchString).toBe('ana');
   });

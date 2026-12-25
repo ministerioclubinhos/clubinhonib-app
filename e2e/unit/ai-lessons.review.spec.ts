@@ -59,7 +59,13 @@ test.describe('revisão: fila', () => {
   });
 
   test('conta as lições de cada recorte a partir da contagem por status', () => {
-    const counts = reviewQueueCounts({ PACKAGE_READY: 1, IN_REVIEW: 2, CHANGES_REQUESTED: 1, PUBLISHED: 4, DRAFT: 9 });
+    const counts = reviewQueueCounts({
+      PACKAGE_READY: 1,
+      IN_REVIEW: 2,
+      CHANGES_REQUESTED: 1,
+      PUBLISHED: 4,
+      DRAFT: 9,
+    });
 
     expect(counts[ReviewQueueView.TO_REVIEW]).toBe(3);
     expect(counts[ReviewQueueView.RETURNED]).toBe(1);
@@ -94,9 +100,9 @@ test.describe('revisão: situação do pacote', () => {
   test('sem etapas carregadas, o total é o do tipo de material', () => {
     expect(reviewLessonSummary({ stages: [], category: LessonCategory.REGULAR }).total).toBe(8);
     expect(reviewLessonSummary({ stages: [], category: LessonCategory.SPECIAL }).total).toBe(3);
-    expect(reviewProgressText({ approved: 8, awaiting: 0, returned: 0, total: 8, percent: 100 })).toBe(
-      '8 de 8 itens aprovados'
-    );
+    expect(
+      reviewProgressText({ approved: 8, awaiting: 0, returned: 0, total: 8, percent: 100 })
+    ).toBe('8 de 8 itens aprovados');
   });
 
   test('o cabeçalho resume o pacote em poucas palavras', () => {
@@ -144,8 +150,8 @@ test.describe('reviewPublishButtonLabel', () => {
     expect(reviewPublishButtonLabel({ publishing: false, republish: false, isSpecial: true })).toBe(
       'Publicar como Material Especial'
     );
-    expect(reviewPublishButtonLabel({ publishing: false, republish: false, isSpecial: false })).toBe(
-      'Enviar ao Materiais Semanais'
-    );
+    expect(
+      reviewPublishButtonLabel({ publishing: false, republish: false, isSpecial: false })
+    ).toBe('Enviar ao Materiais Semanais');
   });
 });

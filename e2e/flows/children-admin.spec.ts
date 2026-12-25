@@ -2,7 +2,12 @@ import { expect, test } from '@playwright/test';
 
 import { ApiClient } from '../support/api';
 import { currentUser, removeChild, seedChild, type SeededChild } from '../support/children';
-import { COORDINATOR_EMAIL, COORDINATOR_PASSWORD, TEACHER_EMAIL, TEACHER_PASSWORD } from '../support/env';
+import {
+  COORDINATOR_EMAIL,
+  COORDINATOR_PASSWORD,
+  TEACHER_EMAIL,
+  TEACHER_PASSWORD,
+} from '../support/env';
 
 /**
  * Cadastro de crianças no painel (`/adm/criancas`), contra a API real.
@@ -17,7 +22,13 @@ interface ChildDetail {
   isActive: boolean;
   createdBy: { id: string; name: string } | null;
   updatedBy: { id: string; name: string } | null;
-  address: { street: string | null; number: string | null; complement: string | null; postalCode: string | null; city: string } | null;
+  address: {
+    street: string | null;
+    number: string | null;
+    complement: string | null;
+    postalCode: string | null;
+    city: string;
+  } | null;
 }
 
 test.beforeAll(async () => {
@@ -61,7 +72,9 @@ test.describe('Painel de crianças', () => {
     await expect(form.getByLabel('Complemento')).toHaveValue('');
   });
 
-  test('a busca do painel acha pelo telefone com máscara e não confunde nome com telefone', async ({ page }) => {
+  test('a busca do painel acha pelo telefone com máscara e não confunde nome com telefone', async ({
+    page,
+  }) => {
     child = await seedChild(api);
     const phone = child.guardianPhone;
     await page.goto('/adm/criancas');
@@ -81,9 +94,12 @@ test.describe('Painel de crianças', () => {
     ['coordenador', COORDINATOR_EMAIL, COORDINATOR_PASSWORD],
   ] as const) {
     test(`${role} não cadastra criança sem clubinho`, async ({ request }) => {
-      const login = await request.post(`${process.env.E2E_API_URL ?? 'http://localhost:3000'}/auth/login`, {
-        data: { email, password },
-      });
+      const login = await request.post(
+        `${process.env.E2E_API_URL ?? 'http://localhost:3000'}/auth/login`,
+        {
+          data: { email, password },
+        }
+      );
       test.skip(!login.ok(), `usuário de automação (${role}) não existe neste banco`);
       const scoped = await ApiClient.login(email, password);
 
@@ -99,7 +115,9 @@ test.describe('Painel de crianças', () => {
     });
   }
 
-  test('o cadastro guarda quem criou e quem alterou, e a ficha mostra os nomes', async ({ page }) => {
+  test('o cadastro guarda quem criou e quem alterou, e a ficha mostra os nomes', async ({
+    page,
+  }) => {
     child = await seedChild(api);
     const me = await currentUser(api);
 

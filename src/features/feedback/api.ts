@@ -13,13 +13,8 @@ import type {
 } from './types';
 
 /** Envia uma avaliação do site. */
-export async function apiCreateFeedback(
-  payload: CreateFeedbackRequest,
-): Promise<FeedbackResponse> {
-  const { data } = await api.post<FeedbackResponse>(
-    FEEDBACKS_ENDPOINT,
-    payload,
-  );
+export async function apiCreateFeedback(payload: CreateFeedbackRequest): Promise<FeedbackResponse> {
+  const { data } = await api.post<FeedbackResponse>(FEEDBACKS_ENDPOINT, payload);
   return data;
 }
 
@@ -32,51 +27,37 @@ export async function apiFetchFeedbacks(
     sort?: FeedbackSortField;
     order?: FeedbackSortOrder;
   },
-  options?: { signal?: AbortSignal },
+  options?: { signal?: AbortSignal }
 ): Promise<Paginated<FeedbackResponse>> {
-  const { data } = await api.get<Paginated<FeedbackResponse>>(
-    FEEDBACKS_ENDPOINT,
-    { params: buildFeedbacksQuery(args), signal: options?.signal },
-  );
+  const { data } = await api.get<Paginated<FeedbackResponse>>(FEEDBACKS_ENDPOINT, {
+    params: buildFeedbacksQuery(args),
+    signal: options?.signal,
+  });
   return data;
 }
 
 export async function apiFetchFeedback(id: string): Promise<FeedbackResponse> {
-  const { data } = await api.get<FeedbackResponse>(
-    `${FEEDBACKS_ENDPOINT}/${id}`,
-  );
+  const { data } = await api.get<FeedbackResponse>(`${FEEDBACKS_ENDPOINT}/${id}`);
   return data;
 }
 
 /** Quantas avaliações aguardam leitura. */
 export async function apiCountUnreadFeedbacks(): Promise<{ unread: number }> {
-  const { data } = await api.get<{ unread: number }>(
-    `${FEEDBACKS_ENDPOINT}/unread-count`,
-  );
+  const { data } = await api.get<{ unread: number }>(`${FEEDBACKS_ENDPOINT}/unread-count`);
   return data;
 }
 
-export async function apiMarkFeedbackAsRead(
-  id: string,
-): Promise<FeedbackResponse> {
-  const { data } = await api.patch<FeedbackResponse>(
-    `${FEEDBACKS_ENDPOINT}/${id}/read`,
-  );
+export async function apiMarkFeedbackAsRead(id: string): Promise<FeedbackResponse> {
+  const { data } = await api.patch<FeedbackResponse>(`${FEEDBACKS_ENDPOINT}/${id}/read`);
   return data;
 }
 
-export async function apiMarkFeedbackAsUnread(
-  id: string,
-): Promise<FeedbackResponse> {
-  const { data } = await api.patch<FeedbackResponse>(
-    `${FEEDBACKS_ENDPOINT}/${id}/unread`,
-  );
+export async function apiMarkFeedbackAsUnread(id: string): Promise<FeedbackResponse> {
+  const { data } = await api.patch<FeedbackResponse>(`${FEEDBACKS_ENDPOINT}/${id}/unread`);
   return data;
 }
 
 export async function apiDeleteFeedback(id: string): Promise<ApiMessage> {
-  const { data } = await api.delete<ApiMessage>(
-    `${FEEDBACKS_ENDPOINT}/${id}`,
-  );
+  const { data } = await api.delete<ApiMessage>(`${FEEDBACKS_ENDPOINT}/${id}`);
   return data;
 }

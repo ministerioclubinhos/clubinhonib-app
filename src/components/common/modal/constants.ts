@@ -14,13 +14,11 @@ export const TOGGLE_ACTIVE_COPY: Record<
   [ToggleActiveSubject.Child]: {
     deactivate: {
       question: 'Criança não frequenta mais o clubinho?',
-      consequence:
-        'Esta criança ficará inativa e sairá das estatísticas do clubinho.',
+      consequence: 'Esta criança ficará inativa e sairá das estatísticas do clubinho.',
     },
     activate: {
       question: 'Criança voltou a frequentar o clubinho?',
-      consequence:
-        'Esta criança ficará ativa e entrará nas estatísticas do clubinho.',
+      consequence: 'Esta criança ficará ativa e entrará nas estatísticas do clubinho.',
     },
     fallbackName: 'esta criança',
   },

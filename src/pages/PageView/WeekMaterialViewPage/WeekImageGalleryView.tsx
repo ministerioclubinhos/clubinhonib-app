@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { 
-  Box, 
-  Typography, 
-  Paper, 
-  useTheme, 
+import {
+  Box,
+  Typography,
+  Paper,
+  useTheme,
   useMediaQuery,
   Chip,
   Dialog,
@@ -23,7 +23,7 @@ interface Props {
 }
 
 const getGoogleDriveThumbnailUrl = (url: string): string | null => {
-const match = url.match(/\/d\/(.*?)\//);
+  const match = url.match(/\/d\/(.*?)\//);
   return match ? `https://drive.google.com/thumbnail?id=${match[1]}` : null;
 };
 
@@ -58,7 +58,8 @@ export default function WeekImageGallery({ image }: Props) {
 
   return (
     <>
-      <motion.div data-testid="page-view-week-material-view-page-week-image-gallery-view-week-image-gallery"
+      <motion.div
+        data-testid="page-view-week-material-view-page-week-image-gallery-view-week-image-gallery"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -2 }}
@@ -82,13 +83,7 @@ export default function WeekImageGallery({ image }: Props) {
             },
           }}
         >
-          
-          <Box
-            display="flex"
-            alignItems="center"
-            gap={2}
-            mb={3}
-          >
+          <Box display="flex" alignItems="center" gap={2} mb={3}>
             <Box
               sx={{
                 p: 2,
@@ -102,7 +97,7 @@ export default function WeekImageGallery({ image }: Props) {
             >
               <ImageIcon sx={{ fontSize: { xs: '1.5rem', md: '2rem' } }} />
             </Box>
-            
+
             <Box flex={1}>
               <Typography
                 variant="h6"
@@ -116,7 +111,7 @@ export default function WeekImageGallery({ image }: Props) {
               >
                 {image.title}
               </Typography>
-              
+
               {fileSize && (
                 <Chip
                   label={fileSize}
@@ -138,11 +133,14 @@ export default function WeekImageGallery({ image }: Props) {
               overflow: 'hidden',
               position: 'relative',
               cursor: canVisualize && finalUrl ? 'pointer' : 'default',
-              '&:hover': canVisualize && finalUrl ? {
-                '& .zoom-overlay': {
-                  opacity: 1,
-                },
-              } : {},
+              '&:hover':
+                canVisualize && finalUrl
+                  ? {
+                      '& .zoom-overlay': {
+                        opacity: 1,
+                      },
+                    }
+                  : {},
             }}
             onClick={handleImageClick}
           >
@@ -194,7 +192,8 @@ export default function WeekImageGallery({ image }: Props) {
                 }}
               >
                 <Typography color="text.secondary" textAlign="center">
-                  📷<br />
+                  📷
+                  <br />
                   Visualização não disponível
                 </Typography>
               </Box>
@@ -227,7 +226,8 @@ export default function WeekImageGallery({ image }: Props) {
         </Paper>
       </motion.div>
 
-      <Dialog data-testid="page-view-week-material-view-page-week-image-gallery-view-week-image-gallery"
+      <Dialog
+        data-testid="page-view-week-material-view-page-week-image-gallery-view-week-image-gallery"
         open={open}
         onClose={() => setOpen(false)}
         maxWidth="lg"
@@ -263,10 +263,11 @@ export default function WeekImageGallery({ image }: Props) {
                 bgcolor: 'rgba(0,0,0,0.7)',
               },
             }}
-           aria-label="Fechar">
+            aria-label="Fechar"
+          >
             <CloseIcon />
           </IconButton>
-          
+
           {finalUrl && (
             <Zoom in={open} timeout={300}>
               <Box

@@ -20,8 +20,7 @@ export const weekDayLabel = (day: string): string =>
   MEDITATION_WEEK_DAY_LABELS[day as MeditationWeekDay] ?? day;
 
 /** Interpreta `YYYY-MM-DD` no fuso local, sem deslocar o dia. */
-export const parseDateAsLocal = (date: string): Date =>
-  new Date(`${date}T00:00:00`);
+export const parseDateAsLocal = (date: string): Date => new Date(`${date}T00:00:00`);
 
 /** True quando a data cai numa segunda-feira. */
 export const isMonday = (date: string): boolean =>
@@ -42,39 +41,36 @@ export const formatPtBrDate = (date: string): string =>
 /** Dias ainda não preenchidos, considerando o que está em edição. */
 export const availableWeekDays = (
   days: MeditationDayDraft[],
-  editingIndex: number | null,
+  editingIndex: number | null
 ): MeditationWeekDay[] =>
   MEDITATION_WEEK_DAYS.filter(
     (day) =>
       !days.some((item) => item.day === day) ||
-      (editingIndex !== null && days[editingIndex]?.day === day),
+      (editingIndex !== null && days[editingIndex]?.day === day)
   );
 
 /** Ordena os dias de segunda a sexta. */
 export const sortDays = (days: MeditationDayDraft[]): MeditationDayDraft[] =>
   [...days].sort(
-    (a, b) =>
-      MEDITATION_WEEK_DAYS.indexOf(a.day) - MEDITATION_WEEK_DAYS.indexOf(b.day),
+    (a, b) => MEDITATION_WEEK_DAYS.indexOf(a.day) - MEDITATION_WEEK_DAYS.indexOf(b.day)
   );
 
 /** Converte a meditação carregada da API no rascunho editável de dias. */
-export const toDayDrafts = (
-  meditation: MeditationResponse | null,
-): MeditationDayDraft[] =>
+export const toDayDrafts = (meditation: MeditationResponse | null): MeditationDayDraft[] =>
   sortDays(
     (meditation?.days ?? []).map((day) => ({
       id: day.id,
       day: day.day,
       verse: day.verse,
       topic: day.topic,
-    })),
+    }))
   );
 
 /** Monta o JSON enviado no campo multipart da requisição. */
 export const buildMeditationPayload = (
   values: MeditationFormValues,
   days: MeditationDayDraft[],
-  meditationId?: string,
+  meditationId?: string
 ): MeditationRequest => {
   const isUpload = values.uploadType === MediaUploadType.UPLOAD;
   const stored = values.storedMedia;
@@ -96,18 +92,12 @@ export const buildMeditationPayload = (
       mediaType: MediaType.DOCUMENT,
       uploadType: values.uploadType,
       isLocalFile: isUpload,
-      url: isUpload
-        ? keepsStoredFile
-          ? (stored?.url ?? '')
-          : ''
-        : values.url.trim(),
+      url: isUpload ? (keepsStoredFile ? (stored?.url ?? '') : '') : values.url.trim(),
       ...(values.file
         ? { originalName: values.file.name, size: values.file.size }
         : keepsStoredFile
           ? {
-              ...(stored?.originalName
-                ? { originalName: stored.originalName }
-                : {}),
+              ...(stored?.originalName ? { originalName: stored.originalName } : {}),
               ...(stored?.size ? { size: stored.size } : {}),
             }
           : {}),
@@ -125,7 +115,7 @@ export const buildMeditationPayload = (
 export const buildMeditationFormData = (
   values: MeditationFormValues,
   days: MeditationDayDraft[],
-  meditationId?: string,
+  meditationId?: string
 ): FormData => {
   const formData = new FormData();
 
@@ -135,16 +125,14 @@ export const buildMeditationFormData = (
 
   formData.append(
     MEDITATION_PAYLOAD_FIELD,
-    JSON.stringify(buildMeditationPayload(values, days, meditationId)),
+    JSON.stringify(buildMeditationPayload(values, days, meditationId))
   );
 
   return formData;
 };
 
 /** Valores iniciais do formulário, a partir da meditação carregada. */
-export const toFormValues = (
-  meditation: MeditationResponse | null,
-): MeditationFormValues => ({
+export const toFormValues = (meditation: MeditationResponse | null): MeditationFormValues => ({
   topic: meditation?.topic ?? '',
   startDate: meditation?.startDate ?? '',
   endDate: meditation?.endDate ?? '',

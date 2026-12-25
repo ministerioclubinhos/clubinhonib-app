@@ -42,11 +42,7 @@ export const AUDIENCE_ROLES: Record<FeatureFlagAudience, UserRole[]> = {
 };
 
 /** Ordem canônica dos perfis, a mesma que a API grava. */
-const ROLE_ORDER: UserRole[] = [
-  UserRole.ADMIN,
-  UserRole.COORDINATOR,
-  UserRole.TEACHER,
-];
+const ROLE_ORDER: UserRole[] = [UserRole.ADMIN, UserRole.COORDINATOR, UserRole.TEACHER];
 
 /** Os perfis de uma combinação. */
 export function rolesOfAudience(audience: FeatureFlagAudience): UserRole[] {
@@ -63,7 +59,7 @@ export function audienceOfRoles(roles: UserRole[]): FeatureFlagAudience {
   const signature = ROLE_ORDER.filter((role) => roles.includes(role)).join(',');
 
   const match = (Object.keys(AUDIENCE_ROLES) as FeatureFlagAudience[]).find(
-    (audience) => AUDIENCE_ROLES[audience].join(',') === signature,
+    (audience) => AUDIENCE_ROLES[audience].join(',') === signature
   );
 
   return match ?? 'EVERYONE';
@@ -91,7 +87,10 @@ export function formatDate(value?: string | null): string {
 
 /** Duas letras da chave, para o avatar do card. */
 export function flagInitials(key: string): string {
-  const parts = key.trim().split(/[_\-\s]+/).filter(Boolean);
+  const parts = key
+    .trim()
+    .split(/[_\-\s]+/)
+    .filter(Boolean);
   if (parts.length === 0) return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
@@ -104,18 +103,14 @@ export function isValidMetadataJson(json: string): boolean {
 
   try {
     const parsed: unknown = JSON.parse(trimmed);
-    return (
-      typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)
-    );
+    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed);
   } catch {
     return false;
   }
 }
 
 /** O metadata do corpo; `undefined` quando o campo está vazio. */
-export function parseMetadataJson(
-  json: string,
-): Record<string, unknown> | undefined {
+export function parseMetadataJson(json: string): Record<string, unknown> | undefined {
   const trimmed = json.trim();
   if (!trimmed) return undefined;
 
@@ -123,9 +118,7 @@ export function parseMetadataJson(
 }
 
 /** Estado inicial do formulário, para criação ou a partir da flag. */
-export function toFormValues(
-  flag: FeatureFlagResponse | null,
-): FeatureFlagFormValues {
+export function toFormValues(flag: FeatureFlagResponse | null): FeatureFlagFormValues {
   return {
     key: flag?.key ?? '',
     name: flag?.name ?? '',
@@ -138,9 +131,7 @@ export function toFormValues(
 }
 
 /** Quais campos do formulário estão pendentes ou inválidos. */
-export function validateForm(
-  values: FeatureFlagFormValues,
-): FeatureFlagFormErrors {
+export function validateForm(values: FeatureFlagFormValues): FeatureFlagFormErrors {
   return {
     // A chave é o que o código consulta, e o hífen fica de fora: com as duas
     // formas circulando, a mesma flag acabava escrita de dois jeitos.
@@ -156,9 +147,7 @@ export function hasErrors(errors: FeatureFlagFormErrors): boolean {
 }
 
 /** Corpo de criação a partir do formulário. */
-export function toCreateRequest(
-  values: FeatureFlagFormValues,
-): CreateFeatureFlagRequest {
+export function toCreateRequest(values: FeatureFlagFormValues): CreateFeatureFlagRequest {
   return {
     key: values.key.trim().toLowerCase(),
     name: values.name.trim(),
@@ -175,9 +164,7 @@ export function toCreateRequest(
  * A chave vai junto: ela é editável, e a API cuida de recusar uma que já
  * exista.
  */
-export function toUpdateRequest(
-  values: FeatureFlagFormValues,
-): UpdateFeatureFlagRequest {
+export function toUpdateRequest(values: FeatureFlagFormValues): UpdateFeatureFlagRequest {
   return {
     key: values.key.trim().toLowerCase(),
     name: values.name.trim(),
@@ -205,9 +192,7 @@ export function parseSortOption(value: string): {
 } {
   const [sort, order] = value.split(':');
   const field: FeatureFlagSortField =
-    sort === 'key' || sort === 'createdAt' || sort === 'updatedAt'
-      ? sort
-      : 'name';
+    sort === 'key' || sort === 'createdAt' || sort === 'updatedAt' ? sort : 'name';
 
   return { sort: field, order: order === 'DESC' ? 'DESC' : 'ASC' };
 }
@@ -224,7 +209,7 @@ export function profileRuleOf(key: string): FeatureProfileRule | null {
 /** Lista legível de perfis: "admin, coordenador e professor". */
 export function formatRoles(roles: UserRole[]): string {
   const labels = ROLE_ORDER.filter((role) => roles.includes(role)).map(
-    (role) => PROFILE_ROLE_LABELS[role],
+    (role) => PROFILE_ROLE_LABELS[role]
   );
   if (labels.length <= 1) return labels.join('');
   return `${labels.slice(0, -1).join(', ')} e ${labels[labels.length - 1]}`;
@@ -254,7 +239,7 @@ export function profileRuleLabel(rule: FeatureProfileRule | null): string {
  */
 export function checkAudienceAgainstRule(
   key: string,
-  audience: FeatureFlagAudience,
+  audience: FeatureFlagAudience
 ): AudienceRuleCheck {
   const rule = profileRuleOf(key);
   if (!rule || rule.kind === FeatureProfileRuleKind.Public) {
@@ -275,10 +260,7 @@ export function checkAudienceAgainstRule(
 }
 
 /** Aviso para o formulário, ou `null` quando não há o que avisar. */
-export function audienceRuleWarning(
-  key: string,
-  audience: FeatureFlagAudience,
-): string | null {
+export function audienceRuleWarning(key: string, audience: FeatureFlagAudience): string | null {
   const check = checkAudienceAgainstRule(key, audience);
 
   if (check.status === AudienceRuleStatus.Ignored) {

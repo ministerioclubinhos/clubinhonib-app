@@ -22,11 +22,7 @@ import { useNotificationSummary } from '../hooks/useNotificationSummary';
 import { browserNotificationService } from '../services/browserNotificationService';
 import { notificationAudioService } from '../services/notificationAudioService';
 import { clearProcessedMarks } from '../services/notificationTabCoordinator';
-import {
-  BrowserPermissionState,
-  type NotificationContextValue,
-  type PendingItem,
-} from '../types';
+import { BrowserPermissionState, type NotificationContextValue, type PendingItem } from '../types';
 import { isWorkerOpenMessage } from '../utils';
 import { NotificationContext } from './NotificationContext';
 

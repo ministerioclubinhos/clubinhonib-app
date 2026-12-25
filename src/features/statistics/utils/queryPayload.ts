@@ -7,7 +7,6 @@ import type {
   TeachersStatsQueryDto,
 } from '../types';
 
-
 /**
  * Os filtros da tela traduzidos para cada contrato da API.
  *
@@ -52,16 +51,12 @@ export type StatisticsQueryBag = StatisticsContextFilters &
  */
 function compact<T extends object>(payload: T): T {
   return Object.fromEntries(
-    Object.entries(payload).filter(
-      ([, value]) => value !== undefined && value !== '',
-    ),
+    Object.entries(payload).filter(([, value]) => value !== undefined && value !== '')
   ) as T;
 }
 
 /** `GET /statistics/pagelas`, `/pagelas/charts` e `/insights`. */
-export function toPagelasQuery(
-  filters: StatisticsQueryBag = {},
-): PagelasStatsQueryDto {
+export function toPagelasQuery(filters: StatisticsQueryBag = {}): PagelasStatsQueryDto {
   return compact<PagelasStatsQueryDto>({
     period: filters.period,
     year: filters.year,
@@ -88,7 +83,7 @@ export function toPagelasQuery(
 
 /** `GET /statistics/accepted-christs` e `/accepted-christs/charts`. */
 export function toAcceptedChristsQuery(
-  filters: StatisticsQueryBag = {},
+  filters: StatisticsQueryBag = {}
 ): AcceptedChristsStatsQueryDto {
   return compact<AcceptedChristsStatsQueryDto>({
     period: filters.period,
@@ -111,9 +106,7 @@ export function toAcceptedChristsQuery(
 }
 
 /** `GET /statistics/children`. Aceita busca; não aceita `groupBy` nem `week`. */
-export function toChildrenQuery(
-  filters: StatisticsQueryBag = {},
-): ChildrenStatsQueryDto {
+export function toChildrenQuery(filters: StatisticsQueryBag = {}): ChildrenStatsQueryDto {
   return compact<ChildrenStatsQueryDto>({
     period: filters.period,
     year: filters.year,
@@ -154,9 +147,7 @@ export function toChildrenQuery(
  * Sem `teacherId` e sem `search`: o contrato do back não os declara — um
  * clubinho não se filtra por professor nem por nome de criança.
  */
-export function toClubsQuery(
-  filters: StatisticsQueryBag = {},
-): ClubsStatsQueryDto {
+export function toClubsQuery(filters: StatisticsQueryBag = {}): ClubsStatsQueryDto {
   return compact<ClubsStatsQueryDto>({
     period: filters.period,
     year: filters.year,
@@ -183,9 +174,7 @@ export function toClubsQuery(
 }
 
 /** `GET /statistics/teachers`. Aceita busca; não aceita `district`. */
-export function toTeachersQuery(
-  filters: StatisticsQueryBag = {},
-): TeachersStatsQueryDto {
+export function toTeachersQuery(filters: StatisticsQueryBag = {}): TeachersStatsQueryDto {
   return compact<TeachersStatsQueryDto>({
     period: filters.period,
     year: filters.year,

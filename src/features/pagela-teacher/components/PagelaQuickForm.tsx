@@ -1,4 +1,4 @@
-import * as React from "react";
+import * as React from 'react';
 import {
   Alert,
   AlertTitle,
@@ -11,31 +11,24 @@ import {
   Switch,
   TextField,
   Typography,
-} from "@mui/material";
-import { Save } from "@mui/icons-material";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import SpaIcon from "@mui/icons-material/Spa";
-import MenuBookIcon from "@mui/icons-material/MenuBook";
-import { useSelector } from "react-redux";
+} from '@mui/material';
+import { Save } from '@mui/icons-material';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import SpaIcon from '@mui/icons-material/Spa';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
+import { useSelector } from 'react-redux';
 import {
   PagelaEditorMode,
   type CreatePagelaPayload,
   type Pagela,
   type PagelaLaunchWindow,
   type UpdatePagelaPayload,
-} from "../types";
-import { launchableWeeks } from "../utils";
-import {
-  PAGELA_EDITOR_TEXTS,
-  PAGELA_NOTES_MAX_LENGTH,
-  PAGELA_PERIOD_TEXTS,
-} from "../constants";
-import {
-  buildCreatePagelaRequest,
-  buildUpdatePagelaRequest,
-} from "@/features/pagelas/utils";
-import { extractErrorMessage } from "@/utils/apiError";
-import type { RootState } from "@/store/slices";
+} from '../types';
+import { launchableWeeks } from '../utils';
+import { PAGELA_EDITOR_TEXTS, PAGELA_NOTES_MAX_LENGTH, PAGELA_PERIOD_TEXTS } from '../constants';
+import { buildCreatePagelaRequest, buildUpdatePagelaRequest } from '@/features/pagelas/utils';
+import { extractErrorMessage } from '@/utils/apiError';
+import type { RootState } from '@/store/slices';
 
 type Props = {
   mode: PagelaEditorMode;
@@ -82,7 +75,7 @@ export default function PagelaQuickForm({
   onCancel,
 }: Props) {
   const teacherProfileId = useSelector(
-    (s: RootState) => s.auth.user?.teacherProfile?.id ?? null,
+    (s: RootState) => s.auth.user?.teacherProfile?.id ?? null
   ) as string | null;
 
   const editing = mode === PagelaEditorMode.EDIT && !!initial;
@@ -93,15 +86,15 @@ export default function PagelaQuickForm({
   const [present, setPresent] = React.useState(!!initial?.present);
   const [med, setMed] = React.useState(!!initial?.didMeditation);
   const [verse, setVerse] = React.useState(!!initial?.recitedVerse);
-  const [notes, setNotes] = React.useState(initial?.notes ?? "");
+  const [notes, setNotes] = React.useState(initial?.notes ?? '');
   const [saving, setSaving] = React.useState(false);
-  const [saveError, setSaveError] = React.useState("");
+  const [saveError, setSaveError] = React.useState('');
 
   // Na criação a semana padrão é a letiva em andamento, nunca a do calendário.
   const year = editing ? initial.year : launchWindow?.open ? launchWindow.year : null;
   const week = editing
     ? initial.week
-    : pickedWeek ?? (launchWindow?.open ? launchWindow.currentWeek : null);
+    : (pickedWeek ?? (launchWindow?.open ? launchWindow.currentWeek : null));
 
   // Criar numa semana que já tem pagela duplicaria o registro: a tela avisa e
   // oferece editar a existente. A busca vai à API porque a lista é paginada.
@@ -134,14 +127,13 @@ export default function PagelaQuickForm({
   }, [editing, year, week]);
 
   // A API só aceita criar ou corrigir pagela com o período letivo aberto.
-  const canSave =
-    isOpen && !saving && (editing || (!!week && !checking && !existing));
+  const canSave = isOpen && !saving && (editing || (!!week && !checking && !existing));
 
   const handleSave = async () => {
     if (!canSave) return;
 
     setSaving(true);
-    setSaveError("");
+    setSaveError('');
     try {
       if (editing) {
         // Só o que o formulário edita: mandar a data ou o professor de novo
@@ -153,7 +145,7 @@ export default function PagelaQuickForm({
             didMeditation: med,
             recitedVerse: verse,
             notes,
-          }),
+          })
         );
       } else if (launchWindow && year && week) {
         await onCreate(
@@ -167,7 +159,7 @@ export default function PagelaQuickForm({
             recitedVerse: verse,
             notes,
             teacherProfileId,
-          }),
+          })
         );
       }
       onDone();
@@ -202,11 +194,7 @@ export default function PagelaQuickForm({
         )}
 
         {editing ? (
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            data-testid="pagela-editor-week"
-          >
+          <Typography variant="body2" color="text.secondary" data-testid="pagela-editor-week">
             Ano {initial.year} · Semana {initial.week}
           </Typography>
         ) : (
@@ -224,13 +212,13 @@ export default function PagelaQuickForm({
               }
               fullWidth
               slotProps={{
-                htmlInput: { "data-testid": "pagela-week-select" },
+                htmlInput: { 'data-testid': 'pagela-week-select' },
               }}
             >
               {weeks.map((option) => (
                 <MenuItem key={option} value={option} sx={{ minHeight: 44 }}>
                   Semana {option}
-                  {option === launchWindow?.currentWeek ? " (atual)" : ""}
+                  {option === launchWindow?.currentWeek ? ' (atual)' : ''}
                 </MenuItem>
               ))}
             </TextField>
@@ -264,12 +252,7 @@ export default function PagelaQuickForm({
               checked={present}
               onChange={setPresent}
             />
-            <RowSwitch
-              icon={<SpaIcon />}
-              label="Fez meditação"
-              checked={med}
-              onChange={setMed}
-            />
+            <RowSwitch icon={<SpaIcon />} label="Fez meditação" checked={med} onChange={setMed} />
             <RowSwitch
               icon={<MenuBookIcon />}
               label="Recitou o versículo"
@@ -291,17 +274,13 @@ export default function PagelaQuickForm({
         )}
 
         {saveError && (
-          <Alert
-            severity="error"
-            data-testid="pagela-save-error"
-            onClose={() => setSaveError("")}
-          >
+          <Alert severity="error" data-testid="pagela-save-error" onClose={() => setSaveError('')}>
             {saveError}
           </Alert>
         )}
 
         <Stack
-          direction={{ xs: "column-reverse", sm: "row" }}
+          direction={{ xs: 'column-reverse', sm: 'row' }}
           spacing={1}
           justifyContent="flex-end"
         >
@@ -318,9 +297,7 @@ export default function PagelaQuickForm({
             disabled={!canSave}
             variant="contained"
             data-testid="pagela-editor-save"
-            startIcon={
-              saving ? <CircularProgress size={16} color="inherit" /> : <Save />
-            }
+            startIcon={saving ? <CircularProgress size={16} color="inherit" /> : <Save />}
             sx={{ minHeight: 44, fontWeight: 800, px: 3 }}
           >
             {saving ? PAGELA_EDITOR_TEXTS.saving : PAGELA_EDITOR_TEXTS.save}
@@ -348,9 +325,7 @@ function RowSwitch({
       control={<Switch checked={checked} onChange={(_, v) => onChange(v)} />}
       label={
         <Stack direction="row" spacing={1} alignItems="center">
-          <Box sx={{ display: "flex", "& svg": { fontSize: 20, opacity: 0.75 } }}>
-            {icon}
-          </Box>
+          <Box sx={{ display: 'flex', '& svg': { fontSize: 20, opacity: 0.75 } }}>{icon}</Box>
           <Typography fontWeight={800}>{label}</Typography>
         </Stack>
       }
@@ -360,8 +335,8 @@ function RowSwitch({
         px: 1.5,
         minHeight: 52,
         borderRadius: 2,
-        justifyContent: "space-between",
-        bgcolor: "action.hover",
+        justifyContent: 'space-between',
+        bgcolor: 'action.hover',
       }}
     />
   );

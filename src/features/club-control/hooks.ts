@@ -23,7 +23,7 @@ export const useWeekCheck = (
   week?: number,
   page: number = 1,
   limit: number = 50,
-  filters: WeekListFilters = {},
+  filters: WeekListFilters = {}
 ) => {
   return useQuery({
     queryKey: ['weekCheck', year, week, page, limit, filters],
@@ -68,7 +68,7 @@ export const useCurrentWeek = () => {
       return response.data;
     },
     enabled: true,
-    staleTime: 5 * 60 * 1000, 
+    staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
     retry: 1,
     retryDelay: 1000,
@@ -76,13 +76,22 @@ export const useCurrentWeek = () => {
 };
 
 export const useDetailedIndicators = (
-  year: number, 
+  year: number,
   week: number,
   filters?: {
     status?: 'ok' | 'partial' | 'missing' | 'exception' | 'inactive' | 'out_of_period';
     severity?: 'critical' | 'warning' | 'info' | 'success';
     weekday?: 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
-    indicatorType?: 'all_ok' | 'some_missing' | 'no_pagela' | 'no_children' | 'exception' | 'no_weekday' | 'out_of_period' | 'club_inactive' | 'children_not_attending';
+    indicatorType?:
+      | 'all_ok'
+      | 'some_missing'
+      | 'no_pagela'
+      | 'no_children'
+      | 'exception'
+      | 'no_weekday'
+      | 'out_of_period'
+      | 'club_inactive'
+      | 'children_not_attending';
     hasProblems?: boolean;
     page?: number;
     limit?: number;
@@ -95,7 +104,7 @@ export const useDetailedIndicators = (
       return response.data;
     },
     enabled: !!year && !!week,
-    staleTime: 2 * 60 * 1000, 
+    staleTime: 2 * 60 * 1000,
     refetchOnWindowFocus: false,
     retry: 1,
     retryDelay: 1000,
@@ -143,8 +152,13 @@ export const useCreatePeriod = () => {
 export const useUpdatePeriod = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ periodId, data }: { periodId: string; data: Partial<CreateAcademicPeriodDto> }) =>
-      clubControlApi.updatePeriod(periodId, data),
+    mutationFn: ({
+      periodId,
+      data,
+    }: {
+      periodId: string;
+      data: Partial<CreateAcademicPeriodDto>;
+    }) => clubControlApi.updatePeriod(periodId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['academicPeriods'] });
       queryClient.invalidateQueries({ queryKey: ['academicPeriod'] });
@@ -165,7 +179,12 @@ export const useDeletePeriod = () => {
   });
 };
 
-export const useWeekdayExceptions = (params?: { startDate?: string; endDate?: string; page?: number; limit?: number }) => {
+export const useWeekdayExceptions = (params?: {
+  startDate?: string;
+  endDate?: string;
+  page?: number;
+  limit?: number;
+}) => {
   return useQuery({
     queryKey: ['weekdayExceptions', params],
     queryFn: async () => {

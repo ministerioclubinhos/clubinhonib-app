@@ -9,7 +9,17 @@ import {
 import type { RouteData } from '../../src/store/slices/route/routeSlice';
 
 const route = (over: Partial<RouteData>): RouteData =>
-  ({ id: 'r', title: 'Título', description: '', public: true, idToFetch: 'p1', entityType: 'ImagesPage', path: 'x', image: null, ...over }) as RouteData;
+  ({
+    id: 'r',
+    title: 'Título',
+    description: '',
+    public: true,
+    idToFetch: 'p1',
+    entityType: 'ImagesPage',
+    path: 'x',
+    image: null,
+    ...over,
+  }) as RouteData;
 
 test.describe('galeria pública de fotos e vídeos', () => {
   test('só entra rota pública de fotos ou vídeos, sem a do feed', () => {

@@ -9,7 +9,10 @@ import { EASE, MOTION_MS, useInView } from './motion';
  * Uma barra só, dividida em pedaços: o todo é 100% e cada fatia é uma parte
  * dele. Boa para "quanto tempo as crianças estão no clubinho".
  */
-export const StackedBar: React.FC<{ items: BarItem[]; emptyText: string }> = ({ items, emptyText }) => {
+export const StackedBar: React.FC<{ items: BarItem[]; emptyText: string }> = ({
+  items,
+  emptyText,
+}) => {
   const [ref, seen] = useInView<HTMLDivElement>();
   const palette = useChartPalette();
   const total = items.reduce((sum, item) => sum + item.value, 0);
@@ -44,12 +47,32 @@ export const StackedBar: React.FC<{ items: BarItem[]; emptyText: string }> = ({ 
           );
         })}
       </Box>
-      <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: 1.5, p: 0, display: 'grid', gap: 0.75, gridTemplateColumns: '1fr' }}>
+      <Box
+        component="ul"
+        sx={{
+          listStyle: 'none',
+          m: 0,
+          mt: 1.5,
+          p: 0,
+          display: 'grid',
+          gap: 0.75,
+          gridTemplateColumns: '1fr',
+        }}
+      >
         {items.map((item, index) => {
           const color = palette[index % palette.length];
           return (
-            <Box component="li" key={item.key} data-testid="statistics-plain-chart-item" aria-label={`${item.label}: ${item.display}`} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Box aria-hidden sx={{ width: 12, height: 12, borderRadius: '4px', bgcolor: color, flexShrink: 0 }} />
+            <Box
+              component="li"
+              key={item.key}
+              data-testid="statistics-plain-chart-item"
+              aria-label={`${item.label}: ${item.display}`}
+              sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
+            >
+              <Box
+                aria-hidden
+                sx={{ width: 12, height: 12, borderRadius: '4px', bgcolor: color, flexShrink: 0 }}
+              />
               <Typography variant="body2" fontWeight={700} sx={{ flex: 1, minWidth: 0 }}>
                 {item.label}
               </Typography>

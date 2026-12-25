@@ -18,7 +18,11 @@ export default function NotificationsPage() {
   const selectedId = params.get(NOTIFICATIONS_QUERY_PARAM);
 
   return (
-    <Container data-testid="notifications-page" maxWidth="sm" sx={{ py: { xs: 2, md: 4 }, px: { xs: 0, sm: 2 } }}>
+    <Container
+      data-testid="notifications-page"
+      maxWidth="sm"
+      sx={{ py: { xs: 2, md: 4 }, px: { xs: 0, sm: 2 } }}
+    >
       <Paper variant="outlined" sx={{ borderRadius: { xs: 0, sm: 2 }, overflow: 'hidden' }}>
         <Box>
           <NotificationPanel

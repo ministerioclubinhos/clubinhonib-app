@@ -1,14 +1,10 @@
-import React, { useMemo } from "react";
+import React, { useMemo } from 'react';
 
-import {
-  LinkManagerDialog,
-  type LinkOption,
-  type LinkedItem,
-} from "@/components/common/linking";
-import { COORDINATOR_LINKS_ADMIN_ONLY } from "@/utils/clubLinkPermissions";
+import { LinkManagerDialog, type LinkOption, type LinkedItem } from '@/components/common/linking';
+import { COORDINATOR_LINKS_ADMIN_ONLY } from '@/utils/clubLinkPermissions';
 
-import { formatUserLabel } from "../utils";
-import type { ClubResponse, CoordinatorOption } from "../types";
+import { formatUserLabel } from '../utils';
+import type { ClubResponse, CoordinatorOption } from '../types';
 
 type Props = {
   open: boolean;
@@ -53,27 +49,25 @@ export default function ClubCoordinatorDialog({
             },
           ]
         : [],
-    [club],
+    [club]
   );
 
   const options = useMemo<LinkOption[]>(
     () =>
       coordinators
-        .filter(
-          (coordenador) =>
-            coordenador.coordinatorProfileId !== club?.coordinator?.id,
-        )
+        .filter((coordenador) => coordenador.coordinatorProfileId !== club?.coordinator?.id)
         .map((coordenador) => ({
           id: coordenador.coordinatorProfileId,
           label: coordenador.name,
         })),
-    [club, coordinators],
+    [club, coordinators]
   );
 
   if (!club) return null;
 
   return (
-    <LinkManagerDialog data-testid="clubs-club-coordinator-dialog"
+    <LinkManagerDialog
+      data-testid="clubs-club-coordinator-dialog"
       open={open}
       title="Coordenador do clubinho"
       subjectName={`Clubinho ${club.number}`}
@@ -86,16 +80,15 @@ export default function ClubCoordinatorDialog({
       readOnly={!canManage}
       readOnlyReason={COORDINATOR_LINKS_ADMIN_ONLY}
       labels={{
-        linkedTitle: "Coordenação atual",
-        emptyLinked: "Sem coordenador",
-        addLabel: "Coordenador",
-        addPlaceholder: "Busque pelo nome",
-        addHelper:
-          "Escolher outro coordenador transfere o clubinho numa operação só.",
-        noOptions: "Nenhum coordenador disponível",
-        submit: "Vincular",
-        submitReplace: "Transferir",
-        unlink: () => "Desvincular coordenador",
+        linkedTitle: 'Coordenação atual',
+        emptyLinked: 'Sem coordenador',
+        addLabel: 'Coordenador',
+        addPlaceholder: 'Busque pelo nome',
+        addHelper: 'Escolher outro coordenador transfere o clubinho numa operação só.',
+        noOptions: 'Nenhum coordenador disponível',
+        submit: 'Vincular',
+        submitReplace: 'Transferir',
+        unlink: () => 'Desvincular coordenador',
       }}
       onAdd={onLink}
       onUnlink={onUnlink}

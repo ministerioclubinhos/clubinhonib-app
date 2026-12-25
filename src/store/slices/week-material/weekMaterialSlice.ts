@@ -14,10 +14,7 @@ const weekMaterialSlice = createSlice({
   name: 'weekMaterial',
   initialState,
   reducers: {
-    setWeekMaterialData: (
-      state,
-      action: PayloadAction<WeekMaterialResponse>,
-    ) => {
+    setWeekMaterialData: (state, action: PayloadAction<WeekMaterialResponse>) => {
       state.weekMaterialSData = action.payload;
     },
     clearWeekMaterialData: (state) => {
@@ -26,6 +23,5 @@ const weekMaterialSlice = createSlice({
   },
 });
 
-export const { setWeekMaterialData, clearWeekMaterialData } =
-  weekMaterialSlice.actions;
+export const { setWeekMaterialData, clearWeekMaterialData } = weekMaterialSlice.actions;
 export default weekMaterialSlice.reducer;

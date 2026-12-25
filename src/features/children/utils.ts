@@ -1,4 +1,4 @@
-import { extractPhoneDigits, formatPhone } from "@/utils/phone";
+import { extractPhoneDigits, formatPhone } from '@/utils/phone';
 
 import {
   CHILDREN_DEFAULT_ORDER,
@@ -8,7 +8,7 @@ import {
   GENDER_LABELS,
   Gender,
   STATE_LENGTH,
-} from "./constants";
+} from './constants';
 import type {
   ChildAddressInput,
   ChildFilters,
@@ -20,15 +20,15 @@ import type {
   ChildrenQueryParams,
   CreateChildRequest,
   UpdateChildRequest,
-} from "./types";
+} from './types';
 
 /** Iniciais do nome, para o avatar do card. */
 export function childInitials(name?: string | null): string {
   const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
-  if (!parts.length) return "?";
+  if (!parts.length) return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 
-  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
 }
 
 /** Rótulo do sexo. */
@@ -53,10 +53,7 @@ export function formatDateOnly(value?: string | null): string {
 }
 
 /** Idade em anos completos na data de hoje. */
-export function ageInYears(
-  birthDate?: string | null,
-  today: Date = new Date(),
-): number | null {
+export function ageInYears(birthDate?: string | null, today: Date = new Date()): number | null {
   const match = birthDate?.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return null;
 
@@ -64,8 +61,7 @@ export function ageInYears(
   let age = today.getFullYear() - year;
 
   const hadBirthday =
-    today.getMonth() + 1 > month ||
-    (today.getMonth() + 1 === month && today.getDate() >= day);
+    today.getMonth() + 1 > month || (today.getMonth() + 1 === month && today.getDate() >= day);
 
   if (!hadBirthday) age -= 1;
 
@@ -74,7 +70,7 @@ export function ageInYears(
 
 /** `Clubinho 12`, ou o aviso de que não há vínculo. */
 export function clubLabel(child: ChildResponse): string {
-  return child.club ? `Clubinho ${child.club.number}` : "Sem clubinho";
+  return child.club ? `Clubinho ${child.club.number}` : 'Sem clubinho';
 }
 
 /** Cidade e UF em uma linha. */
@@ -117,20 +113,20 @@ export function buildChildrenQuery(args: {
 /** Formulário vazio, para cadastrar uma criança. */
 export function emptyChildForm(clubId: string | null = null): ChildFormValues {
   return {
-    name: "",
+    name: '',
     gender: Gender.MALE,
-    birthDate: "",
-    guardianName: "",
-    guardianPhone: "",
-    joinedAt: "",
+    birthDate: '',
+    guardianName: '',
+    guardianPhone: '',
+    joinedAt: '',
     clubId,
-    street: "",
-    number: "",
-    district: "",
-    city: "",
-    state: "",
-    postalCode: "",
-    complement: "",
+    street: '',
+    number: '',
+    district: '',
+    city: '',
+    state: '',
+    postalCode: '',
+    complement: '',
   };
 }
 
@@ -142,16 +138,16 @@ export function childToForm(child: ChildResponse): ChildFormValues {
     gender: child.gender,
     birthDate: child.birthDate,
     guardianName: child.guardianName,
-    guardianPhone: child.guardianPhone ?? "",
-    joinedAt: child.joinedAt ?? "",
+    guardianPhone: child.guardianPhone ?? '',
+    joinedAt: child.joinedAt ?? '',
     clubId: child.club?.id ?? null,
-    street: child.address?.street ?? "",
-    number: child.address?.number ?? "",
-    district: child.address?.district ?? "",
-    city: child.address?.city ?? "",
-    state: child.address?.state ?? "",
-    postalCode: child.address?.postalCode ?? "",
-    complement: child.address?.complement ?? "",
+    street: child.address?.street ?? '',
+    number: child.address?.number ?? '',
+    district: child.address?.district ?? '',
+    city: child.address?.city ?? '',
+    state: child.address?.state ?? '',
+    postalCode: child.address?.postalCode ?? '',
+    complement: child.address?.complement ?? '',
   };
 }
 
@@ -163,34 +159,34 @@ export function childToForm(child: ChildResponse): ChildFormValues {
  */
 export function validateChildForm(
   values: ChildFormValues,
-  options: { requireClub?: boolean } = {},
+  options: { requireClub?: boolean } = {}
 ): ChildFormErrors {
   const errors: ChildFormErrors = {};
 
   // Sem clubinho, só o administrador cadastra: a criança sem vínculo aparece
   // para todos os papéis.
   if (options.requireClub && !values.clubId) {
-    errors.clubId = "Informe o clubinho da criança.";
+    errors.clubId = 'Informe o clubinho da criança.';
   }
 
   if (values.name.trim().length < CHILD_NAME_MIN_LENGTH) {
-    errors.name = "Informe o nome da criança.";
+    errors.name = 'Informe o nome da criança.';
   }
 
   if (!values.birthDate) {
-    errors.birthDate = "Informe a data de nascimento.";
+    errors.birthDate = 'Informe a data de nascimento.';
   }
 
   if (values.guardianName.trim().length < CHILD_NAME_MIN_LENGTH) {
-    errors.guardianName = "Informe o responsável.";
+    errors.guardianName = 'Informe o responsável.';
   }
 
-  if (!values.district.trim()) errors.district = "Informe o bairro.";
-  if (!values.city.trim()) errors.city = "Informe a cidade.";
+  if (!values.district.trim()) errors.district = 'Informe o bairro.';
+  if (!values.city.trim()) errors.city = 'Informe a cidade.';
 
   const state = values.state.trim();
   if (state.length !== STATE_LENGTH) {
-    errors.state = "Informe a UF com duas letras.";
+    errors.state = 'Informe a UF com duas letras.';
   }
 
   return errors;
@@ -205,7 +201,7 @@ export function validateChildForm(
  */
 function toAddressInput(
   values: ChildFormValues,
-  emptyAs: "" | undefined = undefined,
+  emptyAs: '' | undefined = undefined
 ): ChildAddressInput {
   return {
     street: values.street.trim() || emptyAs,
@@ -213,15 +209,13 @@ function toAddressInput(
     district: values.district.trim(),
     city: values.city.trim(),
     state: values.state.trim().toUpperCase(),
-    postalCode: values.postalCode.replace(/\D/g, "") || emptyAs,
+    postalCode: values.postalCode.replace(/\D/g, '') || emptyAs,
     complement: values.complement.trim() || emptyAs,
   };
 }
 
 /** Corpo de `POST /children` a partir do formulário. */
-export function toCreateChildRequest(
-  values: ChildFormValues,
-): CreateChildRequest {
+export function toCreateChildRequest(values: ChildFormValues): CreateChildRequest {
   return {
     name: values.name.trim(),
     birthDate: values.birthDate,
@@ -240,9 +234,7 @@ export function toCreateChildRequest(
  * Campo apagado vira `null`, que é como a API distingue "remova isto" de "não
  * mexa nisto" — a ausência da propriedade.
  */
-export function toUpdateChildRequest(
-  values: ChildFormValues,
-): UpdateChildRequest {
+export function toUpdateChildRequest(values: ChildFormValues): UpdateChildRequest {
   return {
     name: values.name.trim(),
     birthDate: values.birthDate,
@@ -251,7 +243,7 @@ export function toUpdateChildRequest(
     guardianPhone: extractPhoneDigits(values.guardianPhone),
     joinedAt: values.joinedAt || null,
     clubId: values.clubId,
-    address: toAddressInput(values, ""),
+    address: toAddressInput(values, ''),
   };
 }
 
@@ -264,7 +256,7 @@ export { formatPhone };
  * tipo não conta: ele não diz qual foi a decisão.
  */
 export function hasAcceptedChrist(
-  decisions: readonly { decision: string | null }[] | undefined,
+  decisions: readonly { decision: string | null }[] | undefined
 ): boolean {
   return (decisions ?? []).some((item) => item.decision !== null);
 }
@@ -274,10 +266,8 @@ export function hasAcceptedChrist(
  *
  * Registros anteriores à gravação de autoria não têm autor.
  */
-export function authorLabel(
-  author: { name: string } | null | undefined,
-): string {
-  return author?.name?.trim() || "—";
+export function authorLabel(author: { name: string } | null | undefined): string {
+  return author?.name?.trim() || '—';
 }
 
 /**
@@ -300,5 +290,5 @@ export function authorshipLine(input: {
     parts.push(`${input.updatedVerb} por ${updatedBy.name}`);
   }
 
-  return parts.length > 0 ? parts.join(" · ") : null;
+  return parts.length > 0 ? parts.join(' · ') : null;
 }

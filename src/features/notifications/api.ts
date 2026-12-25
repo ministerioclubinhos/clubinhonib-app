@@ -68,7 +68,9 @@ export async function markAllNotificationsRead(): Promise<NotificationsReadAllDt
   return data;
 }
 
-export async function fetchMyEmailPreferences(signal?: AbortSignal): Promise<MyEmailPreferencesDto> {
+export async function fetchMyEmailPreferences(
+  signal?: AbortSignal
+): Promise<MyEmailPreferencesDto> {
   const { data } = await api.get<MyEmailPreferencesDto>(EMAIL_PREFERENCES_ENDPOINT, {
     signal,
     skipGlobalError: true,

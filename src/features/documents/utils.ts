@@ -1,13 +1,6 @@
-import {
-  MediaPlatform,
-  MediaType,
-  MediaUploadType,
-} from '@/store/slices/types';
+import { MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
 
-import {
-  DOCUMENT_FILE_FIELD,
-  DOCUMENT_PAYLOAD_FIELD,
-} from './constants';
+import { DOCUMENT_FILE_FIELD, DOCUMENT_PAYLOAD_FIELD } from './constants';
 import type { MediaItem } from '@/store/slices/types';
 
 import type {
@@ -21,9 +14,7 @@ import type {
   DocumentSortOrder,
 } from './types';
 
-export const platformLabel = (
-  platform?: MediaPlatform | null,
-): string => {
+export const platformLabel = (platform?: MediaPlatform | null): string => {
   switch (platform) {
     case MediaPlatform.GOOGLE_DRIVE:
       return 'Google Drive';
@@ -38,9 +29,7 @@ export const platformLabel = (
   }
 };
 
-export const uploadTypeLabel = (
-  type?: MediaUploadType | null,
-): string => {
+export const uploadTypeLabel = (type?: MediaUploadType | null): string => {
   switch (type) {
     case MediaUploadType.LINK:
       return 'Link';
@@ -112,9 +101,7 @@ export function toMediaItem(media: DocumentMediaResponse | null): MediaItem | nu
 }
 
 /** Estado inicial do formulário, para criação ou a partir do documento. */
-export function toFormValues(
-  document: DocumentResponse | null,
-): DocumentFormValues {
+export function toFormValues(document: DocumentResponse | null): DocumentFormValues {
   const media = document?.media ?? null;
 
   return {
@@ -148,9 +135,7 @@ export function hasErrors(errors: DocumentFormErrors): boolean {
 }
 
 /** Monta a mídia enviada no corpo da requisição. */
-export function toMediaRequest(
-  values: DocumentFormValues,
-): DocumentMediaRequest {
+export function toMediaRequest(values: DocumentFormValues): DocumentMediaRequest {
   const isUpload = values.uploadType === MediaUploadType.UPLOAD;
   const name = values.name.trim();
 
@@ -166,18 +151,13 @@ export function toMediaRequest(
     // reaproveita o objeto guardado é o servidor, pelo id da mídia.
     url: isUpload ? '' : values.url.trim(),
     ...(isUpload ? {} : { platformType: values.platformType }),
-    ...(isUpload && values.file
-      ? { originalName: values.file.name, size: values.file.size }
-      : {}),
+    ...(isUpload && values.file ? { originalName: values.file.name, size: values.file.size } : {}),
     ...(isUpload ? { fileField: DOCUMENT_FILE_FIELD } : {}),
   };
 }
 
 /** Corpo multipart de criação e de edição. */
-export function buildDocumentFormData(
-  values: DocumentFormValues,
-  documentId?: string,
-): FormData {
+export function buildDocumentFormData(values: DocumentFormValues, documentId?: string): FormData {
   const payload: DocumentRequest = {
     ...(documentId ? { id: documentId } : {}),
     name: values.name.trim(),

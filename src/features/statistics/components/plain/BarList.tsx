@@ -76,8 +76,19 @@ export const BarList: React.FC<BarListProps> = ({ items, max, emptyText }) => {
               '&:hover .bar-fill': { filter: 'brightness(1.08)' },
             }}
           >
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, alignItems: 'baseline' }}>
-              <Typography variant="body2" fontWeight={700} sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                gap: 1,
+                alignItems: 'baseline',
+              }}
+            >
+              <Typography
+                variant="body2"
+                fontWeight={700}
+                sx={{ minWidth: 0, overflowWrap: 'anywhere' }}
+              >
                 {item.label}
               </Typography>
               <Typography variant="body2" fontWeight={900} sx={{ flexShrink: 0, color }}>
@@ -86,7 +97,13 @@ export const BarList: React.FC<BarListProps> = ({ items, max, emptyText }) => {
             </Box>
             <Box
               aria-hidden
-              sx={{ height: 14, borderRadius: 7, bgcolor: alpha(color, 0.13), overflow: 'hidden', mt: 0.5 }}
+              sx={{
+                height: 14,
+                borderRadius: 7,
+                bgcolor: alpha(color, 0.13),
+                overflow: 'hidden',
+                mt: 0.5,
+              }}
             >
               <Box
                 className="bar-fill"
@@ -104,10 +121,14 @@ export const BarList: React.FC<BarListProps> = ({ items, max, emptyText }) => {
                     content: '""',
                     position: 'absolute',
                     inset: 0,
-                    backgroundImage: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent)',
+                    backgroundImage:
+                      'linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent)',
                     animation: `${shimmer} 2.4s ${EASE} ${delay} 1`,
                   },
-                  '@media (prefers-reduced-motion: reduce)': { transition: 'none', '&::after': { animation: 'none' } },
+                  '@media (prefers-reduced-motion: reduce)': {
+                    transition: 'none',
+                    '&::after': { animation: 'none' },
+                  },
                 }}
               />
             </Box>

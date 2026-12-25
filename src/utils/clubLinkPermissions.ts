@@ -1,4 +1,4 @@
-import { UserRole } from "@/types/shared";
+import { UserRole } from '@/types/shared';
 
 /**
  * Quem pode mexer nos vínculos com clubinho.
@@ -28,16 +28,13 @@ export type ClubLinkPermissions = {
 
 /** Motivo exibido quando a ação existe mas o perfil não a alcança. */
 export const COORDINATOR_LINKS_ADMIN_ONLY =
-  "Somente um administrador altera os clubinhos de um coordenador.";
+  'Somente um administrador altera os clubinhos de um coordenador.';
 
-export function clubLinkPermissionsOf(
-  role?: UserRole | string | null,
-): ClubLinkPermissions {
-  const normalized = String(role ?? "").toLowerCase();
+export function clubLinkPermissionsOf(role?: UserRole | string | null): ClubLinkPermissions {
+  const normalized = String(role ?? '').toLowerCase();
 
   return {
-    canManageTeacherLinks:
-      normalized === UserRole.ADMIN || normalized === UserRole.COORDINATOR,
+    canManageTeacherLinks: normalized === UserRole.ADMIN || normalized === UserRole.COORDINATOR,
     canManageCoordinatorLinks: normalized === UserRole.ADMIN,
     canDeleteClub: normalized === UserRole.ADMIN,
   };

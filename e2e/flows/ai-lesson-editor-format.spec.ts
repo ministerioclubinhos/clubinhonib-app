@@ -111,7 +111,13 @@ for (const width of [375, 1440]) {
     await page.getByRole('button', { name: 'Salvar edição', exact: true }).click();
     await expect.poll(storedDocument).toContain('24pt');
     const saved = await storedDocument();
-    for (const expected of ['Arial', '#7C3AED', '#86EFAC', 'lineHeight', 'https://example.com/apoio'])
+    for (const expected of [
+      'Arial',
+      '#7C3AED',
+      '#86EFAC',
+      'lineHeight',
+      'https://example.com/apoio',
+    ])
       expect(saved).toContain(expected);
     expect(saved).not.toContain('Jesus');
     await page.reload();

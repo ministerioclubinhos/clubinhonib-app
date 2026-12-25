@@ -311,7 +311,9 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
                       },
                     }}
                   >
-                    <ChevronLeftRoundedIcon sx={{ fontSize: 28, filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.6))' }} />
+                    <ChevronLeftRoundedIcon
+                      sx={{ fontSize: 28, filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.6))' }}
+                    />
                   </IconButton>
                 )}
 
@@ -367,7 +369,9 @@ export function FeedLightboxDialog({ activeState, onClose }: FeedLightboxDialogP
                       },
                     }}
                   >
-                    <ChevronRightRoundedIcon sx={{ fontSize: 28, filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.6))' }} />
+                    <ChevronRightRoundedIcon
+                      sx={{ fontSize: 28, filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.6))' }}
+                    />
                   </IconButton>
                 )}
               </Box>

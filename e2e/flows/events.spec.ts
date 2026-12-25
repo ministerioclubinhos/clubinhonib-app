@@ -77,15 +77,15 @@ test.describe('Agenda em cards', () => {
     await expect(periodButtons).toHaveCount(3);
     expect(
       await periodButtons.evaluateAll((buttons) =>
-        buttons.every((button) => button.getBoundingClientRect().height >= 44),
-      ),
+        buttons.every((button) => button.getBoundingClientRect().height >= 44)
+      )
     ).toBe(true);
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
     ).toBe(true);
     await expect(cards.getByTestId('event-cards-period-week')).toHaveAttribute(
       'aria-pressed',
-      'true',
+      'true'
     );
     await expect
       .poll(() => rangeOf(eventRequests.at(-1) ?? 'http://localhost/events'))

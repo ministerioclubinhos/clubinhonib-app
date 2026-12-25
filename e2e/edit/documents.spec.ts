@@ -3,7 +3,12 @@ import { expect, test } from '@playwright/test';
 import { ApiClient, PDF_MINIMAL, PNG_1X1, uniqueSuffix } from '../support/api';
 import { cardOf, replaceText, searchListing } from '../support/ui';
 
-type Document = { id: string; name: string; description: string | null; media: { url: string; isLocalFile: boolean } | null };
+type Document = {
+  id: string;
+  name: string;
+  description: string | null;
+  media: { url: string; isLocalFile: boolean } | null;
+};
 
 /** Edição de documento (`/adm/documentos`): texto mantendo o arquivo já enviado. */
 test.describe('Documentos: edição', () => {
@@ -15,8 +20,21 @@ test.describe('Documentos: edição', () => {
     api = await ApiClient.login();
     doc = await api.postMultipart<Document>(
       '/documents',
-      { documentData: JSON.stringify({ name: `E2E Documento ${suffix}`, description: 'Descrição original', media: { title: 'Arquivo', description: 'pdf', uploadType: 'upload', mediaType: 'document', isLocalFile: true, fileField: 'docFile' } }) },
-      { docFile: { name: 'e2e.pdf', mimeType: 'application/pdf', buffer: PDF_MINIMAL } },
+      {
+        documentData: JSON.stringify({
+          name: `E2E Documento ${suffix}`,
+          description: 'Descrição original',
+          media: {
+            title: 'Arquivo',
+            description: 'pdf',
+            uploadType: 'upload',
+            mediaType: 'document',
+            isLocalFile: true,
+            fileField: 'docFile',
+          },
+        }),
+      },
+      { docFile: { name: 'e2e.pdf', mimeType: 'application/pdf', buffer: PDF_MINIMAL } }
     );
   });
 
@@ -41,24 +59,39 @@ test.describe('Documentos: edição', () => {
     // valores do servidor por cima do que já havia sido digitado. Conferir
     // antes de salvar faz a falha apontar o campo, não o registro salvo.
     await expect(dialog.getByLabel('Nome do documento')).toHaveValue(
-      `E2E Documento Editado ${suffix}`,
+      `E2E Documento Editado ${suffix}`
     );
     await dialog.getByRole('button', { name: 'Salvar alterações' }).click();
     await expect(dialog).toBeHidden();
 
-    await expect.poll(async () => api.get<Document>(`/documents/${doc.id}`)).toMatchObject({
-      name: `E2E Documento Editado ${suffix}`,
-      description: 'Descrição editada pelo Playwright',
-      media: expect.objectContaining({ url: doc.media?.url, isLocalFile: true }),
-    });
+    await expect
+      .poll(async () => api.get<Document>(`/documents/${doc.id}`))
+      .toMatchObject({
+        name: `E2E Documento Editado ${suffix}`,
+        description: 'Descrição editada pelo Playwright',
+        media: expect.objectContaining({ url: doc.media?.url, isLocalFile: true }),
+      });
   });
 
   test('recusa arquivo que não é PDF, DOCX ou PPTX', async () => {
     const refused = await api.sendMultipart(
       'POST',
       '/documents',
-      { documentData: JSON.stringify({ name: `E2E Documento recusado ${suffix}`, description: 'x', media: { title: 'Arquivo', description: 'png', uploadType: 'upload', mediaType: 'document', isLocalFile: true, fileField: 'docFile' } }) },
-      { docFile: { name: 'e2e.png', mimeType: 'image/png', buffer: PNG_1X1 } },
+      {
+        documentData: JSON.stringify({
+          name: `E2E Documento recusado ${suffix}`,
+          description: 'x',
+          media: {
+            title: 'Arquivo',
+            description: 'png',
+            uploadType: 'upload',
+            mediaType: 'document',
+            isLocalFile: true,
+            fileField: 'docFile',
+          },
+        }),
+      },
+      { docFile: { name: 'e2e.png', mimeType: 'image/png', buffer: PNG_1X1 } }
     );
     expect(refused.status).toBe(422);
     expect(refused.message).toContain('Envie um PDF, DOCX ou PPTX');

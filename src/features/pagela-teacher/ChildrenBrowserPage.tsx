@@ -1,31 +1,47 @@
-import * as React from "react";
+import * as React from 'react';
 import {
-  Badge, Box, Alert, Collapse, Grid, Paper, TextField, InputAdornment,
-  Typography, CircularProgress, Button, IconButton,
-  useMediaQuery, useTheme, Pagination, Select, MenuItem, FormControl, InputLabel
-} from "@mui/material";
-import { Search, PersonAdd, ArrowBack, FilterAltOff, FilterList } from "@mui/icons-material";
-import { useNavigate } from "react-router-dom";
-import { useSnackbar } from "notistack";
+  Badge,
+  Box,
+  Alert,
+  Collapse,
+  Grid,
+  Paper,
+  TextField,
+  InputAdornment,
+  Typography,
+  CircularProgress,
+  Button,
+  IconButton,
+  useMediaQuery,
+  useTheme,
+  Pagination,
+  Select,
+  MenuItem,
+  FormControl,
+  InputLabel,
+} from '@mui/material';
+import { Search, PersonAdd, ArrowBack, FilterAltOff, FilterList } from '@mui/icons-material';
+import { useNavigate } from 'react-router-dom';
+import { useSnackbar } from 'notistack';
 
-import { useChildrenBrowser } from "./hooks";
-import ChildCard from "./components/ChildCard";
-import type { ChildFormValues, ChildResponse, ChildListItem } from "../children/types";
-import { childToForm, emptyChildForm } from "../children/utils";
-import { useChildMutations } from "../children/hooks";
-import ChildFormDialog from "../children/components/ChildFormDialog";
-import ChildViewDialog from "../children/components/ChildViewDialog";
-import { apiFetchChild } from "../children/api";
-import ToggleActiveConfirmDialog from "@/components/common/modal/ToggleActiveConfirmDialog";
-import { ToggleActiveSubject } from "@/components/common/modal/types";
-import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
-import { useAuthRole } from "@/utils/useAuthRole";
-import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { useChildrenBrowser } from './hooks';
+import ChildCard from './components/ChildCard';
+import type { ChildFormValues, ChildResponse, ChildListItem } from '../children/types';
+import { childToForm, emptyChildForm } from '../children/utils';
+import { useChildMutations } from '../children/hooks';
+import ChildFormDialog from '../children/components/ChildFormDialog';
+import ChildViewDialog from '../children/components/ChildViewDialog';
+import { apiFetchChild } from '../children/api';
+import ToggleActiveConfirmDialog from '@/components/common/modal/ToggleActiveConfirmDialog';
+import { ToggleActiveSubject } from '@/components/common/modal/types';
+import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
+import { useAuthRole } from '@/utils/useAuthRole';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import {
   CHILDREN_BROWSER_PAGE_TITLE,
   CHILDREN_BROWSER_TEXTS,
   CHILDREN_PAGE_SIZE,
-} from "./constants";
+} from './constants';
 
 export default function ChildrenBrowserPage() {
   // Professor e coordenador não excluem criança: desativar é a operação deles.
@@ -36,7 +52,7 @@ export default function ChildrenBrowserPage() {
   const { enqueueSnackbar } = useSnackbar();
   // `noSsr` dá a resposta certa já na primeira renderização: sem ele a tela
   // buscava a página do computador e, logo em seguida, a do celular.
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"), { noSsr: true });
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'), { noSsr: true });
   const pageSize = isMobile ? CHILDREN_PAGE_SIZE.mobile : CHILDREN_PAGE_SIZE.desktop;
   const [showFilters, setShowFilters] = React.useState(false);
 
@@ -81,7 +97,7 @@ export default function ChildrenBrowserPage() {
   // desativar. O erro guardado aqui é o do formulário, e é limpo ao abrir um
   // novo para a mensagem de uma ação anterior não reaparecer nele.
   const openCreate = () => {
-    setDialogError("");
+    setDialogError('');
     setCreating(emptyChildForm());
   };
 
@@ -90,9 +106,9 @@ export default function ChildrenBrowserPage() {
 
     const ok = await createChild(creating);
     if (ok) {
-      enqueueSnackbar("Criança cadastrada com sucesso!", { variant: "success" });
+      enqueueSnackbar('Criança cadastrada com sucesso!', { variant: 'success' });
       setCreating(null);
-      setDialogError("");
+      setDialogError('');
     }
   };
 
@@ -100,7 +116,7 @@ export default function ChildrenBrowserPage() {
     try {
       const full: ChildResponse = await apiFetchChild(childId);
       setEditing(childToForm(full));
-      setDialogError("");
+      setDialogError('');
     } catch (err: unknown) {
       // O aviso global já mostrou a falha; o formulário não chega a abrir.
       void err;
@@ -121,9 +137,9 @@ export default function ChildrenBrowserPage() {
 
     const ok = await updateChild(editing.id, editing);
     if (ok) {
-      enqueueSnackbar("Criança atualizada com sucesso!", { variant: "success" });
+      enqueueSnackbar('Criança atualizada com sucesso!', { variant: 'success' });
       setEditing(null);
-      setDialogError("");
+      setDialogError('');
     }
   };
 
@@ -131,9 +147,9 @@ export default function ChildrenBrowserPage() {
     if (!confirmDelete) return;
     const ok = await deleteChild(confirmDelete.id);
     if (ok) {
-      enqueueSnackbar("Criança excluída com sucesso!", { variant: "success" });
+      enqueueSnackbar('Criança excluída com sucesso!', { variant: 'success' });
       setConfirmDelete(null);
-      setDialogError("");
+      setDialogError('');
     }
   };
 
@@ -146,26 +162,27 @@ export default function ChildrenBrowserPage() {
     (acceptedChristFilter !== undefined ? 1 : 0);
 
   return (
-    <Box data-testid="pagela-teacher-children-browser-page"
+    <Box
+      data-testid="pagela-teacher-children-browser-page"
       sx={{
         px: { xs: 2, md: 4 },
         pt: { xs: 2, md: 4 },
         // Folga para o botão flutuante não cobrir a paginação no celular.
         pb: { xs: 12, md: 4 },
-        minHeight: "100vh",
-        bgcolor: "#f6f7f9"
+        minHeight: '100vh',
+        bgcolor: '#f6f7f9',
       }}
     >
       <Box
         sx={{
           mb: 2,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
           gap: 1,
         }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
           {isMobile && (
             <IconButton
               onClick={() => nav(-1)}
@@ -173,9 +190,9 @@ export default function ChildrenBrowserPage() {
               sx={{
                 width: 44,
                 height: 44,
-                bgcolor: "white",
+                bgcolor: 'white',
                 boxShadow: 1,
-                "&:hover": { bgcolor: "grey.100" },
+                '&:hover': { bgcolor: 'grey.100' },
               }}
             >
               <ArrowBack />
@@ -188,14 +205,14 @@ export default function ChildrenBrowserPage() {
               variant="h5"
               fontWeight={900}
               data-testid="children-browser-title"
-              sx={{ color: "#143a2b", fontSize: { xs: "1.1rem", md: "1.75rem" }, lineHeight: 1.2 }}
+              sx={{ color: '#143a2b', fontSize: { xs: '1.1rem', md: '1.75rem' }, lineHeight: 1.2 }}
             >
               {CHILDREN_BROWSER_TEXTS.title}
             </Typography>
             <Typography
               variant="body2"
               color="text.secondary"
-              sx={{ display: { xs: "none", md: "block" } }}
+              sx={{ display: { xs: 'none', md: 'block' } }}
             >
               {CHILDREN_BROWSER_TEXTS.hint}
             </Typography>
@@ -216,17 +233,17 @@ export default function ChildrenBrowserPage() {
 
       <Paper
         elevation={0}
-        sx={{ p: 2, mb: 2, borderRadius: 3, border: "1px solid", borderColor: "divider" }}
+        sx={{ p: 2, mb: 2, borderRadius: 3, border: '1px solid', borderColor: 'divider' }}
       >
-        <Typography variant="subtitle1" fontWeight={900} sx={{ mb: 1.5, color: "#143a2b" }}>
+        <Typography variant="subtitle1" fontWeight={900} sx={{ mb: 1.5, color: '#143a2b' }}>
           Selecionar criança {totalItems > 0 && `(${totalItems})`}
         </Typography>
 
         <Box
           sx={{
-            display: "flex",
+            display: 'flex',
             gap: 1,
-            alignItems: "center",
+            alignItems: 'center',
             mb: { xs: showFilters ? 1.5 : 0, md: 2 },
           }}
         >
@@ -250,7 +267,7 @@ export default function ChildrenBrowserPage() {
               aria-label={CHILDREN_BROWSER_TEXTS.filters}
               aria-expanded={showFilters}
               data-testid="children-browser-filters-toggle"
-              sx={{ width: 44, height: 44, border: "1px solid", borderColor: "divider" }}
+              sx={{ width: 44, height: 44, border: '1px solid', borderColor: 'divider' }}
             >
               <Badge color="primary" badgeContent={activeFilters} invisible={!activeFilters}>
                 <FilterList />
@@ -262,43 +279,63 @@ export default function ChildrenBrowserPage() {
         <Collapse in={!isMobile || showFilters}>
           <Box
             sx={{
-              display: "flex",
+              display: 'flex',
               gap: 1.5,
-              flexDirection: { xs: "column", md: "row" },
-              alignItems: { xs: "stretch", md: "center" },
+              flexDirection: { xs: 'column', md: 'row' },
+              alignItems: { xs: 'stretch', md: 'center' },
             }}
           >
-            <FormControl size="small" sx={{ minWidth: { xs: "100%", md: 180 } }}>
+            <FormControl size="small" sx={{ minWidth: { xs: '100%', md: 180 } }}>
               <InputLabel id="children-status-label">Status</InputLabel>
               <Select
                 labelId="children-status-label"
-                value={isActiveFilter === undefined ? "all" : isActiveFilter ? "active" : "inactive"}
+                value={
+                  isActiveFilter === undefined ? 'all' : isActiveFilter ? 'active' : 'inactive'
+                }
                 onChange={(e) => {
                   const val = e.target.value;
-                  setIsActiveFilter(val === "all" ? undefined : val === "active");
+                  setIsActiveFilter(val === 'all' ? undefined : val === 'active');
                 }}
                 label="Status"
               >
-                <MenuItem value="all" sx={{ minHeight: 44 }}>Todas</MenuItem>
-                <MenuItem value="active" sx={{ minHeight: 44 }}>Ativas</MenuItem>
-                <MenuItem value="inactive" sx={{ minHeight: 44 }}>Desativadas</MenuItem>
+                <MenuItem value="all" sx={{ minHeight: 44 }}>
+                  Todas
+                </MenuItem>
+                <MenuItem value="active" sx={{ minHeight: 44 }}>
+                  Ativas
+                </MenuItem>
+                <MenuItem value="inactive" sx={{ minHeight: 44 }}>
+                  Desativadas
+                </MenuItem>
               </Select>
             </FormControl>
 
-            <FormControl size="small" sx={{ minWidth: { xs: "100%", md: 200 } }}>
+            <FormControl size="small" sx={{ minWidth: { xs: '100%', md: 200 } }}>
               <InputLabel id="children-decision-label">Decisão</InputLabel>
               <Select
                 labelId="children-decision-label"
-                value={acceptedChristFilter === undefined ? "all" : acceptedChristFilter ? "accepted" : "not_accepted"}
+                value={
+                  acceptedChristFilter === undefined
+                    ? 'all'
+                    : acceptedChristFilter
+                      ? 'accepted'
+                      : 'not_accepted'
+                }
                 onChange={(e) => {
                   const val = e.target.value;
-                  setAcceptedChristFilter(val === "all" ? undefined : val === "accepted");
+                  setAcceptedChristFilter(val === 'all' ? undefined : val === 'accepted');
                 }}
                 label="Decisão"
               >
-                <MenuItem value="all" sx={{ minHeight: 44 }}>Todas</MenuItem>
-                <MenuItem value="accepted" sx={{ minHeight: 44 }}>Aceitaram Cristo</MenuItem>
-                <MenuItem value="not_accepted" sx={{ minHeight: 44 }}>Não Aceitaram</MenuItem>
+                <MenuItem value="all" sx={{ minHeight: 44 }}>
+                  Todas
+                </MenuItem>
+                <MenuItem value="accepted" sx={{ minHeight: 44 }}>
+                  Aceitaram Cristo
+                </MenuItem>
+                <MenuItem value="not_accepted" sx={{ minHeight: 44 }}>
+                  Não Aceitaram
+                </MenuItem>
               </Select>
             </FormControl>
 
@@ -308,7 +345,7 @@ export default function ChildrenBrowserPage() {
               startIcon={<FilterAltOff />}
               variant="outlined"
               data-testid="children-browser-clear-filters"
-              sx={{ minHeight: 44, minWidth: { xs: "100%", md: "auto" } }}
+              sx={{ minHeight: 44, minWidth: { xs: '100%', md: 'auto' } }}
             >
               {CHILDREN_BROWSER_TEXTS.clearFilters}
             </Button>
@@ -317,7 +354,7 @@ export default function ChildrenBrowserPage() {
       </Paper>
 
       {error && (
-        <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>
+        <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError('')}>
           {error}
         </Alert>
       )}
@@ -332,11 +369,11 @@ export default function ChildrenBrowserPage() {
           data-testid="children-browser-empty"
           sx={{
             p: 4,
-            textAlign: "center",
+            textAlign: 'center',
             borderRadius: 3,
-            border: "1px dashed",
-            borderColor: "divider",
-            bgcolor: "white",
+            border: '1px dashed',
+            borderColor: 'divider',
+            bgcolor: 'white',
           }}
         >
           <Typography variant="h6" color="text.secondary" fontWeight={700}>
@@ -373,7 +410,7 @@ export default function ChildrenBrowserPage() {
                 page={page}
                 onChange={(_, newPage) => handlePageChange(newPage)}
                 color="primary"
-                size={isMobile ? "small" : "medium"}
+                size={isMobile ? 'small' : 'medium'}
                 siblingCount={isMobile ? 0 : 1}
                 showFirstButton={!isMobile}
                 showLastButton={!isMobile}
@@ -408,7 +445,7 @@ export default function ChildrenBrowserPage() {
         onChange={setCreating}
         onCancel={() => {
           setCreating(null);
-          setDialogError("");
+          setDialogError('');
         }}
         onSubmit={submitCreate}
         error={dialogError}
@@ -422,7 +459,7 @@ export default function ChildrenBrowserPage() {
         onChange={setEditing}
         onCancel={() => {
           setEditing(null);
-          setDialogError("");
+          setDialogError('');
         }}
         onSubmit={submitEdit}
         error={dialogError}
@@ -431,23 +468,23 @@ export default function ChildrenBrowserPage() {
 
       <DeleteConfirmDialog
         open={!!confirmDelete}
-        title={confirmDelete?.name || ""}
+        title={confirmDelete?.name || ''}
         onClose={() => {
           setConfirmDelete(null);
-          setDialogError("");
+          setDialogError('');
         }}
         onConfirm={submitDelete}
         loading={dialogLoading}
       />
 
       <ToggleActiveConfirmDialog
-            subject={ToggleActiveSubject.Child}
+        subject={ToggleActiveSubject.Child}
         open={!!confirmToggleActive}
-        title={confirmToggleActive?.name || ""}
+        title={confirmToggleActive?.name || ''}
         isActive={confirmToggleActive?.isActive ?? false}
         onClose={() => {
           setConfirmToggleActive(null);
-          setDialogError("");
+          setDialogError('');
         }}
         onConfirm={async () => {
           if (!confirmToggleActive) return;
@@ -459,13 +496,11 @@ export default function ChildrenBrowserPage() {
           const ok = await toggleActive(confirmToggleActive.id);
           if (ok) {
             enqueueSnackbar(
-              wasActive
-                ? "Criança desativada com sucesso"
-                : "Criança ativada com sucesso",
-              { variant: "info" }
+              wasActive ? 'Criança desativada com sucesso' : 'Criança ativada com sucesso',
+              { variant: 'info' }
             );
             setConfirmToggleActive(null);
-            setDialogError("");
+            setDialogError('');
           }
         }}
         loading={dialogLoading}

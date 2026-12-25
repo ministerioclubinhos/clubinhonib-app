@@ -369,7 +369,10 @@ test.describe('produção: provedor de IA em uso', () => {
 
   test('mostra provedor ativo, modelo de texto e perfil de teste', () => {
     expect(
-      aiProviderCaption({ ...settings(AiProviderProfile.TEST), llmProvider: LlmProviderType.OPENAI })
+      aiProviderCaption({
+        ...settings(AiProviderProfile.TEST),
+        llmProvider: LlmProviderType.OPENAI,
+      })
     ).toBe('IA: OpenAI · gpt-4o-mini — perfil de teste');
   });
 
@@ -430,9 +433,9 @@ test.describe('produção: configuração dos visuais', () => {
 
   test('nova geração usa o infantil fofo; versão antiga sem estilo mantém o ilustrado', () => {
     expect(resolveVisualConfigForm({}, false).visualStyle).toBe(LessonVisualStyle.CUTE_CARTOON);
-    expect(
-      resolveVisualConfigForm({ type: LessonVisualType.CUTOUT_KIT }, false).visualStyle
-    ).toBe(LessonVisualStyle.ILLUSTRATED);
+    expect(resolveVisualConfigForm({ type: LessonVisualType.CUTOUT_KIT }, false).visualStyle).toBe(
+      LessonVisualStyle.ILLUSTRATED
+    );
     expect(resolveVisualConfigForm({ style: 'X' }, true).visualStyle).toBe(
       LessonVisualStyle.CUTE_CARTOON
     );
@@ -542,9 +545,9 @@ test.describe('produção: textos', () => {
         kind === ProductionConfirmationKind.DISCARD ? 'error' : 'primary'
       );
     }
-    expect(PRODUCTION_CONFIRM_COPY[ProductionConfirmationKind.REGENERATE].title('3. Brincadeira')).toBe(
-      'Regenerar “3. Brincadeira” com IA?'
-    );
+    expect(
+      PRODUCTION_CONFIRM_COPY[ProductionConfirmationKind.REGENERATE].title('3. Brincadeira')
+    ).toBe('Regenerar “3. Brincadeira” com IA?');
   });
 
   test('textos que os testes de navegador procuram continuam iguais', () => {

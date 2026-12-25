@@ -32,9 +32,7 @@ interface MeditationPageFormProps {
 }
 
 /** Formulário usado para criar e para editar a meditação da semana. */
-export default function MeditationPageForm({
-  fromTemplatePage = false,
-}: MeditationPageFormProps) {
+export default function MeditationPageForm({ fromTemplatePage = false }: MeditationPageFormProps) {
   const navigate = useNavigate();
 
   // A meditação vem do id na URL. Antes ela vinha do store, que não é
@@ -233,11 +231,7 @@ export default function MeditationPageForm({
               Informe o tema e o versículo de cada dia, de segunda a sexta.
             </Typography>
 
-            <MeditationDaysEditor
-              days={days}
-              onChange={setDays}
-              onDraftChange={setHasDayDraft}
-            />
+            <MeditationDaysEditor days={days} onChange={setDays} onDraftChange={setHasDayDraft} />
           </Paper>
         </Stack>
       </Box>

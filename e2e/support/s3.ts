@@ -28,7 +28,10 @@ const CHECK_TIMEOUT = 20_000;
 
 /** True quando a URL aponta para um objeto do bucket no LocalStack. */
 export function isS3Url(url: string): boolean {
-  return url.startsWith(`${S3_ENDPOINT}/${S3_BUCKET}/`) && url.length > S3_ENDPOINT.length + S3_BUCKET.length + 2;
+  return (
+    url.startsWith(`${S3_ENDPOINT}/${S3_BUCKET}/`) &&
+    url.length > S3_ENDPOINT.length + S3_BUCKET.length + 2
+  );
 }
 
 /** True quando a URL aponta para o S3 real da AWS (proibido na stack local). */
@@ -51,7 +54,10 @@ async function objectStatus(url: string): Promise<number> {
  * passaria verde sem ter provado nada.
  */
 export function expectUploadedToS3(url: string, hint: string): void {
-  expect(isRealAwsS3Url(url), `${hint}: a mídia foi gravada no S3 REAL da AWS, e não no LocalStack — ${url}`).toBe(false);
+  expect(
+    isRealAwsS3Url(url),
+    `${hint}: a mídia foi gravada no S3 REAL da AWS, e não no LocalStack — ${url}`
+  ).toBe(false);
   expect(isS3Url(url), `${hint}: a mídia não é um arquivo no S3 do LocalStack — ${url}`).toBe(true);
 }
 
@@ -65,7 +71,7 @@ export async function expectS3ObjectGone(url: string, hint: string): Promise<voi
         const status = await objectStatus(url);
         return GONE_STATUSES.includes(status) ? 'removido' : `no ar (HTTP ${status})`;
       },
-      { message: `${hint}: o arquivo continua no S3 — ${url}`, timeout: CHECK_TIMEOUT },
+      { message: `${hint}: o arquivo continua no S3 — ${url}`, timeout: CHECK_TIMEOUT }
     )
     .toBe('removido');
 }
@@ -80,7 +86,7 @@ export async function expectS3ObjectPresent(url: string, hint: string): Promise<
         const status = await objectStatus(url);
         return status === 200 ? 'no ar' : `removido (HTTP ${status})`;
       },
-      { message: `${hint}: o arquivo sumiu do S3 — ${url}`, timeout: CHECK_TIMEOUT },
+      { message: `${hint}: o arquivo sumiu do S3 — ${url}`, timeout: CHECK_TIMEOUT }
     )
     .toBe('no ar');
 }

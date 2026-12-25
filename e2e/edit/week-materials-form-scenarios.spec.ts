@@ -100,23 +100,36 @@ test.describe('Formulário de Material Semanal: Cenários com Validação Visual
     const form = page.getByTestId('week-materials-week-material-page-form');
     await expect(form).toBeVisible();
 
-    await replaceText(form.getByRole('textbox', { name: /^Semana( \*)?$/ }), `E2E Semana Texto Editada ${suffix}`);
-    await replaceText(form.getByRole('textbox', { name: /^Tema da Semana( \*)?$/ }), 'Tema Atualizado');
-    await replaceText(form.getByLabel('Descrição do Tema da Semana'), 'Nova descrição salva pelo E2E');
-    
+    await replaceText(
+      form.getByRole('textbox', { name: /^Semana( \*)?$/ }),
+      `E2E Semana Texto Editada ${suffix}`
+    );
+    await replaceText(
+      form.getByRole('textbox', { name: /^Tema da Semana( \*)?$/ }),
+      'Tema Atualizado'
+    );
+    await replaceText(
+      form.getByLabel('Descrição do Tema da Semana'),
+      'Nova descrição salva pelo E2E'
+    );
+
     // Clica em salvar e aguarda confirmação visual (Toast / Alerta de Sucesso) na UI
     await form.getByRole('button', { name: 'Salvar Página' }).click();
     await expect(form).toBeHidden();
 
     // Validação na API após confirmação do sucesso na tela
-    await expect.poll(async () => api.get<WeekPageResponse>(`/week-material-pages/${week.id}`)).toMatchObject({
-      title: `E2E Semana Texto Editada ${suffix}`,
-      subtitle: 'Tema Atualizado',
-      description: 'Nova descrição salva pelo E2E',
-    });
+    await expect
+      .poll(async () => api.get<WeekPageResponse>(`/week-material-pages/${week.id}`))
+      .toMatchObject({
+        title: `E2E Semana Texto Editada ${suffix}`,
+        subtitle: 'Tema Atualizado',
+        description: 'Nova descrição salva pelo E2E',
+      });
   });
 
-  test('add media dos 4 tipos: adiciona vídeo, documento, imagem e áudio no formulário', async ({ page }) => {
+  test('add media dos 4 tipos: adiciona vídeo, documento, imagem e áudio no formulário', async ({
+    page,
+  }) => {
     const week = await api.postMultipart<WeekPageResponse>('/week-material-pages', {
       weekMaterialsPageData: JSON.stringify({
         pageTitle: `E2E Add 4 Mídias ${suffix}`,
@@ -176,7 +189,11 @@ test.describe('Formulário de Material Semanal: Cenários com Validação Visual
     await editor.getByLabel(/Título do Áudio/i).fill('Novo Áudio 4Tipos');
     await editor.getByLabel(/Descrição do Áudio/i).fill('Descrição do áudio');
     await selectMuiOption(page, editor.getByRole('combobox', { name: 'Tipo' }), 'Link');
-    await selectMuiOption(page, editor.getByRole('combobox', { name: 'Plataforma' }), /google drive/i);
+    await selectMuiOption(
+      page,
+      editor.getByRole('combobox', { name: 'Plataforma' }),
+      /google drive/i
+    );
     await editor.getByLabel(/URL do áudio/i).fill('https://drive.google.com/file/d/audio123/view');
     await editor.getByRole('button', { name: /Adicionar áudio/i }).click();
     // Confirmação visual no DOM
@@ -187,23 +204,27 @@ test.describe('Formulário de Material Semanal: Cenários com Validação Visual
     await expect(form).toBeHidden();
 
     // Validar pela API que as 4 mídias estão salvas
-    await expect.poll(async () => {
-      const updated = await api.get<WeekPageResponse>(`/week-material-pages/${week.id}`);
-      return {
-        hasVideo: updated.videos.some((v) => v.title === 'Novo Vídeo 4Tipos'),
-        hasDocument: updated.documents.some((d) => d.title === 'Novo Documento 4Tipos'),
-        hasImage: updated.images.some((i) => i.title === 'Nova Imagem 4Tipos'),
-        hasAudio: updated.audios.some((a) => a.title === 'Novo Áudio 4Tipos'),
-      };
-    }).toEqual({
-      hasVideo: true,
-      hasDocument: true,
-      hasImage: true,
-      hasAudio: true,
-    });
+    await expect
+      .poll(async () => {
+        const updated = await api.get<WeekPageResponse>(`/week-material-pages/${week.id}`);
+        return {
+          hasVideo: updated.videos.some((v) => v.title === 'Novo Vídeo 4Tipos'),
+          hasDocument: updated.documents.some((d) => d.title === 'Novo Documento 4Tipos'),
+          hasImage: updated.images.some((i) => i.title === 'Nova Imagem 4Tipos'),
+          hasAudio: updated.audios.some((a) => a.title === 'Novo Áudio 4Tipos'),
+        };
+      })
+      .toEqual({
+        hasVideo: true,
+        hasDocument: true,
+        hasImage: true,
+        hasAudio: true,
+      });
   });
 
-  test('editar media dos 4 tipos: altera título e descrição em cartões de vídeo, documento, imagem e áudio', async ({ page }) => {
+  test('editar media dos 4 tipos: altera título e descrição em cartões de vídeo, documento, imagem e áudio', async ({
+    page,
+  }) => {
     const week = await api.postMultipart<WeekPageResponse>('/week-material-pages', {
       weekMaterialsPageData: JSON.stringify({
         pageTitle: `E2E Edit 4 Mídias ${suffix}`,
@@ -259,23 +280,27 @@ test.describe('Formulário de Material Semanal: Cenários com Validação Visual
     await expect(form).toBeHidden();
 
     // Conferencia na API
-    await expect.poll(async () => {
-      const updated = await api.get<WeekPageResponse>(`/week-material-pages/${week.id}`);
-      return {
-        videoTitle: updated.videos[0]?.title,
-        docTitle: updated.documents[0]?.title,
-        imgTitle: updated.images[0]?.title,
-        audioTitle: updated.audios[0]?.title,
-      };
-    }).toEqual({
-      videoTitle: 'Vídeo Editado 4Tipos',
-      docTitle: 'Documento Editado 4Tipos',
-      imgTitle: 'Imagem Editada 4Tipos',
-      audioTitle: 'Áudio Editado 4Tipos',
-    });
+    await expect
+      .poll(async () => {
+        const updated = await api.get<WeekPageResponse>(`/week-material-pages/${week.id}`);
+        return {
+          videoTitle: updated.videos[0]?.title,
+          docTitle: updated.documents[0]?.title,
+          imgTitle: updated.images[0]?.title,
+          audioTitle: updated.audios[0]?.title,
+        };
+      })
+      .toEqual({
+        videoTitle: 'Vídeo Editado 4Tipos',
+        docTitle: 'Documento Editado 4Tipos',
+        imgTitle: 'Imagem Editada 4Tipos',
+        audioTitle: 'Áudio Editado 4Tipos',
+      });
   });
 
-  test('editar e excluir media: altera um item e remove outro da lista com validação no DOM', async ({ page }) => {
+  test('editar e excluir media: altera um item e remove outro da lista com validação no DOM', async ({
+    page,
+  }) => {
     const videoParaManter = { ...initialVideo, title: 'Vídeo a Manter' };
     const videoParaExcluir = { ...initialVideo, title: 'Vídeo a Excluir' };
 
@@ -316,13 +341,17 @@ test.describe('Formulário de Material Semanal: Cenários com Validação Visual
     await expect(form).toBeHidden();
 
     // Conferir na API que restou apenas 1 vídeo com título editado
-    await expect.poll(async () => {
-      const updated = await api.get<WeekPageResponse>(`/week-material-pages/${week.id}`);
-      return updated.videos.map((v) => v.title);
-    }).toEqual(['Vídeo Mantido e Editado']);
+    await expect
+      .poll(async () => {
+        const updated = await api.get<WeekPageResponse>(`/week-material-pages/${week.id}`);
+        return updated.videos.map((v) => v.title);
+      })
+      .toEqual(['Vídeo Mantido e Editado']);
   });
 
-  test('excluir pagina: remove o material semanal pela listagem e valida a remoção no DOM', async ({ page }) => {
+  test('excluir pagina: remove o material semanal pela listagem e valida a remoção no DOM', async ({
+    page,
+  }) => {
     const titleToDelete = `E2E Para Excluir ${suffix}`;
     const week = await api.postMultipart<WeekPageResponse>('/week-material-pages', {
       weekMaterialsPageData: JSON.stringify({
@@ -355,13 +384,15 @@ test.describe('Formulário de Material Semanal: Cenários com Validação Visual
     await expect(card).toBeHidden();
 
     // Confirmar pela API que a página foi permanentemente excluída
-    await expect.poll(async () => {
-      try {
-        const res = await api.get<WeekPageResponse>(`/week-material-pages/${week.id}`);
-        return res ? 'existe' : 'deletado';
-      } catch {
-        return 'deletado';
-      }
-    }).toBe('deletado');
+    await expect
+      .poll(async () => {
+        try {
+          const res = await api.get<WeekPageResponse>(`/week-material-pages/${week.id}`);
+          return res ? 'existe' : 'deletado';
+        } catch {
+          return 'deletado';
+        }
+      })
+      .toBe('deletado');
   });
 });

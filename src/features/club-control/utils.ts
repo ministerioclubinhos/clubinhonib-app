@@ -20,9 +20,7 @@ export function clubStatusLabel(status: string): string {
 }
 
 /** Gravidade da situação, no vocabulário do MUI. */
-export function clubStatusSeverity(
-  status: string,
-): 'success' | 'warning' | 'error' | 'info' {
+export function clubStatusSeverity(status: string): 'success' | 'warning' | 'error' | 'info' {
   return CLUB_STATUS_SEVERITY[status as ClubCheckStatus] ?? 'info';
 }
 
@@ -51,7 +49,7 @@ export function exceptionTypeLabel(type: string): string {
 export function validatePeriodDates(
   startDate: string,
   endDate: string,
-  year: number,
+  year: number
 ): { valid: boolean; message?: string } {
   const invalido =
     !startDate ||
@@ -80,5 +78,7 @@ export function completionRate(withPagela: number, total: number): number {
 
 /** A aba pedida na URL; qualquer valor desconhecido cai na padrão. */
 export function parseAcademicCalendarTab(value: string | null | undefined): AcademicCalendarTab {
-  return Object.values(AcademicCalendarTab).find((tab) => tab === value) ?? ACADEMIC_CALENDAR_DEFAULT_TAB;
+  return (
+    Object.values(AcademicCalendarTab).find((tab) => tab === value) ?? ACADEMIC_CALENDAR_DEFAULT_TAB
+  );
 }

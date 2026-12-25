@@ -1,4 +1,4 @@
-import { UserRole } from "@/types/shared";
+import { UserRole } from '@/types/shared';
 
 /**
  * Contratos de perfil.
@@ -122,7 +122,7 @@ export type ChangePasswordRequest = {
 
 /** Corpo JSON de `PATCH /profile/image` (`UpdateUserImageDto`). */
 export type UpdateProfileImageRequest = {
-  uploadType: "upload" | "link";
+  uploadType: 'upload' | 'link';
   url?: string;
   title?: string;
   description?: string;
@@ -157,7 +157,7 @@ export type UpdateCompleteProfileRequest = {
 export type CreateCompleteProfileRequest = UpdateCompleteProfileRequest;
 
 /** Gêneros aceitos como filtro por `GET /profiles`. */
-export type ProfileGender = "Masculino" | "Feminino";
+export type ProfileGender = 'Masculino' | 'Feminino';
 
 /** Totais do topo da tela (`ProfileSummaryResponseDto`). */
 export type ProfilesSummary = {
@@ -171,8 +171,8 @@ export type ProfilesSummary = {
 };
 
 /** Campo de ordenação aceito por `GET /profiles` (`ProfileSortField`). */
-export type ProfileSortField = "name" | "email" | "createdAt" | "birthDate";
-export type ProfileSortOrder = "ASC" | "DESC";
+export type ProfileSortField = 'name' | 'email' | 'createdAt' | 'birthDate';
+export type ProfileSortOrder = 'ASC' | 'DESC';
 
 /**
  * Aniversariante do mês (`ProfileBirthdayResponseDto`).

@@ -46,7 +46,7 @@ test.describe('Página pública de ideias', () => {
           medias: [uploadMedia('doc', 'Roteiro em PDF', MediaType.DOCUMENT)],
         },
       ],
-      { foto: pngFile('atividade.png'), doc: pngFile('roteiro.pdf') },
+      { foto: pngFile('atividade.png'), doc: pngFile('roteiro.pdf') }
     );
   });
 
@@ -105,10 +105,16 @@ test.describe('Página pública de ideias', () => {
   });
 
   test('segue a largura padrão da Área do Professor no desktop e no celular', async ({ page }) => {
-    for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    for (const viewport of [
+      { width: 1280, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
       await page.setViewportSize(viewport);
       await openPublicPage(page);
-      await expectTeacherShellWidth(page, page.getByTestId('page-view-ideas-material-viewpage-ideas-page-view'));
+      await expectTeacherShellWidth(
+        page,
+        page.getByTestId('page-view-ideas-material-viewpage-ideas-page-view')
+      );
     }
   });
 
@@ -117,7 +123,7 @@ test.describe('Página pública de ideias', () => {
     const view = await openPublicPage(page);
 
     const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
     expect(overflow, 'a página rolou na horizontal').toBeLessThanOrEqual(1);
 

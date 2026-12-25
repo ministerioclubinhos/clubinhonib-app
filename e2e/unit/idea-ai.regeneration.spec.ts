@@ -91,9 +91,9 @@ test.describe('regeneração dirigida', () => {
   });
 
   test('progresso determinado só quando o total é conhecido', () => {
-    expect(ideaAiProgressPercent({ ...completedAttempt(), progressDone: 1, progressTotal: 4 })).toBe(
-      25
-    );
+    expect(
+      ideaAiProgressPercent({ ...completedAttempt(), progressDone: 1, progressTotal: 4 })
+    ).toBe(25);
     expect(ideaAiProgressPercent({ ...completedAttempt(), progressTotal: 0 })).toBeNull();
     expect(ideaAiProgressPercent(null)).toBeNull();
   });
@@ -134,10 +134,11 @@ test.describe('texto final da revisão', () => {
 
 test.describe('diff', () => {
   test('mede a fração reescrita para não poluir textos reorganizados', async () => {
-    const { ideaDiffChangeRatio, ideaWordDiff } = await import('@/features/ideas-sections/ai-utils');
-    expect(ideaDiffChangeRatio(ideaWordDiff('Use 3 bolas hoje.', 'Use 3 bolas amanhã.'))).toBeLessThan(
-      0.6
-    );
+    const { ideaDiffChangeRatio, ideaWordDiff } =
+      await import('@/features/ideas-sections/ai-utils');
+    expect(
+      ideaDiffChangeRatio(ideaWordDiff('Use 3 bolas hoje.', 'Use 3 bolas amanhã.'))
+    ).toBeLessThan(0.6);
     expect(
       ideaDiffChangeRatio(
         ideaWordDiff('Separe 3 bolas e forme 2 equipes.', 'Forme 2 equipes e separe 3 bolas.')

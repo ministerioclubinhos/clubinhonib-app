@@ -14,9 +14,9 @@ test.describe('resolveRangeOnPeriodChange', () => {
   test('um atalho comum usa o intervalo calculado para ele', () => {
     const shortcut = { startDate: '2026-11-05', endDate: '2026-11-11' };
 
-    expect(
-      resolveRangeOnPeriodChange(PeriodShortcut.LAST_7_DAYS, shortcut, previous),
-    ).toEqual(shortcut);
+    expect(resolveRangeOnPeriodChange(PeriodShortcut.LAST_7_DAYS, shortcut, previous)).toEqual(
+      shortcut
+    );
   });
 
   test('sem datas anteriores, "Personalizado" segue sem datas', () => {
@@ -30,7 +30,7 @@ test.describe('resolveRangeOnPeriodChange', () => {
     const filters = { ...previous, clubId: 'club-1', period: PeriodShortcut.THIS_MONTH };
 
     expect(
-      Object.keys(resolveRangeOnPeriodChange(PeriodShortcut.CUSTOM, null, filters)).sort(),
+      Object.keys(resolveRangeOnPeriodChange(PeriodShortcut.CUSTOM, null, filters)).sort()
     ).toEqual(['endDate', 'startDate']);
   });
 });

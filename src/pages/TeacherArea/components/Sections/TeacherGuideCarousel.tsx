@@ -1,5 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Paper, Box, Typography, IconButton, Chip, Stack, useMediaQuery, useTheme } from '@mui/material';
+import {
+  Paper,
+  Box,
+  Typography,
+  IconButton,
+  Chip,
+  Stack,
+  useMediaQuery,
+  useTheme,
+} from '@mui/material';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import CompassCalibrationOutlinedIcon from '@mui/icons-material/CompassCalibrationOutlined';
@@ -110,7 +119,11 @@ const TeacherGuideCarousel: React.FC<Props> = ({ showSteps = true }) => {
             <CompassCalibrationOutlinedIcon sx={{ fontSize: 22 }} />
           </Box>
           <Box>
-            <Typography variant="h6" fontWeight={800} sx={{ fontSize: { xs: '1rem', md: '1.15rem' }, color: '#0f172a', lineHeight: 1.2 }}>
+            <Typography
+              variant="h6"
+              fontWeight={800}
+              sx={{ fontSize: { xs: '1rem', md: '1.15rem' }, color: '#0f172a', lineHeight: 1.2 }}
+            >
               Roteiro Pedagógico & Guia do Professor
             </Typography>
             <Typography variant="caption" sx={{ color: '#64748b' }}>
@@ -167,7 +180,10 @@ const TeacherGuideCarousel: React.FC<Props> = ({ showSteps = true }) => {
           }}
         >
           {slides.map((slide) => (
-            <Box key={slide.title} sx={{ width: `${cardWidth}%`, px: 0.75, boxSizing: 'border-box', display: 'flex' }}>
+            <Box
+              key={slide.title}
+              sx={{ width: `${cardWidth}%`, px: 0.75, boxSizing: 'border-box', display: 'flex' }}
+            >
               <Box
                 sx={{
                   flex: 1,
@@ -182,8 +198,17 @@ const TeacherGuideCarousel: React.FC<Props> = ({ showSteps = true }) => {
                 }}
               >
                 <Box>
-                  <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
-                    <Typography variant="subtitle2" fontWeight={800} sx={{ color: slide.color, fontSize: '0.95rem' }}>
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{ mb: 1 }}
+                  >
+                    <Typography
+                      variant="subtitle2"
+                      fontWeight={800}
+                      sx={{ color: slide.color, fontSize: '0.95rem' }}
+                    >
                       {slide.emoji} {slide.title}
                     </Typography>
                     <Chip
@@ -200,7 +225,10 @@ const TeacherGuideCarousel: React.FC<Props> = ({ showSteps = true }) => {
                   </Stack>
 
                   {slide.description && (
-                    <Typography variant="body2" sx={{ color: '#334155', fontSize: '0.86rem', lineHeight: 1.55 }}>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: '#334155', fontSize: '0.86rem', lineHeight: 1.55 }}
+                    >
                       {slide.description}
                     </Typography>
                   )}
@@ -231,10 +259,18 @@ const TeacherGuideCarousel: React.FC<Props> = ({ showSteps = true }) => {
                   >
                     <Typography
                       variant="caption"
-                      sx={{ display: 'block', fontStyle: 'italic', color: '#475569', lineHeight: 1.4 }}
+                      sx={{
+                        display: 'block',
+                        fontStyle: 'italic',
+                        color: '#475569',
+                        lineHeight: 1.4,
+                      }}
                     >
                       “{slide.verse.text}”{' '}
-                      <Box component="span" sx={{ color: slide.color, fontStyle: 'normal', fontWeight: 700 }}>
+                      <Box
+                        component="span"
+                        sx={{ color: slide.color, fontStyle: 'normal', fontWeight: 700 }}
+                      >
                         — {slide.verse.reference}
                       </Box>
                     </Typography>

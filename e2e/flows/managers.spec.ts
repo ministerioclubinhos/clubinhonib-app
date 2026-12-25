@@ -50,7 +50,10 @@ test.describe('Gestores: cards e listagens', () => {
     teacherUser = await person('teacher', 'Professor');
     freeTeacherUser = await person('teacher', 'Livre');
 
-    const findProfile = async <T extends { user: { id: string } }>(path: string, userId: string) => {
+    const findProfile = async <T extends { user: { id: string } }>(
+      path: string,
+      userId: string
+    ) => {
       const page = await api.get<Paged<T>>(path, { page: 1, limit: 50, searchString: suffix });
       const found = page.items.find((item) => item.user.id === userId);
       expect(found, `perfil não encontrado em ${path}`).toBeTruthy();
@@ -64,7 +67,13 @@ test.describe('Gestores: cards e listagens', () => {
       number: clubNumber,
       weekday: 'saturday',
       time: '15:00',
-      address: { street: 'Rua das Flores', number: '10', district: 'Centro', city: 'Manaus', state: 'AM' },
+      address: {
+        street: 'Rua das Flores',
+        number: '10',
+        district: 'Centro',
+        city: 'Manaus',
+        state: 'AM',
+      },
       coordinatorProfileId: coordinator.id,
       teacherProfileIds: [teacher.id],
     });
@@ -84,7 +93,14 @@ test.describe('Gestores: cards e listagens', () => {
       gender: 'F',
       joinedAt: '2024-02-01',
       clubId: club.id,
-      address: { street: 'Rua das Flores', number: '10', district: 'Centro', city: 'Manaus', state: 'AM', postalCode: '69000000' },
+      address: {
+        street: 'Rua das Flores',
+        number: '10',
+        district: 'Centro',
+        city: 'Manaus',
+        state: 'AM',
+        postalCode: '69000000',
+      },
     });
   });
 
@@ -93,7 +109,8 @@ test.describe('Gestores: cards e listagens', () => {
     if (child) await quiet(`/children/${child.id}`);
     if (secondClub) await quiet(`/clubs/${secondClub.id}`);
     if (club) await quiet(`/clubs/${club.id}`);
-    for (const user of [freeTeacherUser, teacherUser, coordUser]) if (user) await quiet(`/users/${user.id}`);
+    for (const user of [freeTeacherUser, teacherUser, coordUser])
+      if (user) await quiet(`/users/${user.id}`);
     await api.dispose();
   });
 
@@ -119,7 +136,14 @@ test.describe('Gestores: cards e listagens', () => {
       expect((await api.get<User>(`/users/${victim.id}`)).id).toBe(victim.id);
 
       await confirmDialog(page, /^Excluir$/);
-      await expect.poll(async () => api.get<{ id?: string }>(`/users/${victim.id}`).then((u) => u?.id ?? null).catch(() => null)).toBeNull();
+      await expect
+        .poll(async () =>
+          api
+            .get<{ id?: string }>(`/users/${victim.id}`)
+            .then((u) => u?.id ?? null)
+            .catch(() => null)
+        )
+        .toBeNull();
       await expect(card).toHaveCount(0);
     });
   });
@@ -139,7 +163,14 @@ test.describe('Gestores: cards e listagens', () => {
       await expect(card).toContainText('1 professor(es)');
       await expect(page.getByText(/^\d+ clubinho\(s\) encontrado\(s\)$/)).toBeVisible();
 
-      for (const name of ['Ver detalhes', 'Professores', 'Coordenador', 'Editar', 'Inativar', 'Excluir']) {
+      for (const name of [
+        'Ver detalhes',
+        'Professores',
+        'Coordenador',
+        'Editar',
+        'Inativar',
+        'Excluir',
+      ]) {
         await expect(card.getByRole('button', { name, exact: true })).toBeVisible();
       }
     });
@@ -157,9 +188,14 @@ test.describe('Gestores: cards e listagens', () => {
         await page.goto('/adm/clubinhos');
         await expect(page.getByTestId('clubs-clubs-manager')).toBeVisible();
         const firstCard = page.locator('[data-testid^="clubs-club-card-"]').first();
-        if ((await firstCard.count()) === 0) test.skip(true, 'o coordenador fixo não tem clubinho para listar');
-        await expect(firstCard.getByRole('button', { name: 'Professores', exact: true })).toBeVisible();
-        await expect(firstCard.getByRole('button', { name: 'Coordenador', exact: true })).toHaveCount(0);
+        if ((await firstCard.count()) === 0)
+          test.skip(true, 'o coordenador fixo não tem clubinho para listar');
+        await expect(
+          firstCard.getByRole('button', { name: 'Professores', exact: true })
+        ).toBeVisible();
+        await expect(
+          firstCard.getByRole('button', { name: 'Coordenador', exact: true })
+        ).toHaveCount(0);
       } finally {
         await page.context().close();
       }
@@ -203,7 +239,9 @@ test.describe('Gestores: cards e listagens', () => {
       // O mesmo professor vinculado aos dois clubinhos conta uma vez só.
       // Um professor só tem um clubinho por vez; o card do coordenador precisa
       // contar 1 professor mesmo que ele apareça em mais de um clubinho da lista.
-      await api.patch(`/teacher-profiles/${teacher.id}/assign-club`, { clubId: club.id }).catch(() => undefined);
+      await api
+        .patch(`/teacher-profiles/${teacher.id}/assign-club`, { clubId: club.id })
+        .catch(() => undefined);
 
       await page.goto('/adm/coordenadores');
       await expect(page.getByTestId('coordinators-coordinator-profiles-manager')).toBeVisible();
@@ -216,7 +254,9 @@ test.describe('Gestores: cards e listagens', () => {
       await expect(card.locator('[title="1 professor(es)"]')).toHaveCount(1);
       await expect(page.getByText('1 coordenador(es) encontrado(s)')).toBeVisible();
       await expect(card.getByRole('button', { name: 'Ver detalhes', exact: true })).toBeVisible();
-      await expect(card.getByRole('button', { name: 'Gerenciar clubinhos', exact: true })).toBeVisible();
+      await expect(
+        card.getByRole('button', { name: 'Gerenciar clubinhos', exact: true })
+      ).toBeVisible();
     });
 
     test('mostra o estado vazio quando os filtros não trazem ninguém', async ({ page }) => {
@@ -227,7 +267,9 @@ test.describe('Gestores: cards e listagens', () => {
   });
 
   test.describe('Professores', () => {
-    test('mostra o clubinho e a coordenação de cada um, e desabilita o desvínculo de quem não tem clubinho', async ({ page }) => {
+    test('mostra o clubinho e a coordenação de cada um, e desabilita o desvínculo de quem não tem clubinho', async ({
+      page,
+    }) => {
       await page.goto('/adm/professores');
       await expect(page.getByTestId('teachers-teacher-profiles-manager')).toBeVisible();
       await searchListing(page, suffix);
@@ -243,8 +285,12 @@ test.describe('Gestores: cards e listagens', () => {
       await expect(free).toContainText(freeTeacherUser.name);
       await expect(free.locator('[title="Sem clubinho"]')).toHaveCount(1);
 
-      await expect(linked.getByRole('button', { name: 'Desvincular clubinho', exact: true })).toBeEnabled();
-      await expect(free.getByRole('button', { name: 'Desvincular clubinho', exact: true })).toBeDisabled();
+      await expect(
+        linked.getByRole('button', { name: 'Desvincular clubinho', exact: true })
+      ).toBeEnabled();
+      await expect(
+        free.getByRole('button', { name: 'Desvincular clubinho', exact: true })
+      ).toBeDisabled();
     });
 
     test('mostra o estado vazio quando os filtros não trazem ninguém', async ({ page }) => {

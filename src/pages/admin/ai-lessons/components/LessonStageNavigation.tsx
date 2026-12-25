@@ -22,10 +22,7 @@ import {
   LESSON_STAGE_UNSAVED_SHORT_LABEL,
   STAGE_NAVIGATION_TEXTS,
 } from '@/features/ai-lessons/production.constants';
-import {
-  StageNavigationMode,
-  type LessonStageNavigationProps,
-} from '@/features/ai-lessons/types';
+import { StageNavigationMode, type LessonStageNavigationProps } from '@/features/ai-lessons/types';
 
 export function LessonStageNavigation({
   stages,
@@ -254,7 +251,9 @@ export function LessonStageNavigation({
                 </Typography>
                 <Chip
                   size="small"
-                  label={hasDraft ? LESSON_STAGE_UNSAVED_LABEL : LESSON_STAGE_STATUS_LABELS[stage.status]}
+                  label={
+                    hasDraft ? LESSON_STAGE_UNSAVED_LABEL : LESSON_STAGE_STATUS_LABELS[stage.status]
+                  }
                   color={
                     selected
                       ? 'default'

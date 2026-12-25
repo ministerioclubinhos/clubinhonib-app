@@ -1,8 +1,4 @@
-import type {
-  MediaPlatform,
-  MediaType,
-  MediaUploadType,
-} from '@/store/slices/types';
+import type { MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
 
 /** Dias que compõem uma meditação semanal. */
 export enum MeditationWeekDay {

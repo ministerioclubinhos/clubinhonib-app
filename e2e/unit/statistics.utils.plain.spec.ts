@@ -22,8 +22,18 @@ const club = (id: string, active: number, pagelas: number, rate: number): ClubSt
     performance: { totalPagelas: pagelas, presenceRate: rate },
   }) as unknown as ClubStat;
 
-const coordinator = (id: string, name: string, clubIds: string[], active = true): CoordinatorResponse =>
-  ({ id, active, user: { name }, clubs: clubIds.map((clubId) => ({ id: clubId })) }) as unknown as CoordinatorResponse;
+const coordinator = (
+  id: string,
+  name: string,
+  clubIds: string[],
+  active = true
+): CoordinatorResponse =>
+  ({
+    id,
+    active,
+    user: { name },
+    clubs: clubIds.map((clubId) => ({ id: clubId })),
+  }) as unknown as CoordinatorResponse;
 
 test.describe('formatPercent / outOfTen / formatDecimal', () => {
   test('arredonda e devolve null sem dado', () => {
@@ -70,7 +80,7 @@ test.describe('buildCoordinatorRows', () => {
         coordinator('c2', 'Ana', ['a', 'b']),
         coordinator('c3', 'Bia', ['c']),
       ],
-      [club('a', 10, 100, 90), club('b', 5, 300, 50), club('c', 8, 100, 95)],
+      [club('a', 10, 100, 90), club('b', 5, 300, 50), club('c', 8, 100, 95)]
     );
 
     expect(rows.map((row) => row.name)).toEqual(['Bia', 'Ana', 'Zélia']);
@@ -84,8 +94,12 @@ test.describe('buildCoordinatorRows', () => {
 
   test('média de clubinhos só entre quem cuida de algum', () => {
     const rows = buildCoordinatorRows(
-      [coordinator('c1', 'A', []), coordinator('c2', 'B', ['a', 'b']), coordinator('c3', 'C', ['c'])],
-      [],
+      [
+        coordinator('c1', 'A', []),
+        coordinator('c2', 'B', ['a', 'b']),
+        coordinator('c3', 'C', ['c']),
+      ],
+      []
     );
     expect(averageClubsPerCoordinator(rows)).toBe(1.5);
     expect(averageClubsPerCoordinator([])).toBeNull();

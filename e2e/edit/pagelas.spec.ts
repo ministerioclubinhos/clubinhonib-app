@@ -6,7 +6,15 @@ import { openEditForm, saveButton } from '../support/pagela-ui';
 type Club = { id: string; number: number; weekday: string };
 type Child = { id: string; name: string };
 type Period = { id: string; year: number; startDate: string; endDate: string } | null;
-type Pagela = { id: string; present: boolean; didMeditation: boolean; recitedVerse: boolean; notes: string | null; week: number; year: number };
+type Pagela = {
+  id: string;
+  present: boolean;
+  didMeditation: boolean;
+  recitedVerse: boolean;
+  notes: string | null;
+  week: number;
+  year: number;
+};
 
 /** Edição de pagela na área das crianças (`/area-das-criancas/:childId`). */
 test.describe('Pagelas: edição', () => {
@@ -20,14 +28,38 @@ test.describe('Pagelas: edição', () => {
     api = await ApiClient.login();
     const year = new Date().getFullYear();
     let period = await api.get<Period>(`/club-control/periods/${year}`);
-    if (!period?.id) period = await api.post<Period>('/club-control/periods', { year, startDate: `${year}-02-02`, endDate: `${year}-12-15`, description: 'E2E' });
-    club = await api.post<Club>('/clubs', { number: 4000 + Math.floor(Math.random() * 999), weekday: 'saturday', address: { district: 'Centro', city: 'Campinas', state: 'SP' } });
-    child = await api.post<Child>('/children', { name: `E2E Pagela ${suffix}`, birthDate: '2016-01-10', guardianName: 'Resp', gender: 'M', clubId: club.id, joinedAt: period!.startDate });
+    if (!period?.id)
+      period = await api.post<Period>('/club-control/periods', {
+        year,
+        startDate: `${year}-02-02`,
+        endDate: `${year}-12-15`,
+        description: 'E2E',
+      });
+    club = await api.post<Club>('/clubs', {
+      number: 4000 + Math.floor(Math.random() * 999),
+      weekday: 'saturday',
+      address: { district: 'Centro', city: 'Campinas', state: 'SP' },
+    });
+    child = await api.post<Child>('/children', {
+      name: `E2E Pagela ${suffix}`,
+      birthDate: '2016-01-10',
+      guardianName: 'Resp',
+      gender: 'M',
+      clubId: club.id,
+      joinedAt: period!.startDate,
+    });
     // Segunda semana do período: uma data com certeza dentro dele.
     const start = new Date(`${period!.startDate}T12:00:00`);
     start.setDate(start.getDate() + 10);
     const referenceDate = start.toISOString().slice(0, 10);
-    pagela = await api.post<Pagela>('/pagelas', { childId: child.id, referenceDate, present: false, didMeditation: false, recitedVerse: false, notes: 'Original' });
+    pagela = await api.post<Pagela>('/pagelas', {
+      childId: child.id,
+      referenceDate,
+      present: false,
+      didMeditation: false,
+      recitedVerse: false,
+      notes: 'Original',
+    });
   });
 
   test.afterAll(async () => {
@@ -46,6 +78,13 @@ test.describe('Pagelas: edição', () => {
     await form.getByLabel('Observações').fill('Editada pelo Playwright');
     await saveButton(page).click();
 
-    await expect.poll(async () => api.get<Pagela>(`/pagelas/${pagela.id}`)).toMatchObject({ present: true, didMeditation: true, recitedVerse: true, notes: 'Editada pelo Playwright' });
+    await expect
+      .poll(async () => api.get<Pagela>(`/pagelas/${pagela.id}`))
+      .toMatchObject({
+        present: true,
+        didMeditation: true,
+        recitedVerse: true,
+        notes: 'Editada pelo Playwright',
+      });
   });
 });

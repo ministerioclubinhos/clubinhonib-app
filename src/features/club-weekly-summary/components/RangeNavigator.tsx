@@ -11,11 +11,7 @@ import {
 } from '@mui/material';
 import { ChevronLeft, ChevronRight, MyLocation } from '@mui/icons-material';
 
-import {
-  RANGE_CURRENT_LABELS,
-  RANGE_GRANULARITIES,
-  RANGE_GRANULARITY_LABELS,
-} from '../constants';
+import { RANGE_CURRENT_LABELS, RANGE_GRANULARITIES, RANGE_GRANULARITY_LABELS } from '../constants';
 import { RangeGranularity, type WeekRange } from '../types';
 
 interface RangeNavigatorProps {
@@ -120,12 +116,7 @@ export function RangeNavigator({
             >
               {range?.label ?? '—'}
             </Typography>
-            <Typography
-              variant="caption"
-              color="text.secondary"
-              noWrap
-              sx={{ display: 'block' }}
-            >
+            <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>
               {range?.caption ?? 'Nenhum período a mostrar'}
             </Typography>
           </Box>

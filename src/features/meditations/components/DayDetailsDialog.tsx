@@ -1,6 +1,12 @@
 import {
-  Dialog, DialogTitle, DialogContent, DialogActions,
-  Typography, Stack, Box, Button,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Typography,
+  Stack,
+  Box,
+  Button,
 } from '@mui/material';
 import { DayItem, WeekDay, WeekDayLabel } from '@/store/slices/meditation/meditationSlice';
 
@@ -13,7 +19,8 @@ interface Props {
 
 export default function DayDetailsDialog({ day, onClose, onEdit }: Props) {
   return (
-    <Dialog data-testid="meditations-day-details-dialog"
+    <Dialog
+      data-testid="meditations-day-details-dialog"
       open={!!day}
       onClose={onClose}
       fullWidth
@@ -27,18 +34,28 @@ export default function DayDetailsDialog({ day, onClose, onEdit }: Props) {
       <DialogContent>
         <Stack spacing={2} mt={1}>
           <Box>
-            <Typography variant="subtitle2" color="text.secondary">Tema do Dia</Typography>
-            <Typography variant="body1" fontWeight="medium">{day?.topic}</Typography>
+            <Typography variant="subtitle2" color="text.secondary">
+              Tema do Dia
+            </Typography>
+            <Typography variant="body1" fontWeight="medium">
+              {day?.topic}
+            </Typography>
           </Box>
           <Box>
-            <Typography variant="subtitle2" color="text.secondary">Versículo</Typography>
-            <Typography variant="body1" fontStyle="italic">{day?.verse}</Typography>
+            <Typography variant="subtitle2" color="text.secondary">
+              Versículo
+            </Typography>
+            <Typography variant="body1" fontStyle="italic">
+              {day?.verse}
+            </Typography>
           </Box>
         </Stack>
       </DialogContent>
 
       <DialogActions sx={{ justifyContent: 'center', pb: 2 }}>
-        <Button variant="outlined" onClick={onClose}>Fechar</Button>
+        <Button variant="outlined" onClick={onClose}>
+          Fechar
+        </Button>
         {onEdit && (
           <Button data-testid="meditation-day-dialog-edit" variant="contained" onClick={onEdit}>
             Editar meditação

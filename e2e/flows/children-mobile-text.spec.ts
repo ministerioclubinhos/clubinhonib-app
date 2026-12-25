@@ -34,7 +34,10 @@ for (const viewport of VIEWPORTS) {
       await expect(title).toBeVisible();
       await expect(title).toHaveText('Área das crianças');
       expect(await title.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-      await expectNoHorizontalOverflow(page, page.getByTestId('pagela-teacher-children-browser-page'));
+      await expectNoHorizontalOverflow(
+        page,
+        page.getByTestId('pagela-teacher-children-browser-page')
+      );
     });
 
     test('o nome da criança aparece inteiro e a página não rola para o lado', async ({ page }) => {
@@ -43,7 +46,9 @@ for (const viewport of VIEWPORTS) {
       await expect(name).toHaveText('Maria Eduarda Albuquerque dos Santos');
       expect(await name.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
       expect(await name.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+        .toBe(true);
     });
   });
 }

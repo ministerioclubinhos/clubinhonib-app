@@ -99,7 +99,11 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
         // Na verdade, se tudo for undefined, o objeto terá chaves com valores undefined.
         // A API deve ignorar undefineds ou tratar.
         // Vamos limpar chaves undefined para garantir.
-        Object.keys(payload).forEach(key => payload[key as keyof PersonalDataInput] === undefined && delete payload[key as keyof PersonalDataInput]);
+        Object.keys(payload).forEach(
+          (key) =>
+            payload[key as keyof PersonalDataInput] === undefined &&
+            delete payload[key as keyof PersonalDataInput]
+        );
       }
 
       if (Object.keys(payload).length === 0) {
@@ -126,7 +130,8 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
   };
 
   return (
-    <motion.div data-testid="profile-personal-data-form"
+    <motion.div
+      data-testid="profile-personal-data-form"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
@@ -181,7 +186,9 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
                 fullWidth
                 label="Contato do Líder de GA"
                 value={formData.gaLeaderContact}
-                onChange={(e) => setFormData({ ...formData, gaLeaderContact: maskPhoneBR(e.target.value) })}
+                onChange={(e) =>
+                  setFormData({ ...formData, gaLeaderContact: maskPhoneBR(e.target.value) })
+                }
                 error={!!errors.gaLeaderContact}
                 helperText={errors.gaLeaderContact || 'Telefone do líder'}
                 placeholder="(00) 00000-0000"
@@ -204,7 +211,9 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
                   variant="contained"
                   disabled={isSubmitting}
                   size="small"
-                  startIcon={isSubmitting ? <CircularProgress size={16} /> : <SaveIcon fontSize="small" />}
+                  startIcon={
+                    isSubmitting ? <CircularProgress size={16} /> : <SaveIcon fontSize="small" />
+                  }
                   sx={{
                     width: { xs: '100%', sm: 'auto' },
                     minHeight: 48,

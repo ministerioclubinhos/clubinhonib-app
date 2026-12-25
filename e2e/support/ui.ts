@@ -8,7 +8,11 @@ import { expect, Locator, Page } from '@playwright/test';
  * rotulados. Selecionar num `Select` do MUI é abrir o combobox e clicar na
  * opção pelo nome.
  */
-export async function selectMuiOption(page: Page, control: Locator, optionName: string | RegExp): Promise<void> {
+export async function selectMuiOption(
+  page: Page,
+  control: Locator,
+  optionName: string | RegExp
+): Promise<void> {
   await control.click();
   const listbox = page.getByRole('listbox');
   await expect(listbox).toBeVisible();
@@ -24,7 +28,10 @@ export async function replaceText(input: Locator, value: string): Promise<void> 
 
 /** Abre a listagem e busca pelo termo no campo de busca da `ListingLayout`. */
 export async function searchListing(page: Page, term: string): Promise<void> {
-  const search = page.getByRole('textbox', { name: /buscar/i }).or(page.getByPlaceholder(/buscar/i)).first();
+  const search = page
+    .getByRole('textbox', { name: /buscar/i })
+    .or(page.getByPlaceholder(/buscar/i))
+    .first();
   await replaceText(search, term);
 }
 
@@ -35,7 +42,10 @@ export function cardOf(page: Page, feature: string, card: string, id: string): L
 
 /** Espera o snackbar de sucesso (notistack ou MUI Snackbar). */
 export async function expectSuccessToast(page: Page, text?: string | RegExp): Promise<void> {
-  const alert = page.getByRole('alert').filter(text ? { hasText: text } : {}).first();
+  const alert = page
+    .getByRole('alert')
+    .filter(text ? { hasText: text } : {})
+    .first();
   await expect(alert).toBeVisible();
 }
 

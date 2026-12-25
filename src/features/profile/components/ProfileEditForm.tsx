@@ -1,12 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Box,
-  TextField,
-  Button,
-  Grid,
-  CircularProgress,
-  Alert,
-} from '@mui/material';
+import { Box, TextField, Button, Grid, CircularProgress, Alert } from '@mui/material';
 import { motion } from 'framer-motion';
 import SaveIcon from '@mui/icons-material/Save';
 import { MyProfile, UpdateMyAccountRequest } from '../types';
@@ -22,11 +15,7 @@ interface ProfileEditFormProps {
   onError: (error: string) => void;
 }
 
-const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
-  profile,
-  onUpdate,
-  onError,
-}) => {
+const ProfileEditForm: React.FC<ProfileEditFormProps> = ({ profile, onUpdate, onError }) => {
   const [formData, setFormData] = useState<UpdateMyAccountRequest>({
     name: '',
     email: '',
@@ -107,7 +96,11 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
         cpf: digitsOnly(formData.cpf) || undefined,
       };
 
-      Object.keys(payload).forEach(key => payload[key as keyof UpdateMyAccountRequest] === undefined && delete payload[key as keyof UpdateMyAccountRequest]);
+      Object.keys(payload).forEach(
+        (key) =>
+          payload[key as keyof UpdateMyAccountRequest] === undefined &&
+          delete payload[key as keyof UpdateMyAccountRequest]
+      );
 
       if (Object.keys(payload).length === 0) {
         onError('Nenhuma alteração detectada para enviar.');
@@ -120,9 +113,8 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
       onUpdate();
       setTimeout(() => setSuccess(false), 3000);
     } catch (err: unknown) {
-      const errorData = (
-        err as { response?: { data?: { message?: string; field?: string } } }
-      )?.response?.data;
+      const errorData = (err as { response?: { data?: { message?: string; field?: string } } })
+        ?.response?.data;
       const errorMessage = errorData?.message || 'Erro ao atualizar perfil';
       const errorField = errorData?.field;
 
@@ -135,7 +127,10 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
       } else {
         if (errorMessage.toLowerCase().includes('cpf')) {
           setErrors({ cpf: errorMessage });
-        } else if (errorMessage.toLowerCase().includes('email') || errorMessage.includes('já está em uso')) {
+        } else if (
+          errorMessage.toLowerCase().includes('email') ||
+          errorMessage.includes('já está em uso')
+        ) {
           setErrors({ email: errorMessage });
         }
       }
@@ -146,14 +141,18 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
 
   if (!profile) {
     return (
-      <Box data-testid="profile-profile-edit-form" sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+      <Box
+        data-testid="profile-profile-edit-form"
+        sx={{ display: 'flex', justifyContent: 'center', py: 4 }}
+      >
         <CircularProgress />
       </Box>
     );
   }
 
   return (
-    <motion.div data-testid="profile-profile-edit-form"
+    <motion.div
+      data-testid="profile-profile-edit-form"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
@@ -171,18 +170,24 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
                   const v = e.target.value;
                   const parts = v.trim().split(/\s+/);
 
-                  if (!v.trim()) setErrors({ ...errors, name: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
-                  else if (parts.length < 2) setErrors({ ...errors, name: 'Digite seu nome e sobrenome' });
-                  else if (parts.length < 3) setErrors({ ...errors, name: 'Digite seu nome completo (mínimo 3 nomes)' });
+                  if (!v.trim())
+                    setErrors({ ...errors, name: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
+                  else if (parts.length < 2)
+                    setErrors({ ...errors, name: 'Digite seu nome e sobrenome' });
+                  else if (parts.length < 3)
+                    setErrors({ ...errors, name: 'Digite seu nome completo (mínimo 3 nomes)' });
                   else if (errors.name) setErrors({ ...errors, name: undefined });
                 }}
                 onBlur={() => {
                   const v = formData.name || '';
                   const parts = v.trim().split(/\s+/);
 
-                  if (!v.trim()) setErrors({ ...errors, name: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
-                  else if (parts.length < 2) setErrors({ ...errors, name: 'Digite seu nome e sobrenome' });
-                  else if (parts.length < 3) setErrors({ ...errors, name: 'Digite seu nome completo (mínimo 3 nomes)' });
+                  if (!v.trim())
+                    setErrors({ ...errors, name: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
+                  else if (parts.length < 2)
+                    setErrors({ ...errors, name: 'Digite seu nome e sobrenome' });
+                  else if (parts.length < 3)
+                    setErrors({ ...errors, name: 'Digite seu nome completo (mínimo 3 nomes)' });
                 }}
                 error={!!errors.name}
                 helperText={errors.name}
@@ -206,14 +211,18 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
                 onChange={(e) => {
                   setFormData({ ...formData, email: e.target.value });
                   const v = e.target.value;
-                  if (!v.trim()) setErrors({ ...errors, email: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
-                  else if (!isValidEmail(v)) setErrors({ ...errors, email: FORM_VALIDATION_MESSAGES.INVALID_EMAIL });
+                  if (!v.trim())
+                    setErrors({ ...errors, email: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
+                  else if (!isValidEmail(v))
+                    setErrors({ ...errors, email: FORM_VALIDATION_MESSAGES.INVALID_EMAIL });
                   else if (errors.email) setErrors({ ...errors, email: undefined });
                 }}
                 onBlur={() => {
                   const v = formData.email || '';
-                  if (!v.trim()) setErrors({ ...errors, email: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
-                  else if (!isValidEmail(v)) setErrors({ ...errors, email: FORM_VALIDATION_MESSAGES.INVALID_EMAIL });
+                  if (!v.trim())
+                    setErrors({ ...errors, email: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
+                  else if (!isValidEmail(v))
+                    setErrors({ ...errors, email: FORM_VALIDATION_MESSAGES.INVALID_EMAIL });
                 }}
                 error={!!errors.email}
                 helperText={errors.email}
@@ -238,25 +247,29 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
                 onChange={(e) => {
                   setFormData({ ...formData, phone: maskPhoneBR(e.target.value) });
                   const digits = digitsOnly(e.target.value);
-                  if (!digits) setErrors({ ...errors, phone: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
+                  if (!digits)
+                    setErrors({ ...errors, phone: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
                   else {
                     const isWithCC = digits.startsWith('55') && digits.length > 11;
                     const lenOk = isWithCC
                       ? digits.length === 12 || digits.length === 13
                       : digits.length === 10 || digits.length === 11;
-                    if (!lenOk) setErrors({ ...errors, phone: FORM_VALIDATION_MESSAGES.INVALID_PHONE });
+                    if (!lenOk)
+                      setErrors({ ...errors, phone: FORM_VALIDATION_MESSAGES.INVALID_PHONE });
                     else if (errors.phone) setErrors({ ...errors, phone: undefined });
                   }
                 }}
                 onBlur={() => {
                   const digits = digitsOnly(formData.phone);
-                  if (!digits) setErrors({ ...errors, phone: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
+                  if (!digits)
+                    setErrors({ ...errors, phone: FORM_VALIDATION_MESSAGES.REQUIRED_FIELD });
                   else {
                     const isWithCC = digits.startsWith('55') && digits.length > 11;
                     const lenOk = isWithCC
                       ? digits.length === 12 || digits.length === 13
                       : digits.length === 10 || digits.length === 11;
-                    if (!lenOk) setErrors({ ...errors, phone: FORM_VALIDATION_MESSAGES.INVALID_PHONE });
+                    if (!lenOk)
+                      setErrors({ ...errors, phone: FORM_VALIDATION_MESSAGES.INVALID_PHONE });
                   }
                 }}
                 error={!!errors.phone}
@@ -302,9 +315,7 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
 
             {success && (
               <Grid item xs={12}>
-                <Alert severity="success">
-                  {AUTH_SUCCESS_MESSAGES.PROFILE_UPDATED}
-                </Alert>
+                <Alert severity="success">{AUTH_SUCCESS_MESSAGES.PROFILE_UPDATED}</Alert>
               </Grid>
             )}
 
@@ -314,7 +325,13 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
                   type="submit"
                   variant="contained"
                   size="small"
-                  startIcon={isSubmitting ? <CircularProgress size={16} color="inherit" /> : <SaveIcon fontSize="small" />}
+                  startIcon={
+                    isSubmitting ? (
+                      <CircularProgress size={16} color="inherit" />
+                    ) : (
+                      <SaveIcon fontSize="small" />
+                    )
+                  }
                   disabled={isSubmitting}
                   sx={{
                     width: { xs: '100%', sm: 'auto' },

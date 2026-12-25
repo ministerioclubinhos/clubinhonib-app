@@ -1,10 +1,4 @@
-import {
-  EventAudience,
-  EventCardStatus,
-  EventCardsPeriod,
-  EventType,
-  Weekday,
-} from './types';
+import { EventAudience, EventCardStatus, EventCardsPeriod, EventType, Weekday } from './types';
 import type { ChipProps } from '@mui/material';
 
 /** Caminho base dos endpoints de evento. */

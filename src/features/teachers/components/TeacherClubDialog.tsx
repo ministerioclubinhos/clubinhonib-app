@@ -1,14 +1,10 @@
-import React, { useMemo } from "react";
+import React, { useMemo } from 'react';
 
-import {
-  LinkManagerDialog,
-  type LinkOption,
-  type LinkedItem,
-} from "@/components/common/linking";
-import type { ClubSelectOption } from "@/features/clubs/types";
+import { LinkManagerDialog, type LinkOption, type LinkedItem } from '@/components/common/linking';
+import type { ClubSelectOption } from '@/features/clubs/types';
 
-import { clubLabel, teacherName } from "../utils";
-import type { TeacherResponse } from "../types";
+import { clubLabel, teacherName } from '../utils';
+import type { TeacherResponse } from '../types';
 
 type Props = {
   open: boolean;
@@ -43,22 +39,20 @@ export default function TeacherClubDialog({
   onClose,
 }: Props) {
   const linked = useMemo<LinkedItem[]>(
-    () =>
-      teacher?.club
-        ? [{ id: teacher.club.id, primary: clubLabel(teacher.club) }]
-        : [],
-    [teacher],
+    () => (teacher?.club ? [{ id: teacher.club.id, primary: clubLabel(teacher.club) }] : []),
+    [teacher]
   );
 
   const options = useMemo<LinkOption[]>(
     () => clubs.map((club) => ({ id: club.id, label: club.label })),
-    [clubs],
+    [clubs]
   );
 
   if (!teacher) return null;
 
   return (
-    <LinkManagerDialog data-testid="teachers-teacher-club-dialog"
+    <LinkManagerDialog
+      data-testid="teachers-teacher-club-dialog"
       open={open}
       title="Clubinho do professor"
       subjectName={teacherName(teacher)}
@@ -71,14 +65,14 @@ export default function TeacherClubDialog({
       readOnly={!canManage}
       readOnlyReason="Seu perfil não altera o clubinho de um professor."
       labels={{
-        linkedTitle: "Vínculo atual",
-        emptyLinked: "Sem clubinho",
-        addLabel: "Clubinho",
-        addPlaceholder: "Busque pelo número",
-        noOptions: "Nenhum clubinho disponível",
-        submit: "Vincular",
-        submitReplace: "Trocar",
-        unlink: () => "Desvincular clubinho",
+        linkedTitle: 'Vínculo atual',
+        emptyLinked: 'Sem clubinho',
+        addLabel: 'Clubinho',
+        addPlaceholder: 'Busque pelo número',
+        noOptions: 'Nenhum clubinho disponível',
+        submit: 'Vincular',
+        submitReplace: 'Trocar',
+        unlink: () => 'Desvincular clubinho',
       }}
       onAdd={onAssign}
       onUnlink={onUnassign}

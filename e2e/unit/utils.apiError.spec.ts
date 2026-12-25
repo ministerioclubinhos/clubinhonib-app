@@ -1,8 +1,8 @@
-import axios, { CanceledError } from "axios";
+import axios, { CanceledError } from 'axios';
 import { expect, test } from '@playwright/test';
 
-import { extractErrorMessage, getErrorMessage, isCancelledRequest } from "@/utils/apiError";
-import { GENERIC_ERROR_MESSAGES } from "@/constants/errorMessages";
+import { extractErrorMessage, getErrorMessage, isCancelledRequest } from '@/utils/apiError';
+import { GENERIC_ERROR_MESSAGES } from '@/constants/errorMessages';
 
 /** Texto que o formulário usa quando não há nada melhor a mostrar. */
 const FALLBACK = GENERIC_ERROR_MESSAGES.SAVE_ERROR;
@@ -14,27 +14,27 @@ const FALLBACK = GENERIC_ERROR_MESSAGES.SAVE_ERROR;
  * o cancelamento passava pelo interceptor como erro qualquer: enchia o console
  * e mostrava toast de erro para quem só estava digitando.
  */
-test.describe("isCancelledRequest", () => {
-  test("reconhece o cancelamento do axios", () => {
-    const error = new CanceledError("canceled");
+test.describe('isCancelledRequest', () => {
+  test('reconhece o cancelamento do axios', () => {
+    const error = new CanceledError('canceled');
 
     expect(isCancelledRequest(error)).toBe(true);
     // O interceptor usa a mesma checagem para deixar o erro passar direto.
     expect(axios.isCancel(error)).toBe(true);
   });
 
-  test("reconhece o AbortController fora do axios", () => {
-    const error = new Error("aborted");
-    error.name = "AbortError";
+  test('reconhece o AbortController fora do axios', () => {
+    const error = new Error('aborted');
+    error.name = 'AbortError';
 
     expect(isCancelledRequest(error)).toBe(true);
   });
 
-  test("não confunde falha de rede com cancelamento", () => {
-    const networkError = new axios.AxiosError("Network Error", "ERR_NETWORK");
+  test('não confunde falha de rede com cancelamento', () => {
+    const networkError = new axios.AxiosError('Network Error', 'ERR_NETWORK');
 
     expect(isCancelledRequest(networkError)).toBe(false);
-    expect(isCancelledRequest(new Error("qualquer coisa"))).toBe(false);
+    expect(isCancelledRequest(new Error('qualquer coisa'))).toBe(false);
     expect(isCancelledRequest(null)).toBe(false);
     expect(isCancelledRequest(undefined)).toBe(false);
   });
@@ -47,52 +47,50 @@ test.describe("isCancelledRequest", () => {
  * as alterações", escondendo justamente o que a API tinha a dizer — arquivo
  * ausente, sessão expirada, upload grande demais.
  */
-test.describe("extractErrorMessage", () => {
+test.describe('extractErrorMessage', () => {
   const apiError = (status: number, message: string) => {
-    const error = new axios.AxiosError("Request failed", "ERR_BAD_REQUEST");
+    const error = new axios.AxiosError('Request failed', 'ERR_BAD_REQUEST');
     error.response = {
       status,
-      statusText: "",
+      statusText: '',
       headers: {},
       config: { headers: new axios.AxiosHeaders() },
-      data: { success: false, error: { code: "CONTENT_5001", message } },
+      data: { success: false, error: { code: 'CONTENT_5001', message } },
     };
     return error;
   };
 
-  test("prefere a mensagem que a API devolveu", () => {
+  test('prefere a mensagem que a API devolveu', () => {
     expect(
-      extractErrorMessage(apiError(422, 'Arquivo ausente para a mídia "Foto".'), FALLBACK),
+      extractErrorMessage(apiError(422, 'Arquivo ausente para a mídia "Foto".'), FALLBACK)
     ).toBe('Arquivo ausente para a mídia "Foto".');
   });
 
-  test("traduz o 413 do transporte, que não passa pelo envelope da API", () => {
-    const tooLarge = new axios.AxiosError("Request failed", "ERR_BAD_REQUEST");
+  test('traduz o 413 do transporte, que não passa pelo envelope da API', () => {
+    const tooLarge = new axios.AxiosError('Request failed', 'ERR_BAD_REQUEST');
     tooLarge.response = {
       status: 413,
-      statusText: "",
+      statusText: '',
       headers: {},
       config: { headers: new axios.AxiosHeaders() },
-      data: "",
+      data: '',
     };
 
-    expect(extractErrorMessage(tooLarge, FALLBACK)).toBe(
-      GENERIC_ERROR_MESSAGES.PAYLOAD_TOO_LARGE,
-    );
+    expect(extractErrorMessage(tooLarge, FALLBACK)).toBe(GENERIC_ERROR_MESSAGES.PAYLOAD_TOO_LARGE);
   });
 
-  test("cai no texto padrão quando não há nada a dizer", () => {
+  test('cai no texto padrão quando não há nada a dizer', () => {
     expect(extractErrorMessage({}, FALLBACK)).toBe(FALLBACK);
   });
 
-  test("o aviso global traduz o mesmo 413", () => {
-    const tooLarge = new axios.AxiosError("Request failed with status code 413", "ERR_BAD_REQUEST");
+  test('o aviso global traduz o mesmo 413', () => {
+    const tooLarge = new axios.AxiosError('Request failed with status code 413', 'ERR_BAD_REQUEST');
     tooLarge.response = {
       status: 413,
-      statusText: "",
+      statusText: '',
       headers: {},
       config: { headers: new axios.AxiosHeaders() },
-      data: "",
+      data: '',
     };
 
     // `getErrorMessage` é o que alimenta o toast do interceptor: as duas

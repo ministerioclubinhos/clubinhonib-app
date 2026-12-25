@@ -1,24 +1,20 @@
-import api from "@/config/axiosConfig";
+import api from '@/config/axiosConfig';
 import type {
   AcceptedChristResponse,
   CreateAcceptedChristRequest,
-} from "@/features/children/types";
+} from '@/features/children/types';
 
-import { apiFetchPagelas } from "@/features/pagelas/api";
-import type {
-  PagelaFilters,
-  PagelaResponse,
-  Paginated,
-} from "@/features/pagelas/types";
+import { apiFetchPagelas } from '@/features/pagelas/api';
+import type { PagelaFilters, PagelaResponse, Paginated } from '@/features/pagelas/types';
 
-import type { CreatePagelaPayload, UpdatePagelaPayload } from "./types";
+import type { CreatePagelaPayload, UpdatePagelaPayload } from './types';
 
 export {
   apiCreatePagela,
   apiUpdatePagela,
   apiDeletePagela,
   apiFetchPagelaLaunchWindow,
-} from "@/features/pagelas/api";
+} from '@/features/pagelas/api';
 
 export type { CreatePagelaPayload, UpdatePagelaPayload };
 
@@ -35,7 +31,7 @@ export async function apiListPagelasPaginated(
     page?: number;
     limit?: number;
   },
-  options?: { signal?: AbortSignal },
+  options?: { signal?: AbortSignal }
 ): Promise<Paginated<PagelaResponse>> {
   const filters: PagelaFilters = {
     searchString: params.searchString,
@@ -53,7 +49,7 @@ export async function apiListPagelasPaginated(
       limit: params.limit ?? 20,
       filters,
     },
-    options,
+    options
   );
 }
 
@@ -65,12 +61,9 @@ export async function apiListPagelasPaginated(
  * responderia se não existisse.
  */
 export async function apiCreateAcceptedChrist(
-  payload: CreateAcceptedChristRequest,
+  payload: CreateAcceptedChristRequest
 ): Promise<AcceptedChristResponse> {
-  const { data } = await api.post<AcceptedChristResponse>(
-    "/accepted-christs",
-    payload,
-  );
+  const { data } = await api.post<AcceptedChristResponse>('/accepted-christs', payload);
   return data;
 }
 

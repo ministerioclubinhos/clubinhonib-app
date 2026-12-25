@@ -46,9 +46,22 @@ const PublicMediaCard: React.FC<Props> = ({ item }) => {
       <CardActionArea
         component={Link}
         to={path}
-        sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch', justifyContent: 'flex-start' }}
+        sx={{
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'stretch',
+          justifyContent: 'flex-start',
+        }}
       >
-        <Box sx={{ position: 'relative', aspectRatio: '16 / 10', overflow: 'hidden', background: PUBLIC_MEDIA_COVER_GRADIENT[kind] }}>
+        <Box
+          sx={{
+            position: 'relative',
+            aspectRatio: '16 / 10',
+            overflow: 'hidden',
+            background: PUBLIC_MEDIA_COVER_GRADIENT[kind],
+          }}
+        >
           {showImage ? (
             <>
               <Box
@@ -58,12 +71,32 @@ const PublicMediaCard: React.FC<Props> = ({ item }) => {
                 alt={route.title}
                 loading="lazy"
                 onError={() => setImageFailed(true)}
-                sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform .45s ease' }}
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                  transition: 'transform .45s ease',
+                }}
               />
-              <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.5) 100%)' }} />
+              <Box
+                sx={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.5) 100%)',
+                }}
+              />
             </>
           ) : (
-            <Box sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: 'rgba(255,255,255,0.92)' }}>
+            <Box
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                display: 'grid',
+                placeItems: 'center',
+                color: 'rgba(255,255,255,0.92)',
+              }}
+            >
               <Icon sx={{ fontSize: { xs: 64, md: 72 } }} />
             </Box>
           )}
@@ -110,14 +143,36 @@ const PublicMediaCard: React.FC<Props> = ({ item }) => {
           {route.description && (
             <Typography
               variant="body2"
-              sx={{ mt: 0.75, color: '#475569', lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
+              sx={{
+                mt: 0.75,
+                color: '#475569',
+                lineHeight: 1.5,
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              }}
             >
               {route.description}
             </Typography>
           )}
-          <Box sx={{ mt: 'auto', pt: 1.75, display: 'flex', alignItems: 'center', gap: 0.5, color: accent, fontWeight: 800, fontSize: '0.9rem' }}>
+          <Box
+            sx={{
+              mt: 'auto',
+              pt: 1.75,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 0.5,
+              color: accent,
+              fontWeight: 800,
+              fontSize: '0.9rem',
+            }}
+          >
             {PUBLIC_MEDIA_CTA_LABEL[kind]}
-            <ArrowForwardIcon className="cta-arrow" sx={{ fontSize: 18, transition: 'transform .2s ease' }} />
+            <ArrowForwardIcon
+              className="cta-arrow"
+              sx={{ fontSize: 18, transition: 'transform .2s ease' }}
+            />
           </Box>
         </Box>
       </CardActionArea>

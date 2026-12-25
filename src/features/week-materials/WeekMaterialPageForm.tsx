@@ -39,16 +39,8 @@ import {
   WEEK_MATERIAL_ROUTES,
   WEEK_MEDIA_EDITOR_CONFIG,
 } from './constants';
-import {
-  useUnsavedChangesGuard,
-  useWeekMaterialById,
-  useWeekMaterialForm,
-} from './hooks';
-import {
-  isSpecialMaterialDescription,
-  cleanMaterialDescription,
-  toMediaDraft,
-} from './utils';
+import { useUnsavedChangesGuard, useWeekMaterialById, useWeekMaterialForm } from './hooks';
+import { isSpecialMaterialDescription, cleanMaterialDescription, toMediaDraft } from './utils';
 import { WeekMaterialMediaDraft, WeekMaterialType } from './types';
 
 interface WeekMaterialPageFormProps {
@@ -98,8 +90,7 @@ export default function WeekMaterialPageForm({
   const [pendingTab, setPendingTab] = useState<number | null>(null);
   const [hasMediaDraft, setHasMediaDraft] = useState(false);
 
-  const isMissingPageToEdit =
-    !fromTemplatePage && !loadingMaterial && !loadedMaterial;
+  const isMissingPageToEdit = !fromTemplatePage && !loadingMaterial && !loadedMaterial;
 
   const {
     values,
@@ -145,7 +136,7 @@ export default function WeekMaterialPageForm({
           : WeekMaterialType.WEEKLY,
         currentWeek: loadedMaterial.currentWeek,
       },
-      toMediaDraft(loadedMaterial),
+      toMediaDraft(loadedMaterial)
     );
   }, [fromTemplatePage, loadedMaterial, reset]);
 
@@ -153,12 +144,8 @@ export default function WeekMaterialPageForm({
   const activeKey = MEDIA_DRAFT_KEY[activeTab.mediaType];
 
   const totalMedia = useMemo(
-    () =>
-      media.videos.length +
-      media.documents.length +
-      media.images.length +
-      media.audios.length,
-    [media],
+    () => media.videos.length + media.documents.length + media.images.length + media.audios.length,
+    [media]
   );
 
   const hasFieldErrors = errors.title || errors.subtitle || errors.description;
@@ -185,7 +172,8 @@ export default function WeekMaterialPageForm({
 
   if (loadingMaterial) {
     return (
-      <Box data-testid="week-materials-week-material-page-form"
+      <Box
+        data-testid="week-materials-week-material-page-form"
         component="section"
         sx={{ py: { xs: 4, md: 6 }, display: 'flex', justifyContent: 'center' }}
       >
@@ -196,7 +184,11 @@ export default function WeekMaterialPageForm({
 
   if (isMissingPageToEdit) {
     return (
-      <Box data-testid="week-materials-week-material-page-form" component="section" sx={{ py: { xs: 2, md: 3 } }}>
+      <Box
+        data-testid="week-materials-week-material-page-form"
+        component="section"
+        sx={{ py: { xs: 2, md: 3 } }}
+      >
         <Alert
           severity="info"
           action={
@@ -227,19 +219,12 @@ export default function WeekMaterialPageForm({
       sx={{ pb: { xs: 2, md: 3 }, px: fromTemplatePage ? 0 : { xs: 2, md: 0 } }}
     >
       {!fromTemplatePage && (
-        <Typography
-          variant="h5"
-          fontWeight={700}
-          sx={{ mb: { xs: 2, md: 3 } }}
-        >
+        <Typography variant="h5" fontWeight={700} sx={{ mb: { xs: 2, md: 3 } }}>
           {isSpecial ? 'Editar Material Especial' : 'Editar Material Semanal'}
         </Typography>
       )}
 
-      <Paper
-        variant="outlined"
-        sx={{ p: { xs: 2, md: 3 }, borderRadius: 2, mb: { xs: 2, md: 3 } }}
-      >
+      <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 }, borderRadius: 2, mb: { xs: 2, md: 3 } }}>
         <Typography variant="subtitle1" fontWeight={700}>
           Informações da página
         </Typography>
@@ -262,10 +247,18 @@ export default function WeekMaterialPageForm({
           }}
           sx={{ mb: 2.5 }}
         >
-          <ToggleButton data-testid="week-materials-type-weekly" value={WeekMaterialType.WEEKLY} sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}>
+          <ToggleButton
+            data-testid="week-materials-type-weekly"
+            value={WeekMaterialType.WEEKLY}
+            sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}
+          >
             Material Semanal
           </ToggleButton>
-          <ToggleButton data-testid="week-materials-type-special" value={WeekMaterialType.SPECIAL} sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}>
+          <ToggleButton
+            data-testid="week-materials-type-special"
+            value={WeekMaterialType.SPECIAL}
+            sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}
+          >
             Material Especial
           </ToggleButton>
         </ToggleButtonGroup>
@@ -374,9 +367,7 @@ export default function WeekMaterialPageForm({
                     <Box component="span" aria-hidden>
                       {mediaTab.icon}
                     </Box>
-                    {!isMobile && (
-                      <Box component="span">{mediaTab.label}</Box>
-                    )}
+                    {!isMobile && <Box component="span">{mediaTab.label}</Box>}
                     {count > 0 && (
                       <Chip
                         label={count}
@@ -467,13 +458,7 @@ export default function WeekMaterialPageForm({
             onClick={save}
             disabled={saving}
             fullWidth={isMobile}
-            startIcon={
-              saving ? (
-                <CircularProgress size={20} color="inherit" />
-              ) : (
-                <SaveIcon />
-              )
-            }
+            startIcon={saving ? <CircularProgress size={20} color="inherit" /> : <SaveIcon />}
             sx={{ minHeight: 44, textTransform: 'none', px: 3 }}
           >
             {saving ? 'Salvando...' : 'Salvar Página'}
@@ -491,16 +476,25 @@ export default function WeekMaterialPageForm({
         </DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Você começou a preencher um item em {activeTab.label} e ainda não o
-            adicionou. Ao trocar de aba, esse preenchimento é perdido. Os itens
-            já adicionados continuam salvos no formulário.
+            Você começou a preencher um item em {activeTab.label} e ainda não o adicionou. Ao trocar
+            de aba, esse preenchimento é perdido. Os itens já adicionados continuam salvos no
+            formulário.
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button data-testid="week-materials-discard-draft-continue" type="button" onClick={() => setPendingTab(null)}>
+          <Button
+            data-testid="week-materials-discard-draft-continue"
+            type="button"
+            onClick={() => setPendingTab(null)}
+          >
             Continuar preenchendo
           </Button>
-          <Button data-testid="week-materials-discard-draft-confirm" type="button" color="error" onClick={confirmTabChange}>
+          <Button
+            data-testid="week-materials-discard-draft-confirm"
+            type="button"
+            color="error"
+            onClick={confirmTabChange}
+          >
             Descartar
           </Button>
         </DialogActions>

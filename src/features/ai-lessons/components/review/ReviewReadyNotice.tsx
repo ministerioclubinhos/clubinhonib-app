@@ -7,7 +7,12 @@ import type { ReviewReadyNoticeProps } from '../../review.types';
  * decision column (360 px on desktop): the button goes under the text, never
  * beside it, so neither the sentence nor the label is squeezed.
  */
-export function ReviewReadyNotice({ isSpecial, disabled, onPublish, buttonRef }: ReviewReadyNoticeProps) {
+export function ReviewReadyNotice({
+  isSpecial,
+  disabled,
+  onPublish,
+  buttonRef,
+}: ReviewReadyNoticeProps) {
   return (
     <Alert
       data-testid="ai-lesson-review-ready-notice"

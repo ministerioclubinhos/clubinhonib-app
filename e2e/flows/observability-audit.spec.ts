@@ -7,7 +7,7 @@ import { loginAs } from '../support/session';
 type Page$<T> = { data: T[]; total: number; page: number; limit: number; pageCount: number };
 
 /** Envelope `Paginated<T>` da API. */
-const paged = <T,>(data: T[], total = data.length, page = 1, limit = 25): Page$<T> => ({
+const paged = <T>(data: T[], total = data.length, page = 1, limit = 25): Page$<T> => ({
   data,
   total,
   page,
@@ -82,7 +82,14 @@ const json = (route: Route, body: unknown, status = 200) =>
   route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 
 const apiError = (route: Route, status: number, code: string, message: string) =>
-  json(route, { success: false, error: { code, message, timestamp: new Date().toISOString(), path: route.request().url() } }, status);
+  json(
+    route,
+    {
+      success: false,
+      error: { code, message, timestamp: new Date().toISOString(), path: route.request().url() },
+    },
+    status
+  );
 
 async function mockBoth(page: Page, obs: Page$<unknown>, audit: Page$<unknown>) {
   await page.route(OBS_URL, (route) => json(route, obs));
@@ -96,14 +103,18 @@ async function openAuditTab(page: Page) {
 }
 
 test.describe('Observabilidade e auditoria', () => {
-  test('o administrador vê o link discreto no rodapé, e ele abre a rota; sidebar e dashboard não têm o item', async ({ page }) => {
+  test('o administrador vê o link discreto no rodapé, e ele abre a rota; sidebar e dashboard não têm o item', async ({
+    page,
+  }) => {
     await mockBoth(page, paged([]), paged([]));
     await page.goto('/adm');
     await expect(page.getByTestId('adm-admin-layout')).toBeVisible();
 
     const layout = page.getByTestId('adm-admin-layout');
     await expect(layout.getByText('Observabilidade e auditoria', { exact: true })).toHaveCount(0);
-    await expect(page.getByRole('main').getByText('Observabilidade e auditoria', { exact: true })).toHaveCount(0);
+    await expect(
+      page.getByRole('main').getByText('Observabilidade e auditoria', { exact: true })
+    ).toHaveCount(0);
 
     const link = page.getByTestId('footer-observability-audit-link');
     await link.scrollIntoViewIfNeeded();
@@ -116,13 +127,19 @@ test.describe('Observabilidade e auditoria', () => {
     // Duas abas na mesma rota: a técnica abre primeiro; a de auditoria fica montada, mas escondida.
     const tabs = page.getByTestId('observability-audit-tabs');
     await expect(tabs.getByRole('tab')).toHaveCount(2);
-    await expect(page.getByTestId('observability-audit-tab-observability')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('observability-audit-tab-observability')).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
     await expect(page.getByTestId('observability-records-panel')).toBeVisible();
     await expect(page.getByTestId('audit-records-panel')).toBeHidden();
 
     await openAuditTab(page);
     await expect(page.getByTestId('observability-records-panel')).toBeHidden();
-    await expect(page.getByTestId('observability-audit-tab-audit')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('observability-audit-tab-audit')).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
   });
 
   test('as duas requests saem com método, endpoint, período, page=1 e limit', async ({ page }) => {
@@ -136,7 +153,9 @@ test.describe('Observabilidade e auditoria', () => {
     for (const request of [obsRequest, auditRequest]) {
       expect(request.method()).toBe('GET');
       const url = new URL(request.url());
-      expect(url.origin + url.pathname).toMatch(new RegExp(`^${API_URL}/log-records/(observability|audit)$`));
+      expect(url.origin + url.pathname).toMatch(
+        new RegExp(`^${API_URL}/log-records/(observability|audit)$`)
+      );
       expect(url.searchParams.get('from')).toMatch(/^\d{4}-\d{2}-\d{2}T.*Z$/);
       expect(url.searchParams.get('to')).toMatch(/^\d{4}-\d{2}-\d{2}T.*Z$/);
       expect(url.searchParams.get('limit')).toBe('25');
@@ -150,7 +169,9 @@ test.describe('Observabilidade e auditoria', () => {
     await expect(page.getByTestId('audit-record-row-a1')).toBeVisible();
   });
 
-  test('loading, vazio e erro são independentes; "Tentar novamente" repete só o painel com erro', async ({ page }) => {
+  test('loading, vazio e erro são independentes; "Tentar novamente" repete só o painel com erro', async ({
+    page,
+  }) => {
     let obsCalls = 0;
     let auditCalls = 0;
 
@@ -182,7 +203,9 @@ test.describe('Observabilidade e auditoria', () => {
 
     await page.getByTestId('observability-audit-tab-observability').click();
     await expect(page.getByTestId('observability-records-empty')).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByTestId('observability-records-empty')).toContainText('Nenhum registro encontrado');
+    await expect(page.getByTestId('observability-records-empty')).toContainText(
+      'Nenhum registro encontrado'
+    );
     // Voltar para auditoria não recarrega: o estado ficou montado.
     await openAuditTab(page);
     await expect(page.getByTestId('audit-record-row-a1')).toBeVisible();
@@ -190,7 +213,9 @@ test.describe('Observabilidade e auditoria', () => {
     expect(auditCalls).toBe(2);
   });
 
-  test('paginação numerada: total, páginas, ir para uma página, itens por página e reinício ao filtrar', async ({ page }) => {
+  test('paginação numerada: total, páginas, ir para uma página, itens por página e reinício ao filtrar', async ({
+    page,
+  }) => {
     const requests: { page: string | null; limit: string | null; outcome: string | null }[] = [];
     const all = Array.from({ length: 5 }, (_, i) => auditItem(`p${i + 1}`));
     await page.route(OBS_URL, (route) => json(route, paged([])));
@@ -203,7 +228,15 @@ test.describe('Observabilidade e auditoria', () => {
         limit: url.searchParams.get('limit'),
         outcome: url.searchParams.get('outcome'),
       });
-      return json(route, paged(all.slice((pageNumber - 1) * limit, pageNumber * limit), all.length, pageNumber, limit));
+      return json(
+        route,
+        paged(
+          all.slice((pageNumber - 1) * limit, pageNumber * limit),
+          all.length,
+          pageNumber,
+          limit
+        )
+      );
     });
 
     await page.goto('/adm/observabilidade-auditoria');
@@ -227,8 +260,20 @@ test.describe('Observabilidade e auditoria', () => {
       const url = new URL(route.request().url());
       const pageNumber = Number(url.searchParams.get('page') ?? '1');
       const limit = 2;
-      requests.push({ page: url.searchParams.get('page'), limit: url.searchParams.get('limit'), outcome: url.searchParams.get('outcome') });
-      return json(route, paged(all.slice((pageNumber - 1) * limit, pageNumber * limit), all.length, pageNumber, limit));
+      requests.push({
+        page: url.searchParams.get('page'),
+        limit: url.searchParams.get('limit'),
+        outcome: url.searchParams.get('outcome'),
+      });
+      return json(
+        route,
+        paged(
+          all.slice((pageNumber - 1) * limit, pageNumber * limit),
+          all.length,
+          pageNumber,
+          limit
+        )
+      );
     });
     await page.getByTestId('audit-records-refresh').click();
     await expect(pagination).toContainText('1–2 de 5 · Página 1 de 3');
@@ -245,14 +290,19 @@ test.describe('Observabilidade e auditoria', () => {
     expect(requests.at(-1)?.page).toBe('2');
 
     // Filtro novo: volta para a página 1 e envia o filtro.
-    await page.getByTestId('audit-records-filters').getByRole('combobox', { name: 'Resultado' }).click();
+    await page
+      .getByTestId('audit-records-filters')
+      .getByRole('combobox', { name: 'Resultado' })
+      .click();
     await page.getByRole('option', { name: 'Negado' }).click();
     await expect.poll(() => requests.at(-1)?.outcome).toBe('denied');
     expect(requests.at(-1)?.page).toBe('1');
     await expect(pagination).toContainText('Página 1 de 3');
   });
 
-  test('trocar o filtro aborta a request anterior e a resposta antiga não substitui a nova', async ({ page }) => {
+  test('trocar o filtro aborta a request anterior e a resposta antiga não substitui a nova', async ({
+    page,
+  }) => {
     let calls = 0;
     await page.route(OBS_URL, (route) => json(route, paged([])));
     await page.route(AUDIT_URL, async (route) => {
@@ -269,7 +319,10 @@ test.describe('Observabilidade e auditoria', () => {
     await page.goto('/adm/observabilidade-auditoria');
     await openAuditTab(page);
     await expect(page.getByTestId('audit-records-loading')).toBeVisible();
-    await page.getByTestId('audit-records-filters').getByRole('combobox', { name: 'Resultado' }).click();
+    await page
+      .getByTestId('audit-records-filters')
+      .getByRole('combobox', { name: 'Resultado' })
+      .click();
     await page.getByRole('option', { name: 'Falha' }).click();
 
     await expect(page.getByTestId('audit-record-row-failed')).toBeVisible();
@@ -306,18 +359,24 @@ test.describe('Observabilidade e auditoria', () => {
     await expect(page.getByTestId('audit-records-refresh')).toBeEnabled();
   });
 
-  test('no celular as listas viram cards, a toolbar recolhe os filtros avançados e a página não rola na horizontal', async ({ page }) => {
+  test('no celular as listas viram cards, a toolbar recolhe os filtros avançados e a página não rola na horizontal', async ({
+    page,
+  }) => {
     await mockBoth(
       page,
       paged([observabilityItem('o1'), observabilityItem('o2')]),
-      paged([auditItem('a1'), auditItem('a2')]),
+      paged([auditItem('a1'), auditItem('a2')])
     );
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/adm/observabilidade-auditoria');
     await expect(page.getByTestId('observability-record-row-o1')).toBeVisible();
 
     for (const [tab, id, row] of [
-      ['observability-audit-tab-observability', 'observability-records-table', 'observability-record-row-o1'],
+      [
+        'observability-audit-tab-observability',
+        'observability-records-table',
+        'observability-record-row-o1',
+      ],
       ['observability-audit-tab-audit', 'audit-records-table', 'audit-record-row-a1'],
     ] as const) {
       await page.getByTestId(tab).click();
@@ -326,7 +385,7 @@ test.describe('Observabilidade e auditoria', () => {
       await expect(list.locator('table')).toHaveCount(0);
       await expect(page.getByTestId(row)).toBeVisible();
       const pageScrollsHorizontally = await page.evaluate(
-        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
       );
       expect(pageScrollsHorizontally).toBe(false);
     }
@@ -341,19 +400,27 @@ test.describe('Observabilidade e auditoria', () => {
     await expect(toolbar.getByRole('combobox', { name: 'Resultado' })).toBeVisible();
 
     // O card abre o modal em tela cheia.
-    await page.getByTestId('audit-record-row-a1').getByRole('button', { name: /Ver detalhes/ }).click();
+    await page
+      .getByTestId('audit-record-row-a1')
+      .getByRole('button', { name: /Ver detalhes/ })
+      .click();
     await expect(page.getByTestId('record-details-dialog')).toBeVisible();
     await page.getByTestId('record-details-close').click();
   });
 
-  test('smoke com a API real: o DTO publicado é consumível pelo administrador e a API recusa outros papéis', async ({ page }) => {
+  test('smoke com a API real: o DTO publicado é consumível pelo administrador e a API recusa outros papéis', async ({
+    page,
+  }) => {
     const admin = await ApiClient.login();
     try {
       const to = new Date();
       const from = new Date(to.getTime() - 60 * 60 * 1000);
       const query = { from: from.toISOString(), to: to.toISOString(), limit: 5 };
       const audit = await admin.get<Page$<Record<string, unknown>>>('/log-records/audit', query);
-      const obs = await admin.get<Page$<Record<string, unknown>>>('/log-records/observability', query);
+      const obs = await admin.get<Page$<Record<string, unknown>>>(
+        '/log-records/observability',
+        query
+      );
       for (const body of [audit, obs]) {
         expect(Array.isArray(body.data)).toBe(true);
         expect(body).toMatchObject({ page: 1, limit: 5 });
@@ -366,7 +433,11 @@ test.describe('Observabilidade e auditoria', () => {
         }
       }
       // Leituras não são auditadas: a própria consulta não aparece na lista.
-      expect(audit.data.some((item) => item.actionName === 'LogRecordsModule.LogRecordsController.listAudit')).toBe(false);
+      expect(
+        audit.data.some(
+          (item) => item.actionName === 'LogRecordsModule.LogRecordsController.listAudit'
+        )
+      ).toBe(false);
     } finally {
       await admin.dispose();
     }
@@ -390,10 +461,14 @@ test.describe('Observabilidade e auditoria', () => {
     // E a tela real, sem mock: a página abre e um dos dois estados finais aparece.
     await page.goto('/adm/observabilidade-auditoria');
     await openAuditTab(page);
-    await expect(page.getByTestId('audit-records-table').or(page.getByTestId('audit-records-empty'))).toBeVisible();
+    await expect(
+      page.getByTestId('audit-records-table').or(page.getByTestId('audit-records-empty'))
+    ).toBeVisible();
   });
 
-  test('clicar numa linha abre o modal de detalhes com os campos do DTO; copiar não abre; Fechar e Esc fecham', async ({ page }) => {
+  test('clicar numa linha abre o modal de detalhes com os campos do DTO; copiar não abre; Fechar e Esc fecham', async ({
+    page,
+  }) => {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await mockBoth(page, paged([observabilityItem('o1')]), paged([auditItem('a1')]));
     await page.goto('/adm/observabilidade-auditoria');
@@ -401,17 +476,26 @@ test.describe('Observabilidade e auditoria', () => {
     const dialog = page.getByTestId('record-details-dialog');
 
     // Copiar o ID da requisição não pode abrir o modal.
-    await page.getByTestId('observability-record-row-o1').getByRole('button', { name: 'Copiar identificador de requisição' }).click();
-    await expect(page.getByRole('alert').filter({ hasText: 'Identificador copiado' })).toBeVisible();
+    await page
+      .getByTestId('observability-record-row-o1')
+      .getByRole('button', { name: 'Copiar identificador de requisição' })
+      .click();
+    await expect(
+      page.getByRole('alert').filter({ hasText: 'Identificador copiado' })
+    ).toBeVisible();
     await expect(dialog).toHaveCount(0);
 
     await page.getByTestId('observability-record-row-o1').click();
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('heading', { name: /Detalhes do registro técnico/ })).toBeVisible();
+    await expect(
+      dialog.getByRole('heading', { name: /Detalhes do registro técnico/ })
+    ).toBeVisible();
     await expect(page.getByTestId('record-details-field-message')).toContainText('Falha o1');
     await expect(page.getByTestId('record-details-field-error-code')).toContainText('INT_9002');
     await expect(page.getByTestId('record-details-field-request-id')).toContainText('req-o1');
-    await expect(page.getByTestId('record-details-field-source-location')).toContainText('src/x.ts:1');
+    await expect(page.getByTestId('record-details-field-source-location')).toContainText(
+      'src/x.ts:1'
+    );
     await expect(dialog.getByText(/stack|metadata/i)).toHaveCount(0);
     // Registro não se edita: o modal é leitura. Excluir existe e tem cenário próprio.
     await expect(dialog.getByRole('button', { name: /editar/i })).toHaveCount(0);
@@ -424,17 +508,25 @@ test.describe('Observabilidade e auditoria', () => {
     await row.focus();
     await page.keyboard.press('Enter');
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('heading', { name: /Detalhes do evento de auditoria/ })).toBeVisible();
-    await expect(page.getByTestId('record-details-field-action-name')).toContainText('ClubsModule.ClubsController.a1');
+    await expect(
+      dialog.getByRole('heading', { name: /Detalhes do evento de auditoria/ })
+    ).toBeVisible();
+    await expect(page.getByTestId('record-details-field-action-name')).toContainText(
+      'ClubsModule.ClubsController.a1'
+    );
     await expect(page.getByTestId('record-details-field-outcome')).toContainText('Sucesso');
-    await expect(page.getByTestId('record-details-field-actor')).toContainText('Usuário · Administrador');
+    await expect(page.getByTestId('record-details-field-actor')).toContainText(
+      'Usuário · Administrador'
+    );
     await expect(page.getByTestId('record-details-field-resource-id')).toContainText('club-1');
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
   });
 
-  test('excluir um registro pelo modal pede confirmação, chama DELETE com eventId e occurredAt e recarrega a lista', async ({ page }) => {
+  test('excluir um registro pelo modal pede confirmação, chama DELETE com eventId e occurredAt e recarrega a lista', async ({
+    page,
+  }) => {
     const deletes: string[] = [];
     let items = [auditItem('a1'), auditItem('a2')];
     await page.route(OBS_URL, (route) => json(route, paged([])));
@@ -471,7 +563,9 @@ test.describe('Observabilidade e auditoria', () => {
     expect(url.searchParams.get('occurredAt')).toBe('2026-09-05T12:00:00.000Z');
   });
 
-  test('excluir o período da aba pede confirmação com as datas e chama DELETE com from/to; a outra aba não é afetada', async ({ page }) => {
+  test('excluir o período da aba pede confirmação com as datas e chama DELETE com from/to; a outra aba não é afetada', async ({
+    page,
+  }) => {
     const deletes: string[] = [];
     let obsItems = [observabilityItem('o1')];
     await page.route(OBS_URL, (route) => {
@@ -495,7 +589,9 @@ test.describe('Observabilidade e auditoria', () => {
     await expect(confirm).toContainText('todos os registros desta aba entre');
     await confirm.getByRole('button', { name: /^Excluir/ }).click();
 
-    await expect(page.getByRole('alert').filter({ hasText: '7 registros excluídos' })).toBeVisible();
+    await expect(
+      page.getByRole('alert').filter({ hasText: '7 registros excluídos' })
+    ).toBeVisible();
     await expect(page.getByTestId('observability-records-empty')).toBeVisible();
     expect(deletes).toHaveLength(1);
     const url = new URL(deletes[0]);
@@ -507,8 +603,12 @@ test.describe('Observabilidade e auditoria', () => {
     await expect(page.getByTestId('audit-record-row-a1')).toBeVisible();
   });
 
-  test('com storage file a API responde LOG_9101 e a aba explica, sem tabela, retry ou exclusão', async ({ page }) => {
-    await page.route(OBS_URL, (route) => apiError(route, 409, 'LOG_9101', 'Consulta e exclusão indisponíveis'));
+  test('com storage file a API responde LOG_9101 e a aba explica, sem tabela, retry ou exclusão', async ({
+    page,
+  }) => {
+    await page.route(OBS_URL, (route) =>
+      apiError(route, 409, 'LOG_9101', 'Consulta e exclusão indisponíveis')
+    );
     await page.route(AUDIT_URL, (route) => json(route, paged([auditItem('a1')])));
 
     await page.goto('/adm/observabilidade-auditoria');
@@ -558,7 +658,9 @@ test.describe('Observabilidade e auditoria', () => {
         });
         return body.data.map((item) => item.eventId);
       };
-      await expect.poll(async () => (await stored()).length, { timeout: 30_000 }).toBeGreaterThan(0);
+      await expect
+        .poll(async () => (await stored()).length, { timeout: 30_000 })
+        .toBeGreaterThan(0);
       const [eventId] = await stored();
       const before = (await stored()).length;
 
@@ -576,7 +678,9 @@ test.describe('Observabilidade e auditoria', () => {
         .filter({ hasText: 'Ação Irreversível' })
         .getByRole('button', { name: /^Excluir/ })
         .click();
-      await expect(page.getByRole('alert').filter({ hasText: '1 registro excluído' })).toBeVisible();
+      await expect(
+        page.getByRole('alert').filter({ hasText: '1 registro excluído' })
+      ).toBeVisible();
       await expect(row).toHaveCount(0);
       await expect.poll(async () => (await stored()).length).toBe(before - 1);
       expect(await stored()).not.toContain(eventId);
@@ -585,7 +689,9 @@ test.describe('Observabilidade e auditoria', () => {
     }
   });
 
-  test('coordenador não vê o link e não abre a rota; anônimo vai para o login', async ({ browser }) => {
+  test('coordenador não vê o link e não abre a rota; anônimo vai para o login', async ({
+    browser,
+  }) => {
     const coordinatorPage = await loginAs(browser, COORDINATOR_EMAIL, COORDINATOR_PASSWORD);
     try {
       await expect(coordinatorPage.getByTestId('footer')).toBeVisible();

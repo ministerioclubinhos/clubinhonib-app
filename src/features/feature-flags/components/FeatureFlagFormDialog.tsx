@@ -23,11 +23,7 @@ import {
 } from '@mui/material';
 
 import { FEATURE_FLAG_AUDIENCE_OPTIONS } from '../constants';
-import type {
-  FeatureFlagAudience,
-  FeatureFlagFormValues,
-  FeatureFlagResponse,
-} from '../types';
+import type { FeatureFlagAudience, FeatureFlagFormValues, FeatureFlagResponse } from '../types';
 import {
   audienceInfo,
   audienceRuleWarning,
@@ -65,9 +61,7 @@ export default function FeatureFlagFormDialog({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const [values, setValues] = useState<FeatureFlagFormValues>(() =>
-    toFormValues(flag),
-  );
+  const [values, setValues] = useState<FeatureFlagFormValues>(() => toFormValues(flag));
   const [errors, setErrors] = useState(NO_ERRORS);
 
   const isEditing = Boolean(flag?.key);
@@ -95,7 +89,7 @@ export default function FeatureFlagFormDialog({
 
   const setValue = <K extends keyof FeatureFlagFormValues>(
     key: K,
-    value: FeatureFlagFormValues[K],
+    value: FeatureFlagFormValues[K]
   ) => setValues((previous) => ({ ...previous, [key]: value }));
 
   const handleSubmit = async () => {
@@ -116,12 +110,11 @@ export default function FeatureFlagFormDialog({
 
   // Renomear uma chave que o código procura desliga o recurso na tela até o
   // código apontar para a chave nova.
-  const renamingUsedKey = Boolean(
-    flag && flag.key !== values.key && isKeyUsedByApp(flag.key),
-  );
+  const renamingUsedKey = Boolean(flag && flag.key !== values.key && isKeyUsedByApp(flag.key));
 
   return (
-    <Dialog data-testid="feature-flags-feature-flag-form-dialog"
+    <Dialog
+      data-testid="feature-flags-feature-flag-form-dialog"
       open={open}
       onClose={saving ? undefined : onClose}
       maxWidth="md"
@@ -165,9 +158,7 @@ export default function FeatureFlagFormDialog({
               size="small"
               label="Chave"
               value={values.key}
-              onChange={(event) =>
-                setValue('key', event.target.value.toLowerCase())
-              }
+              onChange={(event) => setValue('key', event.target.value.toLowerCase())}
               disabled={saving}
               error={errors.key}
               helperText={
@@ -221,9 +212,8 @@ export default function FeatureFlagFormDialog({
 
         {renamingUsedKey ? (
           <Alert severity="warning" sx={{ mt: 1 }}>
-            A chave <strong>{flag?.key}</strong> é consultada pela aplicação.
-            Renomeá-la desliga o recurso na tela até o código passar a procurar
-            pela chave nova.
+            A chave <strong>{flag?.key}</strong> é consultada pela aplicação. Renomeá-la desliga o
+            recurso na tela até o código passar a procurar pela chave nova.
           </Alert>
         ) : null}
 
@@ -231,14 +221,9 @@ export default function FeatureFlagFormDialog({
           <Typography variant="subtitle2" fontWeight={700}>
             Público da flag
           </Typography>
-          <Typography
-            variant="caption"
-            color="text.secondary"
-            sx={{ display: 'block' }}
-          >
-            Para quem o recurso está ligado. Não substitui a regra de perfil:
-            quem pode usar o recurso é definido no código, e a flag só
-            restringe dentro disso.
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+            Para quem o recurso está ligado. Não substitui a regra de perfil: quem pode usar o
+            recurso é definido no código, e a flag só restringe dentro disso.
           </Typography>
           <Typography
             variant="caption"
@@ -247,11 +232,7 @@ export default function FeatureFlagFormDialog({
           >
             {profileRule}
           </Typography>
-          <Typography
-            variant="caption"
-            color="text.secondary"
-            sx={{ display: 'block', mb: 1.5 }}
-          >
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
             {selected.description}
           </Typography>
 
@@ -266,9 +247,7 @@ export default function FeatureFlagFormDialog({
                   color={active ? option.color : 'default'}
                   variant={active ? 'filled' : 'outlined'}
                   disabled={saving}
-                  onClick={() =>
-                    setValue('audience', option.value as FeatureFlagAudience)
-                  }
+                  onClick={() => setValue('audience', option.value as FeatureFlagAudience)}
                   sx={{
                     borderRadius: 999,
                     fontWeight: active ? 700 : 400,
@@ -324,13 +303,7 @@ export default function FeatureFlagFormDialog({
           variant="contained"
           onClick={() => void handleSubmit()}
           disabled={saving}
-          startIcon={
-            saving ? (
-              <CircularProgress size={18} color="inherit" />
-            ) : (
-              <SaveOutlinedIcon />
-            )
-          }
+          startIcon={saving ? <CircularProgress size={18} color="inherit" /> : <SaveOutlinedIcon />}
           fullWidth={isMobile}
           sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700 }}
         >

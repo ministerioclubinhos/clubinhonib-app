@@ -7,7 +7,8 @@ interface ContactLayoutProps {
 
 const ContactLayout: React.FC<ContactLayoutProps> = ({ children }) => {
   return (
-    <Box data-testid="contact-contact-layout"
+    <Box
+      data-testid="contact-contact-layout"
       sx={{
         minHeight: 'calc(100vh - 128px)',
         background: 'linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 50%, #f0f8ff 100%)',
@@ -20,7 +21,8 @@ const ContactLayout: React.FC<ContactLayoutProps> = ({ children }) => {
           left: 0,
           right: 0,
           bottom: 0,
-          background: 'radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%), radial-gradient(circle at 40% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%)',
+          background:
+            'radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%), radial-gradient(circle at 40% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%)',
           zIndex: 0,
         },
       }}
@@ -34,7 +36,6 @@ const ContactLayout: React.FC<ContactLayoutProps> = ({ children }) => {
           px: { xs: 1, sm: 2, md: 3 },
         }}
       >
-
         <Box
           sx={{
             textAlign: 'center',
@@ -78,7 +79,8 @@ const ContactLayout: React.FC<ContactLayoutProps> = ({ children }) => {
 
         <Card
           sx={{
-            background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 255, 0.8) 100%)',
+            background:
+              'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 255, 0.8) 100%)',
             backdropFilter: 'blur(10px)',
             border: '1px solid rgba(102, 126, 234, 0.2)',
             borderRadius: 4,
@@ -101,9 +103,7 @@ const ContactLayout: React.FC<ContactLayoutProps> = ({ children }) => {
             },
           }}
         >
-          <CardContent sx={{ p: { xs: 2, sm: 3, md: 4 } }}>
-            {children}
-          </CardContent>
+          <CardContent sx={{ p: { xs: 2, sm: 3, md: 4 } }}>{children}</CardContent>
         </Card>
       </Container>
     </Box>

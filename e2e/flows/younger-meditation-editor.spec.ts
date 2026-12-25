@@ -3,7 +3,11 @@ import { expect, test } from '@playwright/test';
 import { LessonStageType, type Lesson } from '@/features/ai-lessons/types';
 
 import { ApiClient } from '../support/api';
-import { confirmStaleSave, createLessonWithMeditations, prepareStudioFixture } from '../support/studio';
+import {
+  confirmStaleSave,
+  createLessonWithMeditations,
+  prepareStudioFixture,
+} from '../support/studio';
 
 for (const width of [375, 1440]) {
   test(`folha exclusiva dos menores sincroniza as cópias e salva em ${width}px`, async ({
@@ -20,7 +24,9 @@ for (const width of [375, 1440]) {
     const savedDocument = async (type: LessonStageType): Promise<string> => {
       const current = await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`);
       const stage = current.stages.find((item) => item.type === type)!;
-      return JSON.stringify(stage.versions.find((item) => item.id === stage.currentVersionId)?.tiptapAstJson);
+      return JSON.stringify(
+        stage.versions.find((item) => item.id === stage.currentVersionId)?.tiptapAstJson
+      );
     };
     await page.goto(`/adm/estudio/licoes/${lesson.id}`);
     await expect(page.getByTestId('ai-lesson-document-editor')).toBeVisible();

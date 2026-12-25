@@ -19,7 +19,12 @@ test.describe('Controle de clubinhos: edição de período', () => {
     const existing = await api.get<Period | null>(`/club-control/periods/${year}`);
     period = existing?.id
       ? existing
-      : await api.post<Period>('/club-control/periods', { year, startDate: `${year}-02-01`, endDate: `${year}-12-10`, description: 'E2E período' });
+      : await api.post<Period>('/club-control/periods', {
+          year,
+          startDate: `${year}-02-01`,
+          endDate: `${year}-12-10`,
+          description: 'E2E período',
+        });
   });
 
   test.afterAll(async () => {
@@ -32,7 +37,12 @@ test.describe('Controle de clubinhos: edição de período', () => {
     await expect(page.getByTestId('academic-calendar-page')).toBeVisible();
     await expect(page.getByTestId('club-control-period-management')).toBeVisible();
 
-    const row = page.getByText(String(year), { exact: false }).locator('xpath=ancestor::*[self::tr or contains(@class,"MuiCard-root") or contains(@class,"MuiPaper-root")][1]').first();
+    const row = page
+      .getByText(String(year), { exact: false })
+      .locator(
+        'xpath=ancestor::*[self::tr or contains(@class,"MuiCard-root") or contains(@class,"MuiPaper-root")][1]'
+      )
+      .first();
     await row.getByRole('button', { name: 'Editar' }).click();
 
     const dialog = page.getByTestId('club-control-period-edit-dialog');
@@ -43,10 +53,12 @@ test.describe('Controle de clubinhos: edição de período', () => {
     await dialog.getByRole('button', { name: /Salvar Alterações/ }).click();
     await expect(dialog).toBeHidden();
 
-    await expect.poll(async () => api.get<Period>(`/club-control/periods/${year}`)).toMatchObject({
-      startDate: period.startDate,
-      endDate: period.endDate,
-      description: 'E2E período editado',
-    });
+    await expect
+      .poll(async () => api.get<Period>(`/club-control/periods/${year}`))
+      .toMatchObject({
+        startDate: period.startDate,
+        endDate: period.endDate,
+        description: 'E2E período editado',
+      });
   });
 });

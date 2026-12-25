@@ -21,10 +21,7 @@ import { MeditationFormValues } from '../types';
 
 interface MeditationMediaFieldProps {
   values: MeditationFormValues;
-  onChange: <K extends keyof MeditationFormValues>(
-    key: K,
-    value: MeditationFormValues[K],
-  ) => void;
+  onChange: <K extends keyof MeditationFormValues>(key: K, value: MeditationFormValues[K]) => void;
   /** Nome do arquivo já salvo, exibido quando nenhum novo foi escolhido. */
   savedFileName?: string;
   /** Falta o link ou o arquivo: marca o campo e mostra o motivo. */
@@ -90,9 +87,7 @@ export default function MeditationMediaField({
                 labelId="meditation-platform"
                 label="Plataforma"
                 value={values.platformType}
-                onChange={(event) =>
-                  onChange('platformType', event.target.value as MediaPlatform)
-                }
+                onChange={(event) => onChange('platformType', event.target.value as MediaPlatform)}
               >
                 {PLATFORM_OPTIONS.map((platform) => (
                   <MenuItem key={platform} value={platform}>
@@ -140,9 +135,7 @@ export default function MeditationMediaField({
                 type="file"
                 hidden
                 accept=".pdf,.doc,.docx"
-                onChange={(event) =>
-                  onChange('file', event.target.files?.[0] ?? null)
-                }
+                onChange={(event) => onChange('file', event.target.files?.[0] ?? null)}
               />
             </Button>
 

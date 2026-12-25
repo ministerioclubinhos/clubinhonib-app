@@ -32,8 +32,7 @@ let api: ApiClient;
 let initial: Preference[];
 let me: { id: string; name: string };
 
-const current = async (category = 'REGULAR') =>
-  api.get<Preference[]>(PATH, { category });
+const current = async (category = 'REGULAR') => api.get<Preference[]>(PATH, { category });
 const stageOf = (list: Preference[], stage = STAGE) => {
   const found = list.find((item) => item.stage === stage);
   if (!found) throw new Error(`etapa ${stage} não veio na lista`);
@@ -85,7 +84,9 @@ test.afterAll(async () => {
 });
 
 test.describe('Orientações de criação', () => {
-  test('a tela diz de quem são as orientações e resume as etapas personalizadas', async ({ page }) => {
+  test('a tela diz de quem são as orientações e resume as etapas personalizadas', async ({
+    page,
+  }) => {
     await page.goto('/adm/estudio/orientacoes');
 
     const notice = page.getByTestId('admin-prompts-personal-notice');
@@ -99,7 +100,9 @@ test.describe('Orientações de criação', () => {
     else await expect(summary).toContainText(`${customised} `);
   });
 
-  test('salvar grava a orientação do usuário e a prévia mostra o que a IA recebe', async ({ page }) => {
+  test('salvar grava a orientação do usuário e a prévia mostra o que a IA recebe', async ({
+    page,
+  }) => {
     const text = `Use gestos para cada trecho do versículo. ${uniqueSuffix()}`;
     const input = await openStage(page);
 
@@ -121,7 +124,7 @@ test.describe('Orientações de criação', () => {
     expect(saved.effectivePrompt).toContain(text);
     await page.getByTestId('admin-prompts-preview-toggle').click();
     await expect(page.getByTestId('admin-prompts-effective-preview-text')).toHaveValue(
-      saved.effectivePrompt,
+      saved.effectivePrompt
     );
 
     // Recarregar mostra o que ficou gravado.
@@ -141,7 +144,9 @@ test.describe('Orientações de criação', () => {
     expect(stageOf(await current()).customPrompt).toBe(text);
   });
 
-  test('apagar o texto de uma orientação salva devolve a etapa ao padrão oficial', async ({ page }) => {
+  test('apagar o texto de uma orientação salva devolve a etapa ao padrão oficial', async ({
+    page,
+  }) => {
     const before = stageOf(await current());
     await api.send('PATCH', PATH, {
       stage: STAGE,
@@ -157,7 +162,9 @@ test.describe('Orientações de criação', () => {
     await page.getByTestId('admin-prompts-remove').click();
     await page.getByTestId('admin-prompts-reset-confirm').click();
 
-    await expect(page.getByTestId('admin-prompts-feedback')).toContainText('voltou ao padrão oficial');
+    await expect(page.getByTestId('admin-prompts-feedback')).toContainText(
+      'voltou ao padrão oficial'
+    );
     await expect(page.getByTestId('admin-prompts-stage-status')).toHaveText('Padrão oficial');
     const after = stageOf(await current());
     expect(after.customPrompt).toBeNull();
@@ -201,7 +208,9 @@ test.describe('Orientações de criação', () => {
     }
   });
 
-  test('a orientação de um administrador não aparece para outro administrador', async ({ browser }) => {
+  test('a orientação de um administrador não aparece para outro administrador', async ({
+    browser,
+  }) => {
     const text = `Orientação pessoal do administrador. ${uniqueSuffix()}`;
     // A gravação é versionada: quem já tem linha para a etapa manda a versão que leu.
     const before = stageOf(await current());
@@ -259,8 +268,8 @@ for (const width of [320, 390, 1440]) {
 
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
-      ),
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
+      )
     ).toBe(false);
 
     await input.fill(`Texto de teste de layout ${uniqueSuffix()}`);

@@ -1,27 +1,22 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type {
-  CreatePagelaPayload,
-  Pagela,
-  PagelaLaunchWindow,
-  UpdatePagelaPayload,
-} from "./types";
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { CreatePagelaPayload, Pagela, PagelaLaunchWindow, UpdatePagelaPayload } from './types';
 import {
   apiListPagelasPaginated,
   apiCreatePagela,
   apiUpdatePagela,
   apiDeletePagela,
   apiFetchPagelaLaunchWindow,
-} from "./api";
-import { apiFetchChildrenSimple } from "@/features/children/api";
-import { extractErrorMessage, isCancelledRequest } from "@/utils/apiError";
-import type { ChildListItem } from "../children/types";
-import { CHILDREN_BROWSER_PARAMS, PAGELA_PERIOD_TEXTS } from "./constants";
-import { useSearchParams } from "react-router-dom";
+} from './api';
+import { apiFetchChildrenSimple } from '@/features/children/api';
+import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
+import type { ChildListItem } from '../children/types';
+import { CHILDREN_BROWSER_PARAMS, PAGELA_PERIOD_TEXTS } from './constants';
+import { useSearchParams } from 'react-router-dom';
 
-export type Tri = "any" | "yes" | "no";
+export type Tri = 'any' | 'yes' | 'no';
 /** O filtro de três estados vira booleano, ou some quando é "qualquer um". */
 const triToBoolean = (t: Tri): boolean | undefined =>
-  t === "yes" ? true : t === "no" ? false : undefined;
+  t === 'yes' ? true : t === 'no' ? false : undefined;
 
 function useDebouncedValue<T>(value: T, delay = 250) {
   const [debounced, setDebounced] = useState(value);
@@ -34,8 +29,8 @@ function useDebouncedValue<T>(value: T, delay = 250) {
 
 /** Lê um filtro de sim/não da URL; ausente ou inválido não filtra. */
 function readBooleanParam(value: string | null): boolean | undefined {
-  if (value === "true") return true;
-  if (value === "false") return false;
+  if (value === 'true') return true;
+  if (value === 'false') return false;
   return undefined;
 }
 
@@ -48,19 +43,17 @@ function readBooleanParam(value: string | null): boolean | undefined {
 export function useChildrenBrowser(pageSize: number = 20) {
   const [params, setParams] = useSearchParams();
   const [searchString, setSearchStringState] = useState(
-    () => params.get(CHILDREN_BROWSER_PARAMS.search) ?? "",
+    () => params.get(CHILDREN_BROWSER_PARAMS.search) ?? ''
   );
   const isActiveFilter = readBooleanParam(params.get(CHILDREN_BROWSER_PARAMS.active));
-  const acceptedChristFilter = readBooleanParam(
-    params.get(CHILDREN_BROWSER_PARAMS.accepted),
-  );
+  const acceptedChristFilter = readBooleanParam(params.get(CHILDREN_BROWSER_PARAMS.accepted));
   const page = Math.max(1, Number(params.get(CHILDREN_BROWSER_PARAMS.page)) || 1);
 
   const [items, setItems] = useState<ChildListItem[]>([]);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [error, setChildrenError] = useState<string>("");
+  const [error, setChildrenError] = useState<string>('');
   const [reloadToken, setReloadToken] = useState(0);
 
   const debouncedSearch = useDebouncedValue(searchString, 300);
@@ -71,19 +64,19 @@ export function useChildrenBrowser(pageSize: number = 20) {
         (current) => {
           const next = new URLSearchParams(current);
           for (const [key, value] of Object.entries(changes)) {
-            if (value === undefined || value === "") next.delete(key);
+            if (value === undefined || value === '') next.delete(key);
             else next.set(key, value);
           }
           return next;
         },
-        { replace: true },
+        { replace: true }
       );
     },
-    [setParams],
+    [setParams]
   );
 
   // A busca digitada chega à URL já com o atraso, e volta para a página 1.
-  const urlSearch = params.get(CHILDREN_BROWSER_PARAMS.search) ?? "";
+  const urlSearch = params.get(CHILDREN_BROWSER_PARAMS.search) ?? '';
   useEffect(() => {
     if (debouncedSearch === urlSearch) return;
     patchParams({
@@ -100,7 +93,7 @@ export function useChildrenBrowser(pageSize: number = 20) {
         [CHILDREN_BROWSER_PARAMS.active]: value === undefined ? undefined : String(value),
         [CHILDREN_BROWSER_PARAMS.page]: undefined,
       }),
-    [patchParams],
+    [patchParams]
   );
   const setAcceptedChristFilter = useCallback(
     (value: boolean | undefined) =>
@@ -108,14 +101,14 @@ export function useChildrenBrowser(pageSize: number = 20) {
         [CHILDREN_BROWSER_PARAMS.accepted]: value === undefined ? undefined : String(value),
         [CHILDREN_BROWSER_PARAMS.page]: undefined,
       }),
-    [patchParams],
+    [patchParams]
   );
   const handlePageChange = useCallback(
     (newPage: number) =>
       patchParams({
         [CHILDREN_BROWSER_PARAMS.page]: newPage > 1 ? String(newPage) : undefined,
       }),
-    [patchParams],
+    [patchParams]
   );
 
   useEffect(() => {
@@ -123,7 +116,7 @@ export function useChildrenBrowser(pageSize: number = 20) {
     // sobrescrever a mais nova.
     const ctrl = new AbortController();
     setLoading(true);
-    setChildrenError("");
+    setChildrenError('');
 
     apiFetchChildrenSimple(
       {
@@ -133,7 +126,7 @@ export function useChildrenBrowser(pageSize: number = 20) {
         page,
         limit: pageSize,
       },
-      { signal: ctrl.signal },
+      { signal: ctrl.signal }
     )
       .then((response) => {
         const data = response.data || [];
@@ -151,19 +144,27 @@ export function useChildrenBrowser(pageSize: number = 20) {
       })
       .catch((err: unknown) => {
         if (isCancelledRequest(err)) return;
-        setChildrenError(extractErrorMessage(err, "Erro ao listar crianças"));
+        setChildrenError(extractErrorMessage(err, 'Erro ao listar crianças'));
         setLoading(false);
       });
 
     return () => ctrl.abort();
-  }, [urlSearch, isActiveFilter, acceptedChristFilter, page, pageSize, reloadToken, handlePageChange]);
+  }, [
+    urlSearch,
+    isActiveFilter,
+    acceptedChristFilter,
+    page,
+    pageSize,
+    reloadToken,
+    handlePageChange,
+  ]);
 
   const refetch = useCallback(async () => {
     setReloadToken((token) => token + 1);
   }, []);
 
   const clearFilters = useCallback(() => {
-    setSearchStringState("");
+    setSearchStringState('');
     patchParams({
       [CHILDREN_BROWSER_PARAMS.search]: undefined,
       [CHILDREN_BROWSER_PARAMS.active]: undefined,
@@ -201,27 +202,42 @@ export function useChildPagelas(
 ) {
   const [year, setYearState] = useState<number | undefined>(initial?.year);
   const [week, setWeekState] = useState<number | undefined>(initial?.week);
-  const [presentQ, setPresentQState] = useState<Tri>("any");
-  const [medQ, setMedQState] = useState<Tri>("any");
-  const [verseQ, setVerseQState] = useState<Tri>("any");
+  const [presentQ, setPresentQState] = useState<Tri>('any');
+  const [medQ, setMedQState] = useState<Tri>('any');
+  const [verseQ, setVerseQState] = useState<Tri>('any');
   const [rows, setRows] = useState<Pagela[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(initial?.limit ?? 12);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string>("");
-  const setYear = useCallback((v?: number) => { setYearState(v); setPage(1); }, []);
-  const setWeek = useCallback((v?: number) => { setWeekState(v); setPage(1); }, []);
-  const setPresentQ = useCallback((v: Tri) => { setPresentQState(v); setPage(1); }, []);
-  const setMedQ = useCallback((v: Tri) => { setMedQState(v); setPage(1); }, []);
-  const setVerseQ = useCallback((v: Tri) => { setVerseQState(v); setPage(1); }, []);
+  const [error, setError] = useState<string>('');
+  const setYear = useCallback((v?: number) => {
+    setYearState(v);
+    setPage(1);
+  }, []);
+  const setWeek = useCallback((v?: number) => {
+    setWeekState(v);
+    setPage(1);
+  }, []);
+  const setPresentQ = useCallback((v: Tri) => {
+    setPresentQState(v);
+    setPage(1);
+  }, []);
+  const setMedQ = useCallback((v: Tri) => {
+    setMedQState(v);
+    setPage(1);
+  }, []);
+  const setVerseQ = useCallback((v: Tri) => {
+    setVerseQState(v);
+    setPage(1);
+  }, []);
 
   const clearFilters = useCallback(() => {
     setYear(undefined);
     setWeek(undefined);
-    setPresentQ("any");
-    setMedQ("any");
-    setVerseQ("any");
+    setPresentQ('any');
+    setMedQ('any');
+    setVerseQ('any');
   }, [setYear, setWeek, setPresentQ, setMedQ, setVerseQ]);
 
   type Query = {
@@ -255,44 +271,41 @@ export function useChildPagelas(
   // página 1 sem filtros, enquanto a tela seguia mostrando os filtros ativos.
   const queryRef = useRef<Query | null>(query);
   queryRef.current = query;
-  const lastKeyRef = useRef<string>("");
+  const lastKeyRef = useRef<string>('');
   const abortRef = useRef<AbortController | null>(null);
 
-  const doFetch = useCallback(
-    async (force = false, q: Query | null = queryRef.current) => {
-      if (!q) {
-        setRows([]);
-        setTotal(0);
-        return;
-      }
-      const key = JSON.stringify(q);
-      if (!force && key === lastKeyRef.current) return;
-      lastKeyRef.current = key;
+  const doFetch = useCallback(async (force = false, q: Query | null = queryRef.current) => {
+    if (!q) {
+      setRows([]);
+      setTotal(0);
+      return;
+    }
+    const key = JSON.stringify(q);
+    if (!force && key === lastKeyRef.current) return;
+    lastKeyRef.current = key;
 
-      abortRef.current?.abort();
-      const ctrl = new AbortController();
-      abortRef.current = ctrl;
+    abortRef.current?.abort();
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
 
-      setLoading(true);
-      setError("");
-      try {
-        const data = await apiListPagelasPaginated(q, { signal: ctrl.signal });
-        setRows(data.data || []);
-        setTotal(data.total || 0);
-      } catch (err: unknown) {
-        if (!isCancelledRequest(err)) {
-          setError(extractErrorMessage(err, "Erro ao listar pagelas"));
-        }
-      } finally {
-        // Uma busca cancelada não desliga o indicador da que a substituiu.
-        if (abortRef.current === ctrl) {
-          abortRef.current = null;
-          setLoading(false);
-        }
+    setLoading(true);
+    setError('');
+    try {
+      const data = await apiListPagelasPaginated(q, { signal: ctrl.signal });
+      setRows(data.data || []);
+      setTotal(data.total || 0);
+    } catch (err: unknown) {
+      if (!isCancelledRequest(err)) {
+        setError(extractErrorMessage(err, 'Erro ao listar pagelas'));
       }
-    },
-    []
-  );
+    } finally {
+      // Uma busca cancelada não desliga o indicador da que a substituiu.
+      if (abortRef.current === ctrl) {
+        abortRef.current = null;
+        setLoading(false);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     void doFetch(false, debouncedQuery);
@@ -357,13 +370,28 @@ export function useChildPagelas(
 
   return {
     filters: {
-      year, week, presentQ, medQ, verseQ,
-      setYear, setWeek, setPresentQ, setMedQ, setVerseQ, clearFilters,
+      year,
+      week,
+      presentQ,
+      medQ,
+      verseQ,
+      setYear,
+      setWeek,
+      setPresentQ,
+      setMedQ,
+      setVerseQ,
+      clearFilters,
     },
     list: {
-      rows, total, page, limit,
-      setPage, setLimit,
-      loading, error, setError,
+      rows,
+      total,
+      page,
+      limit,
+      setPage,
+      setLimit,
+      loading,
+      error,
+      setError,
       refresh: () => doFetch(true),
     },
     actions: { create, update, remove, findByWeek },
@@ -380,7 +408,7 @@ export function useChildPagelas(
 export function usePagelaLaunchWindow() {
   const [window, setWindow] = useState<PagelaLaunchWindow | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -388,7 +416,7 @@ export function usePagelaLaunchWindow() {
     apiFetchPagelaLaunchWindow({ signal: ctrl.signal })
       .then((data) => {
         setWindow(data);
-        setError("");
+        setError('');
         setLoading(false);
       })
       .catch((err: unknown) => {

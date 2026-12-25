@@ -11,7 +11,10 @@ const HEIGHT = 130;
  * Colunas verticais na ordem em que vieram (faixas de idade, dias da semana…).
  * A maior ganha destaque; o valor fica em cima e o nome embaixo.
  */
-export const ColumnChart: React.FC<{ items: BarItem[]; emptyText: string }> = ({ items, emptyText }) => {
+export const ColumnChart: React.FC<{ items: BarItem[]; emptyText: string }> = ({
+  items,
+  emptyText,
+}) => {
   const [ref, seen] = useInView<HTMLDivElement>();
   const palette = useChartPalette();
 
@@ -26,7 +29,16 @@ export const ColumnChart: React.FC<{ items: BarItem[]; emptyText: string }> = ({
   const top = Math.max(...items.map((item) => item.value), 1);
 
   return (
-    <Box ref={ref} data-testid="statistics-plain-column-chart" sx={{ display: 'flex', alignItems: 'flex-end', gap: { xs: 0.75, md: 1.25 }, height: HEIGHT + 56 }}>
+    <Box
+      ref={ref}
+      data-testid="statistics-plain-column-chart"
+      sx={{
+        display: 'flex',
+        alignItems: 'flex-end',
+        gap: { xs: 0.75, md: 1.25 },
+        height: HEIGHT + 56,
+      }}
+    >
       {items.map((item, index) => {
         const color = palette[index % palette.length];
         const isTop = item.value === top;
@@ -35,9 +47,27 @@ export const ColumnChart: React.FC<{ items: BarItem[]; emptyText: string }> = ({
             key={item.key}
             data-testid="statistics-plain-chart-item"
             aria-label={`${item.label}: ${item.display}`}
-            sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', '&:hover .col': { filter: 'brightness(1.1)', transform: 'scaleX(1.06)' } }}
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              '&:hover .col': { filter: 'brightness(1.1)', transform: 'scaleX(1.06)' },
+            }}
           >
-            <Typography variant="caption" fontWeight={900} sx={{ color, opacity: seen ? 1 : 0, transition: `opacity 400ms ${EASE} ${index * STAGGER_MS + 300}ms`, textAlign: 'center', lineHeight: 1.1 }}>
+            <Typography
+              variant="caption"
+              fontWeight={900}
+              sx={{
+                color,
+                opacity: seen ? 1 : 0,
+                transition: `opacity 400ms ${EASE} ${index * STAGGER_MS + 300}ms`,
+                textAlign: 'center',
+                lineHeight: 1.1,
+              }}
+            >
               {item.display}
             </Typography>
             <Box
@@ -55,7 +85,12 @@ export const ColumnChart: React.FC<{ items: BarItem[]; emptyText: string }> = ({
                 '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
               }}
             />
-            <Typography variant="caption" color={isTop ? 'text.primary' : 'text.secondary'} fontWeight={isTop ? 800 : 500} sx={{ mt: 0.5, textAlign: 'center', lineHeight: 1.15, overflowWrap: 'anywhere' }}>
+            <Typography
+              variant="caption"
+              color={isTop ? 'text.primary' : 'text.secondary'}
+              fontWeight={isTop ? 800 : 500}
+              sx={{ mt: 0.5, textAlign: 'center', lineHeight: 1.15, overflowWrap: 'anywhere' }}
+            >
               {item.label}
             </Typography>
           </Box>

@@ -46,9 +46,7 @@ export default function MeditationDaysEditor({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const [selectedDay, setSelectedDay] = useState<MeditationWeekDay>(
-    MEDITATION_WEEK_DAYS[0],
-  );
+  const [selectedDay, setSelectedDay] = useState<MeditationWeekDay>(MEDITATION_WEEK_DAYS[0]);
   const [draft, setDraft] = useState(EMPTY_DRAFT);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [deleteIndex, setDeleteIndex] = useState<number | null>(null);
@@ -142,11 +140,7 @@ export default function MeditationDaysEditor({
 
             {isEditing && (
               <Tooltip title="Cancelar edição">
-                <IconButton
-                  size="small"
-                  aria-label="Cancelar edição"
-                  onClick={resetDraft}
-                >
+                <IconButton size="small" aria-label="Cancelar edição" onClick={resetDraft}>
                   <Close fontSize="small" />
                 </IconButton>
               </Tooltip>
@@ -260,10 +254,7 @@ export default function MeditationDaysEditor({
         <Typography variant="subtitle2" fontWeight={700}>
           Dias da semana
         </Typography>
-        <Typography
-          variant="body2"
-          color={isComplete ? 'success.main' : 'text.secondary'}
-        >
+        <Typography variant="body2" color={isComplete ? 'success.main' : 'text.secondary'}>
           {days.length} de {MEDITATION_DAYS_COUNT}
         </Typography>
       </Box>
@@ -279,8 +270,8 @@ export default function MeditationDaysEditor({
           }}
         >
           <Typography variant="body2" color="text.secondary">
-            Nenhum dia adicionado ainda. A meditação precisa dos{' '}
-            {MEDITATION_DAYS_COUNT} dias, de segunda a sexta.
+            Nenhum dia adicionado ainda. A meditação precisa dos {MEDITATION_DAYS_COUNT} dias, de
+            segunda a sexta.
           </Typography>
         </Paper>
       ) : (
@@ -294,8 +285,7 @@ export default function MeditationDaysEditor({
                   borderRadius: 2,
                   display: 'flex',
                   flexDirection: 'column',
-                  borderColor:
-                    editingIndex === index ? 'primary.main' : 'divider',
+                  borderColor: editingIndex === index ? 'primary.main' : 'divider',
                 }}
               >
                 <Box sx={{ p: 2, flexGrow: 1 }}>
@@ -353,9 +343,7 @@ export default function MeditationDaysEditor({
       <Dialog open={deleteIndex !== null} onClose={() => setDeleteIndex(null)}>
         <DialogTitle>Remover dia</DialogTitle>
         <DialogContent>
-          <DialogContentText>
-            Deseja remover este dia da meditação?
-          </DialogContentText>
+          <DialogContentText>Deseja remover este dia da meditação?</DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button type="button" onClick={() => setDeleteIndex(null)}>

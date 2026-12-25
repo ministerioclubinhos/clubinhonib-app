@@ -12,10 +12,16 @@ interface PageRendererProps {
   variant?: 'teacher' | 'public';
 }
 
-const PageRenderer: React.FC<PageRendererProps> = ({ entityType, idToFetch, variant = 'teacher' }) => {
+const PageRenderer: React.FC<PageRendererProps> = ({
+  entityType,
+  idToFetch,
+  variant = 'teacher',
+}) => {
   switch (entityType) {
     case MediaTargetType.ImagesPage:
-      return <PageGalleryView data-testid="page-renderer" idToFetch={idToFetch} variant={variant} />;
+      return (
+        <PageGalleryView data-testid="page-renderer" idToFetch={idToFetch} variant={variant} />
+      );
     case MediaTargetType.VideosPage:
       return <PageVideoView data-testid="page-renderer" idToFetch={idToFetch} variant={variant} />;
     case MediaTargetType.WeekMaterialsPage:

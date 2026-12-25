@@ -63,7 +63,8 @@ export default function IdeasGalleryDialog({
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   return (
-    <Dialog data-testid="page-view-ideas-material-viewpage-ideas-gallery-dialog"
+    <Dialog
+      data-testid="page-view-ideas-material-viewpage-ideas-gallery-dialog"
       open={open && Boolean(kind)}
       onClose={onClose}
       fullWidth

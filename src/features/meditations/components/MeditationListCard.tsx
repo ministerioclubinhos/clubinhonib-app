@@ -41,9 +41,7 @@ export default function MeditationListCard({
   const status = STATUS_BADGE[periodStatus(meditation)];
   const dayCount = meditation.days?.length ?? 0;
 
-  const badges: ListingBadge[] = [
-    { label: status.label, color: status.color },
-  ];
+  const badges: ListingBadge[] = [{ label: status.label, color: status.color }];
 
   if (dayCount !== MEDITATION_DAYS_COUNT) {
     // Uma meditação incompleta não aparece direito na área do professor.
@@ -58,7 +56,8 @@ export default function MeditationListCard({
   ];
 
   return (
-    <ListingCard data-testid={`meditations-meditation-list-card-${meditation.id}`}
+    <ListingCard
+      data-testid={`meditations-meditation-list-card-${meditation.id}`}
       avatar={meditationInitials(meditation.topic)}
       title={meditation.topic}
       accent={status.color === 'default' ? 'default' : status.color}

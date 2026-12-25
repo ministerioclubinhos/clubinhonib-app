@@ -70,7 +70,11 @@ export const PromptReference: React.FC<Props> = ({ basePrompt, effectivePreview,
         disableGutters
         sx={accordionSx}
       >
-        <AccordionSummary data-testid="admin-prompts-preview-toggle" expandIcon={<ExpandMore />} sx={{ minHeight: 52 }}>
+        <AccordionSummary
+          data-testid="admin-prompts-preview-toggle"
+          expandIcon={<ExpandMore />}
+          sx={{ minHeight: 52 }}
+        >
           <Stack direction="row" spacing={1} alignItems="center">
             <Visibility color="primary" fontSize="small" />
             <Typography fontWeight={700} variant="subtitle2">
@@ -102,7 +106,11 @@ export const PromptReference: React.FC<Props> = ({ basePrompt, effectivePreview,
         disableGutters
         sx={accordionSx}
       >
-        <AccordionSummary data-testid="admin-prompts-base-toggle" expandIcon={<ExpandMore />} sx={{ minHeight: 52 }}>
+        <AccordionSummary
+          data-testid="admin-prompts-base-toggle"
+          expandIcon={<ExpandMore />}
+          sx={{ minHeight: 52 }}
+        >
           <Stack direction="row" spacing={1} alignItems="center">
             <Gavel color="action" fontSize="small" />
             <Typography fontWeight={700} variant="subtitle2">
@@ -118,9 +126,20 @@ export const PromptReference: React.FC<Props> = ({ basePrompt, effectivePreview,
                 aria-label="Copiar as regras oficiais"
                 size="small"
                 onClick={copy}
-                sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1, minWidth: 44, minHeight: 44 }}
+                sx={{
+                  position: 'absolute',
+                  top: 8,
+                  right: 8,
+                  zIndex: 1,
+                  minWidth: 44,
+                  minHeight: 44,
+                }}
               >
-                {copied ? <CheckCircle color="success" fontSize="small" /> : <ContentCopy fontSize="small" />}
+                {copied ? (
+                  <CheckCircle color="success" fontSize="small" />
+                ) : (
+                  <ContentCopy fontSize="small" />
+                )}
               </IconButton>
             </Tooltip>
             <TextField

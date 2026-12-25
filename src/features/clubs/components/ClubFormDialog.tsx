@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Alert,
   Button,
@@ -19,27 +19,22 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import { useSelector } from "react-redux";
+} from '@mui/material';
+import { useSelector } from 'react-redux';
 
-import { selectIsAdmin } from "@/store/selectors/routeSelectors";
-import type { RootState } from "@/store/slices";
-import { clubLinkPermissionsOf } from "@/utils/clubLinkPermissions";
+import { selectIsAdmin } from '@/store/selectors/routeSelectors';
+import type { RootState } from '@/store/slices';
+import { clubLinkPermissionsOf } from '@/utils/clubLinkPermissions';
 
-import AddressFields from "./form/AddressFields";
-import CoordinatorSelect from "./form/CoordinatorSelect";
-import TeachersSelect from "./form/TeachersSelect";
-import { WEEKDAY_OPTIONS } from "../constants";
-import { validateClubForm } from "../utils";
-import type {
-  ClubFormValues,
-  CoordinatorOption,
-  TeacherOption,
-  Weekday,
-} from "../types";
+import AddressFields from './form/AddressFields';
+import CoordinatorSelect from './form/CoordinatorSelect';
+import TeachersSelect from './form/TeachersSelect';
+import { WEEKDAY_OPTIONS } from '../constants';
+import { validateClubForm } from '../utils';
+import type { ClubFormValues, CoordinatorOption, TeacherOption, Weekday } from '../types';
 
 type Props = {
-  mode: "create" | "edit";
+  mode: 'create' | 'edit';
   open: boolean;
   value: ClubFormValues | null;
   onChange: (value: ClubFormValues) => void;
@@ -71,7 +66,7 @@ export default function ClubFormDialog({
   initialCoordinatorProfileId = null,
 }: Props) {
   const theme = useTheme();
-  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+  const isXs = useMediaQuery(theme.breakpoints.down('sm'));
   const role = useSelector((state: RootState) => state.auth.user?.role);
   const permissions = clubLinkPermissionsOf(role);
   const isAdmin = useSelector(selectIsAdmin);
@@ -84,45 +79,38 @@ export default function ClubFormDialog({
     const current = initialCoordinatorProfileId;
     if (!current || current === value?.coordinatorProfileId) return undefined;
 
-    const name = coordinatorOptions.find(
-      (option) => option.coordinatorProfileId === current,
-    )?.name;
+    const name = coordinatorOptions.find((option) => option.coordinatorProfileId === current)?.name;
 
     return name ? `Substitui ${name} na coordenação deste clubinho.` : undefined;
   }, [initialCoordinatorProfileId, value?.coordinatorProfileId, coordinatorOptions]);
-  const isCreate = mode === "create";
+  const isCreate = mode === 'create';
 
   const teachersKey = React.useMemo(
     () =>
-      (teacherOptions ?? [])
-        .map((t) => `${t.teacherProfileId}:${t.vinculado ? 1 : 0}`)
-        .join("|"),
-    [teacherOptions],
+      (teacherOptions ?? []).map((t) => `${t.teacherProfileId}:${t.vinculado ? 1 : 0}`).join('|'),
+    [teacherOptions]
   );
 
-  const fieldErrors = React.useMemo(
-    () => (value ? validateClubForm(value) : {}),
-    [value],
-  );
+  const fieldErrors = React.useMemo(() => (value ? validateClubForm(value) : {}), [value]);
 
   if (!value) return null;
 
-  const patch = (changes: Partial<ClubFormValues>) =>
-    onChange({ ...value, ...changes });
+  const patch = (changes: Partial<ClubFormValues>) => onChange({ ...value, ...changes });
 
   const canSubmit = Object.keys(fieldErrors).length === 0 && !loading;
 
   return (
     // No celular o formulário ocupa a tela inteira: são muitos campos, e a
     // caixa estreita deixava o teclado cobrindo metade deles.
-    <Dialog data-testid="clubs-club-form-dialog"
+    <Dialog
+      data-testid="clubs-club-form-dialog"
       open={open}
       onClose={onCancel}
       maxWidth="md"
       fullWidth
       fullScreen={isXs}
     >
-      <DialogTitle>{isCreate ? "Criar Clubinho" : "Editar Clubinho"}</DialogTitle>
+      <DialogTitle>{isCreate ? 'Criar Clubinho' : 'Editar Clubinho'}</DialogTitle>
 
       <DialogContent dividers sx={{ p: { xs: 2, md: 3 } }}>
         {error && (
@@ -139,13 +127,13 @@ export default function ClubFormDialog({
                 type="text"
                 fullWidth
                 slotProps={{
-                  htmlInput: { inputMode: "numeric", pattern: "[0-9]*" },
+                  htmlInput: { inputMode: 'numeric', pattern: '[0-9]*' },
                 }}
-                value={value.number ?? ""}
+                value={value.number ?? ''}
                 error={Boolean(fieldErrors.number)}
                 helperText={fieldErrors.number}
                 onChange={(e) => {
-                  const digits = e.target.value.replace(/\D/g, "");
+                  const digits = e.target.value.replace(/\D/g, '');
                   patch({ number: digits ? Number(digits) : null });
                 }}
               />
@@ -176,9 +164,9 @@ export default function ClubFormDialog({
               type="time"
               fullWidth
               slotProps={{ htmlInput: { step: 60 } }}
-              value={value.time ?? ""}
+              value={value.time ?? ''}
               error={Boolean(fieldErrors.time)}
-              helperText={fieldErrors.time ?? "0:00 a 23:59"}
+              helperText={fieldErrors.time ?? '0:00 a 23:59'}
               onChange={(e) => patch({ time: e.target.value || null })}
             />
           </Grid2>
@@ -219,10 +207,7 @@ export default function ClubFormDialog({
             </Typography>
           </Grid2>
 
-          <AddressFields
-            value={value.address}
-            onChange={(address) => patch({ address })}
-          />
+          <AddressFields value={value.address} onChange={(address) => patch({ address })} />
 
           <Grid2 size={12}>
             <Divider />
@@ -256,15 +241,15 @@ export default function ClubFormDialog({
         sx={{
           p: { xs: 2, sm: 1.5 },
           gap: 1,
-          flexDirection: { xs: "column-reverse", sm: "row" },
-          alignItems: { xs: "stretch", sm: "center" },
+          flexDirection: { xs: 'column-reverse', sm: 'row' },
+          alignItems: { xs: 'stretch', sm: 'center' },
         }}
       >
         <Button
           onClick={onCancel}
           fullWidth={isXs}
-          size={isXs ? "large" : "medium"}
-          sx={{ color: "text.secondary" }}
+          size={isXs ? 'large' : 'medium'}
+          sx={{ color: 'text.secondary' }}
         >
           Cancelar
         </Button>
@@ -273,9 +258,9 @@ export default function ClubFormDialog({
           onClick={onSubmit}
           disabled={!canSubmit}
           fullWidth={isXs}
-          size={isXs ? "large" : "medium"}
+          size={isXs ? 'large' : 'medium'}
         >
-          {isCreate ? "Criar" : "Salvar"}
+          {isCreate ? 'Criar' : 'Salvar'}
         </Button>
       </DialogActions>
     </Dialog>

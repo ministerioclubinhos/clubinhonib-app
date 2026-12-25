@@ -25,9 +25,11 @@ export function LessonPdfPreviewDialog({
 }: LessonPdfPreviewDialogProps) {
   const titleId = useId();
   const [unreadableUrl, setUnreadableUrl] = useState<string | null>(null);
-  const previewError = error ?? (url && url === unreadableUrl
-    ? 'Não foi possível exibir o PDF. Você pode baixá-lo abaixo.'
-    : null);
+  const previewError =
+    error ??
+    (url && url === unreadableUrl
+      ? 'Não foi possível exibir o PDF. Você pode baixá-lo abaixo.'
+      : null);
   const loadingIndicator = (
     <Box data-testid="ai-lesson-pdf-loading" role="status" sx={{ p: 3 }}>
       <CircularProgress aria-label="Carregando PDF" />

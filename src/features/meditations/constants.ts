@@ -26,8 +26,7 @@ export const MEDITATION_ROUTES = {
 } as const;
 
 /** Caminho da edição de uma meditação específica. */
-export const meditationEditPath = (id: string): string =>
-  `${MEDITATION_ROUTES.EDIT}/${id}`;
+export const meditationEditPath = (id: string): string => `${MEDITATION_ROUTES.EDIT}/${id}`;
 
 /** Tamanho de página padrão e opções oferecidas na paginação. */
 export const MEDITATIONS_DEFAULT_LIMIT = 12;

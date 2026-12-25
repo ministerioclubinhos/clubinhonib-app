@@ -1,11 +1,7 @@
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import AutoStoriesOutlinedIcon from '@mui/icons-material/AutoStoriesOutlined';
 
-import {
-  FEED_MAX_STORY_HIGHLIGHTS,
-  FEED_PALETTE,
-  FEED_TEST_IDS,
-} from '../constants';
+import { FEED_MAX_STORY_HIGHLIGHTS, FEED_PALETTE, FEED_TEST_IDS } from '../constants';
 import type { FeedStoriesStripProps } from '../types';
 
 export function FeedStoriesStrip({
@@ -30,12 +26,7 @@ export function FeedStoriesStrip({
         py: { xs: 2, sm: 2.5 },
       }}
     >
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        sx={{ mb: 1.25 }}
-      >
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.25 }}>
         <Stack direction="row" alignItems="center" spacing={0.85}>
           <AutoStoriesOutlinedIcon sx={{ fontSize: 18, color: FEED_PALETTE.brandLeafDark }} />
           <Typography
@@ -109,9 +100,7 @@ export function FeedStoriesStrip({
                     ? FEED_PALETTE.storyRingViewed
                     : FEED_PALETTE.storyRingActive,
                   mb: 0.75,
-                  boxShadow: isViewed
-                    ? 'none'
-                    : '0 8px 18px rgba(245, 158, 11, 0.22)',
+                  boxShadow: isViewed ? 'none' : '0 8px 18px rgba(245, 158, 11, 0.22)',
                 }}
               >
                 <Box

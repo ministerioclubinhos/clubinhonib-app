@@ -1,15 +1,6 @@
 import React from 'react';
-import {
-  Paper,
-  Typography,
-  Box,
-  Stack,
-  useTheme,
-} from '@mui/material';
-import {
-  Info,
-  CalendarToday,
-} from '@mui/icons-material';
+import { Paper, Typography, Box, Stack, useTheme } from '@mui/material';
+import { Info, CalendarToday } from '@mui/icons-material';
 import type { WeekCheckResult } from '../types';
 
 interface NoClubsMessageProps {
@@ -20,7 +11,8 @@ export const NoClubsMessage: React.FC<NoClubsMessageProps> = ({ data }) => {
   const theme = useTheme();
 
   return (
-    <Paper data-testid="club-control-no-clubs-message"
+    <Paper
+      data-testid="club-control-no-clubs-message"
       elevation={0}
       sx={{
         p: 4,
@@ -74,11 +66,22 @@ export const NoClubsMessage: React.FC<NoClubsMessageProps> = ({ data }) => {
               <Stack direction="row" spacing={1.5} alignItems="center">
                 <CalendarToday sx={{ fontSize: 20, color: theme.palette.warning.main }} />
                 <Box>
-                  <Typography variant="body2" fontWeight="bold" color="text.primary" sx={{ mb: 0.5 }}>
+                  <Typography
+                    variant="body2"
+                    fontWeight="bold"
+                    color="text.primary"
+                    sx={{ mb: 0.5 }}
+                  >
                     Período Letivo Cadastrado
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    {data.period.startDate ? new Date(data.period.startDate).toLocaleDateString('pt-BR') : '-'} a {data.period.endDate ? new Date(data.period.endDate).toLocaleDateString('pt-BR') : '-'}
+                    {data.period.startDate
+                      ? new Date(data.period.startDate).toLocaleDateString('pt-BR')
+                      : '-'}{' '}
+                    a{' '}
+                    {data.period.endDate
+                      ? new Date(data.period.endDate).toLocaleDateString('pt-BR')
+                      : '-'}
                   </Typography>
                 </Box>
               </Stack>
@@ -89,4 +92,3 @@ export const NoClubsMessage: React.FC<NoClubsMessageProps> = ({ data }) => {
     </Paper>
   );
 };
-

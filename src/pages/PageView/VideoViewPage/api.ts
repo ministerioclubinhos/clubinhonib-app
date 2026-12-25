@@ -2,7 +2,7 @@ import {
   apiDeleteVideoPage,
   apiGetVideoPage,
   type VideoPageResponse,
-} from "@/features/video-pages";
+} from '@/features/video-pages';
 
 /** @deprecated Use `VideoPageResponse` de `@/features/video-pages`. */
 export type GetVideoPageResponse = VideoPageResponse;

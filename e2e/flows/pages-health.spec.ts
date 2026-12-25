@@ -35,7 +35,14 @@ const VIEWPORTS = [
   { name: 'mobile', width: 360, height: 780, touch: true },
 ] as const;
 
-type ContentKey = 'weekMaterial' | 'ideasPage' | 'videoPage' | 'imagePage' | 'publicImagePage' | 'publicVideoPage' | 'child';
+type ContentKey =
+  | 'weekMaterial'
+  | 'ideasPage'
+  | 'videoPage'
+  | 'imagePage'
+  | 'publicImagePage'
+  | 'publicVideoPage'
+  | 'child';
 
 interface Screen {
   route: string;
@@ -49,7 +56,9 @@ interface Screen {
 
 /** `VITE_SPECIAL_FAMILY_DAY_ID` do ambiente local (`env/env.local`). */
 const SPECIAL_FAMILY_DAY_ID =
-  /^VITE_SPECIAL_FAMILY_DAY_ID=(.+)$/m.exec(fs.readFileSync('env/env.local', 'utf8'))?.[1]?.trim() ?? '';
+  /^VITE_SPECIAL_FAMILY_DAY_ID=(.+)$/m
+    .exec(fs.readFileSync('env/env.local', 'utf8'))?.[1]
+    ?.trim() ?? '';
 
 const PUBLIC_SCREENS: Screen[] = [
   { route: '/' },
@@ -171,7 +180,12 @@ const TEACHER_SCREENS: Screen[] = [
 
 const MATRIX: Record<Role, Screen[]> = {
   [Role.Visitor]: VISITOR_SCREENS,
-  [Role.Admin]: [...PUBLIC_SCREENS.slice(0, 6), ...TEACHER_AREA_SCREENS, ...ADMIN_SCREENS, ...ADMIN_EXTRA_SCREENS],
+  [Role.Admin]: [
+    ...PUBLIC_SCREENS.slice(0, 6),
+    ...TEACHER_AREA_SCREENS,
+    ...ADMIN_SCREENS,
+    ...ADMIN_EXTRA_SCREENS,
+  ],
   [Role.Coordinator]: COORDINATOR_SCREENS,
   [Role.Teacher]: TEACHER_SCREENS,
 };
@@ -214,7 +228,8 @@ async function storageFor(browser: Browser, role: Role): Promise<string | undefi
   return file;
 }
 
-const slug = (route: string): string => route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home';
+const slug = (route: string): string =>
+  route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home';
 
 test.describe('Saúde das telas', () => {
   let api: ApiClient;
@@ -226,7 +241,8 @@ test.describe('Saúde das telas', () => {
     api = await ApiClient.login();
     restoreFlags = await enableProductFlags(api);
     ids = await loadContentIds(api);
-    missingEnvironmentRecord = (await api.statusOf(`/week-material-pages/${SPECIAL_FAMILY_DAY_ID}`)) === 404;
+    missingEnvironmentRecord =
+      (await api.statusOf(`/week-material-pages/${SPECIAL_FAMILY_DAY_ID}`)) === 404;
   });
 
   test.afterAll(async () => {
@@ -272,11 +288,17 @@ test.describe('Saúde das telas', () => {
               // Sem o registro no banco deste ambiente, a tela tem de explicar o erro
               // (a única falha de API aceita é a dele).
               if (screen.environmentRecord && missingEnvironmentRecord) {
-                await expect(page.getByText('Erro ao carregar os dados do Dia Especial da Família.')).toBeVisible();
-                problems.apiFailures = problems.apiFailures.filter((line) => !line.includes(SPECIAL_FAMILY_DAY_ID));
+                await expect(
+                  page.getByText('Erro ao carregar os dados do Dia Especial da Família.')
+                ).toBeVisible();
+                problems.apiFailures = problems.apiFailures.filter(
+                  (line) => !line.includes(SPECIAL_FAMILY_DAY_ID)
+                );
               }
 
-              expect.soft(new URL(page.url()).pathname, 'endereço final').toBe(screen.landsOn ?? route);
+              expect
+                .soft(new URL(page.url()).pathname, 'endereço final')
+                .toBe(screen.landsOn ?? route);
               expect.soft(problems.pageErrors, 'exceções de JavaScript').toEqual([]);
               expect.soft(problems.consoleErrors, 'erros no console').toEqual([]);
               expect.soft(problems.apiFailures, 'respostas de erro da API').toEqual([]);

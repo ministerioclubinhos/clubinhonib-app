@@ -17,11 +17,7 @@ interface Props {
 }
 
 /** Card de um informativo na listagem do painel. */
-export default function InformativeListCard({
-  informative,
-  onEdit,
-  onDelete,
-}: Props) {
+export default function InformativeListCard({ informative, onEdit, onDelete }: Props) {
   const badges: ListingBadge[] = [
     informative.public
       ? { label: 'Publicado', color: 'success' }
@@ -43,7 +39,8 @@ export default function InformativeListCard({
   }
 
   return (
-    <ListingCard data-testid={`informatives-informative-list-card-${informative.id}`}
+    <ListingCard
+      data-testid={`informatives-informative-list-card-${informative.id}`}
       avatar={informativeInitials(informative.title)}
       title={informative.title}
       accent={informative.public ? 'success' : 'default'}

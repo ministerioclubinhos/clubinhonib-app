@@ -49,19 +49,16 @@ test('SSE 403 para de reconectar; PDF 422 exibe mensagem segura e prévia tardia
   const pending = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route(
-    `**/api/v1/lessons/${lesson.id}/stages/LESSON/preview.pdf*`,
-    async (route) => {
-      const response = await route.fetch();
-      pdfStatus = response.status();
-      await pending;
-      try {
-        await route.fulfill({ response });
-      } finally {
-        await response.dispose();
-      }
+  await page.route(`**/api/v1/lessons/${lesson.id}/stages/LESSON/preview.pdf*`, async (route) => {
+    const response = await route.fetch();
+    pdfStatus = response.status();
+    await pending;
+    try {
+      await route.fulfill({ response });
+    } finally {
+      await response.dispose();
     }
-  );
+  });
   await page.getByTestId('ai-lesson-stage-pdf-preview').click();
   try {
     await expect(page.getByTestId('ai-lesson-pdf-loading')).toBeVisible();
@@ -108,7 +105,9 @@ test('a rotação real do SSE reconecta e voltar/refresh preserva edição ao ca
 });
 
 for (const width of [375, 1440]) {
-  test(`abrir uma lição encontrada pela busca permanece na lição, em ${width}px`, async ({ page }) => {
+  test(`abrir uma lição encontrada pela busca permanece na lição, em ${width}px`, async ({
+    page,
+  }) => {
     // A listagem regravava a busca na URL durante a troca de tela e voltava.
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/adm/estudio/licoes');
@@ -144,7 +143,10 @@ for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/adm/estudio/orientacoes');
     // Navegação interna pelo atalho do rodapé, como o administrador faz.
-    await page.getByRole('contentinfo').getByRole('link', { name: /Provedores e Modelos IA/ }).click();
+    await page
+      .getByRole('contentinfo')
+      .getByRole('link', { name: /Provedores e Modelos IA/ })
+      .click();
     await page.getByTestId('ai-provider-radio-gemini').click();
     const retries = page.getByTestId('ai-provider-gemini-max-retries');
     await retries.fill('2');
@@ -160,4 +162,3 @@ for (const width of [375, 1440]) {
     await expect(page).toHaveURL(/\/adm\/estudio\/orientacoes$/);
   });
 }
-

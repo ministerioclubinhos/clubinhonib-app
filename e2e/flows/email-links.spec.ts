@@ -65,7 +65,10 @@ test.describe('Links dos e-mails', () => {
   }
 
   test('o aviso de decisão leva à ficha da criança', async ({ page }) => {
-    const children = await api.get<{ data: { id: string; name: string }[] }>('/children', { page: 1, limit: 1 });
+    const children = await api.get<{ data: { id: string; name: string }[] }>('/children', {
+      page: 1,
+      limit: 1,
+    });
     const child = children.data[0];
     expect(child, 'o ambiente local precisa de uma criança').toBeTruthy();
     await page.goto(`/area-das-criancas/${child.id}`);

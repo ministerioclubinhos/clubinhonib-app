@@ -58,7 +58,9 @@ import {
   staleOriginStage,
 } from '@/features/ai-lessons/workflow';
 
-function memoryStorage(quota = Number.POSITIVE_INFINITY): StudioStorage & { data: Map<string, string> } {
+function memoryStorage(
+  quota = Number.POSITIVE_INFINITY
+): StudioStorage & { data: Map<string, string> } {
   const data = new Map<string, string>();
   return {
     data,
@@ -219,9 +221,9 @@ test('rascunhos de prompt persistem só o texto e voltam ligados à preferência
   expect(restored.LESSON?.value).toBe('Texto digitado');
   expect(isPromptDraftOutdated(restored.LESSON, preference)).toBe(false);
   // Same text as the server: nothing to restore.
-  expect(restorePromptDrafts({ LESSON: { value: 'Texto salvo', lockVersion: 3 } }, [preference])).toEqual(
-    {}
-  );
+  expect(
+    restorePromptDrafts({ LESSON: { value: 'Texto salvo', lockVersion: 3 } }, [preference])
+  ).toEqual({});
 
   const newer = { ...preference, lockVersion: 4, customPrompt: 'Outra sessão' };
   const stale = restorePromptDrafts(persisted.REGULAR, [newer]).LESSON;
@@ -242,14 +244,12 @@ test('revisor só decide sobre a versão que reconheceu ter lido', () => {
   const acknowledged = captureStageVersions(opened);
   expect(hasStageVersionChanged(acknowledged, opened.stages[0])).toBe(false);
   // A status-only change (same version) does not ask for a new acknowledgement.
-  expect(
-    hasStageVersionChanged(acknowledged, { ...opened.stages[0], lockVersion: 9 })
-  ).toBe(false);
+  expect(hasStageVersionChanged(acknowledged, { ...opened.stages[0], lockVersion: 9 })).toBe(false);
   const replaced = { ...opened.stages[0], currentVersionId: 'v2', lockVersion: 9 };
   expect(hasStageVersionChanged(acknowledged, replaced)).toBe(true);
-  expect(hasStageVersionChanged(acknowledged, { ...opened.stages[1], currentVersionId: 'v1' })).toBe(
-    true
-  );
+  expect(
+    hasStageVersionChanged(acknowledged, { ...opened.stages[1], currentVersionId: 'v1' })
+  ).toBe(true);
   expect(hasStageVersionChanged(acknowledged, undefined)).toBe(false);
 
   const base = {
@@ -370,7 +370,7 @@ test('falha de créditos não atribui o erro a um provedor específico', () => {
   const message = displayAiFailure(LessonStageType.LESSON, 'insufficient_quota');
   expect(message).toContain('créditos');
   expect(message).not.toContain('OpenAI');
-  expect(displayAiFailure(LessonStageType.VERSE_VISUALS, 'insufficient_quota', LessonCategory.SPECIAL)).toContain(
-    '3. Visual do Versículo'
-  );
+  expect(
+    displayAiFailure(LessonStageType.VERSE_VISUALS, 'insufficient_quota', LessonCategory.SPECIAL)
+  ).toContain('3. Visual do Versículo');
 });

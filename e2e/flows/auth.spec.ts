@@ -26,12 +26,19 @@ interface UserRow {
 const emailOf = (tag: string): string => `e2e.${tag}.${uniqueSuffix()}@teste.clubinhonib.com`;
 const PASSWORD = 'Senha123@';
 
-function seedToken(kind: 'passwordReset' | 'emailVerification', userId: string, expiresInMinutes = 30): string {
+function seedToken(
+  kind: 'passwordReset' | 'emailVerification',
+  userId: string,
+  expiresInMinutes = 30
+): string {
   assertLocalApi();
   const token = randomBytes(32).toString('hex');
   execFileSync(
     process.execPath,
-    [resolve('e2e/support/authTokens.mjs'), JSON.stringify({ kind, userId, token, expiresInMinutes })],
+    [
+      resolve('e2e/support/authTokens.mjs'),
+      JSON.stringify({ kind, userId, token, expiresInMinutes }),
+    ],
     { stdio: 'pipe' }
   );
   return token;
@@ -113,7 +120,9 @@ test.describe('Autenticação', () => {
     test('senha errada mostra o motivo e não abre sessão', async ({ page }) => {
       await page.goto('/login');
       await signIn(page, TEACHER_EMAIL, 'SenhaErrada123');
-      await expect(page.getByRole('alert').filter({ hasText: 'Email ou senha incorretos.' })).toBeVisible();
+      await expect(
+        page.getByRole('alert').filter({ hasText: 'Email ou senha incorretos.' })
+      ).toBeVisible();
       await page.goto('/area-do-professor');
       await expect(page).toHaveURL(/\/login/);
     });
@@ -122,7 +131,9 @@ test.describe('Autenticação', () => {
       const user = await createUser('inativa', false);
       await page.goto('/login');
       await signIn(page, user.email, PASSWORD);
-      await expect(page.getByRole('alert').filter({ hasText: 'Usuário não validado' })).toBeVisible();
+      await expect(
+        page.getByRole('alert').filter({ hasText: 'Usuário não validado' })
+      ).toBeVisible();
       await page.goto('/area-do-professor');
       await expect(page).toHaveURL(/\/login/);
     });
@@ -155,7 +166,8 @@ test.describe('Autenticação', () => {
       await page.getByLabel('Confirmar Senha').fill(PASSWORD);
     }
 
-    const submit = (page: Page) => page.getByRole('main').getByRole('button', { name: /Cadastrar|Registrar|Criar/ });
+    const submit = (page: Page) =>
+      page.getByRole('main').getByRole('button', { name: /Cadastrar|Registrar|Criar/ });
 
     test('cria a conta inativa com o perfil escolhido', async ({ page }) => {
       const email = emailOf('cadastro');
@@ -164,7 +176,9 @@ test.describe('Autenticação', () => {
       await fillRegistration(page, email);
       await submit(page).click();
 
-      await expect.poll(async () => findUser(email)).toMatchObject({ role: 'teacher', active: false });
+      await expect
+        .poll(async () => findUser(email))
+        .toMatchObject({ role: 'teacher', active: false });
     });
 
     test('a tela não oferece o perfil de administrador', async ({ page }) => {
@@ -180,12 +194,17 @@ test.describe('Autenticação', () => {
       await fillRegistration(page, TEACHER_EMAIL);
       await submit(page).click();
       // Uma única vez: o alerta da tela, sem o toast global repetindo.
-      await expect(page.getByRole('alert').filter({ hasText: 'Este email já está em uso' })).toHaveCount(1);
+      await expect(
+        page.getByRole('alert').filter({ hasText: 'Este email já está em uso' })
+      ).toHaveCount(1);
     });
 
     test('confere campos obrigatórios e confirmações antes de enviar', async ({ page }) => {
       const requests: string[] = [];
-      page.on('request', (r) => r.url() === `${API_URL}/auth/register` && requests.push(r.method()));
+      page.on(
+        'request',
+        (r) => r.url() === `${API_URL}/auth/register` && requests.push(r.method())
+      );
       await page.goto('/cadastrar');
       await fillRegistration(page, emailOf('invalido'));
       await page.getByRole('textbox', { name: 'Confirmar Email' }).fill('outro@teste.com');
@@ -210,7 +229,9 @@ test.describe('Autenticação', () => {
       const token = seedToken('emailVerification', user.id);
 
       await page.goto(`/confirmar-email/${token}`);
-      await expect(page.getByRole('alert').filter({ hasText: 'Sua conta está ativa' })).toBeVisible();
+      await expect(
+        page.getByRole('alert').filter({ hasText: 'Sua conta está ativa' })
+      ).toBeVisible();
       await expect.poll(async () => (await findUser(user.email))?.active).toBe(true);
 
       await page.getByRole('main').getByRole('link', { name: 'Entrar' }).click();
@@ -223,12 +244,16 @@ test.describe('Autenticação', () => {
       const token = seedToken('emailVerification', user.id, -1);
 
       await page.goto(`/confirmar-email/${token}`);
-      await expect(page.getByRole('alert').filter({ hasText: 'inválido ou expirado' })).toBeVisible();
+      await expect(
+        page.getByRole('alert').filter({ hasText: 'inválido ou expirado' })
+      ).toBeVisible();
       expect((await findUser(user.email))?.active).toBe(false);
 
       await page.getByRole('textbox', { name: 'E-mail cadastrado' }).fill(user.email);
       await page.getByRole('button', { name: 'Reenviar link de confirmação' }).click();
-      await expect(page.getByTestId('auth-resend-verification-form').getByRole('alert')).toBeVisible();
+      await expect(
+        page.getByTestId('auth-resend-verification-form').getByRole('alert')
+      ).toBeVisible();
     });
 
     test('as instruções falam do e-mail que o site realmente envia', async ({ page }) => {
@@ -249,11 +274,16 @@ test.describe('Autenticação', () => {
       await page.getByLabel(/^Nova Senha/).fill('OutraSenha123@');
       await page.getByLabel(/^Confirmar Nova Senha/).fill('OutraSenha123@');
       await page.getByRole('button', { name: 'Redefinir Senha' }).click();
-      await expect(page.getByRole('alert').filter({ hasText: /alterada com sucesso/i })).toBeVisible();
+      await expect(
+        page.getByRole('alert').filter({ hasText: /alterada com sucesso/i })
+      ).toBeVisible();
 
       const session = await ApiClient.login(user.email, 'OutraSenha123@');
       await session.dispose();
-      const reused = await admin.send('POST', '/auth/reset-password', { token, newPassword: 'Terceira123@' });
+      const reused = await admin.send('POST', '/auth/reset-password', {
+        token,
+        newPassword: 'Terceira123@',
+      });
       expect(reused.status).toBeGreaterThanOrEqual(400);
     });
 

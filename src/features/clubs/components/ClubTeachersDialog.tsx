@@ -1,13 +1,9 @@
-import React, { useMemo } from "react";
+import React, { useMemo } from 'react';
 
-import {
-  LinkManagerDialog,
-  type LinkOption,
-  type LinkedItem,
-} from "@/components/common/linking";
+import { LinkManagerDialog, type LinkOption, type LinkedItem } from '@/components/common/linking';
 
-import { formatUserLabel } from "../utils";
-import type { ClubResponse, TeacherOption } from "../types";
+import { formatUserLabel } from '../utils';
+import type { ClubResponse, TeacherOption } from '../types';
 
 type Props = {
   open: boolean;
@@ -47,7 +43,7 @@ export default function ClubTeachersDialog({
         id: teacher.id,
         primary: formatUserLabel(teacher.user),
       })),
-    [club],
+    [club]
   );
 
   const options = useMemo<LinkOption[]>(() => {
@@ -69,7 +65,8 @@ export default function ClubTeachersDialog({
   if (!club) return null;
 
   return (
-    <LinkManagerDialog data-testid="clubs-club-teachers-dialog"
+    <LinkManagerDialog
+      data-testid="clubs-club-teachers-dialog"
       open={open}
       title="Professores do clubinho"
       subjectName={`Clubinho ${club.number}`}
@@ -82,13 +79,13 @@ export default function ClubTeachersDialog({
       readOnly={!canManage}
       readOnlyReason="Seu perfil não altera os professores deste clubinho."
       labels={{
-        linkedTitle: "Professores vinculados",
-        emptyLinked: "Nenhum professor neste clubinho",
-        addLabel: "Professor",
-        addPlaceholder: "Busque pelo nome",
-        addHelper: "O professor sai do clubinho atual ao entrar neste.",
-        noOptions: "Nenhum professor disponível",
-        submit: "Vincular",
+        linkedTitle: 'Professores vinculados',
+        emptyLinked: 'Nenhum professor neste clubinho',
+        addLabel: 'Professor',
+        addPlaceholder: 'Busque pelo nome',
+        addHelper: 'O professor sai do clubinho atual ao entrar neste.',
+        noOptions: 'Nenhum professor disponível',
+        submit: 'Vincular',
         unlink: (item) => `Desvincular ${item.primary}`,
       }}
       onAdd={onLink}

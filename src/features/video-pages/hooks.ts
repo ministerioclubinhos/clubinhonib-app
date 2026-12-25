@@ -292,7 +292,13 @@ export function useVideoPageForm({
           : FEATURE_SUCCESS_MESSAGES.PAGE_UPDATED,
         severity: 'success',
       });
-      navigate(getRoutePagePath({ entityType: MediaTargetType.VideosPage, path: saved.route.path, idToFetch: saved.route.idToFetch }));
+      navigate(
+        getRoutePagePath({
+          entityType: MediaTargetType.VideosPage,
+          path: saved.route.path,
+          idToFetch: saved.route.idToFetch,
+        })
+      );
     } catch (saveError: unknown) {
       // A API diz o que recusou — arquivo ausente, sessão expirada, payload
       // grande demais, validação. Trocar isso por um texto fixo deixava o

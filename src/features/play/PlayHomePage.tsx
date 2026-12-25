@@ -172,7 +172,14 @@ export default function PlayHomePage() {
         spacing={1}
         useFlexGap
         flexWrap="wrap"
-        sx={{ mb: 1.5, '& > .MuiButton-root': { flex: { xs: '1 1 auto', sm: '0 0 auto' }, whiteSpace: 'nowrap', minHeight: 44 } }}
+        sx={{
+          mb: 1.5,
+          '& > .MuiButton-root': {
+            flex: { xs: '1 1 auto', sm: '0 0 auto' },
+            whiteSpace: 'nowrap',
+            minHeight: 44,
+          },
+        }}
       >
         <Button
           variant="contained"

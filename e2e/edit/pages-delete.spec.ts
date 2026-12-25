@@ -55,7 +55,12 @@ interface CreatedPage {
 const DELETE_TIMEOUT = 60_000;
 
 /** Aciona a exclusão pelo card e confirma, esperando a resposta da API. */
-async function deleteFromListing(page: Page, card: Locator, endpoint: string, id: string): Promise<void> {
+async function deleteFromListing(
+  page: Page,
+  card: Locator,
+  endpoint: string,
+  id: string
+): Promise<void> {
   await expect(card).toBeVisible();
   await card.getByRole('button', { name: 'Excluir', exact: true }).click();
 
@@ -63,8 +68,9 @@ async function deleteFromListing(page: Page, card: Locator, endpoint: string, id
   await expect(dialog).toBeVisible();
 
   const deleted = page.waitForResponse(
-    (response) => response.request().method() === 'DELETE' && response.url().endsWith(`${endpoint}/${id}`),
-    { timeout: DELETE_TIMEOUT },
+    (response) =>
+      response.request().method() === 'DELETE' && response.url().endsWith(`${endpoint}/${id}`),
+    { timeout: DELETE_TIMEOUT }
   );
   await dialog.getByRole('button', { name: 'Excluir', exact: true }).click();
   expect((await deleted).status(), 'a API recusou a exclusão').toBeLessThan(300);
@@ -102,7 +108,7 @@ test.describe('Exclusão de páginas: a página sai e o arquivo sai junto', () =
         videos: [linkMedia('Vídeo por link')],
         images: [uploadMedia('week_img', 'Imagem enviada')],
       },
-      { week_img: pngFile('semana.png') },
+      { week_img: pngFile('semana.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.weekMaterial, id: material.id });
     const arquivos = uploadedUrls(material.images);
@@ -110,7 +116,12 @@ test.describe('Exclusão de páginas: a página sai e o arquivo sai junto', () =
 
     await page.goto(LISTING_ROUTES.weekMaterial);
     await searchListing(page, suffix);
-    await deleteFromListing(page, cardOf(page, 'week-materials', 'week-material-list-card', material.id), PAGE_ENDPOINTS.weekMaterial, material.id);
+    await deleteFromListing(
+      page,
+      cardOf(page, 'week-materials', 'week-material-list-card', material.id),
+      PAGE_ENDPOINTS.weekMaterial,
+      material.id
+    );
 
     expect(await api.statusOf(`${PAGE_ENDPOINTS.weekMaterial}/${material.id}`)).toBe(404);
     await expectS3ObjectGone(arquivos[0], 'imagem do material da semana excluído');
@@ -123,7 +134,7 @@ test.describe('Exclusão de páginas: a página sai e o arquivo sai junto', () =
       api,
       title,
       [uploadMedia('video_file', 'Vídeo enviado', MediaType.VIDEO), linkMedia('Vídeo por link')],
-      { video_file: pngFile('video.mp4') },
+      { video_file: pngFile('video.mp4') }
     );
     created.push({ path: PAGE_ENDPOINTS.videoPage, id: gallery.id });
     const arquivos = uploadedUrls(gallery.videos);
@@ -131,23 +142,33 @@ test.describe('Exclusão de páginas: a página sai e o arquivo sai junto', () =
 
     await page.goto(LISTING_ROUTES.videoPage);
     await searchListing(page, suffix);
-    await deleteFromListing(page, cardOf(page, 'video-pages', 'video-page-list-card', gallery.id), PAGE_ENDPOINTS.videoPage, gallery.id);
+    await deleteFromListing(
+      page,
+      cardOf(page, 'video-pages', 'video-page-list-card', gallery.id),
+      PAGE_ENDPOINTS.videoPage,
+      gallery.id
+    );
 
     expect(await api.statusOf(`${PAGE_ENDPOINTS.videoPage}/${gallery.id}`)).toBe(404);
     await expectS3ObjectGone(arquivos[0], 'vídeo da galeria excluída');
   });
 
-  test('página de ideias: exclui pela listagem e apaga os arquivos das seções', async ({ page }) => {
+  test('página de ideias: exclui pela listagem e apaga os arquivos das seções', async ({
+    page,
+  }) => {
     const suffix = uniqueSuffix();
     const title = `E2E Excluir Ideias ${suffix}`;
     const ideas: IdeasPageSeed = await seedIdeasPage(
       api,
       title,
       [
-        { title: 'Seção 1', medias: [uploadMedia('ideas_a', 'Foto da ideia 1'), linkMedia('Vídeo por link')] },
+        {
+          title: 'Seção 1',
+          medias: [uploadMedia('ideas_a', 'Foto da ideia 1'), linkMedia('Vídeo por link')],
+        },
         { title: 'Seção 2', medias: [uploadMedia('ideas_b', 'Foto da ideia 2')] },
       ],
-      { ideas_a: pngFile('ideia-1.png'), ideas_b: pngFile('ideia-2.png') },
+      { ideas_a: pngFile('ideia-1.png'), ideas_b: pngFile('ideia-2.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.ideasPage, id: ideas.id });
     // As mídias pendem das seções, e não da página: é o caso em que um arquivo
@@ -157,23 +178,33 @@ test.describe('Exclusão de páginas: a página sai e o arquivo sai junto', () =
 
     await page.goto(LISTING_ROUTES.ideasPage);
     await searchListing(page, suffix);
-    await deleteFromListing(page, cardOf(page, 'ideas-pages', 'ideas-page-list-card', ideas.id), PAGE_ENDPOINTS.ideasPage, ideas.id);
+    await deleteFromListing(
+      page,
+      cardOf(page, 'ideas-pages', 'ideas-page-list-card', ideas.id),
+      PAGE_ENDPOINTS.ideasPage,
+      ideas.id
+    );
 
     expect(await api.statusOf(`${PAGE_ENDPOINTS.ideasPage}/${ideas.id}`)).toBe(404);
     for (const url of arquivos) await expectS3ObjectGone(url, 'mídia da página de ideias excluída');
   });
 
-  test('galeria de fotos: exclui pela listagem e apaga as fotos de todas as seções', async ({ page }) => {
+  test('galeria de fotos: exclui pela listagem e apaga as fotos de todas as seções', async ({
+    page,
+  }) => {
     const suffix = uniqueSuffix();
     const title = `E2E Excluir Galeria ${suffix}`;
     const gallery: ImagePageSeed = await seedImagePage(
       api,
       title,
       [
-        { caption: 'Seção 1', mediaItems: [uploadMedia('gal_a', 'Foto 1'), uploadMedia('gal_b', 'Foto 2')] },
+        {
+          caption: 'Seção 1',
+          mediaItems: [uploadMedia('gal_a', 'Foto 1'), uploadMedia('gal_b', 'Foto 2')],
+        },
         { caption: 'Seção 2', mediaItems: [uploadMedia('gal_c', 'Foto 3')] },
       ],
-      { gal_a: pngFile('foto-1.png'), gal_b: pngFile('foto-2.png'), gal_c: pngFile('foto-3.png') },
+      { gal_a: pngFile('foto-1.png'), gal_b: pngFile('foto-2.png'), gal_c: pngFile('foto-3.png') }
     );
     created.push({ path: PAGE_ENDPOINTS.imagePage, id: gallery.id });
     const arquivos = uploadedUrls(gallery.sections.flatMap((section) => section.mediaItems));
@@ -181,7 +212,12 @@ test.describe('Exclusão de páginas: a página sai e o arquivo sai junto', () =
 
     await page.goto(LISTING_ROUTES.imagePage);
     await searchListing(page, suffix);
-    await deleteFromListing(page, cardOf(page, 'image-pages', 'image-page-list-card', gallery.id), PAGE_ENDPOINTS.imagePage, gallery.id);
+    await deleteFromListing(
+      page,
+      cardOf(page, 'image-pages', 'image-page-list-card', gallery.id),
+      PAGE_ENDPOINTS.imagePage,
+      gallery.id
+    );
 
     expect(await api.statusOf(`${PAGE_ENDPOINTS.imagePage}/${gallery.id}`)).toBe(404);
     for (const url of arquivos) await expectS3ObjectGone(url, 'foto da galeria excluída');

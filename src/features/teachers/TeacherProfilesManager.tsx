@@ -1,24 +1,20 @@
-import React, { useMemo, useState } from "react";
-import { Grid2 } from "@mui/material";
+import React, { useMemo, useState } from 'react';
+import { Grid2 } from '@mui/material';
 
-import { useSelector } from "react-redux";
+import { useSelector } from 'react-redux';
 
-import {
-  ListingLayout,
-  ListingToolbar,
-  type ListingFilter,
-} from "@/components/common/listing";
-import ConfirmDialog from "@/components/common/modal/ConfirmDialog";
-import type { RootState } from "@/store/slices";
-import { clubLinkPermissionsOf } from "@/utils/clubLinkPermissions";
+import { ListingLayout, ListingToolbar, type ListingFilter } from '@/components/common/listing';
+import ConfirmDialog from '@/components/common/modal/ConfirmDialog';
+import type { RootState } from '@/store/slices';
+import { clubLinkPermissionsOf } from '@/utils/clubLinkPermissions';
 
-import TeacherCard from "./components/TeacherCard";
-import TeacherClubDialog from "./components/TeacherClubDialog";
-import TeacherViewDialog from "./components/TeacherViewDialog";
-import { useClubOptions, useTeacherMutations, useTeachers } from "./hooks";
-import { ANY_FILTER, TEACHERS_PAGE_SIZE_OPTIONS } from "./constants";
-import { clubLabel, teacherName } from "./utils";
-import type { TeacherResponse } from "./types";
+import TeacherCard from './components/TeacherCard';
+import TeacherClubDialog from './components/TeacherClubDialog';
+import TeacherViewDialog from './components/TeacherViewDialog';
+import { useClubOptions, useTeacherMutations, useTeachers } from './hooks';
+import { ANY_FILTER, TEACHERS_PAGE_SIZE_OPTIONS } from './constants';
+import { clubLabel, teacherName } from './utils';
+import type { TeacherResponse } from './types';
 
 export default function TeacherProfilesManager() {
   const role = useSelector((state: RootState) => state.auth.user?.role);
@@ -53,44 +49,42 @@ export default function TeacherProfilesManager() {
 
   const [viewing, setViewing] = useState<TeacherResponse | null>(null);
   const [editing, setEditing] = useState<TeacherResponse | null>(null);
-  const [confirmUnassign, setConfirmUnassign] =
-    useState<TeacherResponse | null>(null);
+  const [confirmUnassign, setConfirmUnassign] = useState<TeacherResponse | null>(null);
 
   const toolbarFilters = useMemo<ListingFilter[]>(
     () => [
       {
-        id: "active",
-        label: "Situação",
+        id: 'active',
+        label: 'Situação',
         value: filters.active === undefined ? ANY_FILTER : String(filters.active),
         options: [
-          { value: ANY_FILTER, label: "Ativos e inativos" },
-          { value: "true", label: "Ativos" },
-          { value: "false", label: "Inativos" },
+          { value: ANY_FILTER, label: 'Ativos e inativos' },
+          { value: 'true', label: 'Ativos' },
+          { value: 'false', label: 'Inativos' },
         ],
         onChange: (value) =>
           setFilters((current) => ({
             ...current,
-            active: value === ANY_FILTER ? undefined : value === "true",
+            active: value === ANY_FILTER ? undefined : value === 'true',
           })),
       },
       {
-        id: "hasClub",
-        label: "Vínculo",
-        value:
-          filters.hasClub === undefined ? ANY_FILTER : String(filters.hasClub),
+        id: 'hasClub',
+        label: 'Vínculo',
+        value: filters.hasClub === undefined ? ANY_FILTER : String(filters.hasClub),
         options: [
-          { value: ANY_FILTER, label: "Com e sem clubinho" },
-          { value: "true", label: "Com clubinho" },
-          { value: "false", label: "Sem clubinho" },
+          { value: ANY_FILTER, label: 'Com e sem clubinho' },
+          { value: 'true', label: 'Com clubinho' },
+          { value: 'false', label: 'Sem clubinho' },
         ],
         onChange: (value) =>
           setFilters((current) => ({
             ...current,
-            hasClub: value === ANY_FILTER ? undefined : value === "true",
+            hasClub: value === ANY_FILTER ? undefined : value === 'true',
           })),
       },
     ],
-    [filters, setFilters],
+    [filters, setFilters]
   );
 
   const reloadAll = () => {
@@ -128,12 +122,13 @@ export default function TeacherProfilesManager() {
   };
 
   return (
-    <ListingLayout data-testid="teachers-teacher-profiles-manager"
+    <ListingLayout
+      data-testid="teachers-teacher-profiles-manager"
       title="Professores"
       summary={
         total > 0
           ? `${total} professor(es) encontrado(s)`
-          : "Nenhum professor para os filtros atuais"
+          : 'Nenhum professor para os filtros atuais'
       }
       toolbar={
         <ListingToolbar
@@ -147,8 +142,8 @@ export default function TeacherProfilesManager() {
       loading={loading}
       error={error || clubsError || actionError}
       onDismissError={() => {
-        setError("");
-        setActionError("");
+        setError('');
+        setActionError('');
       }}
       itemCount={items.length}
       emptyTitle="Nenhum professor encontrado"
@@ -183,7 +178,7 @@ export default function TeacherProfilesManager() {
             onUnassign={() => setConfirmUnassign(editing)}
             onClose={() => {
               setEditing(null);
-              setActionError("");
+              setActionError('');
             }}
           />
 
@@ -192,10 +187,8 @@ export default function TeacherProfilesManager() {
             title="Desvincular clubinho"
             content={
               confirmUnassign
-                ? `Remover ${teacherName(confirmUnassign)} de ${clubLabel(
-                    confirmUnassign.club,
-                  )}?`
-                : ""
+                ? `Remover ${teacherName(confirmUnassign)} de ${clubLabel(confirmUnassign.club)}?`
+                : ''
             }
             confirmText="Desvincular"
             confirmColor="warning"

@@ -20,7 +20,12 @@ import { ReviewStagePanel } from './ReviewStagePanel';
 import { ReviewStageTabs } from './ReviewStageTabs';
 
 /** Review screen of one loaded lesson: layout only; decisions live in `useReviewWorkflow`. */
-export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: LessonReviewWorkspaceProps) {
+export function LessonReviewWorkspace({
+  lesson,
+  refetch,
+  notes,
+  onBack,
+}: LessonReviewWorkspaceProps) {
   const navigate = useNavigate();
   const review = useReviewWorkflow({ lesson, refetch, notes });
   const { mutations, dialogs, actions, preview, stage, publication } = review;
@@ -193,7 +198,11 @@ export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: Lesson
         </Stack>
       </Box>
 
-      <LessonReviewHistoryPanel lesson={lesson} data-testid="ai-lesson-review-history" defaultOpen />
+      <LessonReviewHistoryPanel
+        lesson={lesson}
+        data-testid="ai-lesson-review-history"
+        defaultOpen
+      />
 
       {review.decisionOpen && (review.canApprove || review.canRequestChanges) && (
         <ReviewMobileBar

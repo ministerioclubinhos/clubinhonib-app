@@ -1,12 +1,4 @@
-import {
-  Button,
-  FormControlLabel,
-  Grid2,
-  MenuItem,
-  Stack,
-  Switch,
-  TextField,
-} from '@mui/material';
+import { Button, FormControlLabel, Grid2, MenuItem, Stack, Switch, TextField } from '@mui/material';
 import { Refresh } from '@mui/icons-material';
 
 import { weekdayLabel } from '@/utils/dateUtils';
@@ -54,12 +46,7 @@ export function SummaryFilters({
   isRefreshing,
 }: SummaryFiltersProps) {
   return (
-    <Grid2
-      data-testid="club-weekly-summary-filters"
-      container
-      spacing={1}
-      alignItems="center"
-    >
+    <Grid2 data-testid="club-weekly-summary-filters" container spacing={1} alignItems="center">
       <Grid2 size={{ xs: 5, sm: 3, md: 2 }}>
         <TextField
           select
@@ -114,7 +101,9 @@ export function SummaryFilters({
                 checked={showFutureWeeks}
                 onChange={(event) => onShowFutureWeeksChange(event.target.checked)}
                 inputProps={
-                  { 'data-testid': 'club-weekly-summary-future-switch' } as React.InputHTMLAttributes<HTMLInputElement>
+                  {
+                    'data-testid': 'club-weekly-summary-future-switch',
+                  } as React.InputHTMLAttributes<HTMLInputElement>
                 }
               />
             }
@@ -130,7 +119,9 @@ export function SummaryFilters({
                   checked={showInactiveClubs}
                   onChange={(event) => onShowInactiveClubsChange(event.target.checked)}
                   inputProps={
-                    { 'data-testid': 'club-weekly-summary-inactive-switch' } as React.InputHTMLAttributes<HTMLInputElement>
+                    {
+                      'data-testid': 'club-weekly-summary-inactive-switch',
+                    } as React.InputHTMLAttributes<HTMLInputElement>
                   }
                 />
               }

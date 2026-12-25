@@ -1,14 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  Alert,
-  Box,
-  Button,
-  Grid2,
-  Paper,
-  Skeleton,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { Alert, Box, Button, Grid2, Paper, Skeleton, Stack, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
@@ -79,7 +70,10 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
         // O formulário de edição lê a página do store, que não é persistido.
         dispatch(setIdeasData(page));
       } catch (fetchError: unknown) {
-        if (active) setError(extractErrorMessage(fetchError, 'Não foi possível carregar esta página de ideias.'));
+        if (active)
+          setError(
+            extractErrorMessage(fetchError, 'Não foi possível carregar esta página de ideias.')
+          );
       } finally {
         if (active) setLoading(false);
       }
@@ -149,13 +143,19 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
       accent="#9333ea"
       backTo={TEACHER_LIST_PATH[MediaTargetType.IdeasPage]}
       backLabel="Voltar para Ideias"
-      title={loading ? 'Carregando...' : ideasPage?.title ?? 'Ideias'}
+      title={loading ? 'Carregando...' : (ideasPage?.title ?? 'Ideias')}
       subtitle={!loading && ideasPage ? pageSummaryLabel(sections.length, totalMedia) : undefined}
       actions={adminActions}
     >
       {ideasPage?.description && (
         <Typography
-          sx={{ mb: 2.5, maxWidth: 760, color: '#475569', fontSize: { xs: '0.95rem', md: '1rem' }, whiteSpace: 'pre-wrap' }}
+          sx={{
+            mb: 2.5,
+            maxWidth: 760,
+            color: '#475569',
+            fontSize: { xs: '0.95rem', md: '1rem' },
+            whiteSpace: 'pre-wrap',
+          }}
         >
           {ideasPage.description}
         </Typography>
@@ -167,7 +167,11 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
             severity="error"
             sx={{ mb: 2 }}
             action={
-              <Button color="inherit" size="small" onClick={() => navigate('/area-do-professor/ideias')}>
+              <Button
+                color="inherit"
+                size="small"
+                onClick={() => navigate('/area-do-professor/ideias')}
+              >
                 Ver ideias
               </Button>
             }
@@ -177,7 +181,11 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
         )}
 
         {loading && (
-          <Grid2 container spacing={{ xs: 1.5, md: 2 }} data-testid="page-view-ideas-material-viewpage-loading">
+          <Grid2
+            container
+            spacing={{ xs: 1.5, md: 2 }}
+            data-testid="page-view-ideas-material-viewpage-loading"
+          >
             {[0, 1, 2, 3].map((slot) => (
               <Grid2 key={slot} size={{ xs: 12, md: 6 }}>
                 <Skeleton variant="rounded" height={180} />
@@ -189,7 +197,12 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
         {!loading && !error && sections.length === 0 && (
           <Paper
             variant="outlined"
-            sx={{ p: { xs: 3, md: 5 }, borderRadius: 3, textAlign: 'center', borderStyle: 'dashed' }}
+            sx={{
+              p: { xs: 3, md: 5 },
+              borderRadius: 3,
+              textAlign: 'center',
+              borderStyle: 'dashed',
+            }}
           >
             <Typography variant="body1" color="text.secondary">
               Esta página ainda não tem seções publicadas.
@@ -230,7 +243,6 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
         onConfirm={handleDeletePage}
         loading={isDeleting}
       />
-
     </TeacherPageCard>
   );
 }

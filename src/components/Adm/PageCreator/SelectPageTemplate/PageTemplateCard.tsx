@@ -4,12 +4,10 @@ import { ChevronRight } from '@mui/icons-material';
 import { PageTemplateCardProps } from './types';
 
 /** Card clicável de um modelo de página, na grade de escolha. */
-export default function PageTemplateCard({
-  template,
-  onSelect,
-}: PageTemplateCardProps) {
+export default function PageTemplateCard({ template, onSelect }: PageTemplateCardProps) {
   return (
-    <Paper data-testid="adm-page-creator-select-page-template-page-template-card"
+    <Paper
+      data-testid="adm-page-creator-select-page-template-page-template-card"
       variant="outlined"
       sx={{
         height: '100%',
@@ -49,12 +47,7 @@ export default function PageTemplateCard({
           {template.title}
         </Typography>
 
-        <Typography
-          variant="body2"
-          color="text.secondary"
-          textAlign="left"
-          sx={{ flexGrow: 1 }}
-        >
+        <Typography variant="body2" color="text.secondary" textAlign="left" sx={{ flexGrow: 1 }}>
           {template.description}
         </Typography>
 

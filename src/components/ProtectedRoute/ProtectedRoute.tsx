@@ -1,10 +1,10 @@
-import React from "react";
-import { Navigate, Outlet, useLocation } from "react-router-dom";
-import { useSelector, useDispatch } from "react-redux";
-import { AppDispatch, RootState as RootStateType } from "@/store/slices";
-import { signOut } from "@/store/slices/auth/authSlice";
-import { Box, CircularProgress, Typography, Button } from "@mui/material";
-import { UserRole } from "@/types/shared";
+import React from 'react';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import { AppDispatch, RootState as RootStateType } from '@/store/slices';
+import { signOut } from '@/store/slices/auth/authSlice';
+import { Box, CircularProgress, Typography, Button } from '@mui/material';
+import { UserRole } from '@/types/shared';
 
 interface ProtectedRouteProps {
   requiredRole?: UserRole | UserRole[];
@@ -16,7 +16,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   requiredRole,
   // Perfil sem acesso vai para a página que explica o motivo; mandar para a
   // home sem aviso parecia um link quebrado.
-  redirectTo = "/acesso-negado",
+  redirectTo = '/acesso-negado',
   adminBypass = true,
 }) => {
   const location = useLocation();
@@ -32,13 +32,14 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (!initialized || loadingUser) {
     return (
-      <Box data-testid="protected-route"
+      <Box
+        data-testid="protected-route"
         sx={{
-          height: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
+          height: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
           gap: 3,
           px: 2,
         }}
@@ -57,7 +58,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
             '&:hover': {
               borderWidth: 2,
               bgcolor: 'rgba(211, 47, 47, 0.04)',
-            }
+            },
           }}
         >
           Sair
@@ -67,7 +68,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   }
 
   if (!isAuthenticated) {
-    return <Navigate data-testid="protected-route" to="/login" state={{ from: location }} replace />;
+    return (
+      <Navigate data-testid="protected-route" to="/login" state={{ from: location }} replace />
+    );
   }
 
   if (requiredRole) {
@@ -79,7 +82,14 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     }
 
     if (!userRole || !rolesArray.includes(userRole)) {
-      return <Navigate data-testid="protected-route" to={redirectTo} state={{ error: "Acesso negado" }} replace />;
+      return (
+        <Navigate
+          data-testid="protected-route"
+          to={redirectTo}
+          state={{ error: 'Acesso negado' }}
+          replace
+        />
+      );
     }
   }
 

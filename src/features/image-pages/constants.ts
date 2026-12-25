@@ -50,7 +50,6 @@ export const IMAGE_PAGE_SORT_OPTIONS = [
 /** Limite de caracteres do título da galeria e da legenda da seção. */
 export const IMAGE_TITLE_MAX_LENGTH = 255;
 
-
 /** A partir disto a busca por seção aparece. */
 export const IMAGE_SECTION_SEARCH_THRESHOLD = 6;
 

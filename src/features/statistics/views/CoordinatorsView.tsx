@@ -49,9 +49,11 @@ export const CoordinatorsView: React.FC<CoordinatorsViewProps> = ({ period }) =>
   const average = averageClubsPerCoordinator(rows);
 
   // Quem coordena clubinho que não lançou a pagela da semana passada.
-  const pendingIds = new Set(weeklyPagelaStatus(alertsData.weeks.previousQuery.data).missing.map((club) => club.clubId));
+  const pendingIds = new Set(
+    weeklyPagelaStatus(alertsData.weeks.previousQuery.data).missing.map((club) => club.clubId)
+  );
   const pendingCoordinators = (coordinators.data?.items ?? []).filter((coordinator) =>
-    coordinator.clubs.some((club) => pendingIds.has(club.id)),
+    coordinator.clubs.some((club) => pendingIds.has(club.id))
   );
   const noCoordinator = clubsWithoutCoordinator(clubs.data?.clubs ?? []);
   const alerts: AttentionItem[] = [];
@@ -64,9 +66,15 @@ export const CoordinatorsView: React.FC<CoordinatorsViewProps> = ({ period }) =>
     });
   }
   if (noCoordinator.length > 0) {
-    alerts.push({ key: 'no-coordinator', title: ALERT_TEXTS.noCoordinator(noCoordinator.length), names: noCoordinator.map(clubLabel) });
+    alerts.push({
+      key: 'no-coordinator',
+      title: ALERT_TEXTS.noCoordinator(noCoordinator.length),
+      names: noCoordinator.map(clubLabel),
+    });
   }
-  const clubsOf = new Map((coordinators.data?.items ?? []).map((coordinator) => [coordinator.id, coordinator.clubs]));
+  const clubsOf = new Map(
+    (coordinators.data?.items ?? []).map((coordinator) => [coordinator.id, coordinator.clubs])
+  );
 
   return (
     <DataState
@@ -77,8 +85,20 @@ export const CoordinatorsView: React.FC<CoordinatorsViewProps> = ({ period }) =>
     >
       <>
         <StatTileGrid>
-          <StatTile icon={<BadgeIcon />} tone={Tone.Info} testId="statistics-coordinators-total" title={COORDINATORS_TEXTS.totalTitle} value={rows.length} />
-          <StatTile testId="statistics-coordinators-with-clubs" icon={<HomeIcon />} tone={Tone.Success} title={COORDINATORS_TEXTS.withClubsTitle} value={withClubs.length} />
+          <StatTile
+            icon={<BadgeIcon />}
+            tone={Tone.Info}
+            testId="statistics-coordinators-total"
+            title={COORDINATORS_TEXTS.totalTitle}
+            value={rows.length}
+          />
+          <StatTile
+            testId="statistics-coordinators-with-clubs"
+            icon={<HomeIcon />}
+            tone={Tone.Success}
+            title={COORDINATORS_TEXTS.withClubsTitle}
+            value={withClubs.length}
+          />
           <StatTile
             testId="statistics-coordinators-without-clubs"
             icon={<LinkOffIcon />}
@@ -96,14 +116,27 @@ export const CoordinatorsView: React.FC<CoordinatorsViewProps> = ({ period }) =>
           />
         </StatTileGrid>
 
-        <Section testId="statistics-coordinators-attention" title={COORDINATORS_TEXTS.attentionTitle} tone={attentionTone(alerts)}>
+        <Section
+          testId="statistics-coordinators-attention"
+          title={COORDINATORS_TEXTS.attentionTitle}
+          tone={attentionTone(alerts)}
+        >
           <AttentionList items={alerts} allGoodText={COORDINATORS_TEXTS.attentionNone} />
         </Section>
 
-        <Section testId="statistics-coordinators-list" tone={Tone.Success} title={COORDINATORS_TEXTS.listTitle} help={COORDINATORS_TEXTS.listHelp}>
+        <Section
+          testId="statistics-coordinators-list"
+          tone={Tone.Success}
+          title={COORDINATORS_TEXTS.listTitle}
+          help={COORDINATORS_TEXTS.listHelp}
+        >
           <Box sx={{ display: 'grid', gap: 2 }}>
             {withClubs.map((row) => (
-              <Box key={row.id} data-testid="statistics-coordinators-row" sx={{ display: 'grid', gap: 0.75 }}>
+              <Box
+                key={row.id}
+                data-testid="statistics-coordinators-row"
+                sx={{ display: 'grid', gap: 0.75 }}
+              >
                 <RingList
                   items={[
                     {
@@ -130,13 +163,16 @@ export const CoordinatorsView: React.FC<CoordinatorsViewProps> = ({ period }) =>
                 </Box>
               </Box>
             ))}
-            {withClubs.length === 0 && <Typography color="text.secondary">{STATISTICS_TEXTS.empty}</Typography>}
+            {withClubs.length === 0 && (
+              <Typography color="text.secondary">{STATISTICS_TEXTS.empty}</Typography>
+            )}
           </Box>
         </Section>
 
         {withoutClubs.length > 0 && (
           <Section
-            testId="statistics-coordinators-without" tone={Tone.Warning}
+            testId="statistics-coordinators-without"
+            tone={Tone.Warning}
             title={COORDINATORS_TEXTS.withoutTitle}
             help={COORDINATORS_TEXTS.withoutHelp}
           >

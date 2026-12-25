@@ -27,7 +27,11 @@ const MediaShowcaseSection: React.FC = () => {
     .join(' · ');
 
   return (
-    <Box data-testid="home-media-showcase" component="section" sx={{ py: { xs: 5, md: 9 }, bgcolor: '#f6faf2' }}>
+    <Box
+      data-testid="home-media-showcase"
+      component="section"
+      sx={{ py: { xs: 5, md: 9 }, bgcolor: '#f6faf2' }}
+    >
       <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
         <Box
           sx={{
@@ -38,20 +42,43 @@ const MediaShowcaseSection: React.FC = () => {
           }}
         >
           <Box sx={{ order: { xs: 2, md: 1 } }}>
-            <Typography sx={{ color: '#4d9f1f', fontWeight: 800, fontSize: '0.8rem', letterSpacing: 1, textTransform: 'uppercase' }}>
+            <Typography
+              sx={{
+                color: '#4d9f1f',
+                fontWeight: 800,
+                fontSize: '0.8rem',
+                letterSpacing: 1,
+                textTransform: 'uppercase',
+              }}
+            >
               Galeria do Clubinho
             </Typography>
             <Typography
               variant="h2"
               component="h2"
-              sx={{ fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.6rem' }, fontWeight: 800, color: '#1f2d3d', lineHeight: 1.15, mt: 0.5 }}
+              sx={{
+                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.6rem' },
+                fontWeight: 800,
+                color: '#1f2d3d',
+                lineHeight: 1.15,
+                mt: 0.5,
+              }}
             >
               Momentos que fazem a diferença
             </Typography>
-            <Typography sx={{ mt: 1.5, color: '#475569', fontSize: { xs: '1rem', md: '1.1rem' }, lineHeight: 1.6 }}>
+            <Typography
+              sx={{
+                mt: 1.5,
+                color: '#475569',
+                fontSize: { xs: '1rem', md: '1.1rem' },
+                lineHeight: 1.6,
+              }}
+            >
               Veja fotos e vídeos dos nossos clubinhos, encontros e eventos.
             </Typography>
-            <Typography sx={{ mt: 1, color: '#64748b', fontWeight: 600, fontSize: '0.9rem' }}>{summary}</Typography>
+            <Typography sx={{ mt: 1, color: '#64748b', fontWeight: 600, fontSize: '0.9rem' }}>
+              {summary}
+            </Typography>
             <Button
               component={Link}
               to={PUBLIC_MEDIA_BASE_PATH}
@@ -92,7 +119,15 @@ const MediaShowcaseSection: React.FC = () => {
             }}
           >
             {covers.length === 0 ? (
-              <Box sx={{ display: 'grid', placeItems: 'center', borderRadius: 3, bgcolor: '#e4f3d8', color: '#4d9f1f' }}>
+              <Box
+                sx={{
+                  display: 'grid',
+                  placeItems: 'center',
+                  borderRadius: 3,
+                  bgcolor: '#e4f3d8',
+                  color: '#4d9f1f',
+                }}
+              >
                 <PhotoLibraryOutlinedIcon sx={{ fontSize: 72 }} />
               </Box>
             ) : (

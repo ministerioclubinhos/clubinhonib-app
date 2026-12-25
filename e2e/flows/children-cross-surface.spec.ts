@@ -1,8 +1,19 @@
 import { expect, test } from '@playwright/test';
 
 import { ApiClient } from '../support/api';
-import { COORDINATOR_EMAIL, COORDINATOR_PASSWORD, TEACHER_EMAIL, TEACHER_PASSWORD } from '../support/env';
-import { launchWindow, pagelasOf, removeChild, seedChild, type SeededChild } from '../support/children';
+import {
+  COORDINATOR_EMAIL,
+  COORDINATOR_PASSWORD,
+  TEACHER_EMAIL,
+  TEACHER_PASSWORD,
+} from '../support/env';
+import {
+  launchWindow,
+  pagelasOf,
+  removeChild,
+  seedChild,
+  type SeededChild,
+} from '../support/children';
 import { openCreateForm, saveButton } from '../support/pagela-ui';
 import { loginAs } from '../support/session';
 
@@ -19,7 +30,10 @@ const ROLES = [
 ] as const;
 
 for (const role of ROLES) {
-  test(`pagela lançada pelo ${role.label} aparece para o administrador`, async ({ browser, page: adminPage }) => {
+  test(`pagela lançada pelo ${role.label} aparece para o administrador`, async ({
+    browser,
+    page: adminPage,
+  }) => {
     const admin = await ApiClient.login();
     const scoped = await ApiClient.login(role.email, role.password).catch(() => null);
     test.skip(!scoped, `usuário de automação (${role.label}) não existe neste banco`);
@@ -55,8 +69,12 @@ for (const role of ROLES) {
         if (!reload) await adminPage.goto(`/area-das-criancas/${child.id}`);
         else await adminPage.reload();
         await expect(adminPage.getByTestId('pagela-teacher-pagela-card')).toHaveCount(1);
-        await expect(adminPage.getByTestId('pagela-authorship')).toContainText(`Lançada por ${me.name}`);
-        await expect(adminPage.getByTestId('pagela-teacher-pagela-card')).toContainText(`cruzado-${role.label}`);
+        await expect(adminPage.getByTestId('pagela-authorship')).toContainText(
+          `Lançada por ${me.name}`
+        );
+        await expect(adminPage.getByTestId('pagela-teacher-pagela-card')).toContainText(
+          `cruzado-${role.label}`
+        );
       }
     } finally {
       await removeChild(admin, child);

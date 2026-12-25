@@ -13,7 +13,11 @@ test.describe('Informativos: edição', () => {
 
   test.beforeAll(async () => {
     api = await ApiClient.login();
-    informative = await api.post<Informative>('/informatives', { title: `E2E Aviso ${suffix}`, description: 'Descrição original', public: false });
+    informative = await api.post<Informative>('/informatives', {
+      title: `E2E Aviso ${suffix}`,
+      description: 'Descrição original',
+      public: false,
+    });
   });
 
   test.afterAll(async () => {
@@ -46,21 +50,27 @@ test.describe('Informativos: edição', () => {
     await dialog.getByRole('button', { name: 'Salvar alterações' }).click();
     await expect(dialog).toBeHidden();
 
-    await expect.poll(async () => api.get<Informative>(`/informatives/${informative.id}`)).toMatchObject({
-      title: `E2E Aviso Editado ${suffix}`,
-      description: 'Descrição editada pelo Playwright',
-      public: true,
-    });
+    await expect
+      .poll(async () => api.get<Informative>(`/informatives/${informative.id}`))
+      .toMatchObject({
+        title: `E2E Aviso Editado ${suffix}`,
+        description: 'Descrição editada pelo Playwright',
+        public: true,
+      });
   });
 
   test('não salva com título vazio', async ({ page }) => {
     await page.goto('/adm/informativos');
     await searchListing(page, suffix);
-    await cardOf(page, 'informatives', 'informative-list-card', informative.id).getByRole('button', { name: 'Editar' }).click();
+    await cardOf(page, 'informatives', 'informative-list-card', informative.id)
+      .getByRole('button', { name: 'Editar' })
+      .click();
     const dialog = page.getByTestId('informatives-informative-form-dialog');
     await replaceText(dialog.getByLabel('Título'), '');
     await dialog.getByRole('button', { name: 'Salvar alterações' }).click();
     await expect(dialog).toBeVisible();
-    expect((await api.get<Informative>(`/informatives/${informative.id}`)).title).toContain('E2E Aviso');
+    expect((await api.get<Informative>(`/informatives/${informative.id}`)).title).toContain(
+      'E2E Aviso'
+    );
   });
 });

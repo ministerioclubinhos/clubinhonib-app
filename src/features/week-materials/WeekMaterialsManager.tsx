@@ -16,11 +16,7 @@ import {
   WEEK_MATERIAL_SORT_OPTIONS,
   weekMaterialEditPath,
 } from './constants';
-import {
-  useWeekMaterialById,
-  useWeekMaterialMutations,
-  useWeekMaterials,
-} from './hooks';
+import { useWeekMaterialById, useWeekMaterialMutations, useWeekMaterials } from './hooks';
 import type { WeekMaterialSummary } from './types';
 import { parseSortOption } from './utils';
 
@@ -54,8 +50,9 @@ export default function WeekMaterialsManager() {
 
   // O detalhe mostra as mídias, que a listagem não carrega: a página inteira
   // só é buscada quando o administrador abre o card.
-  const { material: details, loading: loadingDetails } =
-    useWeekMaterialById(detailsId ?? undefined);
+  const { material: details, loading: loadingDetails } = useWeekMaterialById(
+    detailsId ?? undefined
+  );
 
   const handleDelete = useCallback(async () => {
     if (!toDelete) return;
@@ -80,16 +77,14 @@ export default function WeekMaterialsManager() {
       label: 'Publicação',
       value: filters.currentWeek,
       options: [...WEEK_MATERIAL_CURRENT_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, currentWeek: value })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, currentWeek: value })),
     },
     {
       id: 'sort',
       label: 'Ordenar por',
       value: `${filters.sort}:${filters.order}`,
       options: [...WEEK_MATERIAL_SORT_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
     },
   ];
 
@@ -107,7 +102,8 @@ export default function WeekMaterialsManager() {
   );
 
   return (
-    <ListingLayout data-testid="week-materials-week-materials-manager"
+    <ListingLayout
+      data-testid="week-materials-week-materials-manager"
       title="Materiais semanais"
       summary={`${total} ${total === 1 ? 'página' : 'páginas'}`}
       toolbar={

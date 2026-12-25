@@ -60,7 +60,9 @@ for (const width of [360, 1440]) {
       await page.waitForTimeout(2200);
       // A versão nova chega pelo SSE: a tela bloqueia o salvamento antes do pedido.
       const saveButton = page.getByTestId('ai-lesson-save-edit');
-      await expect(page.getByRole('alert').filter({ hasText: 'versão mais nova em outra sessão' })).toBeVisible();
+      await expect(
+        page.getByRole('alert').filter({ hasText: 'versão mais nova em outra sessão' })
+      ).toBeVisible();
       await expect(saveButton).toBeDisabled();
       await expect(editor).toContainText('Edição local A');
       // E a API também recusa a base antiga: nada de escrita cega.
@@ -80,7 +82,9 @@ for (const width of [360, 1440]) {
       expect(JSON.stringify(persisted)).not.toContain('Escrita sobre base antiga');
 
       // Reaplicar pede confirmação e só então libera o salvamento sobre a atual.
-      await page.getByRole('button', { name: 'Reaplicar minha edição sobre a versão atual' }).click();
+      await page
+        .getByRole('button', { name: 'Reaplicar minha edição sobre a versão atual' })
+        .click();
       const confirm = page.getByTestId('ai-lesson-production-confirm-dialog');
       await expect(confirm).toContainText('serão sobrescritas');
       await confirm.getByRole('button', { name: /Reaplicar/ }).click();
@@ -90,10 +94,13 @@ for (const width of [360, 1440]) {
       );
       await saveButton.click();
       expect((await request).postDataJSON() as SaveTiptapPayload).toMatchObject({
-        lockVersion: savedB.stages.find((stage) => stage.type === LessonStageType.LESSON)?.lockVersion,
+        lockVersion: savedB.stages.find((stage) => stage.type === LessonStageType.LESSON)
+          ?.lockVersion,
       });
       await expect
-        .poll(async () => JSON.stringify((await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`)).stages))
+        .poll(async () =>
+          JSON.stringify((await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`)).stages)
+        )
         .toContain('Edição local A');
 
       await selectStudioStage(page, LessonStageType.STANDARD_GAME, width);
@@ -349,9 +356,9 @@ for (const target of [
         current = await pollStage(api, lesson.id, target);
       }
       // Na ordem do fluxo; o que ficou desatualizado é confirmado como válido.
-      const pending = STUDIO_STAGE_ORDER.map((type) => current.stages.find((stage) => stage.type === type)!).filter(
-        (stage) => ['DRAFT', 'STALE', 'CHANGES_REQUESTED'].includes(stage.status)
-      );
+      const pending = STUDIO_STAGE_ORDER.map(
+        (type) => current.stages.find((stage) => stage.type === type)!
+      ).filter((stage) => ['DRAFT', 'STALE', 'CHANGES_REQUESTED'].includes(stage.status));
       for (const item of pending) {
         const latest = (await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`)).stages.find(
           (stage) => stage.type === item.type
@@ -370,7 +377,9 @@ for (const target of [
       await expect(page.getByTestId('ai-lesson-review-approve')).toBeEnabled();
       await page.getByTestId('ai-lesson-review-approve').click();
       // A tela avisa e, havendo outro item pendente, avança para ele.
-      await expect(page.getByText(/” aprovado\. (Próximo item|Todos os itens|Não há outro)/)).toBeVisible();
+      await expect(
+        page.getByText(/” aprovado\. (Próximo item|Todos os itens|Não há outro)/)
+      ).toBeVisible();
       await openTab();
       await expect(
         page.getByTestId('ai-lessons-review-stage-panel').getByText('Item Aprovado')

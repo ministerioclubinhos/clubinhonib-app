@@ -10,7 +10,12 @@ interface PlayThumbnailImageProps {
 }
 
 /** Capa de vídeo que some (com substituto) em vez de mostrar imagem quebrada. */
-export default function PlayThumbnailImage({ src, fallback = null, sx, lazy = false }: PlayThumbnailImageProps) {
+export default function PlayThumbnailImage({
+  src,
+  fallback = null,
+  sx,
+  lazy = false,
+}: PlayThumbnailImageProps) {
   // Guardar o endereço que falhou deixa uma capa nova tentar de novo.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 

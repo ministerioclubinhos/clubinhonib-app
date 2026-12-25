@@ -42,13 +42,10 @@ export default function MeditationsManager() {
     refresh,
   } = useMeditations();
 
-  const { saving, actionError, setActionError, remove } =
-    useMeditationMutations(refresh);
+  const { saving, actionError, setActionError, remove } = useMeditationMutations(refresh);
 
   const [daysOf, setDaysOf] = useState<MeditationResponse | null>(null);
-  const [selectedDay, setSelectedDay] = useState<MeditationDayResponse | null>(
-    null,
-  );
+  const [selectedDay, setSelectedDay] = useState<MeditationDayResponse | null>(null);
   const [preview, setPreview] = useState<MeditationResponse | null>(null);
   const [toDelete, setToDelete] = useState<MeditationResponse | null>(null);
 
@@ -69,16 +66,14 @@ export default function MeditationsManager() {
       label: 'Período',
       value: filters.period,
       options: [...MEDITATION_PERIOD_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, period: value })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, period: value })),
     },
     {
       id: 'sort',
       label: 'Ordenar por',
       value: `${filters.sort}:${filters.order}`,
       options: [...MEDITATION_SORT_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
     },
   ];
 
@@ -95,7 +90,8 @@ export default function MeditationsManager() {
   );
 
   return (
-    <ListingLayout data-testid="meditations-meditations-manager"
+    <ListingLayout
+      data-testid="meditations-meditations-manager"
       title="Meditações"
       summary={`${total} ${total === 1 ? 'meditação' : 'meditações'}`}
       toolbar={

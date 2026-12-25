@@ -14,7 +14,11 @@ import {
   SourceType,
 } from '@/features/observability-audit/types';
 import type { AuditRecordResponse } from '@/features/observability-audit/types';
-import { ActorType as ActorTypeEnum, AuditActionType, RecordType } from '@/features/observability-audit/types';
+import {
+  ActorType as ActorTypeEnum,
+  AuditActionType,
+  RecordType,
+} from '@/features/observability-audit/types';
 import {
   actionTypeLabel,
   activeFilterCount,
@@ -55,9 +59,18 @@ const shared = { requestId: '', limit: 25 };
 test.describe('período', () => {
   test('defaultPeriod é esta semana, de domingo a sábado, no fuso local', () => {
     // 05/09/2026 é sábado; 09/09/2026 é quarta; 06/09/2026 é domingo.
-    expect(defaultPeriod(new Date(2026, 8, 5, 15, 30))).toEqual({ from: '2026-08-30', to: '2026-09-05' });
-    expect(defaultPeriod(new Date(2026, 8, 9, 0, 5))).toEqual({ from: '2026-09-06', to: '2026-09-12' });
-    expect(defaultPeriod(new Date(2026, 8, 6, 23, 59))).toEqual({ from: '2026-09-06', to: '2026-09-12' });
+    expect(defaultPeriod(new Date(2026, 8, 5, 15, 30))).toEqual({
+      from: '2026-08-30',
+      to: '2026-09-05',
+    });
+    expect(defaultPeriod(new Date(2026, 8, 9, 0, 5))).toEqual({
+      from: '2026-09-06',
+      to: '2026-09-12',
+    });
+    expect(defaultPeriod(new Date(2026, 8, 6, 23, 59))).toEqual({
+      from: '2026-09-06',
+      to: '2026-09-12',
+    });
   });
 
   test('toLocalDateInput e localDayBoundary cobrem o dia inteiro sem deslocamento', () => {
@@ -78,7 +91,10 @@ test.describe('período', () => {
       expect(ok.to).toBe(new Date(2026, 8, 5, 23, 59, 59, 999).toISOString());
     }
     expect(validatePeriod('2026-09-05', '2026-09-05')).toMatchObject({ ok: true });
-    expect(validatePeriod('', '2026-09-05')).toMatchObject({ ok: false, message: 'Informe o dia inicial e o dia final' });
+    expect(validatePeriod('', '2026-09-05')).toMatchObject({
+      ok: false,
+      message: 'Informe o dia inicial e o dia final',
+    });
     expect(validatePeriod('2026-09-06', '2026-09-05')).toMatchObject({
       ok: false,
       message: 'O dia inicial não pode ser depois do dia final',
@@ -94,7 +110,9 @@ test.describe('período', () => {
 
 test.describe('query builders', () => {
   test('observabilidade: from, to, page, limit e só filtros preenchidos', () => {
-    expect(buildObservabilityQuery(period, shared, { level: '', errorCode: '  ', sourceType: '' }, 1)).toEqual({
+    expect(
+      buildObservabilityQuery(period, shared, { level: '', errorCode: '  ', sourceType: '' }, 1)
+    ).toEqual({
       from: period.from,
       to: period.to,
       page: 1,
@@ -105,8 +123,8 @@ test.describe('query builders', () => {
         period,
         { requestId: ' 7C9E6679-7425-40de-944b-e07fc1f90ae7 ', limit: 50 },
         { level: ObservabilityLevel.Error, errorCode: 'int_9001', sourceType: SourceType.Job },
-        3,
-      ),
+        3
+      )
     ).toEqual({
       from: period.from,
       to: period.to,
@@ -120,13 +138,25 @@ test.describe('query builders', () => {
   });
 
   test('observabilidade: valor fora do enum não é enviado', () => {
-    const query = buildObservabilityQuery(period, shared, { level: 'trace', errorCode: '', sourceType: 'ftp' }, 1);
+    const query = buildObservabilityQuery(
+      period,
+      shared,
+      { level: 'trace', errorCode: '', sourceType: 'ftp' },
+      1
+    );
     expect(query).not.toHaveProperty('level');
     expect(query).not.toHaveProperty('sourceType');
   });
 
   test('auditoria: filtros allowlisted, sem vazio, com a página pedida', () => {
-    expect(buildAuditQuery(period, shared, { actorName: '', actorId: '', actorRole: '', outcome: '', actionName: '', sourceType: '' }, 1)).toEqual({
+    expect(
+      buildAuditQuery(
+        period,
+        shared,
+        { actorName: '', actorId: '', actorRole: '', outcome: '', actionName: '', sourceType: '' },
+        1
+      )
+    ).toEqual({
       from: period.from,
       to: period.to,
       page: 1,
@@ -136,9 +166,16 @@ test.describe('query builders', () => {
       buildAuditQuery(
         period,
         { requestId: '7c9e6679-7425-40de-944b-e07fc1f90ae7', limit: 10 },
-        { actorName: ' Maria ', actorId: '3f2504e0-4f89-41d3-9a0c-0305e82c3301', actorRole: UserRole.ADMIN, outcome: AuditOutcome.Denied, actionName: ' ClubsModule.ClubsController.create ', sourceType: SourceType.Http },
-        2,
-      ),
+        {
+          actorName: ' Maria ',
+          actorId: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+          actorRole: UserRole.ADMIN,
+          outcome: AuditOutcome.Denied,
+          actionName: ' ClubsModule.ClubsController.create ',
+          sourceType: SourceType.Http,
+        },
+        2
+      )
     ).toEqual({
       from: period.from,
       to: period.to,
@@ -152,7 +189,21 @@ test.describe('query builders', () => {
       actionName: 'ClubsModule.ClubsController.create',
       sourceType: SourceType.Http,
     });
-    expect(buildAuditQuery(period, shared, { actorName: '', actorId: '', actorRole: 'chefe', outcome: 'meh', actionName: '', sourceType: '' }, 1)).toEqual({
+    expect(
+      buildAuditQuery(
+        period,
+        shared,
+        {
+          actorName: '',
+          actorId: '',
+          actorRole: 'chefe',
+          outcome: 'meh',
+          actionName: '',
+          sourceType: '',
+        },
+        1
+      )
+    ).toEqual({
       from: period.from,
       to: period.to,
       page: 1,
@@ -161,7 +212,12 @@ test.describe('query builders', () => {
   });
 
   test('queryKeyOf muda quando qualquer campo muda', () => {
-    const a = buildAuditQuery(period, shared, { actorName: '', actorId: '', actorRole: '', outcome: '', actionName: '', sourceType: '' }, 1);
+    const a = buildAuditQuery(
+      period,
+      shared,
+      { actorName: '', actorId: '', actorRole: '', outcome: '', actionName: '', sourceType: '' },
+      1
+    );
     const b = { ...a, limit: 50 };
     expect(queryKeyOf(a)).not.toBe(queryKeyOf(b));
     expect(queryKeyOf(a)).toBe(queryKeyOf({ ...a }));
@@ -177,8 +233,12 @@ test.describe('paginação e toolbar', () => {
   });
 
   test('activeFilterCount conta só o preenchido e defaultBaseFilters começa limpo', () => {
-    expect(activeFilterCount({ requestId: '' }, { level: '', errorCode: '', sourceType: '' })).toBe(0);
-    expect(activeFilterCount({ requestId: 'r' }, { level: 'error', errorCode: ' ', sourceType: '' })).toBe(2);
+    expect(activeFilterCount({ requestId: '' }, { level: '', errorCode: '', sourceType: '' })).toBe(
+      0
+    );
+    expect(
+      activeFilterCount({ requestId: 'r' }, { level: 'error', errorCode: ' ', sourceType: '' })
+    ).toBe(2);
     const base = defaultBaseFilters(new Date(2026, 8, 5, 15, 30));
     expect(base).toEqual({ from: '2026-08-30', to: '2026-09-05', requestId: '', limit: 25 });
   });
@@ -187,7 +247,9 @@ test.describe('paginação e toolbar', () => {
 test.describe('formatadores', () => {
   test('data/hora em pt-BR com data, hora e segundos', () => {
     expect(formatDateTime('2026-09-05T12:34:56.000Z', 'UTC')).toBe('05/09/2026, 12:34:56');
-    expect(formatDateTime('2026-09-05T12:34:56.000Z', 'America/Sao_Paulo')).toBe('05/09/2026, 09:34:56');
+    expect(formatDateTime('2026-09-05T12:34:56.000Z', 'America/Sao_Paulo')).toBe(
+      '05/09/2026, 09:34:56'
+    );
     expect(formatDateTime(null)).toBe(EMPTY_VALUE);
     expect(formatDateTime('nada')).toBe(EMPTY_VALUE);
   });
@@ -223,11 +285,16 @@ test.describe('formatadores', () => {
 
 test.describe('rótulos de enums', () => {
   test('cada valor conhecido recebe rótulo', () => {
-    for (const level of Object.values(ObservabilityLevel)) expect(levelLabel(level)).not.toContain(UNKNOWN_LABEL);
-    for (const source of Object.values(SourceType)) expect(sourceTypeLabel(source)).not.toContain(UNKNOWN_LABEL);
-    for (const actor of Object.values(ActorType)) expect(actorTypeLabel(actor)).not.toContain(UNKNOWN_LABEL);
-    for (const outcome of Object.values(AuditOutcome)) expect(outcomeLabel(outcome)).not.toContain(UNKNOWN_LABEL);
-    for (const role of Object.values(UserRole)) expect(roleLabel(role)).not.toContain(UNKNOWN_LABEL);
+    for (const level of Object.values(ObservabilityLevel))
+      expect(levelLabel(level)).not.toContain(UNKNOWN_LABEL);
+    for (const source of Object.values(SourceType))
+      expect(sourceTypeLabel(source)).not.toContain(UNKNOWN_LABEL);
+    for (const actor of Object.values(ActorType))
+      expect(actorTypeLabel(actor)).not.toContain(UNKNOWN_LABEL);
+    for (const outcome of Object.values(AuditOutcome))
+      expect(outcomeLabel(outcome)).not.toContain(UNKNOWN_LABEL);
+    for (const role of Object.values(UserRole))
+      expect(roleLabel(role)).not.toContain(UNKNOWN_LABEL);
     expect(actionTypeLabel('http_request')).toBe('Requisição HTTP');
     expect(levelLabel(ObservabilityLevel.Error)).toBe('Erro');
     expect(outcomeLabel(AuditOutcome.NotFound)).toBe('Não encontrado');
@@ -251,7 +318,10 @@ test.describe('rótulos de enums', () => {
       email: 'nao@deveria.estar',
       token: 'segredo',
     } as unknown as AuditRecordResponse;
-    const rendered = [describeActor(record.actorType, record.actorRole), truncateText(record.actionName)].join(' ');
+    const rendered = [
+      describeActor(record.actorType, record.actorRole),
+      truncateText(record.actionName),
+    ].join(' ');
     expect(rendered).not.toContain('nao@deveria.estar');
     expect(rendered).not.toContain('segredo');
   });
@@ -328,7 +398,10 @@ test.describe('campos do modal de detalhes', () => {
     });
     const byKey = Object.fromEntries(fields.map((f) => [f.key, f]));
     expect(byKey.outcome.value).toBe('Negado');
-    expect(byKey['action-name']).toMatchObject({ value: 'ClubsModule.ClubsController.create', wide: true });
+    expect(byKey['action-name']).toMatchObject({
+      value: 'ClubsModule.ClubsController.create',
+      wide: true,
+    });
     expect(byKey['action-type'].value).toBe('Requisição HTTP');
     expect(byKey['resource-id']).toMatchObject({ value: 'club-1', copyable: true });
     expect(byKey.duration.value).toBe('1,5 s');
@@ -356,8 +429,15 @@ test.describe('filtros de texto', () => {
     const query = buildAuditQuery(
       period,
       { requestId: 'meio-uuid', limit: 25 },
-      { actorName: 'M', actorId: '7c9e', actorRole: '', outcome: '', actionName: '<x>', sourceType: '' },
-      1,
+      {
+        actorName: 'M',
+        actorId: '7c9e',
+        actorRole: '',
+        outcome: '',
+        actionName: '<x>',
+        sourceType: '',
+      },
+      1
     );
     expect(query).toEqual({ from: period.from, to: period.to, page: 1, limit: 25 });
   });

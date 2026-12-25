@@ -73,15 +73,20 @@ export default function ClubinhoFeedView(_props: ClubinhoFeedViewProps) {
   } = useClubinhoFeed();
 
   const { isCelebrated, toggleCelebration, markStoryViewed } = useFeedCelebrations();
-  const handleCelebrate = useCallback(async (sectionId: string) => {
-    if (!isAuthenticated || !feedPageId) return;
-    try {
-      await apiToggleFeedCelebration(feedPageId, sectionId);
-      toggleCelebration(sectionId);
-      // Refresh obtains the server-authoritative names and total.
-      await refreshFeed();
-    } catch { /* Keep current state if the request fails. */ }
-  }, [feedPageId, isAuthenticated, refreshFeed, toggleCelebration]);
+  const handleCelebrate = useCallback(
+    async (sectionId: string) => {
+      if (!isAuthenticated || !feedPageId) return;
+      try {
+        await apiToggleFeedCelebration(feedPageId, sectionId);
+        toggleCelebration(sectionId);
+        // Refresh obtains the server-authoritative names and total.
+        await refreshFeed();
+      } catch {
+        /* Keep current state if the request fails. */
+      }
+    },
+    [feedPageId, isAuthenticated, refreshFeed, toggleCelebration]
+  );
 
   const [viewMode, setViewMode] = useState<FeedViewMode>(FeedViewMode.TIMELINE);
   const [searchQuery, setSearchQuery] = useState('');

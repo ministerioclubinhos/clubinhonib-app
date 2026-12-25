@@ -14,9 +14,7 @@ import {
   validateForm,
 } from '@/features/documents/utils';
 
-const buildResponse = (
-  overrides: Partial<DocumentResponse> = {},
-): DocumentResponse => ({
+const buildResponse = (overrides: Partial<DocumentResponse> = {}): DocumentResponse => ({
   id: 'doc-1',
   name: 'Manual do professor',
   description: 'Guia completo',
@@ -115,7 +113,7 @@ test.describe('contrato de /documents', () => {
         file,
         storedMedia: null,
       },
-      'doc-1',
+      'doc-1'
     );
 
     expect(formData.get('file')).toBe(file);
@@ -129,10 +127,7 @@ test.describe('contrato de /documents', () => {
 
   test('não envia id no corpo quando está criando', () => {
     const formData = buildDocumentFormData(linkValues());
-    const payload = JSON.parse(String(formData.get('documentData'))) as Record<
-      string,
-      unknown
-    >;
+    const payload = JSON.parse(String(formData.get('documentData'))) as Record<string, unknown>;
 
     expect(payload).not.toHaveProperty('id');
     expect(formData.get('file')).toBeNull();

@@ -27,8 +27,8 @@ export type Paginated<T> = {
 };
 
 /** Campo de ordenação aceito pela API. */
-export type ContactSortField = "createdAt" | "name" | "email";
-export type ContactSortOrder = "ASC" | "DESC";
+export type ContactSortField = 'createdAt' | 'name' | 'email';
+export type ContactSortOrder = 'ASC' | 'DESC';
 
 /** Filtros da listagem. */
 export type ContactFilters = {
@@ -49,4 +49,4 @@ export type ContactsQueryParams = {
 /** Resposta das rotas que só confirmam a operação. */
 export type ApiMessage = { message: string };
 
-export type SnackbarKind = "success" | "error";
+export type SnackbarKind = 'success' | 'error';

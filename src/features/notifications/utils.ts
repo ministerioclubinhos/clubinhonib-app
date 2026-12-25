@@ -79,8 +79,7 @@ export function detectNovelty(
   const longAbsence =
     state.lastCheckedAt !== null && now - state.lastCheckedAt > NOTIFICATIONS_LONG_ABSENCE_MS;
   const fresh = recent.filter((item) => !state.seen.includes(item.id));
-  const wholeWindowIsNew =
-    fresh.length >= NOTIFICATIONS_RECENT_WINDOW && state.seen.length > 0;
+  const wholeWindowIsNew = fresh.length >= NOTIFICATIONS_RECENT_WINDOW && state.seen.length > 0;
   if (longAbsence || wholeWindowIsNew) return { state: next, fresh: [] };
   return { state: next, fresh };
 }

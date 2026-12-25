@@ -1,4 +1,4 @@
-import { UserRole } from "@/types/shared";
+import { UserRole } from '@/types/shared';
 
 /**
  * Contratos de usuários.
@@ -24,15 +24,9 @@ export type UserResponse = {
 };
 
 /** Campo de ordenação aceito por `GET /users` (`UserSortField`). */
-export type UserSortField =
-  | "name"
-  | "email"
-  | "phone"
-  | "role"
-  | "createdAt"
-  | "updatedAt";
+export type UserSortField = 'name' | 'email' | 'phone' | 'role' | 'createdAt' | 'updatedAt';
 
-export type UserSortOrder = "ASC" | "DESC";
+export type UserSortOrder = 'ASC' | 'DESC';
 
 /** Metadados da paginação (`UsersPageMetaDto`). */
 export type UsersPageMeta = {

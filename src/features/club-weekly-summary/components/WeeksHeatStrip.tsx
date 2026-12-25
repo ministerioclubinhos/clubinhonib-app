@@ -26,11 +26,7 @@ interface WeeksHeatStripProps {
  * semanas cabem de uma vez, e a semana que correu mal salta à vista antes de
  * qualquer rolagem.
  */
-export function WeeksHeatStrip({
-  weeks,
-  selectedWeeks,
-  onSelectWeek,
-}: WeeksHeatStripProps) {
+export function WeeksHeatStrip({ weeks, selectedWeeks, onSelectWeek }: WeeksHeatStripProps) {
   const theme = useTheme();
   const selected = new Set(selectedWeeks);
 
@@ -49,15 +45,12 @@ export function WeeksHeatStrip({
           O ano letivo de uma vez
         </Typography>
         <Typography variant="caption" color="text.secondary">
-          Cada quadrado é uma semana, pintada pela situação mais grave entre os
-          clubinhos. Toque para saltar até ela.
+          Cada quadrado é uma semana, pintada pela situação mais grave entre os clubinhos. Toque
+          para saltar até ela.
         </Typography>
       </Stack>
 
-      <Box
-        role="list"
-        sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}
-      >
+      <Box role="list" sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
         {weeks.map((week) => {
           const status = weekOverallStatus(week);
           const color = statusColor(theme, status);
@@ -93,9 +86,7 @@ export function WeeksHeatStrip({
                   bgcolor: alpha(color, isSelected ? 0.45 : 0.18),
                   color: theme.palette.text.primary,
                   border: `1px solid ${alpha(color, isSelected ? 1 : 0.35)}`,
-                  outline: isCurrent
-                    ? `2px solid ${theme.palette.primary.main}`
-                    : 'none',
+                  outline: isCurrent ? `2px solid ${theme.palette.primary.main}` : 'none',
                   outlineOffset: 1,
                   fontSize: '0.65rem',
                   fontWeight: 700,

@@ -14,7 +14,12 @@ const longDocument = (type: LessonStageType): TiptapDocument => {
       ...(base.content ?? []),
       ...Array.from({ length: 80 }, (_, index) => ({
         type: 'paragraph',
-        content: [{ type: 'text', text: `Parágrafo ${index}: conteúdo longo para editar durante a rolagem.` }],
+        content: [
+          {
+            type: 'text',
+            text: `Parágrafo ${index}: conteúdo longo para editar durante a rolagem.`,
+          },
+        ],
       })),
     ],
   };

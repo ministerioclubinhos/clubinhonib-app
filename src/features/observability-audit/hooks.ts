@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useAbortController, useDebouncedValue } from '@/hooks';
-import { extractErrorMessage, getApiErrorCode, getHttpStatus, isCancelledRequest } from '@/utils/apiError';
+import {
+  extractErrorMessage,
+  getApiErrorCode,
+  getHttpStatus,
+  isCancelledRequest,
+} from '@/utils/apiError';
 
 import {
   apiDeleteAuditRange,
@@ -31,8 +36,19 @@ import {
   validatePeriod,
 } from './utils';
 
-const INITIAL_OBSERVABILITY_FILTERS: ObservabilityFilters = { level: '', errorCode: '', sourceType: '' };
-const INITIAL_AUDIT_FILTERS: AuditFilters = { actorName: '', actorId: '', actorRole: '', outcome: '', actionName: '', sourceType: '' };
+const INITIAL_OBSERVABILITY_FILTERS: ObservabilityFilters = {
+  level: '',
+  errorCode: '',
+  sourceType: '',
+};
+const INITIAL_AUDIT_FILTERS: AuditFilters = {
+  actorName: '',
+  actorId: '',
+  actorRole: '',
+  outcome: '',
+  actionName: '',
+  sourceType: '',
+};
 
 const HTTP_FORBIDDEN = 403;
 const FIRST_PAGE = 1;
@@ -134,7 +150,10 @@ export function usePagedRecords<TQuery extends object, TItem>({
     return undefined;
   }, [enabled, queryKey, page, refreshToken, reloadToken, errorMessage, nextController]);
 
-  const setPage = useCallback((next: number) => setPageState({ key: queryKey, page: Math.max(FIRST_PAGE, next) }), [queryKey]);
+  const setPage = useCallback(
+    (next: number) => setPageState({ key: queryKey, page: Math.max(FIRST_PAGE, next) }),
+    [queryKey]
+  );
   const retry = useCallback(() => setReloadToken((token) => token + 1), []);
 
   return {
@@ -169,7 +188,12 @@ interface DeletionOptions<TItem> {
  * a lista é recarregada em seguida. O erro fica no `actionError`, e a tela o
  * mostra no próprio painel.
  */
-export function useRecordsDeletion<TItem>({ deleteOne, deleteRange, validPeriod, refresh }: DeletionOptions<TItem>) {
+export function useRecordsDeletion<TItem>({
+  deleteOne,
+  deleteRange,
+  validPeriod,
+  refresh,
+}: DeletionOptions<TItem>) {
   const [deleting, setDeleting] = useState(false);
   const [actionError, setActionError] = useState('');
 
@@ -188,13 +212,16 @@ export function useRecordsDeletion<TItem>({ deleteOne, deleteRange, validPeriod,
         setDeleting(false);
       }
     },
-    [refresh],
+    [refresh]
   );
 
   const removeOne = useCallback((item: TItem) => run(() => deleteOne(item)), [run, deleteOne]);
   const removeRange = useCallback(
-    () => (validPeriod ? run(() => deleteRange(validPeriod.from, validPeriod.to)) : Promise.resolve(null)),
-    [run, deleteRange, validPeriod],
+    () =>
+      validPeriod
+        ? run(() => deleteRange(validPeriod.from, validPeriod.to))
+        : Promise.resolve(null),
+    [run, deleteRange, validPeriod]
   );
 
   return { deleting, actionError, setActionError, removeOne, removeRange };
@@ -206,7 +233,10 @@ function useBaseFilters() {
   const [refreshToken, setRefreshToken] = useState(0);
   // Só o que é digitado espera a pessoa terminar; período e limite valem na hora.
   const debouncedRequestId = useDebouncedValue(base.requestId);
-  const period: PeriodValidation = useMemo(() => validatePeriod(base.from, base.to), [base.from, base.to]);
+  const period: PeriodValidation = useMemo(
+    () => validatePeriod(base.from, base.to),
+    [base.from, base.to]
+  );
   // A mensagem de erro é imediata; a consulta espera a digitação parar, porque
   // o seletor passa por datas intermediárias (dia, depois mês, depois ano).
   const settledFrom = useDebouncedValue(base.from);
@@ -216,8 +246,20 @@ function useBaseFilters() {
     return period.ok && settled.ok ? { from: settled.from, to: settled.to } : null;
   }, [period, settledFrom, settledTo]);
   const refresh = useCallback(() => setRefreshToken((token) => token + 1), []);
-  const setLimit = useCallback((limit: number) => setBase((previous) => ({ ...previous, limit })), []);
-  return { base, setBase, setLimit, period, validPeriod, debouncedRequestId, refreshToken, refresh };
+  const setLimit = useCallback(
+    (limit: number) => setBase((previous) => ({ ...previous, limit })),
+    []
+  );
+  return {
+    base,
+    setBase,
+    setLimit,
+    period,
+    validPeriod,
+    debouncedRequestId,
+    refreshToken,
+    refresh,
+  };
 }
 
 /** Aba de observabilidade: toolbar própria + listagem paginada. */
@@ -233,9 +275,9 @@ export function useObservabilityPanel() {
         validPeriod ?? { from: '', to: '' },
         { requestId: debouncedRequestId, limit: base.limit },
         { ...specific, errorCode: debouncedErrorCode },
-        page,
+        page
       ),
-    [validPeriod, debouncedRequestId, base.limit, specific, debouncedErrorCode],
+    [validPeriod, debouncedRequestId, base.limit, specific, debouncedErrorCode]
   );
 
   const records = usePagedRecords<ReturnType<typeof buildQuery>, ObservabilityRecordResponse>({
@@ -283,10 +325,23 @@ export function useAuditPanel() {
       buildAuditQuery(
         validPeriod ?? { from: '', to: '' },
         { requestId: debouncedRequestId, limit: base.limit },
-        { ...specific, actorId: debouncedActorId, actorName: debouncedActorName, actionName: debouncedActionName },
-        page,
+        {
+          ...specific,
+          actorId: debouncedActorId,
+          actorName: debouncedActorName,
+          actionName: debouncedActionName,
+        },
+        page
       ),
-    [validPeriod, debouncedRequestId, base.limit, specific, debouncedActorId, debouncedActorName, debouncedActionName],
+    [
+      validPeriod,
+      debouncedRequestId,
+      base.limit,
+      specific,
+      debouncedActorId,
+      debouncedActorName,
+      debouncedActionName,
+    ]
   );
 
   const records = usePagedRecords<ReturnType<typeof buildQuery>, AuditRecordResponse>({

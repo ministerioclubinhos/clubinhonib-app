@@ -1,9 +1,9 @@
-import { useCallback, useState } from "react";
+import { useCallback, useState } from 'react';
 
-import { extractErrorMessage } from "@/utils/apiError";
+import { extractErrorMessage } from '@/utils/apiError';
 
-import { apiUnsubscribeFromNotices } from "./api";
-import type { UnsubscribeStatus } from "./types";
+import { apiUnsubscribeFromNotices } from './api';
+import type { UnsubscribeStatus } from './types';
 
 /**
  * O descadastro dos avisos.
@@ -13,30 +13,27 @@ import type { UnsubscribeStatus } from "./types";
  * abertura tiraria da lista quem nunca tocou no link.
  */
 export function useUnsubscribeFromNotices(token: string | null) {
-  const [status, setStatus] = useState<UnsubscribeStatus>("idle");
-  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<UnsubscribeStatus>('idle');
+  const [message, setMessage] = useState('');
 
   const unsubscribe = useCallback(async () => {
     if (!token) {
-      setStatus("error");
-      setMessage("Link de descadastro inválido ou incompleto.");
+      setStatus('error');
+      setMessage('Link de descadastro inválido ou incompleto.');
       return;
     }
 
-    setStatus("loading");
-    setMessage("");
+    setStatus('loading');
+    setMessage('');
 
     try {
       const result = await apiUnsubscribeFromNotices(token);
-      setStatus("done");
+      setStatus('done');
       setMessage(result.message);
     } catch (err: unknown) {
-      setStatus("error");
+      setStatus('error');
       setMessage(
-        extractErrorMessage(
-          err,
-          "Não foi possível concluir o descadastro. Tente novamente.",
-        ),
+        extractErrorMessage(err, 'Não foi possível concluir o descadastro. Tente novamente.')
       );
     }
   }, [token]);

@@ -1,7 +1,7 @@
-import api from "@/config/axiosConfig";
+import api from '@/config/axiosConfig';
 
-import { CONTACTS_ENDPOINT } from "./constants";
-import { buildContactsQuery } from "./utils";
+import { CONTACTS_ENDPOINT } from './constants';
+import { buildContactsQuery } from './utils';
 import type {
   ApiMessage,
   ContactFilters,
@@ -9,7 +9,7 @@ import type {
   ContactSortField,
   ContactSortOrder,
   Paginated,
-} from "./types";
+} from './types';
 
 /** Página de contatos, com busca e filtros aplicados pela API. */
 export async function apiFetchContacts(
@@ -20,45 +20,33 @@ export async function apiFetchContacts(
     sort?: ContactSortField;
     order?: ContactSortOrder;
   },
-  options?: { signal?: AbortSignal },
+  options?: { signal?: AbortSignal }
 ): Promise<Paginated<ContactResponse>> {
-  const { data } = await api.get<Paginated<ContactResponse>>(
-    CONTACTS_ENDPOINT,
-    { params: buildContactsQuery(args), signal: options?.signal },
-  );
+  const { data } = await api.get<Paginated<ContactResponse>>(CONTACTS_ENDPOINT, {
+    params: buildContactsQuery(args),
+    signal: options?.signal,
+  });
   return data;
 }
 
 export async function apiFetchContact(id: string): Promise<ContactResponse> {
-  const { data } = await api.get<ContactResponse>(
-    `${CONTACTS_ENDPOINT}/${id}`,
-  );
+  const { data } = await api.get<ContactResponse>(`${CONTACTS_ENDPOINT}/${id}`);
   return data;
 }
 
 /** Quantos contatos aguardam leitura. */
 export async function apiCountUnreadContacts(): Promise<{ unread: number }> {
-  const { data } = await api.get<{ unread: number }>(
-    `${CONTACTS_ENDPOINT}/unread-count`,
-  );
+  const { data } = await api.get<{ unread: number }>(`${CONTACTS_ENDPOINT}/unread-count`);
   return data;
 }
 
-export async function apiMarkContactAsRead(
-  id: string,
-): Promise<ContactResponse> {
-  const { data } = await api.patch<ContactResponse>(
-    `${CONTACTS_ENDPOINT}/${id}/read`,
-  );
+export async function apiMarkContactAsRead(id: string): Promise<ContactResponse> {
+  const { data } = await api.patch<ContactResponse>(`${CONTACTS_ENDPOINT}/${id}/read`);
   return data;
 }
 
-export async function apiMarkContactAsUnread(
-  id: string,
-): Promise<ContactResponse> {
-  const { data } = await api.patch<ContactResponse>(
-    `${CONTACTS_ENDPOINT}/${id}/unread`,
-  );
+export async function apiMarkContactAsUnread(id: string): Promise<ContactResponse> {
+  const { data } = await api.patch<ContactResponse>(`${CONTACTS_ENDPOINT}/${id}/unread`);
   return data;
 }
 

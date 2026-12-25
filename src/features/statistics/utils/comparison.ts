@@ -16,11 +16,17 @@ const shiftDays = (date: Date, days: number): Date => {
 };
 
 /** O recorte de datas já decorrido: o fim nunca passa de hoje. */
-export function elapsedRange(period: PeriodShortcut, today: Date = new Date()): PeriodDates | undefined {
+export function elapsedRange(
+  period: PeriodShortcut,
+  today: Date = new Date()
+): PeriodDates | undefined {
   const range = getPeriodDates(period, undefined, undefined, today);
   if (!range) return undefined;
   const todayIso = toIso(today);
-  return { startDate: range.startDate, endDate: range.endDate > todayIso ? todayIso : range.endDate };
+  return {
+    startDate: range.startDate,
+    endDate: range.endDate > todayIso ? todayIso : range.endDate,
+  };
 }
 
 /**
@@ -30,7 +36,10 @@ export function elapsedRange(period: PeriodShortcut, today: Date = new Date()): 
  * Semana → semana passada; mês → mês passado; 30 dias → os 30 anteriores;
  * ano → o ano passado até a mesma data.
  */
-export function previousRange(period: PeriodShortcut, today: Date = new Date()): PeriodDates | undefined {
+export function previousRange(
+  period: PeriodShortcut,
+  today: Date = new Date()
+): PeriodDates | undefined {
   const current = elapsedRange(period, today);
   if (!current) return undefined;
   const start = fromIso(current.startDate);
@@ -42,12 +51,20 @@ export function previousRange(period: PeriodShortcut, today: Date = new Date()):
     case PeriodShortcut.THIS_MONTH: {
       const prevStart = new Date(start.getFullYear(), start.getMonth() - 1, 1);
       const lastDay = new Date(prevStart.getFullYear(), prevStart.getMonth() + 1, 0).getDate();
-      const prevEnd = new Date(prevStart.getFullYear(), prevStart.getMonth(), Math.min(end.getDate(), lastDay));
+      const prevEnd = new Date(
+        prevStart.getFullYear(),
+        prevStart.getMonth(),
+        Math.min(end.getDate(), lastDay)
+      );
       return { startDate: toIso(prevStart), endDate: toIso(prevEnd) };
     }
     case PeriodShortcut.THIS_YEAR: {
       const prevStart = new Date(start.getFullYear() - 1, 0, 1);
-      const prevEnd = new Date(end.getFullYear() - 1, end.getMonth(), Math.min(end.getDate(), new Date(end.getFullYear() - 1, end.getMonth() + 1, 0).getDate()));
+      const prevEnd = new Date(
+        end.getFullYear() - 1,
+        end.getMonth(),
+        Math.min(end.getDate(), new Date(end.getFullYear() - 1, end.getMonth() + 1, 0).getDate())
+      );
       return { startDate: toIso(prevStart), endDate: toIso(prevEnd) };
     }
     default: {

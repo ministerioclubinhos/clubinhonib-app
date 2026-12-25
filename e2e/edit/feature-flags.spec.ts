@@ -13,7 +13,13 @@ test.describe('Feature flags: edição', () => {
 
   test.beforeAll(async () => {
     api = await ApiClient.login();
-    flag = await api.post<Flag>('/feature-flags', { key, name: `E2E Flag ${key}`, description: 'Original', enabled: false, targetRoles: ['admin'] });
+    flag = await api.post<Flag>('/feature-flags', {
+      key,
+      name: `E2E Flag ${key}`,
+      description: 'Original',
+      enabled: false,
+      targetRoles: ['admin'],
+    });
   });
 
   test.afterAll(async () => {
@@ -37,7 +43,13 @@ test.describe('Feature flags: edição', () => {
     await dialog.getByRole('button', { name: 'Salvar alterações' }).click();
     await expect(dialog).toBeHidden();
 
-    await expect.poll(async () => api.get<Flag>(`/feature-flags/${key}`)).toMatchObject({ name: `E2E Flag Editada ${key}`, description: 'Descrição editada', enabled: true });
+    await expect
+      .poll(async () => api.get<Flag>(`/feature-flags/${key}`))
+      .toMatchObject({
+        name: `E2E Flag Editada ${key}`,
+        description: 'Descrição editada',
+        enabled: true,
+      });
   });
 
   test('o interruptor do card desliga e liga a flag', async ({ page }) => {
@@ -46,8 +58,12 @@ test.describe('Feature flags: edição', () => {
     const card = cardOf(page, 'feature-flags', 'feature-flag-list-card', flag.id);
     const toggle = card.getByRole('checkbox', { name: /Alternar/ });
     await toggle.click();
-    await expect.poll(async () => (await api.get<Flag>(`/feature-flags/${key}`)).enabled).toBe(false);
+    await expect
+      .poll(async () => (await api.get<Flag>(`/feature-flags/${key}`)).enabled)
+      .toBe(false);
     await toggle.click();
-    await expect.poll(async () => (await api.get<Flag>(`/feature-flags/${key}`)).enabled).toBe(true);
+    await expect
+      .poll(async () => (await api.get<Flag>(`/feature-flags/${key}`)).enabled)
+      .toBe(true);
   });
 });

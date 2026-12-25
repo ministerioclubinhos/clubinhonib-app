@@ -1,9 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { MediaItem } from '@/store/slices/types';
-import type {
-  MeditationDayResponse,
-  MeditationResponse,
-} from '@/features/meditations/types';
+import type { MeditationDayResponse, MeditationResponse } from '@/features/meditations/types';
 
 export type WeekDay = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday';
 

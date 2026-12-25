@@ -1,10 +1,7 @@
 import api from '@/config/axiosConfig';
 
 import { CLUB_WEEKLY_SUMMARY_ENDPOINT } from './constants';
-import type {
-  ClubWeeklySummaryQuery,
-  ClubWeeklySummaryResponse,
-} from './types';
+import type { ClubWeeklySummaryQuery, ClubWeeklySummaryResponse } from './types';
 
 /**
  * O resumo semanal dos clubinhos que a sessão enxerga.
@@ -14,11 +11,11 @@ import type {
  */
 export async function apiGetClubWeeklySummary(
   query: ClubWeeklySummaryQuery,
-  signal?: AbortSignal,
+  signal?: AbortSignal
 ): Promise<ClubWeeklySummaryResponse> {
-  const { data } = await api.get<ClubWeeklySummaryResponse>(
-    CLUB_WEEKLY_SUMMARY_ENDPOINT,
-    { params: query, signal },
-  );
+  const { data } = await api.get<ClubWeeklySummaryResponse>(CLUB_WEEKLY_SUMMARY_ENDPOINT, {
+    params: query,
+    signal,
+  });
   return data;
 }

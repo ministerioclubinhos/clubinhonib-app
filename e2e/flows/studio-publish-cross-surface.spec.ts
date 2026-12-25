@@ -6,7 +6,11 @@ import {
   OBSERVABILITY_AUDIT_ROUTE,
   OBSERVABILITY_AUDIT_TEST_IDS,
 } from '@/features/observability-audit/constants';
-import { AuditOutcome, type AuditRecordResponse, type PaginatedResponse } from '@/features/observability-audit/types';
+import {
+  AuditOutcome,
+  type AuditRecordResponse,
+  type PaginatedResponse,
+} from '@/features/observability-audit/types';
 import type { WeekMaterialResponse } from '@/features/week-materials/types';
 import { UserRole } from '@/types/shared';
 import { ApiClient } from '../support/api';
@@ -54,7 +58,7 @@ async function expectRoleSees(
   role: Role,
   material: WeekMaterialResponse,
   term: string,
-  cover: string,
+  cover: string
 ) {
   const [email, password] = CREDENTIALS[role];
   const page = await loginAs(browser, email, password);
@@ -65,9 +69,13 @@ async function expectRoleSees(
   const image = card.getByTestId('week-material-gallery-cover');
   await expect(image).toHaveAttribute('src', cover);
   await expect
-    .poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0))
+    .poll(() =>
+      image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)
+    )
     .toBe(true);
-  const ratio = await image.evaluate((element: HTMLImageElement) => element.naturalWidth / element.naturalHeight);
+  const ratio = await image.evaluate(
+    (element: HTMLImageElement) => element.naturalWidth / element.naturalHeight
+  );
   expect(ratio).toBeCloseTo(3 / 2, 2);
 
   // O banner da Área do Professor aponta para a semana atual: esta página.
@@ -78,7 +86,10 @@ async function expectRoleSees(
 
   // Abre a página pública do material e confere um PDF da lição.
   await openGallery(page, term);
-  await page.getByTestId(`week-material-gallery-card-${material.route.id}`).getByTestId('week-material-gallery-open').click();
+  await page
+    .getByTestId(`week-material-gallery-card-${material.route.id}`)
+    .getByTestId('week-material-gallery-open')
+    .click();
   await expect(page).toHaveURL(new RegExp(`/materiais-semanais/${material.id}$`));
   await page.reload();
   await expect(page).toHaveURL(new RegExp(`/materiais-semanais/${material.id}$`));
@@ -116,9 +127,12 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
 
   test.afterAll(async () => {
     test.setTimeout(180_000);
-    for (const id of materialIds) await api.delete(`/week-material-pages/${id}`).catch(() => undefined);
+    for (const id of materialIds)
+      await api.delete(`/week-material-pages/${id}`).catch(() => undefined);
     if (previousCurrentId)
-      await api.post(`/week-material-pages/current-week/${previousCurrentId}`).catch(() => undefined);
+      await api
+        .post(`/week-material-pages/current-week/${previousCurrentId}`)
+        .catch(() => undefined);
     if (lesson) {
       await removeStudioLesson(api, lesson);
       if (lesson.coverImageUrl) {
@@ -139,9 +153,13 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
     // Cada aprovação avança sozinha para o próximo item pendente.
     for (let approved = 0; approved < PDF_COUNT; approved += 1) {
       const approve = page.getByTestId('ai-lesson-review-approve');
-      await expect(approve, `item ${approved + 1} sem botão de aprovar habilitado`).toBeEnabled({ timeout: 60_000 });
+      await expect(approve, `item ${approved + 1} sem botão de aprovar habilitado`).toBeEnabled({
+        timeout: 60_000,
+      });
       const response = page.waitForResponse(
-        (res) => res.request().method() === 'POST' && res.url().endsWith(`/api/v1/lessons/${lesson.id}/stages/approve`),
+        (res) =>
+          res.request().method() === 'POST' &&
+          res.url().endsWith(`/api/v1/lessons/${lesson.id}/stages/approve`),
         { timeout: 120_000 }
       );
       await approve.click();
@@ -158,12 +176,15 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
     await expect(dialog).toBeVisible();
     await expect(dialog.getByTestId('ai-lesson-publish-preview')).toBeVisible({ timeout: 60_000 });
     const publishResponse = page.waitForResponse(
-      (res) => res.request().method() === 'POST' && res.url().endsWith(`/api/v1/lessons/${lesson.id}/publish-week-material`),
+      (res) =>
+        res.request().method() === 'POST' &&
+        res.url().endsWith(`/api/v1/lessons/${lesson.id}/publish-week-material`),
       { timeout: 300_000 }
     );
     let publishedAt = 0;
     page.on('response', (res) => {
-      if (res.url().endsWith(`/api/v1/lessons/${lesson.id}/publish-week-material`)) publishedAt = Date.now();
+      if (res.url().endsWith(`/api/v1/lessons/${lesson.id}/publish-week-material`))
+        publishedAt = Date.now();
     });
     const routesReloaded = page.waitForResponse(
       (res) =>
@@ -192,14 +213,17 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
     if (!cover) throw new Error('A lição gerada no modo fake ficou sem capa.');
     await expectS3ObjectPresent(cover, 'Capa gerada da lição');
 
-    let material = await api.get<WeekMaterialResponse>(`/week-material-pages/${published.weekMaterialId}`);
+    let material = await api.get<WeekMaterialResponse>(
+      `/week-material-pages/${published.weekMaterialId}`
+    );
     expect(material.currentWeek).toBe(false);
     expect(material.route.public).toBe(true);
     expect(await api.get<{ image: string }>(`/routes/${material.route.id}`)).toMatchObject({
       image: cover,
     });
     expect(material.documents).toHaveLength(PDF_COUNT);
-    for (const document of material.documents) await expectS3ObjectPresent(document.url, `PDF ${document.title}`);
+    for (const document of material.documents)
+      await expectS3ObjectPresent(document.url, `PDF ${document.title}`);
 
     // Semana atual pela tela do Estúdio.
     await page.getByTestId('ai-lesson-published-set-current-week').click();
@@ -208,14 +232,19 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
     await currentDialog.getByTestId('ai-lesson-current-week-confirm-dialog-confirm').click();
     await expect(page.getByTestId('ai-lesson-published-set-current-week')).toHaveCount(0);
     await expect
-      .poll(async () => (await api.get<WeekMaterialResponse>(`/week-material-pages/${material.id}`)).currentWeek)
+      .poll(
+        async () =>
+          (await api.get<WeekMaterialResponse>(`/week-material-pages/${material.id}`)).currentWeek
+      )
       .toBe(true);
     material = await api.get<WeekMaterialResponse>(`/week-material-pages/${material.id}`);
 
     // Painel: a página nasce em Materiais Semanais, marcada como a da semana.
     await page.goto('/adm/paginas-materiais-semanais');
     await searchListing(page, lesson.theme);
-    await expect(cardOf(page, 'week-materials', 'week-material-list-card', material.id)).toBeVisible();
+    await expect(
+      cardOf(page, 'week-materials', 'week-material-list-card', material.id)
+    ).toBeVisible();
 
     for (const role of ['professor', 'coordenador'] as const) {
       await expectRoleSees(browser, role, material, lesson.theme, cover);
@@ -229,18 +258,20 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
         to: new Date().toISOString(),
         requestId,
       });
-    await expect.poll(async () => (await findAudit()).data).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          requestId,
-          actorRole: UserRole.ADMIN,
-          handlerName: 'publish',
-          httpMethod: 'POST',
-          outcome: AuditOutcome.Succeeded,
-          resourceId: lesson.id,
-        }),
-      ])
-    );
+    await expect
+      .poll(async () => (await findAudit()).data)
+      .toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            requestId,
+            actorRole: UserRole.ADMIN,
+            handlerName: 'publish',
+            httpMethod: 'POST',
+            outcome: AuditOutcome.Succeeded,
+            resourceId: lesson.id,
+          }),
+        ])
+      );
     const audit = (await findAudit()).data.find((event) => event.handlerName === 'publish');
     if (!audit) throw new Error(`Publicação ausente na auditoria: ${requestId}`);
     await page.setViewportSize({ width: 1440, height: 1000 });
@@ -248,9 +279,14 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
     await page.getByTestId('observability-audit-tab-audit').click();
     await page.getByTestId('audit-records-request-id').fill(requestId);
     await page.getByTestId(OBSERVABILITY_AUDIT_TEST_IDS.auditRefresh).click();
-    const auditedPublish = page.getByTestId(`${OBSERVABILITY_AUDIT_TEST_IDS.auditRow}-${audit.eventId}`);
+    const auditedPublish = page.getByTestId(
+      `${OBSERVABILITY_AUDIT_TEST_IDS.auditRow}-${audit.eventId}`
+    );
     await expect(auditedPublish).toBeVisible();
-    await expectNoHorizontalOverflow(page, auditedPublish.getByTestId('audit-record-route-template'));
+    await expectNoHorizontalOverflow(
+      page,
+      auditedPublish.getByTestId('audit-record-route-template')
+    );
     await page.screenshot({
       path: testInfo.outputPath('studio-publicacao-auditoria-desktop.png'),
       fullPage: true,
@@ -286,7 +322,9 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
     const confirm = page.getByTestId('modal-delete-confirm-dialog');
     await expect(confirm).toBeVisible();
     const deleted = page.waitForResponse(
-      (res) => res.request().method() === 'DELETE' && res.url().endsWith(`/week-material-pages/${material.id}`),
+      (res) =>
+        res.request().method() === 'DELETE' &&
+        res.url().endsWith(`/week-material-pages/${material.id}`),
       { timeout: 120_000 }
     );
     await confirm.getByTestId('modal-delete-confirm-dialog-confirm').click();
@@ -295,7 +333,8 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
     materialIds.delete(material.id);
 
     expect(await api.statusOf(`/week-material-pages/${material.id}`)).toBe(404);
-    for (const document of material.documents) await expectS3ObjectGone(document.url, `PDF ${document.title}`);
+    for (const document of material.documents)
+      await expectS3ObjectGone(document.url, `PDF ${document.title}`);
     if (!lesson.coverImageUrl) throw new Error('A lição de teste ficou sem capa.');
     await expectS3ObjectPresent(lesson.coverImageUrl, 'Capa da lição após exclusão do material');
     for (const role of ['professor', 'coordenador'] as const) {
@@ -304,15 +343,21 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
 
     // A lição continua publicada e mostra a recuperação, também depois de recarregar.
     await page.goto(`/adm/estudio/revisao/${lesson.id}`);
-    await expect(page.getByTestId('ai-lesson-published-missing-notice')).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByTestId('ai-lesson-published-missing-notice')).toBeVisible({
+      timeout: 60_000,
+    });
     await page.reload();
-    await expect(page.getByTestId('ai-lesson-published-missing-notice')).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByTestId('ai-lesson-published-missing-notice')).toBeVisible({
+      timeout: 60_000,
+    });
 
     await page.getByTestId('ai-lesson-republish').click();
     const dialog = page.getByTestId('ai-lesson-publish-confirm-dialog');
     await expect(dialog).toBeVisible();
     const republished = page.waitForResponse(
-      (res) => res.request().method() === 'POST' && res.url().endsWith(`/api/v1/lessons/${lesson.id}/publish-week-material`),
+      (res) =>
+        res.request().method() === 'POST' &&
+        res.url().endsWith(`/api/v1/lessons/${lesson.id}/publish-week-material`),
       { timeout: 300_000 }
     );
     await dialog.getByTestId('ai-lesson-publish-confirm-dialog-confirm').click();
@@ -321,9 +366,14 @@ test.describe('Estúdio → Materiais semanais → Área do Professor', () => {
     expect(body.weekMaterialId).not.toBe(material.id);
     await expect(page.getByTestId('ai-lesson-published-notice')).toBeVisible({ timeout: 60_000 });
 
-    const again = await api.get<WeekMaterialResponse>(`/week-material-pages/${body.weekMaterialId}`);
+    const again = await api.get<WeekMaterialResponse>(
+      `/week-material-pages/${body.weekMaterialId}`
+    );
     expect(again.documents).toHaveLength(PDF_COUNT);
-    for (const document of again.documents) await expectS3ObjectPresent(document.url, `PDF republicado ${document.title}`);
-    expect((await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`)).weekMaterialId).toBe(body.weekMaterialId);
+    for (const document of again.documents)
+      await expectS3ObjectPresent(document.url, `PDF republicado ${document.title}`);
+    expect((await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`)).weekMaterialId).toBe(
+      body.weekMaterialId
+    );
   });
 });

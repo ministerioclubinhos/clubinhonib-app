@@ -51,14 +51,19 @@ test.describe('Painel do Estúdio', () => {
     await expect(metric('CHANGES')).toContainText(String(count('CHANGES_REQUESTED')));
     await expect(metric('PRODUCTION')).toContainText(String(count('DRAFT', 'IN_PROGRESS')));
     await expect(metric('REVIEW')).toContainText(String(count('PACKAGE_READY', 'IN_REVIEW')));
-    await expect(metric('READY')).toContainText(String(count('READY_FOR_PUBLICATION', 'PUBLISHING')));
+    await expect(metric('READY')).toContainText(
+      String(count('READY_FOR_PUBLICATION', 'PUBLISHING'))
+    );
     await expect(metric('PUBLISHED')).toContainText(String(count('PUBLISHED')));
     await expect(page.getByTestId('ai-lessons-hub-summary')).toContainText(`${dashboard.total} `);
 
     await metric('PUBLISHED').click();
     await expect(page).toHaveURL(/\/adm\/estudio\/licoes\?status=PUBLISHED$/);
     // A lista abre já filtrada: só publicadas, na mesma quantidade do painel.
-    const listed = await api.get<{ total: number }>('/api/v1/lessons', { status: 'PUBLISHED', limit: 6 });
+    const listed = await api.get<{ total: number }>('/api/v1/lessons', {
+      status: 'PUBLISHED',
+      limit: 6,
+    });
     expect(listed.total).toBe(count('PUBLISHED'));
     await expect(page.getByRole('combobox').filter({ hasText: 'Publicado' })).toBeVisible();
   });
@@ -77,15 +82,22 @@ test.describe('Painel do Estúdio', () => {
     await expect(items).toHaveCount(Math.min(dashboard.active.length, QUEUE_LIMIT));
     // Toda lição da fila está em andamento na API, e tem botão e etapas.
     const activeIds = new Set(dashboard.active.map((lesson) => lesson.id));
-    for (const testId of await items.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-testid')))) {
+    for (const testId of await items.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('data-testid'))
+    )) {
       expect(activeIds.has((testId ?? '').replace('ai-lessons-hub-queue-item-', ''))).toBe(true);
     }
     const first = items.first();
-    await expect(first.getByTestId('ai-lessons-hub-pipeline').getByRole('listitem').first()).toBeVisible();
+    await expect(
+      first.getByTestId('ai-lessons-hub-pipeline').getByRole('listitem').first()
+    ).toBeVisible();
     await expect(first.getByText(/de \d+ etapas concluídas/)).toBeVisible();
 
     // O botão leva direto à lição, na etapa que precisa de atenção.
-    const firstId = ((await first.getAttribute('data-testid')) ?? '').replace('ai-lessons-hub-queue-item-', '');
+    const firstId = ((await first.getAttribute('data-testid')) ?? '').replace(
+      'ai-lessons-hub-queue-item-',
+      ''
+    );
     await page.getByTestId(`ai-lessons-hub-queue-action-${firstId}`).click();
     await expect(page).toHaveURL(new RegExp(`/adm/estudio/(licoes|revisao)/${firstId}`));
   });
@@ -120,7 +132,7 @@ test.describe('Painel do Estúdio', () => {
 
     const ranks = await items.evaluateAll(
       (nodes, known) => nodes.map((node) => known.indexOf(node.getAttribute('data-action') ?? '')),
-      order,
+      order
     );
     expect(ranks.every((rank) => rank >= 0)).toBe(true);
     expect(ranks.length).toBeGreaterThanOrEqual(2);
@@ -144,7 +156,12 @@ test.describe('Painel do Estúdio', () => {
       ['Orientações', /\/adm\/estudio\/orientacoes$/],
     ] as const) {
       await page.goto('/adm/estudio');
-      await page.getByRole('banner').or(page.locator('header')).getByRole('link', { name }).first().click();
+      await page
+        .getByRole('banner')
+        .or(page.locator('header'))
+        .getByRole('link', { name })
+        .first()
+        .click();
       await expect(page).toHaveURL(url);
     }
   });
@@ -155,7 +172,11 @@ for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/adm/estudio');
 
-    for (const id of ['ai-lessons-hub-queue', 'ai-lessons-hub-published', 'ai-lessons-hub-reference']) {
+    for (const id of [
+      'ai-lessons-hub-queue',
+      'ai-lessons-hub-published',
+      'ai-lessons-hub-reference',
+    ]) {
       const panel = page.getByTestId(id);
       await expect(panel).toBeVisible();
       const bounds = await panel.evaluate((element) => {
@@ -173,11 +194,12 @@ for (const width of [320, 375, 768, 1440]) {
     }
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
-      ),
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
+      )
     ).toBe(false);
     // Alvos de toque do tamanho certo no celular.
     const action = page.locator('[data-testid^="ai-lessons-hub-queue-action-"]').first();
-    if (await action.count()) expect((await action.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    if (await action.count())
+      expect((await action.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
 }

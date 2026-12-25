@@ -55,7 +55,7 @@ export interface WeekColumn {
  */
 export function toWeekColumns(
   weeks: readonly WeeklyPagelaStats[] | undefined,
-  max: number = WEEK_COLUMNS_MAX,
+  max: number = WEEK_COLUMNS_MAX
 ): WeekColumn[] {
   return [...(weeks ?? [])]
     .sort((a, b) => a.year - b.year || a.week - b.week)
@@ -88,7 +88,7 @@ export interface CoordinatorRow {
  */
 export function buildCoordinatorRows(
   coordinators: readonly CoordinatorResponse[],
-  clubs: readonly ClubStat[],
+  clubs: readonly ClubStat[]
 ): CoordinatorRow[] {
   const statsByClub = new Map(clubs.map((club) => [club.clubId, club]));
 
@@ -104,14 +104,17 @@ export function buildCoordinatorRows(
       clubsCount: coordinator.clubs.length,
       childrenCount: owned.reduce((sum, club) => sum + club.children.active, 0),
       presence: weightedAverageRate(
-        owned.map((club) => ({ total: club.performance.totalPagelas, rate: club.performance.presenceRate })),
-        (row) => row.rate,
+        owned.map((club) => ({
+          total: club.performance.totalPagelas,
+          rate: club.performance.presenceRate,
+        })),
+        (row) => row.rate
       ),
     };
   });
 
   return rows.sort((a, b) => {
-    if ((a.clubsCount > 0) !== (b.clubsCount > 0)) return a.clubsCount > 0 ? -1 : 1;
+    if (a.clubsCount > 0 !== b.clubsCount > 0) return a.clubsCount > 0 ? -1 : 1;
     return (b.presence ?? -1) - (a.presence ?? -1) || a.name.localeCompare(b.name, 'pt-BR');
   });
 }
@@ -154,6 +157,7 @@ export function rateToTone(rate: number | null | undefined): Tone {
 
 /** Sinal de uma variação: sobe é verde, desce é vermelho, igual é neutro. */
 export function deltaTone(delta: number | null | undefined): Tone {
-  if (delta === null || delta === undefined || !Number.isFinite(delta) || delta === 0) return Tone.Neutral;
+  if (delta === null || delta === undefined || !Number.isFinite(delta) || delta === 0)
+    return Tone.Neutral;
   return delta > 0 ? Tone.Success : Tone.Error;
 }

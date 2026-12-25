@@ -1,10 +1,6 @@
 import { UserRole } from '@/types/shared';
 
-import {
-  FeatureProfileRuleKind,
-  type FeatureFlagAudience,
-  type FeatureProfileRule,
-} from './types';
+import { FeatureProfileRuleKind, type FeatureFlagAudience, type FeatureProfileRule } from './types';
 
 /** Caminho base dos endpoints de feature flags. */
 export const FEATURE_FLAGS_ENDPOINT = '/feature-flags';

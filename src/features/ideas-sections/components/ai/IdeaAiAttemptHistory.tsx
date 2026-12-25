@@ -9,7 +9,11 @@ import {
   Typography,
 } from '@mui/material';
 import { IdeaAiScope, type IdeaAiAttemptHistoryProps } from '../../types';
-import { IDEA_AI_ERROR_LABELS, IDEA_AI_RESULT_STATUSES, IDEA_AI_SCOPE_LABELS } from '../../ai-constants';
+import {
+  IDEA_AI_ERROR_LABELS,
+  IDEA_AI_RESULT_STATUSES,
+  IDEA_AI_SCOPE_LABELS,
+} from '../../ai-constants';
 import { formatDateTime } from '../../utils';
 import IdeaAiStatusChip from './IdeaAiStatusChip';
 
@@ -58,7 +62,10 @@ export default function IdeaAiAttemptHistory({
                   {!attempt.countsTowardLimit ? ' · não conta no limite' : ''}
                 </Typography>
                 {attempt.instructions && (
-                  <Typography variant="body2" sx={{ fontStyle: 'italic', overflowWrap: 'anywhere' }}>
+                  <Typography
+                    variant="body2"
+                    sx={{ fontStyle: 'italic', overflowWrap: 'anywhere' }}
+                  >
                     Orientação: “{attempt.instructions}”
                   </Typography>
                 )}

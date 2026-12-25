@@ -1,4 +1,4 @@
-import type { Gender } from "./constants";
+import type { Gender } from './constants';
 
 /**
  * Contratos de crianças.
@@ -8,7 +8,7 @@ import type { Gender } from "./constants";
  */
 
 /** Decisão da criança. Espelha o enum `DecisionType` da API. */
-export type DecisionType = "ACCEPTED" | "RECONCILED";
+export type DecisionType = 'ACCEPTED' | 'RECONCILED';
 
 /**
  * Quem gravou um registro (`RecordAuthorDto`).
@@ -107,14 +107,14 @@ export type ChildListItem = {
 
 /** Campo de ordenação aceito pela API (`ChildSortField`). */
 export type ChildSortField =
-  | "attendance"
-  | "name"
-  | "birthDate"
-  | "joinedAt"
-  | "createdAt"
-  | "updatedAt";
+  | 'attendance'
+  | 'name'
+  | 'birthDate'
+  | 'joinedAt'
+  | 'createdAt'
+  | 'updatedAt';
 
-export type ChildSortOrder = "ASC" | "DESC";
+export type ChildSortOrder = 'ASC' | 'DESC';
 
 /** Metadados da paginação (`ChildrenPageMetaDto`). */
 export type ChildrenPageMeta = {

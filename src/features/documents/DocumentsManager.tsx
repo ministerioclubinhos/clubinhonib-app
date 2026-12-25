@@ -38,8 +38,7 @@ export default function DocumentsManager() {
     refresh,
   } = useDocuments();
 
-  const { saving, actionError, setActionError, save, remove } =
-    useDocumentMutations(refresh);
+  const { saving, actionError, setActionError, save, remove } = useDocumentMutations(refresh);
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<DocumentResponse | null>(null);
@@ -59,7 +58,7 @@ export default function DocumentsManager() {
 
   const handleSubmit = useCallback(
     (values: DocumentFormValues) => save(values, editing?.id),
-    [save, editing],
+    [save, editing]
   );
 
   const handleDelete = useCallback(async () => {
@@ -79,16 +78,14 @@ export default function DocumentsManager() {
       label: 'Anexo',
       value: filters.hasMedia,
       options: [...DOCUMENT_MEDIA_FILTER_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, hasMedia: value })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, hasMedia: value })),
     },
     {
       id: 'sort',
       label: 'Ordenar por',
       value: `${filters.sort}:${filters.order}`,
       options: [...DOCUMENT_SORT_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
     },
   ];
 
@@ -105,7 +102,8 @@ export default function DocumentsManager() {
   );
 
   return (
-    <ListingLayout data-testid="documents-documents-manager"
+    <ListingLayout
+      data-testid="documents-documents-manager"
       title="Documentos"
       summary={`${total} ${total === 1 ? 'documento' : 'documentos'}`}
       toolbar={

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState } from 'react';
 import {
   Box,
   Button,
@@ -14,22 +14,22 @@ import {
   Typography,
   useTheme,
   useMediaQuery,
-} from "@mui/material";
+} from '@mui/material';
 
-import EventIcon from "@mui/icons-material/Event";
-import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
-import PlaceIcon from "@mui/icons-material/Place";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
-import AddIcon from "@mui/icons-material/Add";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import EventIcon from '@mui/icons-material/Event';
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import PlaceIcon from '@mui/icons-material/Place';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import AddIcon from '@mui/icons-material/Add';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 
-import dayjs, { Dayjs } from "dayjs";
-import "dayjs/locale/pt-br";
-dayjs.locale("pt-br");
+import dayjs, { Dayjs } from 'dayjs';
+import 'dayjs/locale/pt-br';
+dayjs.locale('pt-br');
 
-import { motion } from "framer-motion";
+import { motion } from 'framer-motion';
 
 import {
   eventTimeLabel,
@@ -37,23 +37,23 @@ import {
   isClubMeeting,
   type AppEvent,
   type EventsCalendarViewProps,
-} from "@/features/events";
-import "./EventsCalendarView.css";
+} from '@/features/events';
+import './EventsCalendarView.css';
 
 type DayKey = string;
-const toDayKey = (d: Dayjs) => d.format("YYYY-MM-DD");
+const toDayKey = (d: Dayjs) => d.format('YYYY-MM-DD');
 
 function getStatusColor(dateISO: string) {
   const d = dayjs(dateISO);
   const hoje = dayjs();
-  const diff = d.diff(hoje, "day");
+  const diff = d.diff(hoje, 'day');
 
-  if (d.isSame(hoje, "day")) return "#ef4444";
-  if (diff === 1) return "#f59e0b";
-  if (diff >= 2 && diff <= 7) return "#3b82f6";
-  if (diff >= 8 && diff <= 30) return "#6366f1";
-  if (diff > 30) return "#10b981";
-  return "#94a3b8";
+  if (d.isSame(hoje, 'day')) return '#ef4444';
+  if (diff === 1) return '#f59e0b';
+  if (diff >= 2 && diff <= 7) return '#3b82f6';
+  if (diff >= 8 && diff <= 30) return '#6366f1';
+  if (diff > 30) return '#10b981';
+  return '#94a3b8';
 }
 
 export default function EventsCalendarView({
@@ -82,14 +82,10 @@ export default function EventsCalendarView({
   const eventsByDay = useMemo(() => {
     const map = new Map<DayKey, AppEvent[]>();
 
-    const rangeStart = currentMonth.startOf("month").startOf("week").toDate();
-    const rangeEnd = currentMonth.endOf("month").endOf("week").toDate();
+    const rangeStart = currentMonth.startOf('month').startOf('week').toDate();
+    const rangeEnd = currentMonth.endOf('month').endOf('week').toDate();
 
-    for (const occurrence of expandAllOccurrences(
-      eventos,
-      rangeStart,
-      rangeEnd,
-    )) {
+    for (const occurrence of expandAllOccurrences(eventos, rangeStart, rangeEnd)) {
       const k = toDayKey(dayjs(occurrence.date));
       const list = map.get(k) || [];
       list.push(occurrence.event);
@@ -100,19 +96,19 @@ export default function EventsCalendarView({
   }, [eventos, currentMonth]);
 
   const calendarDays = useMemo(() => {
-    const firstDay = currentMonth.startOf("month");
-    const lastDay = currentMonth.endOf("month");
+    const firstDay = currentMonth.startOf('month');
+    const lastDay = currentMonth.endOf('month');
 
-    const startDay = firstDay.startOf("week");
+    const startDay = firstDay.startOf('week');
 
-    const endDay = lastDay.endOf("week");
+    const endDay = lastDay.endOf('week');
 
     const days: Dayjs[] = [];
     let current = startDay;
 
-    while (current.isBefore(endDay) || current.isSame(endDay, "day")) {
+    while (current.isBefore(endDay) || current.isSame(endDay, 'day')) {
       days.push(current);
-      current = current.add(1, "day");
+      current = current.add(1, 'day');
     }
 
     return days;
@@ -126,8 +122,8 @@ export default function EventsCalendarView({
     return result;
   }, [calendarDays]);
 
-  const selectedLabel = selectedDate.format("dddd, DD [de] MMMM [de] YYYY");
-  const monthLabel = currentMonth.format("MMMM YYYY");
+  const selectedLabel = selectedDate.format('dddd, DD [de] MMMM [de] YYYY');
+  const monthLabel = currentMonth.format('MMMM YYYY');
 
   const openDayEventsDialog = (d: Dayjs) => {
     const list = eventsByDay.get(toDayKey(d)) || [];
@@ -145,34 +141,59 @@ export default function EventsCalendarView({
   };
 
   const handlePrevMonth = () => {
-    const previousMonth = currentMonth.subtract(1, "month");
-    setSelectedDate(previousMonth.startOf("month"));
+    const previousMonth = currentMonth.subtract(1, 'month');
+    setSelectedDate(previousMonth.startOf('month'));
     setDialogOpen(false);
-    onCalendarMonthChange(previousMonth.format("YYYY-MM-DD"));
+    onCalendarMonthChange(previousMonth.format('YYYY-MM-DD'));
   };
 
   const handleNextMonth = () => {
-    const nextMonth = currentMonth.add(1, "month");
-    setSelectedDate(nextMonth.startOf("month"));
+    const nextMonth = currentMonth.add(1, 'month');
+    setSelectedDate(nextMonth.startOf('month'));
     setDialogOpen(false);
-    onCalendarMonthChange(nextMonth.format("YYYY-MM-DD"));
+    onCalendarMonthChange(nextMonth.format('YYYY-MM-DD'));
   };
 
-  const weekDayLabels = ["D", "S", "T", "Q", "Q", "S", "S"];
+  const weekDayLabels = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   return (
     <>
-      <motion.div data-testid="event-events-calendar-view" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+      <motion.div
+        data-testid="event-events-calendar-view"
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
         <Paper elevation={0} className="events-paper-root" aria-busy={isLoading}>
           <Box className="events-header-box">
             {isMobile ? (
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 1 }}>
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                  gap: 1,
+                }}
+              >
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, overflow: 'hidden' }}>
-                  <CalendarTodayIcon className="events-header-icon" sx={{ fontSize: '1.2rem !important' }} />
-                  <Typography className="events-date-label-text" sx={{ fontSize: '0.85rem !important', margin: 0, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <CalendarTodayIcon
+                    className="events-header-icon"
+                    sx={{ fontSize: '1.2rem !important' }}
+                  />
+                  <Typography
+                    className="events-date-label-text"
+                    sx={{
+                      fontSize: '0.85rem !important',
+                      margin: 0,
+                      lineHeight: 1.2,
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
                     {selectedLabel}
                   </Typography>
                 </Box>
@@ -263,7 +284,7 @@ export default function EventsCalendarView({
 
             <Box className="weekday-labels">
               {weekDayLabels.map((label, idx) => (
-                <Box key={idx} className={`weekday-label ${idx === 0 ? "sunday" : ""}`}>
+                <Box key={idx} className={`weekday-label ${idx === 0 ? 'sunday' : ''}`}>
                   {label}
                 </Box>
               ))}
@@ -284,18 +305,19 @@ export default function EventsCalendarView({
                     const hasEvents = !!list?.length;
                     const accentColor = hasEvents ? getStatusColor(list![0].date) : undefined;
                     const isCurrentMonth = day.month() === currentMonth.month();
-                    const isSelected = day.isSame(selectedDate, "day");
-                    const isToday = day.isSame(dayjs(), "day");
+                    const isSelected = day.isSame(selectedDate, 'day');
+                    const isToday = day.isSame(dayjs(), 'day');
 
                     return (
                       <motion.div
                         key={dayKey}
-                        className={`calendar-day ${!isCurrentMonth ? "outside-month" : ""} ${isSelected ? "selected" : ""
-                          } ${isToday ? "today" : ""} ${hasEvents ? "has-events" : ""}`}
+                        className={`calendar-day ${!isCurrentMonth ? 'outside-month' : ''} ${
+                          isSelected ? 'selected' : ''
+                        } ${isToday ? 'today' : ''} ${hasEvents ? 'has-events' : ''}`}
                         onClick={() => handleDayClick(day)}
                         style={
                           {
-                            "--accent-color": accentColor || "#94a3b8",
+                            '--accent-color': accentColor || '#94a3b8',
                           } as React.CSSProperties
                         }
                         whileHover={{ scale: isCurrentMonth ? 1.05 : 1 }}
@@ -313,7 +335,7 @@ export default function EventsCalendarView({
                               style={{ backgroundColor: accentColor }}
                               initial={{ scale: 0 }}
                               animate={{ scale: 1 }}
-                              transition={{ delay: 0.3 + weekIdx * 0.05, type: "spring" }}
+                              transition={{ delay: 0.3 + weekIdx * 0.05, type: 'spring' }}
                             />
                             {(list?.length || 0) > 1 && (
                               <motion.div
@@ -321,9 +343,9 @@ export default function EventsCalendarView({
                                 style={{ backgroundColor: accentColor }}
                                 initial={{ scale: 0, rotate: -180 }}
                                 animate={{ scale: 1, rotate: 0 }}
-                                transition={{ delay: 0.4 + weekIdx * 0.05, type: "spring" }}
+                                transition={{ delay: 0.4 + weekIdx * 0.05, type: 'spring' }}
                               >
-                                {list!.length > 9 ? "9+" : list!.length}
+                                {list!.length > 9 ? '9+' : list!.length}
                               </motion.div>
                             )}
                           </>
@@ -360,12 +382,13 @@ export default function EventsCalendarView({
         </Paper>
       </motion.div>
 
-      <Dialog data-testid="event-calendar-day-dialog"
+      <Dialog
+        data-testid="event-calendar-day-dialog"
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
         fullWidth
         maxWidth="sm"
-        PaperProps={{ className: "events-dialog-paper" }}
+        PaperProps={{ className: 'events-dialog-paper' }}
       >
         <DialogTitle className="events-dialog-title">
           <EventIcon className="events-dialog-icon" />
@@ -403,7 +426,7 @@ export default function EventsCalendarView({
                         <Box className="events-event-detail-item">
                           <PlaceIcon className="events-event-detail-icon" />
                           <Typography variant="body2" className="events-event-detail-text">
-                            {ev.location || "—"}
+                            {ev.location || '—'}
                           </Typography>
                         </Box>
                       </Stack>
@@ -413,14 +436,24 @@ export default function EventsCalendarView({
                       {isAdmin && !isClubMeeting(ev) && (
                         <>
                           <Tooltip title="Editar">
-                            <IconButton size="small" onClick={() => onEdit(ev)} className="events-icon-button-edit" aria-label="Editar">
-                              <EditIcon sx={{ fontSize: 18, color: "#0ea5e9" }} />
+                            <IconButton
+                              size="small"
+                              onClick={() => onEdit(ev)}
+                              className="events-icon-button-edit"
+                              aria-label="Editar"
+                            >
+                              <EditIcon sx={{ fontSize: 18, color: '#0ea5e9' }} />
                             </IconButton>
                           </Tooltip>
 
                           <Tooltip title="Excluir">
-                            <IconButton size="small" onClick={() => onDelete(ev)} className="events-icon-button-delete" aria-label="Excluir">
-                              <DeleteIcon sx={{ fontSize: 18, color: "#ef4444" }} />
+                            <IconButton
+                              size="small"
+                              onClick={() => onDelete(ev)}
+                              className="events-icon-button-delete"
+                              aria-label="Excluir"
+                            >
+                              <DeleteIcon sx={{ fontSize: 18, color: '#ef4444' }} />
                             </IconButton>
                           </Tooltip>
                         </>
@@ -443,7 +476,11 @@ export default function EventsCalendarView({
         </DialogContent>
 
         <DialogActions className="events-dialog-actions">
-          <Button onClick={() => setDialogOpen(false)} variant="outlined" className="events-dialog-close-button">
+          <Button
+            onClick={() => setDialogOpen(false)}
+            variant="outlined"
+            className="events-dialog-close-button"
+          >
             Fechar
           </Button>
         </DialogActions>

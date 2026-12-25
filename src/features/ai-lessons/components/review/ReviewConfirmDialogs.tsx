@@ -23,9 +23,9 @@ export function ReviewConfirmDialogs({
         autoCloseOnConfirm={false}
       >
         <Typography variant="body2">
-          Este material passa a ser o material da semana atual e substitui o que está definido
-          hoje. O material anterior continua publicado em Materiais Semanais, apenas deixa de ser o
-          da semana.
+          Este material passa a ser o material da semana atual e substitui o que está definido hoje.
+          O material anterior continua publicado em Materiais Semanais, apenas deixa de ser o da
+          semana.
         </Typography>
       </ConfirmDialog>
 

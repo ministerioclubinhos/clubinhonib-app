@@ -26,8 +26,8 @@ export type Paginated<T> = {
 };
 
 /** Campo de ordenação aceito pela API. */
-export type CommentSortField = "createdAt" | "name" | "clubinho";
-export type CommentSortOrder = "ASC" | "DESC";
+export type CommentSortField = 'createdAt' | 'name' | 'clubinho';
+export type CommentSortOrder = 'ASC' | 'DESC';
 
 /** Filtros da listagem. */
 export type CommentFilters = {

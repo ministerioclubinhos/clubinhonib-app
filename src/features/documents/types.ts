@@ -1,8 +1,4 @@
-import type {
-  MediaPlatform,
-  MediaType,
-  MediaUploadType,
-} from '@/store/slices/types';
+import type { MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
 
 export { MediaPlatform, MediaUploadType, MediaType } from '@/store/slices/types';
 export type { MediaItem } from '@/store/slices/types';

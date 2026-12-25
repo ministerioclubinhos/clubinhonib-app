@@ -58,12 +58,11 @@ export function useDocuments() {
             page,
             limit: pageSize,
             searchString: debouncedSearch.trim() || undefined,
-            hasMedia:
-              filters.hasMedia === '' ? undefined : filters.hasMedia === 'true',
+            hasMedia: filters.hasMedia === '' ? undefined : filters.hasMedia === 'true',
             sort: filters.sort,
             order: filters.order,
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setItems(Array.isArray(data?.data) ? data.data : []);
         setTotal(Number(data?.total ?? 0));
@@ -120,7 +119,7 @@ export function useDocumentMutations(refresh: () => void) {
         setSaving(false);
       }
     },
-    [refresh],
+    [refresh]
   );
 
   const save = useCallback(
@@ -133,7 +132,7 @@ export function useDocumentMutations(refresh: () => void) {
           await apiCreateDocument(formData);
         }
       }, 'Erro ao salvar o documento'),
-    [run],
+    [run]
   );
 
   const remove = useCallback(
@@ -141,7 +140,7 @@ export function useDocumentMutations(refresh: () => void) {
       run(async () => {
         await apiDeleteDocument(id);
       }, 'Erro ao excluir o documento'),
-    [run],
+    [run]
   );
 
   return { saving, actionError, setActionError, save, remove };

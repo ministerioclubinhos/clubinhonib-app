@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { extractErrorMessage } from "@/utils/apiError";
+import { extractErrorMessage } from '@/utils/apiError';
 
-import { SEARCH_DEBOUNCE_MS } from "./constants";
-import { apiListCoordinatorsSimple } from "@/features/coordinators/api";
-import { apiListTeachersSimple } from "@/features/teachers/api";
+import { SEARCH_DEBOUNCE_MS } from './constants';
+import { apiListCoordinatorsSimple } from '@/features/coordinators/api';
+import { apiListTeachersSimple } from '@/features/teachers/api';
 
 import {
   apiCreateClub,
@@ -13,7 +13,7 @@ import {
   apiFetchClubs,
   apiToggleClubActive,
   apiUpdateClub,
-} from "./api";
+} from './api';
 import type {
   ClubFilters,
   ClubResponse,
@@ -22,7 +22,7 @@ import type {
   CreateClubRequest,
   TeacherOption,
   UpdateClubRequest,
-} from "./types";
+} from './types';
 
 /**
  * Segura o valor por um tempo antes de deixá-lo passar.
@@ -45,24 +45,24 @@ export function useClubs(
   pageIndex: number,
   pageSize: number,
   sorting: ClubSort,
-  filters: ClubFilters,
+  filters: ClubFilters
 ) {
   const [rows, setRows] = useState<ClubResponse[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   // Só o texto espera: mudar status ou ordem tem de responder na hora.
   const { isActive } = filters;
-  const searchString = useDebouncedValue(filters.searchString ?? "");
+  const searchString = useDebouncedValue(filters.searchString ?? '');
   const appliedFilters = useMemo<ClubFilters>(
     () => ({ isActive, searchString }),
-    [isActive, searchString],
+    [isActive, searchString]
   );
 
   const fetchPage = useCallback(async () => {
     setLoading(true);
-    setError("");
+    setError('');
     try {
       const data = await apiFetchClubs({
         page: pageIndex + 1,
@@ -73,7 +73,7 @@ export function useClubs(
       setRows(Array.isArray(data?.data) ? data.data : []);
       setTotal(Number(data?.total ?? 0));
     } catch (err: unknown) {
-      setError(extractErrorMessage(err, "Erro ao listar clubinhos"));
+      setError(extractErrorMessage(err, 'Erro ao listar clubinhos'));
       setRows([]);
       setTotal(0);
     } finally {
@@ -92,15 +92,15 @@ export function useClubs(
 export function useClubDetails() {
   const [viewing, setViewing] = useState<ClubResponse | null>(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   const fetchClub = useCallback(async (id: string) => {
     setLoading(true);
-    setError("");
+    setError('');
     try {
       setViewing(await apiFetchClub(id));
     } catch (err: unknown) {
-      setError(extractErrorMessage(err, "Erro ao carregar o clubinho"));
+      setError(extractErrorMessage(err, 'Erro ao carregar o clubinho'));
     } finally {
       setLoading(false);
     }
@@ -117,12 +117,12 @@ export function useClubDetails() {
  */
 export function useClubMutations(refresh: () => Promise<void> | void) {
   const [dialogLoading, setDialogLoading] = useState(false);
-  const [dialogError, setDialogError] = useState("");
+  const [dialogError, setDialogError] = useState('');
 
   const run = useCallback(
     async (action: () => Promise<void>, fallbackMessage: string) => {
       setDialogLoading(true);
-      setDialogError("");
+      setDialogError('');
       try {
         await action();
         await refresh();
@@ -134,39 +134,39 @@ export function useClubMutations(refresh: () => Promise<void> | void) {
         setDialogLoading(false);
       }
     },
-    [refresh],
+    [refresh]
   );
 
   const createClub = useCallback(
     (payload: CreateClubRequest) =>
       run(async () => {
         await apiCreateClub(payload);
-      }, "Erro ao criar clubinho"),
-    [run],
+      }, 'Erro ao criar clubinho'),
+    [run]
   );
 
   const updateClub = useCallback(
     (id: string, payload: UpdateClubRequest) =>
       run(async () => {
         await apiUpdateClub(id, payload);
-      }, "Erro ao atualizar clubinho"),
-    [run],
+      }, 'Erro ao atualizar clubinho'),
+    [run]
   );
 
   const deleteClub = useCallback(
     (id: string) =>
       run(async () => {
         await apiDeleteClub(id);
-      }, "Erro ao remover clubinho"),
-    [run],
+      }, 'Erro ao remover clubinho'),
+    [run]
   );
 
   const toggleActive = useCallback(
     (id: string) =>
       run(async () => {
         await apiToggleClubActive(id);
-      }, "Erro ao alterar status do clubinho"),
-    [run],
+      }, 'Erro ao alterar status do clubinho'),
+    [run]
   );
 
   return {
@@ -184,7 +184,7 @@ export function useClubMutations(refresh: () => Promise<void> | void) {
 export function useClubFormOptions() {
   const [coordinators, setCoordinators] = useState<CoordinatorOption[]>([]);
   const [teachers, setTeachers] = useState<TeacherOption[]>([]);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   const loadOptions = useCallback(async () => {
     try {
@@ -200,7 +200,7 @@ export function useClubFormOptions() {
         (coordinatorList ?? []).map((item) => ({
           coordinatorProfileId: item.coordinatorProfileId,
           name: item.name,
-        })),
+        }))
       );
       setTeachers(
         (teacherList ?? []).map((item) => ({
@@ -209,10 +209,10 @@ export function useClubFormOptions() {
           vinculado: Boolean(item.vinculado),
           clubId: item.clubId ?? null,
           clubNumber: item.clubNumber ?? null,
-        })),
+        }))
       );
     } catch (err: unknown) {
-      setError(extractErrorMessage(err, "Erro ao carregar as opções do formulário"));
+      setError(extractErrorMessage(err, 'Erro ao carregar as opções do formulário'));
     }
   }, []);
 

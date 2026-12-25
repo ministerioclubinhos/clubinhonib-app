@@ -37,10 +37,7 @@ export const CLUB_STATUS_SEVERITY: Record<
 };
 
 /** As situações que pedem atenção de quem administra. */
-export const CLUB_STATUSES_WITH_PROBLEM: ClubCheckStatus[] = [
-  'missing',
-  'partial',
-];
+export const CLUB_STATUSES_WITH_PROBLEM: ClubCheckStatus[] = ['missing', 'partial'];
 
 /** Tipos de exceção de calendário, com o rótulo que a tela mostra. */
 export const EXCEPTION_TYPE_LABELS: Record<string, string> = {

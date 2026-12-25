@@ -6,7 +6,12 @@ import type { AppDispatch } from '@/store/slices';
 import { fetchRoutes } from '@/store/slices/route/routeSlice';
 import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
 
-import { apiCreateInformative, apiDeleteInformative, apiListInformatives, apiUpdateInformative } from './api';
+import {
+  apiCreateInformative,
+  apiDeleteInformative,
+  apiListInformatives,
+  apiUpdateInformative,
+} from './api';
 import { INFORMATIVES_DEFAULT_LIMIT } from './constants';
 import type {
   InformativeFormValues,
@@ -37,8 +42,7 @@ export function useInformatives() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(INFORMATIVES_DEFAULT_LIMIT);
   const [search, setSearch] = useState('');
-  const [filters, setFilters] =
-    useState<InformativeListFilters>(INITIAL_FILTERS);
+  const [filters, setFilters] = useState<InformativeListFilters>(INITIAL_FILTERS);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
@@ -62,14 +66,11 @@ export function useInformatives() {
             page,
             limit: pageSize,
             searchString: debouncedSearch.trim() || undefined,
-            public:
-              filters.visibility === ''
-                ? undefined
-                : filters.visibility === 'true',
+            public: filters.visibility === '' ? undefined : filters.visibility === 'true',
             sort: filters.sort,
             order: filters.order,
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setItems(Array.isArray(data?.data) ? data.data : []);
         setTotal(Number(data?.total ?? 0));
@@ -130,7 +131,7 @@ export function useInformativeMutations(refresh: () => void) {
         setSaving(false);
       }
     },
-    [dispatch, refresh],
+    [dispatch, refresh]
   );
 
   const save = useCallback(
@@ -143,7 +144,7 @@ export function useInformativeMutations(refresh: () => void) {
           await apiCreateInformative(payload);
         }
       }, 'Erro ao salvar o informativo'),
-    [run],
+    [run]
   );
 
   const remove = useCallback(
@@ -151,7 +152,7 @@ export function useInformativeMutations(refresh: () => void) {
       run(async () => {
         await apiDeleteInformative(id);
       }, 'Erro ao excluir o informativo'),
-    [run],
+    [run]
   );
 
   return { saving, actionError, setActionError, save, remove };

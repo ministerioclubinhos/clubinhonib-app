@@ -46,7 +46,8 @@ export const ClubsView: React.FC<ClubsViewProps> = ({ period }) => {
 
   const list = clubs.data?.clubs ?? [];
   const summary = clubs.data?.summary;
-  const avgChildren = summary && summary.totalClubs > 0 ? summary.totalChildren / summary.totalClubs : null;
+  const avgChildren =
+    summary && summary.totalClubs > 0 ? summary.totalChildren / summary.totalClubs : null;
 
   const name = (club: { clubNumber: number; address: { city: string } }) =>
     CLUBS_TEXTS.clubName(club.clubNumber, club.address.city);
@@ -90,7 +91,10 @@ export const ClubsView: React.FC<ClubsViewProps> = ({ period }) => {
 
   const WEEK_ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
   const weekdayItems: BarItem[] = [...(clubs.data?.distribution.byWeekday ?? [])]
-    .sort((a, b) => WEEK_ORDER.indexOf(a.weekday.toLowerCase()) - WEEK_ORDER.indexOf(b.weekday.toLowerCase()))
+    .sort(
+      (a, b) =>
+        WEEK_ORDER.indexOf(a.weekday.toLowerCase()) - WEEK_ORDER.indexOf(b.weekday.toLowerCase())
+    )
     .map((row) => ({
       key: row.weekday,
       label: (WEEKDAY_PLAIN[row.weekday.toLowerCase()] ?? row.weekday).replace('-feira', ''),
@@ -99,7 +103,9 @@ export const ClubsView: React.FC<ClubsViewProps> = ({ period }) => {
     }));
 
   const weeklyClubs = [...(weekly.data?.clubs ?? [])].sort((a, b) => a.clubNumber - b.clubNumber);
-  const lastWeeklyClubs = [...(lastWeekly.data?.clubs ?? [])].sort((a, b) => a.clubNumber - b.clubNumber);
+  const lastWeeklyClubs = [...(lastWeekly.data?.clubs ?? [])].sort(
+    (a, b) => a.clubNumber - b.clubNumber
+  );
 
   const chips = (rows: typeof weeklyClubs, loading: boolean, failed: boolean) =>
     failed ? (
@@ -122,10 +128,21 @@ export const ClubsView: React.FC<ClubsViewProps> = ({ period }) => {
     );
 
   return (
-    <DataState data-testid="statistics-clubs-view" isLoading={clubs.isLoading} isError={clubs.isError} onRetry={retry}>
+    <DataState
+      data-testid="statistics-clubs-view"
+      isLoading={clubs.isLoading}
+      isError={clubs.isError}
+      onRetry={retry}
+    >
       <>
         <StatTileGrid>
-          <StatTile testId="statistics-clubs-total"  icon={<HomeIcon />} tone={Tone.Info} title={CLUBS_TEXTS.totalTitle} value={summary?.totalClubs ?? STATISTICS_TEXTS.noValue} />
+          <StatTile
+            testId="statistics-clubs-total"
+            icon={<HomeIcon />}
+            tone={Tone.Info}
+            title={CLUBS_TEXTS.totalTitle}
+            value={summary?.totalClubs ?? STATISTICS_TEXTS.noValue}
+          />
           <StatTile
             testId="statistics-clubs-avg-children"
             icon={<GroupsIcon />}
@@ -141,21 +158,46 @@ export const ClubsView: React.FC<ClubsViewProps> = ({ period }) => {
             title={CLUBS_TEXTS.presenceTitle}
             value={formatPercent(summary?.avgPresenceRate) ?? STATISTICS_TEXTS.noValue}
           />
-          <StatTile testId="statistics-clubs-decisions"  icon={<FavoriteIcon />} tone={Tone.Success} title={CLUBS_TEXTS.decisionsTitle} value={summary?.totalDecisions ?? 0} />
+          <StatTile
+            testId="statistics-clubs-decisions"
+            icon={<FavoriteIcon />}
+            tone={Tone.Success}
+            title={CLUBS_TEXTS.decisionsTitle}
+            value={summary?.totalDecisions ?? 0}
+          />
         </StatTileGrid>
 
-        <Section testId="statistics-clubs-attention" title={CLUBS_TEXTS.attentionTitle} tone={attentionTone(alerts.items)}>
+        <Section
+          testId="statistics-clubs-attention"
+          title={CLUBS_TEXTS.attentionTitle}
+          tone={attentionTone(alerts.items)}
+        >
           <AttentionList items={alerts.items} allGoodText={CLUBS_TEXTS.attentionNone} />
         </Section>
 
         <SectionGrid>
-          <Section testId="statistics-clubs-presence-list" tone={Tone.Success} title={CLUBS_TEXTS.presenceListTitle} help={CLUBS_TEXTS.presenceListHelp}>
+          <Section
+            testId="statistics-clubs-presence-list"
+            tone={Tone.Success}
+            title={CLUBS_TEXTS.presenceListTitle}
+            help={CLUBS_TEXTS.presenceListHelp}
+          >
             <RingGrid items={presenceItems} emptyText={STATISTICS_TEXTS.empty} />
           </Section>
-          <Section testId="statistics-clubs-last-week" tone={alerts.previous.missing.length > 0 ? Tone.Error : Tone.Success} title={CLUBS_TEXTS.lastWeekTitle} help={CLUBS_TEXTS.weekHelp}>
+          <Section
+            testId="statistics-clubs-last-week"
+            tone={alerts.previous.missing.length > 0 ? Tone.Error : Tone.Success}
+            title={CLUBS_TEXTS.lastWeekTitle}
+            help={CLUBS_TEXTS.weekHelp}
+          >
             {chips(lastWeeklyClubs, lastWeekly.isLoading, lastWeekly.isError)}
           </Section>
-          <Section testId="statistics-clubs-week" tone={alerts.current.missing.length > 0 ? Tone.Error : Tone.Info} title={CLUBS_TEXTS.weekTitle} help={CLUBS_TEXTS.thisWeekHelp}>
+          <Section
+            testId="statistics-clubs-week"
+            tone={alerts.current.missing.length > 0 ? Tone.Error : Tone.Info}
+            title={CLUBS_TEXTS.weekTitle}
+            help={CLUBS_TEXTS.thisWeekHelp}
+          >
             {chips(weeklyClubs, weekly.isLoading, weekly.isError)}
           </Section>
           <Section testId="statistics-clubs-size-list" title={CLUBS_TEXTS.sizeListTitle}>

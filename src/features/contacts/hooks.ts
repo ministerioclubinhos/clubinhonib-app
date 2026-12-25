@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from 'react';
 
-import { useAbortController, useDebouncedValue } from "@/hooks";
-import { extractErrorMessage, isCancelledRequest } from "@/utils/apiError";
+import { useAbortController, useDebouncedValue } from '@/hooks';
+import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
 
 import {
   apiDeleteContact,
   apiFetchContacts,
   apiMarkContactAsRead,
   apiMarkContactAsUnread,
-} from "./api";
-import { CONTACTS_DEFAULT_LIMIT } from "./constants";
-import type { ContactFilters, ContactResponse } from "./types";
+} from './api';
+import { CONTACTS_DEFAULT_LIMIT } from './constants';
+import type { ContactFilters, ContactResponse } from './types';
 
 /** Página de contatos, com busca e filtros resolvidos pela API. */
 export function useContacts() {
@@ -18,10 +18,10 @@ export function useContacts() {
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(CONTACTS_DEFAULT_LIMIT);
-  const [search, setSearch] = useState("");
-  const [filters, setFilters] = useState<Omit<ContactFilters, "searchString">>({});
+  const [search, setSearch] = useState('');
+  const [filters, setFilters] = useState<Omit<ContactFilters, 'searchString'>>({});
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
 
   const debouncedSearch = useDebouncedValue(search);
@@ -34,7 +34,7 @@ export function useContacts() {
 
     const run = async () => {
       setLoading(true);
-      setError("");
+      setError('');
       try {
         const data = await apiFetchContacts(
           {
@@ -42,13 +42,13 @@ export function useContacts() {
             limit: pageSize,
             filters: { ...filters, searchString: debouncedSearch || undefined },
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setItems(Array.isArray(data?.data) ? data.data : []);
         setTotal(Number(data?.total ?? 0));
       } catch (err: unknown) {
         if (isCancelledRequest(err)) return;
-        setError(extractErrorMessage(err, "Erro ao carregar os contatos"));
+        setError(extractErrorMessage(err, 'Erro ao carregar os contatos'));
         setItems([]);
         setTotal(0);
       } finally {
@@ -82,12 +82,12 @@ export function useContacts() {
 /** Ações da listagem. Cada uma devolve se deu certo. */
 export function useContactMutations(refresh: () => void) {
   const [actionLoading, setActionLoading] = useState(false);
-  const [actionError, setActionError] = useState("");
+  const [actionError, setActionError] = useState('');
 
   const run = useCallback(
     async (action: () => Promise<void>, fallbackMessage: string) => {
       setActionLoading(true);
-      setActionError("");
+      setActionError('');
       try {
         await action();
         refresh();
@@ -99,23 +99,23 @@ export function useContactMutations(refresh: () => void) {
         setActionLoading(false);
       }
     },
-    [refresh],
+    [refresh]
   );
 
   const setRead = useCallback(
     (id: string, read: boolean) =>
       run(async () => {
         await (read ? apiMarkContactAsRead(id) : apiMarkContactAsUnread(id));
-      }, "Erro ao alterar a situação do contato"),
-    [run],
+      }, 'Erro ao alterar a situação do contato'),
+    [run]
   );
 
   const remove = useCallback(
     (id: string) =>
       run(async () => {
         await apiDeleteContact(id);
-      }, "Erro ao excluir o contato"),
-    [run],
+      }, 'Erro ao excluir o contato'),
+    [run]
   );
 
   return { actionLoading, actionError, setActionError, setRead, remove };

@@ -66,7 +66,7 @@ test.describe('Resumo dos clubinhos', () => {
   function skipWithoutData(): void {
     test.skip(
       !summary.period || summary.clubs.length === 0,
-      'coordenador fixo sem período letivo ou sem clubinho',
+      'coordenador fixo sem período letivo ou sem clubinho'
     );
   }
 
@@ -177,7 +177,7 @@ test.describe('Resumo dos clubinhos', () => {
       await primeira.click();
 
       await expect(page.getByTestId('club-weekly-summary-range-label')).toHaveText(
-        `Semana ${numero?.trim()}`,
+        `Semana ${numero?.trim()}`
       );
     });
   });
@@ -193,7 +193,7 @@ test.describe('Resumo dos clubinhos', () => {
       const pedido = page.waitForRequest(
         (request) =>
           request.url().includes('/club-control/weekly-summary') &&
-          request.url().includes(`year=${outroAno}`),
+          request.url().includes(`year=${outroAno}`)
       );
 
       await page.getByRole('combobox', { name: 'Ano' }).click();
@@ -219,14 +219,13 @@ test.describe('Resumo dos clubinhos', () => {
 
       const largura = await screen.evaluate(
         (element) =>
-          element.getBoundingClientRect().width /
-          element.ownerDocument.documentElement.clientWidth,
+          element.getBoundingClientRect().width / element.ownerDocument.documentElement.clientWidth
       );
       expect(largura).toBeGreaterThan(0.95);
       expect(largura).toBeLessThanOrEqual(0.99);
 
       const overflows = await page.evaluate(
-        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
       );
       expect(overflows).toBe(false);
     });
@@ -248,9 +247,7 @@ test.describe('Resumo dos clubinhos', () => {
         // inclui o padding do layout do painel, e comparar com ele dava 0,899.
         const estilo = getComputedStyle(parent);
         const conteudo =
-          parent.clientWidth -
-          parseFloat(estilo.paddingLeft) -
-          parseFloat(estilo.paddingRight);
+          parent.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
         return element.getBoundingClientRect().width / conteudo;
       });
       expect(largura).toBeGreaterThan(0.94);
@@ -271,7 +268,7 @@ test.describe('Resumo dos clubinhos', () => {
         await page.goto('/adm/resumo-semanal');
         await expect(page).toHaveURL(/\/adm\/?$/);
         await expect(
-          page.getByTestId('adm-admin-sidebar').getByText(MENU_ITEM, { exact: true }),
+          page.getByTestId('adm-admin-sidebar').getByText(MENU_ITEM, { exact: true })
         ).toHaveCount(0);
       } finally {
         await admin.patch(`/feature-flags/${flag.key}`, { enabled: true });
@@ -280,7 +277,7 @@ test.describe('Resumo dos clubinhos', () => {
       await page.goto('/adm/resumo-semanal');
       await expect(page).toHaveURL(/\/adm\/resumo-semanal$/);
       await expect(
-        page.getByTestId('adm-admin-sidebar').getByText(MENU_ITEM, { exact: true }),
+        page.getByTestId('adm-admin-sidebar').getByText(MENU_ITEM, { exact: true })
       ).toBeVisible();
     });
   });

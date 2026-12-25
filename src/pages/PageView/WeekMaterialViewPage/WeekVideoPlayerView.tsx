@@ -1,12 +1,4 @@
-import { 
-  Box, 
-  Typography, 
-  Paper, 
-  useTheme, 
-  useMediaQuery,
-  Chip,
-  Alert,
-} from '@mui/material';
+import { Box, Typography, Paper, useTheme, useMediaQuery, Chip, Alert } from '@mui/material';
 import { motion } from 'framer-motion';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
 import FullscreenRoundedIcon from '@mui/icons-material/FullscreenRounded';
@@ -36,7 +28,7 @@ export default function WeekVideoPlayer({ video, compact = false, onExpand }: Pr
   };
 
   const getGoogleDriveEmbedUrl = (url: string): string | null => {
-  const match = url.match(/\/d\/(.*?)\//);
+    const match = url.match(/\/d\/(.*?)\//);
     return match ? `https://drive.google.com/file/d/${match[1]}/preview` : null;
   };
 
@@ -170,7 +162,8 @@ export default function WeekVideoPlayer({ video, compact = false, onExpand }: Pr
   const fileSize = video.size ? `${(video.size / 1024 / 1024).toFixed(1)} MB` : null;
 
   return (
-    <motion.div data-testid="page-view-week-material-view-page-week-video-player-view-week-video-player"
+    <motion.div
+      data-testid="page-view-week-material-view-page-week-video-player-view-week-video-player"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={compact ? undefined : { y: -2 }}
@@ -194,13 +187,7 @@ export default function WeekVideoPlayer({ video, compact = false, onExpand }: Pr
           },
         }}
       >
-        
-        <Box
-          display="flex"
-          alignItems="center"
-          gap={compact ? 1 : 2}
-          mb={compact ? 1 : 3}
-        >
+        <Box display="flex" alignItems="center" gap={compact ? 1 : 2} mb={compact ? 1 : 3}>
           <Box
             sx={{
               width: compact ? 34 : 'auto',
@@ -214,9 +201,11 @@ export default function WeekVideoPlayer({ video, compact = false, onExpand }: Pr
               justifyContent: 'center',
             }}
           >
-            <PlayCircleOutlineIcon sx={{ fontSize: compact ? '1.25rem' : { xs: '1.5rem', md: '2rem' } }} />
+            <PlayCircleOutlineIcon
+              sx={{ fontSize: compact ? '1.25rem' : { xs: '1.5rem', md: '2rem' } }}
+            />
           </Box>
-          
+
           <Box flex={1}>
             <Typography
               variant="h6"
@@ -235,7 +224,7 @@ export default function WeekVideoPlayer({ video, compact = false, onExpand }: Pr
             >
               {video.title}
             </Typography>
-            
+
             {fileSize && !compact && (
               <Chip
                 label={fileSize}
@@ -320,7 +309,9 @@ export default function WeekVideoPlayer({ video, compact = false, onExpand }: Pr
           <Box sx={{ mt: 'auto' }}>
             <DownloadButton
               url={
-                video.platformType === MediaPlatform.DROPBOX ? getDropboxRawUrl(video.url) : video.url
+                video.platformType === MediaPlatform.DROPBOX
+                  ? getDropboxRawUrl(video.url)
+                  : video.url
               }
               filename={video.originalName || video.title || 'video'}
               size={compact ? 'small' : isMobile ? 'medium' : 'large'}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** Espera padrão entre a última tecla e a busca no servidor. */
 export const LISTING_SEARCH_DEBOUNCE_MS = 400;
@@ -9,10 +9,7 @@ export const LISTING_SEARCH_DEBOUNCE_MS = 400;
  * A busca é digitada e vai ao servidor; sem a espera, cada tecla vira uma
  * requisição.
  */
-export function useDebouncedValue<T>(
-  value: T,
-  delay = LISTING_SEARCH_DEBOUNCE_MS,
-): T {
+export function useDebouncedValue<T>(value: T, delay = LISTING_SEARCH_DEBOUNCE_MS): T {
   const [debounced, setDebounced] = useState(value);
 
   useEffect(() => {

@@ -14,19 +14,36 @@ interface WeekMaterialMediaViewerProps {
  * Renders a media item with the viewer of its type. Each viewer declares its own
  * prop name, so the mapping stays here instead of being resolved dynamically.
  */
-export default function WeekMaterialMediaViewer({
-  item,
-  mediaType,
-}: WeekMaterialMediaViewerProps) {
+export default function WeekMaterialMediaViewer({ item, mediaType }: WeekMaterialMediaViewerProps) {
   switch (mediaType) {
     case MediaType.VIDEO:
-      return <WeekVideoPlayerView data-testid="page-view-week-material-view-page-week-material-media-viewer" video={item} />;
+      return (
+        <WeekVideoPlayerView
+          data-testid="page-view-week-material-view-page-week-material-media-viewer"
+          video={item}
+        />
+      );
     case MediaType.DOCUMENT:
-      return <WeekDocumentViewer data-testid="page-view-week-material-view-page-week-material-media-viewer" document={item} />;
+      return (
+        <WeekDocumentViewer
+          data-testid="page-view-week-material-view-page-week-material-media-viewer"
+          document={item}
+        />
+      );
     case MediaType.IMAGE:
-      return <WeekImageGalleryView data-testid="page-view-week-material-view-page-week-material-media-viewer" image={item} />;
+      return (
+        <WeekImageGalleryView
+          data-testid="page-view-week-material-view-page-week-material-media-viewer"
+          image={item}
+        />
+      );
     case MediaType.AUDIO:
-      return <WeekAudioPlayerView data-testid="page-view-week-material-view-page-week-material-media-viewer" audio={item} />;
+      return (
+        <WeekAudioPlayerView
+          data-testid="page-view-week-material-view-page-week-material-media-viewer"
+          audio={item}
+        />
+      );
     default:
       return null;
   }

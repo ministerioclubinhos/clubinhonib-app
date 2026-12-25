@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Box,
   Button,
@@ -14,19 +14,19 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import CategoryIcon from "@mui/icons-material/Category";
-import DeleteIcon from "@mui/icons-material/Delete";
-import EmailIcon from "@mui/icons-material/Email";
-import MarkEmailReadIcon from "@mui/icons-material/MarkEmailRead";
-import MarkEmailUnreadIcon from "@mui/icons-material/MarkEmailUnread";
-import PersonIcon from "@mui/icons-material/Person";
-import ScheduleIcon from "@mui/icons-material/Schedule";
+} from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+import CategoryIcon from '@mui/icons-material/Category';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EmailIcon from '@mui/icons-material/Email';
+import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
+import MarkEmailUnreadIcon from '@mui/icons-material/MarkEmailUnread';
+import PersonIcon from '@mui/icons-material/Person';
+import ScheduleIcon from '@mui/icons-material/Schedule';
 
-import { EMPTY_VALUE, FEEDBACK_MAX_RATING } from "../constants";
-import { feedbackCategoryLabel, formatDateTime } from "../utils";
-import type { FeedbackResponse } from "../types";
+import { EMPTY_VALUE, FEEDBACK_MAX_RATING } from '../constants';
+import { feedbackCategoryLabel, formatDateTime } from '../utils';
+import type { FeedbackResponse } from '../types';
 
 type Props = {
   feedback: FeedbackResponse | null;
@@ -46,31 +46,32 @@ function DetailRow({
   children: React.ReactNode;
 }) {
   return (
-    <Stack data-testid="feedback-feedback-details-modal-detail-row" direction="row" spacing={1.25} alignItems="flex-start">
-      <Box sx={{ color: "text.secondary", mt: 0.25 }}>{icon}</Box>
+    <Stack
+      data-testid="feedback-feedback-details-modal-detail-row"
+      direction="row"
+      spacing={1.25}
+      alignItems="flex-start"
+    >
+      <Box sx={{ color: 'text.secondary', mt: 0.25 }}>{icon}</Box>
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="caption" color="text.secondary">
           {label}
         </Typography>
-        <Box sx={{ wordBreak: "break-word" }}>{children}</Box>
+        <Box sx={{ wordBreak: 'break-word' }}>{children}</Box>
       </Box>
     </Stack>
   );
 }
 
-export default function FeedbackDetailsModal({
-  feedback,
-  onClose,
-  onToggleRead,
-  onDelete,
-}: Props) {
+export default function FeedbackDetailsModal({ feedback, onClose, onToggleRead, onDelete }: Props) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   if (!feedback) return null;
 
   return (
-    <Dialog data-testid="feedback-feedback-details-modal"
+    <Dialog
+      data-testid="feedback-feedback-details-modal"
       open
       onClose={onClose}
       maxWidth="sm"
@@ -84,7 +85,7 @@ export default function FeedbackDetailsModal({
         justifyContent="space-between"
         sx={{ p: 2, pb: 1 }}
       >
-        <DialogTitle sx={{ p: 0, fontSize: { xs: "1rem", md: "1.15rem" } }}>
+        <DialogTitle sx={{ p: 0, fontSize: { xs: '1rem', md: '1.15rem' } }}>
           Detalhes da avaliação
         </DialogTitle>
         <IconButton onClick={onClose} aria-label="Fechar">
@@ -111,19 +112,14 @@ export default function FeedbackDetailsModal({
           </DetailRow>
 
           <Stack direction="row" spacing={1.5} alignItems="center">
-            <Rating
-              value={feedback.rating}
-              max={FEEDBACK_MAX_RATING}
-              readOnly
-              size="small"
-            />
+            <Rating value={feedback.rating} max={FEEDBACK_MAX_RATING} readOnly size="small" />
             <Typography variant="body2" color="text.secondary">
               {feedback.rating} de {FEEDBACK_MAX_RATING}
             </Typography>
             <Chip
               size="small"
-              label={feedback.read ? "Lida" : "Não lida"}
-              color={feedback.read ? "success" : "warning"}
+              label={feedback.read ? 'Lida' : 'Não lida'}
+              color={feedback.read ? 'success' : 'warning'}
             />
           </Stack>
 
@@ -133,7 +129,7 @@ export default function FeedbackDetailsModal({
             <Typography variant="caption" color="text.secondary">
               Comentário
             </Typography>
-            <Typography sx={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
+            <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
               {feedback.comment}
             </Typography>
           </Box>
@@ -144,8 +140,8 @@ export default function FeedbackDetailsModal({
         sx={{
           p: 2,
           gap: 1,
-          flexDirection: { xs: "column-reverse", sm: "row" },
-          alignItems: { xs: "stretch", sm: "center" },
+          flexDirection: { xs: 'column-reverse', sm: 'row' },
+          alignItems: { xs: 'stretch', sm: 'center' },
         }}
       >
         <Button onClick={onClose} fullWidth={isMobile}>
@@ -156,11 +152,9 @@ export default function FeedbackDetailsModal({
           onClick={onToggleRead}
           variant="outlined"
           fullWidth={isMobile}
-          startIcon={
-            feedback.read ? <MarkEmailUnreadIcon /> : <MarkEmailReadIcon />
-          }
+          startIcon={feedback.read ? <MarkEmailUnreadIcon /> : <MarkEmailReadIcon />}
         >
-          {feedback.read ? "Marcar como não lida" : "Marcar como lida"}
+          {feedback.read ? 'Marcar como não lida' : 'Marcar como lida'}
         </Button>
 
         <Button

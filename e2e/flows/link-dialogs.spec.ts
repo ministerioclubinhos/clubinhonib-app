@@ -49,7 +49,10 @@ test.describe('Diálogos de vínculo', () => {
     coordUser = await person('coordinator', 'CoordVinc');
     otherCoordUser = await person('coordinator', 'CoordOutra');
 
-    const findProfile = async <T extends { user: { id: string } }>(path: string, userId: string) => {
+    const findProfile = async <T extends { user: { id: string } }>(
+      path: string,
+      userId: string
+    ) => {
       const page = await api.get<Paged<T>>(path, { page: 1, limit: 50, searchString: suffix });
       const found = page.items.find((item) => item.user.id === userId);
       expect(found, `perfil não encontrado em ${path}`).toBeTruthy();
@@ -61,15 +64,31 @@ test.describe('Diálogos de vínculo', () => {
     otherCoordinator = await findProfile<Coordinator>('/coordinator-profiles', otherCoordUser.id);
 
     const address = { district: 'Centro', city: 'Manaus', state: 'AM' };
-    ownClub = await api.post<Club>('/clubs', { number: base, weekday: 'saturday', address, coordinatorProfileId: coordinator.id, teacherProfileIds: [teacher.id] });
-    freeClub = await api.post<Club>('/clubs', { number: base + 1, weekday: 'monday', address: { ...address, district: 'Aleixo' } });
-    takenClub = await api.post<Club>('/clubs', { number: base + 2, weekday: 'tuesday', address: { ...address, district: 'Cidade Nova' }, coordinatorProfileId: otherCoordinator.id });
+    ownClub = await api.post<Club>('/clubs', {
+      number: base,
+      weekday: 'saturday',
+      address,
+      coordinatorProfileId: coordinator.id,
+      teacherProfileIds: [teacher.id],
+    });
+    freeClub = await api.post<Club>('/clubs', {
+      number: base + 1,
+      weekday: 'monday',
+      address: { ...address, district: 'Aleixo' },
+    });
+    takenClub = await api.post<Club>('/clubs', {
+      number: base + 2,
+      weekday: 'tuesday',
+      address: { ...address, district: 'Cidade Nova' },
+      coordinatorProfileId: otherCoordinator.id,
+    });
   });
 
   test.afterAll(async () => {
     const quiet = (path: string) => api.delete(path).catch(() => undefined);
     for (const c of [takenClub, freeClub, ownClub]) if (c) await quiet(`/clubs/${c.id}`);
-    for (const u of [otherCoordUser, coordUser, freeTeacherUser, teacherUser]) if (u) await quiet(`/users/${u.id}`);
+    for (const u of [otherCoordUser, coordUser, freeTeacherUser, teacherUser])
+      if (u) await quiet(`/users/${u.id}`);
     await api.dispose();
   });
 
@@ -98,7 +117,9 @@ test.describe('Diálogos de vínculo', () => {
       expect((await api.get<Teacher>(`/teacher-profiles/${teacher.id}`)).club?.id).toBe(ownClub.id);
     });
 
-    test('para quem não tem clubinho, oferece "Vincular" e anuncia "Sem clubinho"', async ({ page }) => {
+    test('para quem não tem clubinho, oferece "Vincular" e anuncia "Sem clubinho"', async ({
+      page,
+    }) => {
       await page.goto('/adm/professores');
       await searchListing(page, freeTeacherUser.email);
       const card = cardOf(page, 'teachers', 'teacher-card', freeTeacher.id);
@@ -113,7 +134,9 @@ test.describe('Diálogos de vínculo', () => {
   });
 
   test.describe('Coordenador', () => {
-    test('lista o que já é dele, não o oferece de novo e bloqueia clubinho de outro coordenador', async ({ page }) => {
+    test('lista o que já é dele, não o oferece de novo e bloqueia clubinho de outro coordenador', async ({
+      page,
+    }) => {
       await page.goto('/adm/coordenadores');
       await searchListing(page, coordUser.email);
       const card = cardOf(page, 'coordinators', 'coordinator-card', coordinator.id);
@@ -129,17 +152,27 @@ test.describe('Diálogos de vínculo', () => {
       const listbox = page.getByRole('listbox');
       await expect(listbox).toBeVisible();
       // O próprio clubinho não é oferecido; o de outro coordenador aparece bloqueado e explicado.
-      await expect(listbox.getByRole('option', { name: new RegExp(`Clubinho ${ownClub.number}\\b`) })).toHaveCount(0);
-      const blocked = listbox.getByRole('option', { name: new RegExp(`Clubinho ${takenClub.number}\\b`) });
+      await expect(
+        listbox.getByRole('option', { name: new RegExp(`Clubinho ${ownClub.number}\\b`) })
+      ).toHaveCount(0);
+      const blocked = listbox.getByRole('option', {
+        name: new RegExp(`Clubinho ${takenClub.number}\\b`),
+      });
       await expect(blocked).toHaveAttribute('aria-disabled', 'true');
       await expect(blocked).toContainText('Já tem coordenador — remova-o de lá primeiro');
       await expect(dialog.getByRole('button', { name: 'Vincular', exact: true })).toBeDisabled();
 
       // O livre pode ser escolhido, e o botão libera.
-      await listbox.getByRole('option', { name: new RegExp(`Clubinho ${freeClub.number}\\b`) }).click();
+      await listbox
+        .getByRole('option', { name: new RegExp(`Clubinho ${freeClub.number}\\b`) })
+        .click();
       await expect(dialog.getByRole('button', { name: 'Vincular', exact: true })).toBeEnabled();
       await dialog.getByRole('button', { name: 'Fechar' }).click();
-      expect((await api.get<Coordinator>(`/coordinator-profiles/${coordinator.id}`)).clubs.map((c) => c.id)).toEqual([ownClub.id]);
+      expect(
+        (await api.get<Coordinator>(`/coordinator-profiles/${coordinator.id}`)).clubs.map(
+          (c) => c.id
+        )
+      ).toEqual([ownClub.id]);
     });
 
     test('o desvínculo pede confirmação antes de agir', async ({ page }) => {
@@ -152,7 +185,11 @@ test.describe('Diálogos de vínculo', () => {
       await dialog.getByRole('button', { name: `Desvincular Clubinho ${base} · Sábado` }).click();
       const confirm = page.getByRole('dialog').filter({ hasText: 'Remover' });
       await expect(confirm).toBeVisible();
-      expect((await api.get<Coordinator>(`/coordinator-profiles/${coordinator.id}`)).clubs.map((c) => c.id)).toEqual([ownClub.id]);
+      expect(
+        (await api.get<Coordinator>(`/coordinator-profiles/${coordinator.id}`)).clubs.map(
+          (c) => c.id
+        )
+      ).toEqual([ownClub.id]);
       await confirm.getByRole('button', { name: 'Cancelar' }).click();
       await expect(confirm).toBeHidden();
       await expect(dialog).toContainText(`Clubinho ${base} · Sábado`);

@@ -23,10 +23,18 @@ test.describe('getDocumentViewTarget', () => {
 
   test('PDF, DOCX e PPTX enviados vão para o visualizador próprio', () => {
     expect(getDocumentViewTarget(upload('https://b.s3.amazonaws.com/x1', 'Aula 1.PDF'))).toEqual({
-      mode: 'viewer', format: DocumentFormat.PDF, url: 'https://b.s3.amazonaws.com/x1', fileName: 'Aula 1.PDF',
+      mode: 'viewer',
+      format: DocumentFormat.PDF,
+      url: 'https://b.s3.amazonaws.com/x1',
+      fileName: 'Aula 1.PDF',
     });
-    expect(getDocumentViewTarget(upload('https://b.s3.amazonaws.com/a.docx'))).toMatchObject({ mode: 'viewer', format: DocumentFormat.DOCX });
-    expect(getDocumentViewTarget(upload('https://b.s3.amazonaws.com/uploads/a%20b.pptx?X-Amz=1'))).toMatchObject({ mode: 'viewer', format: DocumentFormat.PPTX });
+    expect(getDocumentViewTarget(upload('https://b.s3.amazonaws.com/a.docx'))).toMatchObject({
+      mode: 'viewer',
+      format: DocumentFormat.DOCX,
+    });
+    expect(
+      getDocumentViewTarget(upload('https://b.s3.amazonaws.com/uploads/a%20b.pptx?X-Amz=1'))
+    ).toMatchObject({ mode: 'viewer', format: DocumentFormat.PPTX });
   });
 
   test('formato legado enviado (ex.: .doc) mantém o comportamento anterior (iframe)', () => {
@@ -35,22 +43,34 @@ test.describe('getDocumentViewTarget', () => {
   });
 
   test('detectDocumentFormat usa o primeiro candidato reconhecido', () => {
-    expect(detectDocumentFormat(undefined, 'https://x.com/a.pptx', 'a.pdf')).toBe(DocumentFormat.PPTX);
+    expect(detectDocumentFormat(undefined, 'https://x.com/a.pptx', 'a.pdf')).toBe(
+      DocumentFormat.PPTX
+    );
     expect(detectDocumentFormat('sem-extensao', null)).toBeNull();
   });
 
   test('link direto para .pdf em site qualquer continua abrindo em nova aba (CORS)', () => {
-    expect(getDocumentViewTarget(link('https://exemplo.com/x.pdf'))).toEqual({ mode: 'newTab', url: 'https://exemplo.com/x.pdf' });
+    expect(getDocumentViewTarget(link('https://exemplo.com/x.pdf'))).toEqual({
+      mode: 'newTab',
+      url: 'https://exemplo.com/x.pdf',
+    });
   });
 
   test('Google Drive vira /preview', () => {
-    expect(getDocumentViewTarget(link('https://drive.google.com/file/d/ABC_123-x/view?usp=sharing', MediaPlatform.GOOGLE_DRIVE)))
-      .toEqual({ mode: 'embed', url: 'https://drive.google.com/file/d/ABC_123-x/preview' });
+    expect(
+      getDocumentViewTarget(
+        link(
+          'https://drive.google.com/file/d/ABC_123-x/view?usp=sharing',
+          MediaPlatform.GOOGLE_DRIVE
+        )
+      )
+    ).toEqual({ mode: 'embed', url: 'https://drive.google.com/file/d/ABC_123-x/preview' });
   });
 
   test('Google Docs vira /preview no próprio docs.google.com', () => {
-    expect(getDocumentViewTarget(link('https://docs.google.com/document/d/DOC1/edit?tab=t.0')))
-      .toEqual({ mode: 'embed', url: 'https://docs.google.com/document/d/DOC1/preview' });
+    expect(
+      getDocumentViewTarget(link('https://docs.google.com/document/d/DOC1/edit?tab=t.0'))
+    ).toEqual({ mode: 'embed', url: 'https://docs.google.com/document/d/DOC1/preview' });
   });
 
   test('pasta do Drive, Dropbox, OneDrive e sites quaisquer abrem em nova aba', () => {

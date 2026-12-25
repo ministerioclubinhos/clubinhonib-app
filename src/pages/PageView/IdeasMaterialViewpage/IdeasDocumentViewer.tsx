@@ -25,22 +25,33 @@ export default function IdeasDocumentViewer({ document }: Props) {
       document.platformType === 'googledrive');
 
   return (
-    <Box data-testid="page-view-ideas-material-viewpage-ideas-document-viewer" sx={{
-      width: '100%',
-      p: { xs: 1.5, sm: 2, md: 3 },
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-    }}>
+    <Box
+      data-testid="page-view-ideas-material-viewpage-ideas-document-viewer"
+      sx={{
+        width: '100%',
+        p: { xs: 1.5, sm: 2, md: 3 },
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
         style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
       >
-
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 }, mb: { xs: 1.5, sm: 2 } }}>
-          <PictureAsPdfIcon sx={{ color: theme.palette.error.main, fontSize: { xs: '1.2rem', sm: '1.5rem' } }} />
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: { xs: 0.5, sm: 1 },
+            mb: { xs: 1.5, sm: 2 },
+          }}
+        >
+          <PictureAsPdfIcon
+            sx={{ color: theme.palette.error.main, fontSize: { xs: '1.2rem', sm: '1.5rem' } }}
+          />
           <Typography
             variant="subtitle1"
             fontWeight="bold"

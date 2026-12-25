@@ -21,12 +21,7 @@ import type { ClubCheckResult, WeekCheckResult } from '../types';
 import { CLUBS_PAGE_SIZE_OPTIONS } from '../constants';
 import ClubsListDesktopTable from './ClubsListDesktopTable';
 import ClubsListMobileCards from './ClubsListMobileCards';
-import {
-  severityLabel,
-  statusConfigOf,
-  weekdayNames,
-} from './clubsListShared';
-
+import { severityLabel, statusConfigOf, weekdayNames } from './clubsListShared';
 
 interface ClubsListTableProps {
   clubs: ClubCheckResult[];
@@ -47,7 +42,6 @@ interface ClubsListTableProps {
   onLimitChange: (limit: number) => void;
   onExpandedClubsReset: () => void;
 }
-
 
 export const ClubsListTable: React.FC<ClubsListTableProps> = ({
   clubs,
@@ -79,7 +73,11 @@ export const ClubsListTable: React.FC<ClubsListTableProps> = ({
 
   // Rótulo e gravidade vêm de `utils.ts`; aqui ficam só as escolhas visuais.
   return (
-    <Paper data-testid="club-control-clubs-list-table" elevation={0} sx={{ borderRadius: 3, overflow: 'hidden', border: `1px solid ${theme.palette.divider}` }}>
+    <Paper
+      data-testid="club-control-clubs-list-table"
+      elevation={0}
+      sx={{ borderRadius: 3, overflow: 'hidden', border: `1px solid ${theme.palette.divider}` }}
+    >
       <Box
         sx={{
           p: { xs: 1.5, sm: 2 },
@@ -97,7 +95,10 @@ export const ClubsListTable: React.FC<ClubsListTableProps> = ({
         </Typography>
         <Chip
           label={
-            (statusFilter !== 'all' || severityFilter !== 'all' || weekdayFilter !== 'all' || hasProblemsFilter !== null)
+            statusFilter !== 'all' ||
+            severityFilter !== 'all' ||
+            weekdayFilter !== 'all' ||
+            hasProblemsFilter !== null
               ? `${data?.pagination?.total ?? clubs.length} clubinho(s) com esses filtros`
               : `${data?.pagination?.total ?? clubs.length} clubinhos`
           }
@@ -105,7 +106,7 @@ export const ClubsListTable: React.FC<ClubsListTableProps> = ({
             bgcolor: 'white',
             color: theme.palette.primary.main,
             fontWeight: 'bold',
-            fontSize: { xs: '0.75rem', sm: '0.875rem' }
+            fontSize: { xs: '0.75rem', sm: '0.875rem' },
           }}
         />
       </Box>
@@ -133,81 +134,89 @@ export const ClubsListTable: React.FC<ClubsListTableProps> = ({
           </Button>
         )}
         <Collapse in={!isMobile || filtersOpen} timeout="auto">
-        <Grid2 container spacing={{ xs: 1.5, sm: 2 }} alignItems="center" sx={{ pt: { xs: 1, md: 0 } }}>
-          <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
-            <FormControl fullWidth size="small" data-testid="club-control-filter-status">
-              <InputLabel>Status</InputLabel>
-              <Select
-                value={statusFilter}
-                label="Status"
-                onChange={(e) => onStatusFilterChange(e.target.value)}
-              >
-                <MenuItem value="all">Todos</MenuItem>
-                <MenuItem value="ok">✅ OK</MenuItem>
-                <MenuItem value="pending">⏳ Pendente</MenuItem>
-                <MenuItem value="partial">⚠️ Parcial</MenuItem>
-                <MenuItem value="missing">🔴 Faltando</MenuItem>
-                <MenuItem value="exception">ℹ️ Exceção</MenuItem>
-                <MenuItem value="inactive">💤 Inativo</MenuItem>
-                <MenuItem value="out_of_period">🏖️ Fora do Período</MenuItem>
-              </Select>
-            </FormControl>
+          <Grid2
+            container
+            spacing={{ xs: 1.5, sm: 2 }}
+            alignItems="center"
+            sx={{ pt: { xs: 1, md: 0 } }}
+          >
+            <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
+              <FormControl fullWidth size="small" data-testid="club-control-filter-status">
+                <InputLabel>Status</InputLabel>
+                <Select
+                  value={statusFilter}
+                  label="Status"
+                  onChange={(e) => onStatusFilterChange(e.target.value)}
+                >
+                  <MenuItem value="all">Todos</MenuItem>
+                  <MenuItem value="ok">✅ OK</MenuItem>
+                  <MenuItem value="pending">⏳ Pendente</MenuItem>
+                  <MenuItem value="partial">⚠️ Parcial</MenuItem>
+                  <MenuItem value="missing">🔴 Faltando</MenuItem>
+                  <MenuItem value="exception">ℹ️ Exceção</MenuItem>
+                  <MenuItem value="inactive">💤 Inativo</MenuItem>
+                  <MenuItem value="out_of_period">🏖️ Fora do Período</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid2>
+            <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
+              <FormControl fullWidth size="small" data-testid="club-control-filter-severity">
+                <InputLabel>Severidade</InputLabel>
+                <Select
+                  value={severityFilter}
+                  label="Severidade"
+                  onChange={(e) => onSeverityFilterChange(e.target.value)}
+                >
+                  <MenuItem value="all">Todas</MenuItem>
+                  <MenuItem value="critical">🔴 Crítico</MenuItem>
+                  <MenuItem value="warning">⚠️ Aviso</MenuItem>
+                  <MenuItem value="info">ℹ️ Info</MenuItem>
+                  <MenuItem value="success">✅ Sucesso</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid2>
+            <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
+              <FormControl fullWidth size="small" data-testid="club-control-filter-weekday">
+                <InputLabel>Dia da Semana</InputLabel>
+                <Select
+                  value={weekdayFilter}
+                  label="Dia da Semana"
+                  onChange={(e) => onWeekdayFilterChange(e.target.value)}
+                >
+                  <MenuItem value="all">Todos</MenuItem>
+                  <MenuItem value="monday">Segunda-feira</MenuItem>
+                  <MenuItem value="tuesday">Terça-feira</MenuItem>
+                  <MenuItem value="wednesday">Quarta-feira</MenuItem>
+                  <MenuItem value="thursday">Quinta-feira</MenuItem>
+                  <MenuItem value="friday">Sexta-feira</MenuItem>
+                  <MenuItem value="saturday">Sábado</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid2>
+            <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
+              <FormControl fullWidth size="small" data-testid="club-control-filter-problems">
+                <InputLabel>Problemas</InputLabel>
+                <Select
+                  value={hasProblemsFilter === null ? 'all' : hasProblemsFilter ? 'problems' : 'ok'}
+                  label="Problemas"
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    onHasProblemsFilterChange(value === 'all' ? null : value === 'problems');
+                  }}
+                >
+                  <MenuItem value="all">Todos</MenuItem>
+                  <MenuItem value="problems">⚠️ Com Problemas</MenuItem>
+                  <MenuItem value="ok">✅ Sem Problemas</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid2>
           </Grid2>
-          <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
-            <FormControl fullWidth size="small" data-testid="club-control-filter-severity">
-              <InputLabel>Severidade</InputLabel>
-              <Select
-                value={severityFilter}
-                label="Severidade"
-                onChange={(e) => onSeverityFilterChange(e.target.value)}
-              >
-                <MenuItem value="all">Todas</MenuItem>
-                <MenuItem value="critical">🔴 Crítico</MenuItem>
-                <MenuItem value="warning">⚠️ Aviso</MenuItem>
-                <MenuItem value="info">ℹ️ Info</MenuItem>
-                <MenuItem value="success">✅ Sucesso</MenuItem>
-              </Select>
-            </FormControl>
-          </Grid2>
-          <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
-            <FormControl fullWidth size="small" data-testid="club-control-filter-weekday">
-              <InputLabel>Dia da Semana</InputLabel>
-              <Select
-                value={weekdayFilter}
-                label="Dia da Semana"
-                onChange={(e) => onWeekdayFilterChange(e.target.value)}
-              >
-                <MenuItem value="all">Todos</MenuItem>
-                <MenuItem value="monday">Segunda-feira</MenuItem>
-                <MenuItem value="tuesday">Terça-feira</MenuItem>
-                <MenuItem value="wednesday">Quarta-feira</MenuItem>
-                <MenuItem value="thursday">Quinta-feira</MenuItem>
-                <MenuItem value="friday">Sexta-feira</MenuItem>
-                <MenuItem value="saturday">Sábado</MenuItem>
-              </Select>
-            </FormControl>
-          </Grid2>
-          <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
-            <FormControl fullWidth size="small" data-testid="club-control-filter-problems">
-              <InputLabel>Problemas</InputLabel>
-              <Select
-                value={hasProblemsFilter === null ? 'all' : hasProblemsFilter ? 'problems' : 'ok'}
-                label="Problemas"
-                onChange={(e) => {
-                  const value = e.target.value;
-                  onHasProblemsFilterChange(value === 'all' ? null : value === 'problems');
-                }}
-              >
-                <MenuItem value="all">Todos</MenuItem>
-                <MenuItem value="problems">⚠️ Com Problemas</MenuItem>
-                <MenuItem value="ok">✅ Sem Problemas</MenuItem>
-              </Select>
-            </FormControl>
-          </Grid2>
-        </Grid2>
         </Collapse>
 
-        {(statusFilter !== 'all' || severityFilter !== 'all' || weekdayFilter !== 'all' || hasProblemsFilter !== null) && (
+        {(statusFilter !== 'all' ||
+          severityFilter !== 'all' ||
+          weekdayFilter !== 'all' ||
+          hasProblemsFilter !== null) && (
           <Box sx={{ mt: 2, display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
             <Typography variant="caption" color="text.secondary">
               Filtros ativos:
@@ -280,7 +289,7 @@ export const ClubsListTable: React.FC<ClubsListTableProps> = ({
         />
       )}
 
-      {(data?.pagination || (clubs.length > 0)) && (
+      {(data?.pagination || clubs.length > 0) && (
         <Box sx={{ borderTop: 1, borderColor: 'divider', px: { xs: 1, sm: 0 } }}>
           <TablePagination
             component="div"
@@ -296,7 +305,9 @@ export const ClubsListTable: React.FC<ClubsListTableProps> = ({
               onPageChange(1);
               onExpandedClubsReset();
             }}
-            rowsPerPageOptions={isMobile ? [...CLUBS_PAGE_SIZE_OPTIONS.mobile] : [...CLUBS_PAGE_SIZE_OPTIONS.desktop]}
+            rowsPerPageOptions={
+              isMobile ? [...CLUBS_PAGE_SIZE_OPTIONS.mobile] : [...CLUBS_PAGE_SIZE_OPTIONS.desktop]
+            }
             labelRowsPerPage={isMobile ? 'Por página:' : 'Clubinhos por página:'}
             labelDisplayedRows={({ from, to, count }) =>
               `${from}-${to} de ${count !== -1 ? count : `mais de ${to}`}`
@@ -317,4 +328,3 @@ export const ClubsListTable: React.FC<ClubsListTableProps> = ({
     </Paper>
   );
 };
-

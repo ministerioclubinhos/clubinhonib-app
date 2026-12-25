@@ -19,11 +19,7 @@ import {
   type UseClubinhoFeedResult,
   type UseFeedCelebrationsResult,
 } from './types';
-import {
-  buildSectionShareUrl,
-  hasNextFeedPage,
-  mergeFeedPages,
-} from './utils';
+import { buildSectionShareUrl, hasNextFeedPage, mergeFeedPages } from './utils';
 
 function readStoredCelebrationIds(): Set<string> {
   if (typeof window === 'undefined') return new Set();
@@ -33,7 +29,7 @@ function readStoredCelebrationIds(): Set<string> {
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return new Set();
     return new Set(
-      parsed.filter((item): item is string => typeof item === 'string' && item.length > 0),
+      parsed.filter((item): item is string => typeof item === 'string' && item.length > 0)
     );
   } catch {
     return new Set();
@@ -43,10 +39,7 @@ function readStoredCelebrationIds(): Set<string> {
 function writeStoredCelebrationIds(ids: ReadonlySet<string>): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(
-      FEED_CELEBRATIONS_STORAGE_KEY,
-      JSON.stringify(Array.from(ids)),
-    );
+    window.localStorage.setItem(FEED_CELEBRATIONS_STORAGE_KEY, JSON.stringify(Array.from(ids)));
   } catch {
     // Ambientes com armazenamento bloqueado mantêm a reação em memória na sessão.
   }
@@ -68,7 +61,7 @@ export function useClubinhoFeed(): UseClubinhoFeedResult {
     queryKey: clubinhoFeedQueryKeys.sections(
       feedPageId ?? 'unconfigured',
       FEED_SECTIONS_PAGE_SIZE,
-      isAuthenticated,
+      isAuthenticated
     ),
     enabled: Boolean(feedPageId),
     initialPageParam: FEED_INITIAL_PAGE,
@@ -77,19 +70,21 @@ export function useClubinhoFeed(): UseClubinhoFeedResult {
       apiGetClubinhoFeedSections(
         feedPageId as string,
         { page: pageParam, limit: FEED_SECTIONS_PAGE_SIZE },
-        { signal },
+        { signal }
       ),
-    getNextPageParam: (lastPage) =>
-      hasNextFeedPage(lastPage) ? lastPage.page + 1 : undefined,
+    getNextPageParam: (lastPage) => (hasNextFeedPage(lastPage) ? lastPage.page + 1 : undefined),
   });
 
-  const merged = useMemo(
-    () => {
-      const result = mergeFeedPages(query.data?.pages);
-      return { ...result, sections: result.sections.map((section) => ({ ...section, isOwnPublication: Boolean(section.authorId && user?.id === section.authorId) })) };
-    },
-    [query.data?.pages, user?.id],
-  );
+  const merged = useMemo(() => {
+    const result = mergeFeedPages(query.data?.pages);
+    return {
+      ...result,
+      sections: result.sections.map((section) => ({
+        ...section,
+        isOwnPublication: Boolean(section.authorId && user?.id === section.authorId),
+      })),
+    };
+  }, [query.data?.pages, user?.id]);
 
   const loadNextPage = useCallback(() => {
     if (query.hasNextPage && !query.isFetchingNextPage) {
@@ -109,10 +104,9 @@ export function useClubinhoFeed(): UseClubinhoFeedResult {
       ? extractErrorMessage(query.error, FEED_MESSAGES.LOAD_ERROR)
       : null;
 
-  const nextPageErrorMessage =
-    query.isFetchNextPageError
-      ? extractErrorMessage(query.error, FEED_MESSAGES.NEXT_PAGE_ERROR)
-      : null;
+  const nextPageErrorMessage = query.isFetchNextPageError
+    ? extractErrorMessage(query.error, FEED_MESSAGES.NEXT_PAGE_ERROR)
+    : null;
 
   return {
     feedPageId,
@@ -137,16 +131,12 @@ export function useClubinhoFeed(): UseClubinhoFeedResult {
  * destaques já abertos, sem armazenar qualquer dado pessoal.
  */
 export function useFeedCelebrations(): UseFeedCelebrationsResult {
-  const [celebratedIds, setCelebratedIds] = useState<Set<string>>(
-    () => readStoredCelebrationIds(),
-  );
-  const [viewedStoryIds, setViewedStoryIds] = useState<Set<string>>(
-    () => new Set(),
-  );
+  const [celebratedIds, setCelebratedIds] = useState<Set<string>>(() => readStoredCelebrationIds());
+  const [viewedStoryIds, setViewedStoryIds] = useState<Set<string>>(() => new Set());
 
   const isCelebrated = useCallback(
     (sectionId: string) => celebratedIds.has(sectionId),
-    [celebratedIds],
+    [celebratedIds]
   );
 
   const toggleCelebration = useCallback((sectionId: string) => {
@@ -180,15 +170,13 @@ export function useFeedCelebrations(): UseFeedCelebrationsResult {
 }
 
 /** Compartilha uma publicação via Web Share API ou copia seu link direto. */
-export async function shareFeedSection(
-  section: FeedSectionViewModel,
-): Promise<ShareResultKind> {
+export async function shareFeedSection(section: FeedSectionViewModel): Promise<ShareResultKind> {
   if (typeof window === 'undefined') return ShareResultKind.FAILED;
 
   const shareUrl = buildSectionShareUrl(
     window.location.origin,
     window.location.pathname,
-    section.id,
+    section.id
   );
 
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {

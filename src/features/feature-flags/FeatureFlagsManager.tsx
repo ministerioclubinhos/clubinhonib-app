@@ -101,7 +101,7 @@ export default function FeatureFlagsManager() {
 
   const handleSubmit = useCallback(
     (values: FeatureFlagFormValues) => save(values, editing?.key),
-    [save, editing],
+    [save, editing]
   );
 
   const handleDelete = useCallback(async () => {
@@ -117,7 +117,7 @@ export default function FeatureFlagsManager() {
         .then(() => setActionMessage(`Chave "${flag.key}" copiada.`))
         .catch(() => setActionError('Não foi possível copiar a chave.'));
     },
-    [setActionMessage, setActionError],
+    [setActionMessage, setActionError]
   );
 
   const dismissError = useCallback(() => {
@@ -131,24 +131,21 @@ export default function FeatureFlagsManager() {
       label: 'Situação',
       value: filters.status,
       options: [...FEATURE_FLAG_STATUS_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, status: value })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, status: value })),
     },
     {
       id: 'audience',
       label: 'Público',
       value: filters.audience,
       options: [...FEATURE_FLAG_AUDIENCE_FILTER_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, audience: value })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, audience: value })),
     },
     {
       id: 'sort',
       label: 'Ordenar por',
       value: `${filters.sort}:${filters.order}`,
       options: [...FEATURE_FLAG_SORT_OPTIONS],
-      onChange: (value) =>
-        setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
+      onChange: (value) => setFilters((previous) => ({ ...previous, ...parseSortOption(value) })),
     },
   ];
 
@@ -225,7 +222,8 @@ export default function FeatureFlagsManager() {
   );
 
   return (
-    <ListingLayout data-testid="feature-flags-feature-flags-manager"
+    <ListingLayout
+      data-testid="feature-flags-feature-flags-manager"
       title="Feature flags"
       summary={summary}
       toolbar={
@@ -277,11 +275,7 @@ export default function FeatureFlagsManager() {
             onClose={() => setActionMessage('')}
             anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
           >
-            <Alert
-              severity="success"
-              variant="filled"
-              onClose={() => setActionMessage('')}
-            >
+            <Alert severity="success" variant="filled" onClose={() => setActionMessage('')}>
               {actionMessage}
             </Alert>
           </Snackbar>

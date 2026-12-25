@@ -1,28 +1,24 @@
-import React, { useMemo, useState } from "react";
-import { Grid2 } from "@mui/material";
-import { useSelector } from "react-redux";
+import React, { useMemo, useState } from 'react';
+import { Grid2 } from '@mui/material';
+import { useSelector } from 'react-redux';
 
-import {
-  ListingLayout,
-  ListingToolbar,
-  type ListingFilter,
-} from "@/components/common/listing";
-import ConfirmDialog from "@/components/common/modal/ConfirmDialog";
-import type { RootState } from "@/store/slices";
-import { clubLinkPermissionsOf } from "@/utils/clubLinkPermissions";
+import { ListingLayout, ListingToolbar, type ListingFilter } from '@/components/common/listing';
+import ConfirmDialog from '@/components/common/modal/ConfirmDialog';
+import type { RootState } from '@/store/slices';
+import { clubLinkPermissionsOf } from '@/utils/clubLinkPermissions';
 
-import CoordinatorCard from "./components/CoordinatorCard";
-import CoordinatorClubsDialog from "./components/CoordinatorClubsDialog";
-import CoordinatorViewDialog from "./components/CoordinatorViewDialog";
+import CoordinatorCard from './components/CoordinatorCard';
+import CoordinatorClubsDialog from './components/CoordinatorClubsDialog';
+import CoordinatorViewDialog from './components/CoordinatorViewDialog';
 import {
   useClubOptions,
   useCoordinatorDetails,
   useCoordinatorMutations,
   useCoordinators,
-} from "./hooks";
-import { ANY_FILTER, COORDINATORS_PAGE_SIZE_OPTIONS } from "./constants";
-import { clubLabel, coordinatorName } from "./utils";
-import type { CoordinatorClub, CoordinatorResponse } from "./types";
+} from './hooks';
+import { ANY_FILTER, COORDINATORS_PAGE_SIZE_OPTIONS } from './constants';
+import { clubLabel, coordinatorName } from './utils';
+import type { CoordinatorClub, CoordinatorResponse } from './types';
 
 export default function CoordinatorProfilesManager() {
   const role = useSelector((state: RootState) => state.auth.user?.role);
@@ -52,57 +48,49 @@ export default function CoordinatorProfilesManager() {
     refresh: refreshClubs,
   } = useClubOptions();
 
-  const {
-    actionLoading,
-    actionError,
-    setActionError,
-    assignClub,
-    unassignClub,
-  } = useCoordinatorMutations(refresh);
+  const { actionLoading, actionError, setActionError, assignClub, unassignClub } =
+    useCoordinatorMutations(refresh);
 
   const { fetchOne } = useCoordinatorDetails();
 
   const [viewing, setViewing] = useState<CoordinatorResponse | null>(null);
   const [managing, setManaging] = useState<CoordinatorResponse | null>(null);
-  const [confirmUnassign, setConfirmUnassign] = useState<CoordinatorClub | null>(
-    null,
-  );
+  const [confirmUnassign, setConfirmUnassign] = useState<CoordinatorClub | null>(null);
 
   const toolbarFilters = useMemo<ListingFilter[]>(
     () => [
       {
-        id: "active",
-        label: "Situação",
+        id: 'active',
+        label: 'Situação',
         value: filters.active === undefined ? ANY_FILTER : String(filters.active),
         options: [
-          { value: ANY_FILTER, label: "Ativos e inativos" },
-          { value: "true", label: "Ativos" },
-          { value: "false", label: "Inativos" },
+          { value: ANY_FILTER, label: 'Ativos e inativos' },
+          { value: 'true', label: 'Ativos' },
+          { value: 'false', label: 'Inativos' },
         ],
         onChange: (value) =>
           setFilters((current) => ({
             ...current,
-            active: value === ANY_FILTER ? undefined : value === "true",
+            active: value === ANY_FILTER ? undefined : value === 'true',
           })),
       },
       {
-        id: "hasClubs",
-        label: "Vínculo",
-        value:
-          filters.hasClubs === undefined ? ANY_FILTER : String(filters.hasClubs),
+        id: 'hasClubs',
+        label: 'Vínculo',
+        value: filters.hasClubs === undefined ? ANY_FILTER : String(filters.hasClubs),
         options: [
-          { value: ANY_FILTER, label: "Com e sem clubinho" },
-          { value: "true", label: "Com clubinho" },
-          { value: "false", label: "Sem clubinho" },
+          { value: ANY_FILTER, label: 'Com e sem clubinho' },
+          { value: 'true', label: 'Com clubinho' },
+          { value: 'false', label: 'Sem clubinho' },
         ],
         onChange: (value) =>
           setFilters((current) => ({
             ...current,
-            hasClubs: value === ANY_FILTER ? undefined : value === "true",
+            hasClubs: value === ANY_FILTER ? undefined : value === 'true',
           })),
       },
     ],
-    [filters, setFilters],
+    [filters, setFilters]
   );
 
   const reloadAll = () => {
@@ -141,12 +129,13 @@ export default function CoordinatorProfilesManager() {
   };
 
   return (
-    <ListingLayout data-testid="coordinators-coordinator-profiles-manager"
+    <ListingLayout
+      data-testid="coordinators-coordinator-profiles-manager"
       title="Coordenadores"
       summary={
         total > 0
           ? `${total} coordenador(es) encontrado(s)`
-          : "Nenhum coordenador para os filtros atuais"
+          : 'Nenhum coordenador para os filtros atuais'
       }
       toolbar={
         <ListingToolbar
@@ -160,8 +149,8 @@ export default function CoordinatorProfilesManager() {
       loading={loading}
       error={error || clubsError || actionError}
       onDismissError={() => {
-        setError("");
-        setActionError("");
+        setError('');
+        setActionError('');
       }}
       itemCount={items.length}
       emptyTitle="Nenhum coordenador encontrado"
@@ -196,7 +185,7 @@ export default function CoordinatorProfilesManager() {
             onUnassign={setConfirmUnassign}
             onClose={() => {
               setManaging(null);
-              setActionError("");
+              setActionError('');
             }}
           />
 
@@ -207,10 +196,8 @@ export default function CoordinatorProfilesManager() {
             title="Desvincular clubinho"
             content={
               confirmUnassign && managing
-                ? `Remover ${clubLabel(confirmUnassign)} de ${coordinatorName(
-                    managing,
-                  )}?`
-                : ""
+                ? `Remover ${clubLabel(confirmUnassign)} de ${coordinatorName(managing)}?`
+                : ''
             }
             confirmText="Desvincular"
             confirmColor="warning"

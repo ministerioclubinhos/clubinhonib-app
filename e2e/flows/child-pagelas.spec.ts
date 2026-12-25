@@ -48,7 +48,10 @@ test.afterAll(async () => {
 });
 
 const requireOpen = () =>
-  test.skip(!launch.open, `período letivo fechado hoje (${launch.reason}): ${launch.message ?? ''}`);
+  test.skip(
+    !launch.open,
+    `período letivo fechado hoje (${launch.reason}): ${launch.message ?? ''}`
+  );
 
 const currentWeek = (): number => launch.currentWeek ?? 1;
 
@@ -56,9 +59,16 @@ const currentWeek = (): number => launch.currentWeek ?? 1;
 const pageSizeOf = (page: Page): number => ((page.viewportSize()?.width ?? 1280) < 600 ? 6 : 12);
 
 /** Cria pagelas em semanas anteriores (da atual para trás) pela API. */
-async function seedWeeks(childId: string, weeks: number, extra: (index: number) => Record<string, unknown> = () => ({})) {
+async function seedWeeks(
+  childId: string,
+  weeks: number,
+  extra: (index: number) => Record<string, unknown> = () => ({})
+) {
   for (let index = 0; index < weeks; index += 1) {
-    await api.post('/pagelas', pagelaBody(childId, launch, { week: currentWeek() - index, ...extra(index) }));
+    await api.post(
+      '/pagelas',
+      pagelaBody(childId, launch, { week: currentWeek() - index, ...extra(index) })
+    );
   }
 }
 
@@ -85,7 +95,9 @@ function sharedScenarios() {
   test('criança que não existe mostra o erro e não quebra a tela', async ({ page }) => {
     await page.goto('/area-das-criancas/00000000-0000-4000-8000-000000000000');
     await expect(page.getByRole('alert').first()).toBeVisible();
-    await expect(createButton(page)).toBeHidden().catch(() => undefined);
+    await expect(createButton(page))
+      .toBeHidden()
+      .catch(() => undefined);
     await expect(page.getByTestId('pagela-teacher-child-pagelas-page')).toBeVisible();
   });
 
@@ -166,7 +178,10 @@ function sharedScenarios() {
   test('semana que já tem pagela avisa, bloqueia salvar e leva para a edição', async ({ page }) => {
     requireOpen();
     const seeded = await openChildPage(page);
-    await api.post('/pagelas', pagelaBody(seeded.id, launch, { notes: 'Já existia', present: true }));
+    await api.post(
+      '/pagelas',
+      pagelaBody(seeded.id, launch, { notes: 'Já existia', present: true })
+    );
     await page.reload();
 
     const form = await openCreateForm(page);
@@ -180,7 +195,9 @@ function sharedScenarios() {
     await expect(page.getByTestId('pagela-week-taken')).toHaveCount(0);
   });
 
-  test('trocar de semana confere a semana nova e libera o salvar quando está livre', async ({ page }) => {
+  test('trocar de semana confere a semana nova e libera o salvar quando está livre', async ({
+    page,
+  }) => {
     requireOpen();
     test.skip(currentWeek() < 2, 'só há uma semana letiva');
     const seeded = await openChildPage(page);
@@ -215,17 +232,24 @@ function sharedScenarios() {
     await expect(page.getByText('Pagela salva!')).toBeVisible();
 
     const [saved] = await pagelasOf(api, seeded.id);
-    expect(saved).toMatchObject({ week: currentWeek() - 1, didMeditation: true, year: launch.year });
+    expect(saved).toMatchObject({
+      week: currentWeek() - 1,
+      didMeditation: true,
+      year: launch.year,
+    });
     await expect(cardOfWeek(page, currentWeek() - 1)).toBeVisible();
   });
 
-  test('edita: abre com os valores gravados, salva e mantém data, semana e autoria', async ({ page }) => {
+  test('edita: abre com os valores gravados, salva e mantém data, semana e autoria', async ({
+    page,
+  }) => {
     requireOpen();
     const seeded = await openChildPage(page);
-    const created = await api.post<{ id: string; referenceDate: string; createdBy: { id: string } | null }>(
-      '/pagelas',
-      pagelaBody(seeded.id, launch, { present: true, notes: 'Original' }),
-    );
+    const created = await api.post<{
+      id: string;
+      referenceDate: string;
+      createdBy: { id: string } | null;
+    }>('/pagelas', pagelaBody(seeded.id, launch, { present: true, notes: 'Original' }));
     await page.reload();
 
     const form = await openEditForm(page, currentWeek());
@@ -313,13 +337,19 @@ function sharedScenarios() {
 
     const card = cardOfWeek(page, currentWeek());
     await card.getByRole('button', { name: 'Excluir pagela' }).click();
-    await page.getByTestId('pagela-teacher-delete-dialog').getByRole('button', { name: 'Cancelar' }).click();
+    await page
+      .getByTestId('pagela-teacher-delete-dialog')
+      .getByRole('button', { name: 'Cancelar' })
+      .click();
     await expect(page.getByTestId('pagela-teacher-delete-dialog')).toBeHidden();
     await expect(card).toBeVisible();
     expect(await pagelasOf(api, seeded.id)).toHaveLength(1);
 
     await card.getByRole('button', { name: 'Excluir pagela' }).click();
-    await page.getByTestId('pagela-teacher-delete-dialog').getByRole('button', { name: 'Excluir' }).click();
+    await page
+      .getByTestId('pagela-teacher-delete-dialog')
+      .getByRole('button', { name: 'Excluir' })
+      .click();
     await expect(page.getByText('Pagela excluída.')).toBeVisible();
     await expect(pagelaCards(page)).toHaveCount(0);
     await expect(page.getByTestId('pagela-list-empty')).toBeVisible();
@@ -333,7 +363,10 @@ function sharedScenarios() {
     await page.reload();
 
     await cardOfWeek(page, currentWeek()).getByRole('button', { name: 'Excluir pagela' }).click();
-    await page.getByTestId('pagela-teacher-delete-dialog').getByRole('button', { name: 'Excluir' }).click();
+    await page
+      .getByTestId('pagela-teacher-delete-dialog')
+      .getByRole('button', { name: 'Excluir' })
+      .click();
     await expect(pagelaCards(page)).toHaveCount(0);
 
     const form = await openCreateForm(page);
@@ -344,7 +377,9 @@ function sharedScenarios() {
     expect(await pagelasOf(api, seeded.id)).toHaveLength(1);
   });
 
-  test('falha da API ao salvar mostra o erro, mantém o formulário e permite tentar de novo', async ({ page }) => {
+  test('falha da API ao salvar mostra o erro, mantém o formulário e permite tentar de novo', async ({
+    page,
+  }) => {
     requireOpen();
     const seeded = await openChildPage(page);
     const form = await openCreateForm(page);
@@ -352,7 +387,11 @@ function sharedScenarios() {
 
     await page.route('**/pagelas', async (route) => {
       if (route.request().method() === 'POST') {
-        await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ message: 'Falha simulada' }) });
+        await route.fulfill({
+          status: 500,
+          contentType: 'application/json',
+          body: JSON.stringify({ message: 'Falha simulada' }),
+        });
         return;
       }
       await route.continue();
@@ -369,7 +408,9 @@ function sharedScenarios() {
     expect(await pagelasOf(api, seeded.id)).toHaveLength(1);
   });
 
-  test('outra pessoa lança a mesma semana enquanto o formulário está aberto: a API recusa e a tela explica', async ({ page }) => {
+  test('outra pessoa lança a mesma semana enquanto o formulário está aberto: a API recusa e a tela explica', async ({
+    page,
+  }) => {
     requireOpen();
     const seeded = await openChildPage(page);
     const form = await openCreateForm(page);
@@ -386,7 +427,9 @@ function sharedScenarios() {
     expect(rows[0].notes).toBe('Chegou antes');
   });
 
-  test('a pagela excluída por outra pessoa durante a edição não derruba a tela', async ({ page }) => {
+  test('a pagela excluída por outra pessoa durante a edição não derruba a tela', async ({
+    page,
+  }) => {
     requireOpen();
     const seeded = await openChildPage(page);
     const created = await api.post<{ id: string }>('/pagelas', pagelaBody(seeded.id, launch));
@@ -413,7 +456,9 @@ function sharedScenarios() {
     expect(await pagelasOf(api, seeded.id)).toHaveLength(1);
   });
 
-  test('filtra por presença, semana e ano, limpa os filtros e explica quando nada bate', async ({ page }) => {
+  test('filtra por presença, semana e ano, limpa os filtros e explica quando nada bate', async ({
+    page,
+  }) => {
     requireOpen();
     test.skip(currentWeek() < 3, 'poucas semanas letivas para filtrar');
     const seeded = await openChildPage(page);
@@ -436,27 +481,40 @@ function sharedScenarios() {
     await expect(cardOfWeek(page, currentWeek())).toBeVisible();
 
     await page.getByLabel('Ano', { exact: true }).fill(String((launch.year ?? 2026) - 1));
-    await expect(page.getByTestId('pagela-list-empty')).toContainText('Nenhuma pagela com esses filtros.');
+    await expect(page.getByTestId('pagela-list-empty')).toContainText(
+      'Nenhuma pagela com esses filtros.'
+    );
 
     await page.getByTestId('pagela-filters-clear').click();
     await expect(pagelaCards(page)).toHaveCount(3);
   });
 
-  test('pagina quando passa do tamanho da página e, ao excluir o último da última página, recua uma página', async ({ page }) => {
+  test('pagina quando passa do tamanho da página e, ao excluir o último da última página, recua uma página', async ({
+    page,
+  }) => {
     requireOpen();
     const size = pageSizeOf(page);
-    test.skip(currentWeek() < size + 1, `precisa de ${size + 1} semanas letivas para passar de uma página`);
+    test.skip(
+      currentWeek() < size + 1,
+      `precisa de ${size + 1} semanas letivas para passar de uma página`
+    );
     const seeded = await openChildPage(page);
     await seedWeeks(seeded.id, size + 1);
     await page.reload();
 
     await expect(pagelaCards(page)).toHaveCount(size);
     const pager = page.getByRole('navigation');
-    await pager.getByRole('button', { name: /^(Go to )?(page )?2$|^2$/ }).first().click();
+    await pager
+      .getByRole('button', { name: /^(Go to )?(page )?2$|^2$/ })
+      .first()
+      .click();
     await expect(pagelaCards(page)).toHaveCount(1);
 
     await pagelaCards(page).first().getByRole('button', { name: 'Excluir pagela' }).click();
-    await page.getByTestId('pagela-teacher-delete-dialog').getByRole('button', { name: 'Excluir' }).click();
+    await page
+      .getByTestId('pagela-teacher-delete-dialog')
+      .getByRole('button', { name: 'Excluir' })
+      .click();
     await expect(page.getByText('Pagela excluída.')).toBeVisible();
 
     // Antes a lista ficava vazia na página 2 que deixou de existir.
@@ -505,13 +563,17 @@ test.describe('Pagelas da criança: celular', () => {
 
   sharedScenarios();
 
-  test('o botão de nova pagela ocupa a largura toda e o editor ocupa a tela inteira', async ({ page }) => {
+  test('o botão de nova pagela ocupa a largura toda e o editor ocupa a tela inteira', async ({
+    page,
+  }) => {
     requireOpen();
     await openChildPage(page);
     // Fixo no topo, sem flutuar por cima dos cartões.
     await expect(page.getByTestId('pagela-create-button')).toBeVisible();
     await expect(page.getByTestId('pagela-create-fab')).toHaveCount(0);
-    expect((await sizeOf(page.getByTestId('pagela-create-button'))).width).toBeGreaterThanOrEqual(320);
+    expect((await sizeOf(page.getByTestId('pagela-create-button'))).width).toBeGreaterThanOrEqual(
+      320
+    );
 
     await openCreateForm(page);
     const { width, height } = await sizeOf(editorDialog(page).locator('.MuiDialog-paper'));
@@ -522,7 +584,10 @@ test.describe('Pagelas da criança: celular', () => {
   test('os controles têm alvo de toque de 44 px e a página não rola de lado', async ({ page }) => {
     requireOpen();
     const seeded = await openChildPage(page);
-    await api.post('/pagelas', pagelaBody(seeded.id, launch, { notes: 'Observação comprida '.repeat(8) }));
+    await api.post(
+      '/pagelas',
+      pagelaBody(seeded.id, launch, { notes: 'Observação comprida '.repeat(8) })
+    );
     await page.reload();
 
     const targets = [
@@ -539,17 +604,26 @@ test.describe('Pagelas da criança: celular', () => {
     }
 
     await openCreateForm(page);
-    for (const target of [saveButton(page), page.getByTestId('pagela-editor-cancel'), page.getByRole('button', { name: 'Fechar' })]) {
+    for (const target of [
+      saveButton(page),
+      page.getByTestId('pagela-editor-cancel'),
+      page.getByRole('button', { name: 'Fechar' }),
+    ]) {
       const { height } = await sizeOf(target);
       expect(height, 'altura do botão do editor').toBeGreaterThanOrEqual(43.5);
     }
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
   test('os filtros começam recolhidos e abrem sob demanda', async ({ page }) => {
     await openChildPage(page);
-    await expect(page.getByTestId('pagela-filters-toggle')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByTestId('pagela-filters-toggle')).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    );
     await expect(page.getByLabel('Semana', { exact: true })).toHaveCount(0);
 
     await page.getByTestId('pagela-filters-toggle').click();

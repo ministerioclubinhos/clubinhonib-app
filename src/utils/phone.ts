@@ -7,11 +7,11 @@
  */
 
 /** Texto exibido quando o telefone não tem valor. */
-const EMPTY_VALUE = "—";
+const EMPTY_VALUE = '—';
 
 /** Só os dígitos, que é o formato que a API espera. */
 export function extractPhoneDigits(phone?: string | null): string {
-  return phone?.replace(/\D/g, "") ?? "";
+  return phone?.replace(/\D/g, '') ?? '';
 }
 
 /** Telefone em `(00) 00000-0000`, ou como veio quando não dá para formatar. */

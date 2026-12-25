@@ -13,7 +13,8 @@ export default function IdeaAiDiffSide({ parts, marked }: IdeaAiDiffSideProps) {
     <>
       {parts.map((part, index) => {
         if (part.kind === hidden) return null;
-        if (part.kind === IdeaWordDiffKind.SAME) return <Fragment key={index}>{part.text}</Fragment>;
+        if (part.kind === IdeaWordDiffKind.SAME)
+          return <Fragment key={index}>{part.text}</Fragment>;
         return part.kind === IdeaWordDiffKind.ADDED ? (
           <ins key={index} data-testid="idea-ai-diff-added">
             {part.text}

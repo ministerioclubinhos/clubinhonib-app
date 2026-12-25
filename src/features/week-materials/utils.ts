@@ -23,10 +23,8 @@ import {
 } from './types';
 
 /** Shortens a text for card display, appending an ellipsis when cut. */
-export const truncate = (
-  text: string,
-  max = WEEK_MATERIAL_CARD_DESCRIPTION_MAX_CHARS,
-): string => (text.length > max ? `${text.slice(0, max)}...` : text);
+export const truncate = (text: string, max = WEEK_MATERIAL_CARD_DESCRIPTION_MAX_CHARS): string =>
+  text.length > max ? `${text.slice(0, max)}...` : text;
 
 /**
  * Formats an ISO date for the pt-BR UI.
@@ -48,10 +46,9 @@ export const isUploadedMedia = (item: MediaItem): boolean =>
 export const buildFileFieldName = (
   mediaType: MediaType,
   index: number,
-  fileName: string,
+  fileName: string
 ): string => {
-  const extension =
-    fileName.split('.').pop() || WEEK_MATERIAL_FALLBACK_FILE_EXTENSION;
+  const extension = fileName.split('.').pop() || WEEK_MATERIAL_FALLBACK_FILE_EXTENSION;
   return `${WEEK_MATERIAL_FILE_PREFIX[mediaType]}_${index}.${extension}`;
 };
 
@@ -63,7 +60,7 @@ export const toMediaRequest = (
   item: MediaItem,
   index: number,
   mediaType: MediaType,
-  formData: FormData,
+  formData: FormData
 ): WeekMaterialMediaRequest => {
   const isUpload = isUploadedMedia(item);
   const hasNewFile = isUpload && item.file instanceof File;
@@ -95,7 +92,7 @@ export const buildWeekMaterialPayload = (
   values: WeekMaterialFormValues,
   media: WeekMaterialMediaDraft,
   formData: FormData,
-  pageId?: string,
+  pageId?: string
 ): WeekMaterialPageRequest => ({
   ...(pageId ? { id: pageId } : {}),
   pageTitle: values.pageTitle,
@@ -104,28 +101,22 @@ export const buildWeekMaterialPayload = (
     values.pageDescription,
     values.materialType === undefined
       ? isSpecialMaterialDescription(values.pageDescription)
-      : values.materialType === WeekMaterialType.SPECIAL,
+      : values.materialType === WeekMaterialType.SPECIAL
   ),
   currentWeek: values.currentWeek,
-  videos: media.videos.map((item, index) =>
-    toMediaRequest(item, index, MediaType.VIDEO, formData),
-  ),
+  videos: media.videos.map((item, index) => toMediaRequest(item, index, MediaType.VIDEO, formData)),
   documents: media.documents.map((item, index) =>
-    toMediaRequest(item, index, MediaType.DOCUMENT, formData),
+    toMediaRequest(item, index, MediaType.DOCUMENT, formData)
   ),
-  images: media.images.map((item, index) =>
-    toMediaRequest(item, index, MediaType.IMAGE, formData),
-  ),
-  audios: media.audios.map((item, index) =>
-    toMediaRequest(item, index, MediaType.AUDIO, formData),
-  ),
+  images: media.images.map((item, index) => toMediaRequest(item, index, MediaType.IMAGE, formData)),
+  audios: media.audios.map((item, index) => toMediaRequest(item, index, MediaType.AUDIO, formData)),
 });
 
 /** Builds the multipart body of a create/update request. */
 export const buildWeekMaterialFormData = (
   values: WeekMaterialFormValues,
   media: WeekMaterialMediaDraft,
-  pageId?: string,
+  pageId?: string
 ): FormData => {
   const formData = new FormData();
   const payload = buildWeekMaterialPayload(values, media, formData, pageId);
@@ -134,9 +125,7 @@ export const buildWeekMaterialFormData = (
 };
 
 /** Reads the media lists of a page into the shape edited by the admin form. */
-export const toMediaDraft = (
-  material: WeekMaterialResponse | null,
-): WeekMaterialMediaDraft => ({
+export const toMediaDraft = (material: WeekMaterialResponse | null): WeekMaterialMediaDraft => ({
   videos: (material?.videos ?? []) as MediaItem[],
   documents: (material?.documents ?? []) as MediaItem[],
   images: (material?.images ?? []) as MediaItem[],
@@ -146,7 +135,7 @@ export const toMediaDraft = (
 /** Media list of a page for the given media type. */
 export const selectMediaByType = (
   material: WeekMaterialResponse,
-  mediaType: MediaType,
+  mediaType: MediaType
 ): WeekMaterialResponse['videos'] => {
   switch (mediaType) {
     case MediaType.VIDEO:
@@ -181,14 +170,8 @@ export function totalMediaCount(summary: {
   imageCount: number;
   audioCount: number;
 }): number {
-  return (
-    summary.videoCount +
-    summary.documentCount +
-    summary.imageCount +
-    summary.audioCount
-  );
+  return summary.videoCount + summary.documentCount + summary.imageCount + summary.audioCount;
 }
-
 
 /**
  * Tamanho de um arquivo enviado, em KB ou MB.
@@ -213,17 +196,14 @@ export function formatMediaSize(size?: number): string {
  * material é arquivo ou link — e, no arquivo, quanto ele pesa.
  */
 export function mediaSourceLabel(item: WeekMaterialMediaResponse): string {
-  const isUpload =
-    item.uploadType === MediaUploadType.UPLOAD || item.isLocalFile === true;
+  const isUpload = item.uploadType === MediaUploadType.UPLOAD || item.isLocalFile === true;
 
   if (isUpload) {
     const size = formatMediaSize(item.size);
     return size ? `Arquivo enviado · ${size}` : 'Arquivo enviado';
   }
 
-  const platform = item.platformType
-    ? MEDIA_PLATFORM_LABELS[item.platformType]
-    : undefined;
+  const platform = item.platformType ? MEDIA_PLATFORM_LABELS[item.platformType] : undefined;
 
   return platform ? `Link · ${platform}` : 'Link';
 }
@@ -236,9 +216,7 @@ export function mediaSourceLabel(item: WeekMaterialMediaResponse): string {
  * uma página sem mídia nenhuma devolve lista vazia, para a tela dizer isso uma
  * vez em vez de repetir quatro vazios.
  */
-export function mediaGroupsOf(
-  material: WeekMaterialResponse | null,
-): WeekMaterialMediaGroup[] {
+export function mediaGroupsOf(material: WeekMaterialResponse | null): WeekMaterialMediaGroup[] {
   if (!material) return [];
 
   return WEEK_MATERIAL_MEDIA_TABS.map((tab) => ({
@@ -265,7 +243,7 @@ export const isSpecialMaterialDescription = (description?: string | null): boole
 export const cleanMaterialDescription = (description?: string | null): string =>
   MATERIAL_DESCRIPTION_MARKERS.reduce(
     (text, marker) => text.replace(marker, ' '),
-    description ?? '',
+    description ?? ''
   )
     .replace(/[ \t]{2,}/g, ' ')
     .replace(/[ \t]+(\r?\n)/g, '$1')

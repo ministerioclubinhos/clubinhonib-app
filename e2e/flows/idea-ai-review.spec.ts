@@ -1,10 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import {
-  IdeaAiMediaStatus,
-  IdeaAiScope,
-  IdeaAiStatus,
-} from '@/features/ideas-sections/types';
+import { IdeaAiMediaStatus, IdeaAiScope, IdeaAiStatus } from '@/features/ideas-sections/types';
 
 import { aiFakeRequestsContaining } from '../support/aiFakeJournal';
 import { waitForIdeaAi } from '../support/ideaAi';
@@ -29,7 +25,9 @@ test.describe('Revisão de ideias com IA', () => {
     { width: 1440, keepOriginal: false },
   ]) {
     const choice = keepOriginal ? 'mantém os originais' : 'publica as melhorias';
-    test(`compara foto e PDF digitalizado e ${choice}, em ${width}px`, async ({ page }, testInfo) => {
+    test(`compara foto e PDF digitalizado e ${choice}, em ${width}px`, async ({
+      page,
+    }, testInfo) => {
       const uploads = [await photoUpload(page), await scannedPdfUpload(page)];
       const idea = await scenario.submit('polish', uploads);
       const ready = await waitForIdeaAi(scenario.admin, idea.id);
@@ -37,11 +35,14 @@ test.describe('Revisão de ideias com IA', () => {
       // A mensagem leva o motivo de cada mídia, para a falha se explicar.
       expect(
         result.medias.map((media) => media.status),
-        JSON.stringify(result.medias.map(({ skipReason, errorCode, guard }) => ({ skipReason, errorCode, guard })))
-      ).toEqual([
-        IdeaAiMediaStatus.ENHANCED,
-        IdeaAiMediaStatus.ENHANCED,
-      ]);
+        JSON.stringify(
+          result.medias.map(({ skipReason, errorCode, guard }) => ({
+            skipReason,
+            errorCode,
+            guard,
+          }))
+        )
+      ).toEqual([IdeaAiMediaStatus.ENHANCED, IdeaAiMediaStatus.ENHANCED]);
       const originals = ready.medias.map((media) => media.url);
 
       await page.setViewportSize({ width, height: 900 });
@@ -58,8 +59,14 @@ test.describe('Revisão de ideias com IA', () => {
       await page.getByTestId('idea-ai-document-preview').first().click();
       await expect(page.getByTestId('ideas-media-preview-dialog')).toBeVisible();
       await page.getByRole('button', { name: 'Fechar', exact: true }).click();
-      await expectNoHorizontalOverflow(page, page.getByTestId('ideas-sections-ideas-section-review-page'));
-      await page.screenshot({ path: testInfo.outputPath(`revisao-midias-${width}.png`), fullPage: true });
+      await expectNoHorizontalOverflow(
+        page,
+        page.getByTestId('ideas-sections-ideas-section-review-page')
+      );
+      await page.screenshot({
+        path: testInfo.outputPath(`revisao-midias-${width}.png`),
+        fullPage: true,
+      });
 
       if (keepOriginal) await page.getByTestId('idea-ai-use-original').click();
       await scenario.chooseDestination(page);
@@ -98,7 +105,11 @@ test.describe('Revisão de ideias com IA', () => {
     await expect(page.getByTestId('idea-review-published')).toBeVisible();
     await expect(page.getByTestId('idea-ai-reprocess')).toHaveCount(0);
     await expect(page.getByTestId('idea-review-publish')).toBeDisabled();
-    const refused = await scenario.admin.send('POST', `/ideas-sections/${idea.id}/ai-enhancement`, {});
+    const refused = await scenario.admin.send(
+      'POST',
+      `/ideas-sections/${idea.id}/ai-enhancement`,
+      {}
+    );
     expect(refused.status).toBeGreaterThanOrEqual(400);
     expect(refused.status).toBeLessThan(500);
   });
@@ -141,13 +152,17 @@ test.describe('Revisão de ideias com IA', () => {
     await expect(page.getByTestId('idea-ai-history-1')).toContainText('Em comparação');
   });
 
-  test('no limite de tentativas a tela e a API param, e a publicação continua', async ({ page }) => {
+  test('no limite de tentativas a tela e a API param, e a publicação continua', async ({
+    page,
+  }) => {
     test.setTimeout(240_000);
     const idea = await scenario.submit('polish');
     let ai = (await waitForIdeaAi(scenario.admin, idea.id)).aiEnhancement!;
     while (ai.attemptsUsed < ai.maxAttempts) {
       const used = ai.attemptsUsed;
-      await scenario.admin.post(`/ideas-sections/${idea.id}/ai-enhancement`, { scope: IdeaAiScope.TEXT });
+      await scenario.admin.post(`/ideas-sections/${idea.id}/ai-enhancement`, {
+        scope: IdeaAiScope.TEXT,
+      });
       await expect
         .poll(
           async () => {
@@ -167,7 +182,9 @@ test.describe('Revisão de ideias com IA', () => {
     await scenario.openReview(page, idea.id);
     await expect(page.getByTestId('idea-ai-reprocess')).toBeDisabled();
     await expect(page.getByTestId('idea-ai-limit')).toBeVisible();
-    await expect(page.getByTestId('idea-ai-block-reason')).toHaveText('Limite de tentativas atingido.');
+    await expect(page.getByTestId('idea-ai-block-reason')).toHaveText(
+      'Limite de tentativas atingido.'
+    );
     await expect(page.getByTestId('idea-review-publish')).toBeEnabled();
   });
 
@@ -191,7 +208,9 @@ test.describe('Revisão de ideias com IA', () => {
     );
   });
 
-  test('com a flag desligada depois do resultado, a revisão publica o original sem IA', async ({ page }) => {
+  test('com a flag desligada depois do resultado, a revisão publica o original sem IA', async ({
+    page,
+  }) => {
     const idea = await scenario.submit('polish');
     await waitForIdeaAi(scenario.admin, idea.id);
     await scenario.admin.patch('/feature-flags/idea_ai_enhancement', { enabled: false });

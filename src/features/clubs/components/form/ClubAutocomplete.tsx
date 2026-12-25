@@ -1,12 +1,12 @@
-import * as React from "react";
-import Autocomplete from "@mui/material/Autocomplete";
-import TextField from "@mui/material/TextField";
-import CircularProgress from "@mui/material/CircularProgress";
-import FormHelperText from "@mui/material/FormHelperText";
-import { extractErrorMessage } from "@/utils/apiError";
+import * as React from 'react';
+import Autocomplete from '@mui/material/Autocomplete';
+import TextField from '@mui/material/TextField';
+import CircularProgress from '@mui/material/CircularProgress';
+import FormHelperText from '@mui/material/FormHelperText';
+import { extractErrorMessage } from '@/utils/apiError';
 
-import { apiFetchClubOptions } from "../../api";
-import type { ClubSelectOption } from "../../types";
+import { apiFetchClubOptions } from '../../api';
+import type { ClubSelectOption } from '../../types';
 
 type Props = {
   value: string | null;
@@ -18,33 +18,33 @@ type Props = {
   disabled?: boolean;
   required?: boolean;
   fullWidth?: boolean;
-  size?: "small" | "medium";
+  size?: 'small' | 'medium';
   fetchOnMount?: boolean;
 };
 
 export default function ClubAutocomplete({
   value,
   onChange,
-  label = "Clubinho",
-  placeholder = "Digite para filtrar…",
+  label = 'Clubinho',
+  placeholder = 'Digite para filtrar…',
   helperText,
   errorText,
   disabled,
   required,
   fullWidth = true,
-  size = "small",
+  size = 'small',
   fetchOnMount = false,
 }: Props) {
   const [options, setOptions] = React.useState<ClubSelectOption[]>([]);
   const [loading, setLoading] = React.useState(false);
-  const [loadError, setLoadError] = React.useState<string>("");
+  const [loadError, setLoadError] = React.useState<string>('');
 
   const selected = options.find((o) => o.id === value) || null;
 
   const load = React.useCallback(async () => {
     if (loading || options.length > 0) return;
     setLoading(true);
-    setLoadError("");
+    setLoadError('');
     try {
       const items = await apiFetchClubOptions();
       const safe = Array.isArray(items) ? items : [];
@@ -54,7 +54,7 @@ export default function ClubAutocomplete({
         onChange(safe[0].id, safe[0]);
       }
     } catch (err: unknown) {
-      setLoadError(extractErrorMessage(err, "Falha ao carregar clubinhos"));
+      setLoadError(extractErrorMessage(err, 'Falha ao carregar clubinhos'));
     } finally {
       setLoading(false);
     }
@@ -66,7 +66,8 @@ export default function ClubAutocomplete({
 
   return (
     <>
-      <Autocomplete data-testid="clubs-form-club-autocomplete"
+      <Autocomplete
+        data-testid="clubs-form-club-autocomplete"
         options={options}
         value={selected}
         disabled={disabled}
@@ -74,7 +75,7 @@ export default function ClubAutocomplete({
         onOpen={load}
         onChange={(_, opt) => onChange(opt ? opt.id : null, opt ?? null)}
         isOptionEqualToValue={(o, v) => o.id === v.id}
-        getOptionLabel={(option) => option?.label ?? ""}
+        getOptionLabel={(option) => option?.label ?? ''}
         clearOnEscape
         disableClearable={false}
         fullWidth={fullWidth}

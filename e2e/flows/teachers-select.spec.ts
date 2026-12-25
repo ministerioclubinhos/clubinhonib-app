@@ -46,7 +46,11 @@ test.describe('Clubinho: seletor de professores', () => {
     movedUser = await person('BetoMovido');
     hereUser = await person('DoraDaqui');
 
-    const profiles = await api.get<Paged<Teacher>>('/teacher-profiles', { page: 1, limit: 50, searchString: suffix });
+    const profiles = await api.get<Paged<Teacher>>('/teacher-profiles', {
+      page: 1,
+      limit: 50,
+      searchString: suffix,
+    });
     const byUser = (id: string) => profiles.items.find((t) => t.user.id === id) as Teacher;
     free = byUser(freeUser.id);
     moved = byUser(movedUser.id);
@@ -54,8 +58,18 @@ test.describe('Clubinho: seletor de professores', () => {
     expect(free && moved && here, 'perfis de professor não encontrados').toBeTruthy();
 
     const address = { district: 'Centro', city: 'Manaus', state: 'AM' };
-    edited = await api.post<Club>('/clubs', { number: base, weekday: 'saturday', address, teacherProfileIds: [here.id] });
-    other = await api.post<Club>('/clubs', { number: base + 1, weekday: 'monday', address, teacherProfileIds: [moved.id] });
+    edited = await api.post<Club>('/clubs', {
+      number: base,
+      weekday: 'saturday',
+      address,
+      teacherProfileIds: [here.id],
+    });
+    other = await api.post<Club>('/clubs', {
+      number: base + 1,
+      weekday: 'monday',
+      address,
+      teacherProfileIds: [moved.id],
+    });
   });
 
   test.afterAll(async () => {
@@ -89,8 +103,12 @@ test.describe('Clubinho: seletor de professores', () => {
     const movedOption = listbox.getByRole('option', { name: new RegExp(movedUser.name) });
     await expect(movedOption).toContainText(`No Clubinho ${other.number} — será movido`);
     await expect(movedOption).not.toHaveAttribute('aria-disabled', 'true');
-    await expect(listbox.getByRole('option', { name: new RegExp(hereUser.name) })).not.toContainText('será movido');
-    await expect(listbox.getByRole('option', { name: new RegExp(freeUser.name) })).not.toContainText('será movido');
+    await expect(
+      listbox.getByRole('option', { name: new RegExp(hereUser.name) })
+    ).not.toContainText('será movido');
+    await expect(
+      listbox.getByRole('option', { name: new RegExp(freeUser.name) })
+    ).not.toContainText('será movido');
 
     // O administrador alcança todos os clubinhos: nada é bloqueado por coordenação.
     await expect(listbox.getByText('Em um clubinho de outra coordenação')).toHaveCount(0);

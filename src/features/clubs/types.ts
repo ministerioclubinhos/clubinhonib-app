@@ -6,13 +6,7 @@
  */
 
 /** Dias em que um clubinho pode acontecer. Espelha o enum `Weekday` da API. */
-export type Weekday =
-  | "monday"
-  | "tuesday"
-  | "wednesday"
-  | "thursday"
-  | "friday"
-  | "saturday";
+export type Weekday = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
 
 /** Usuário por trás de um perfil, no recorte que a API devolve em clubinhos. */
 export type ClubUserMini = {
@@ -152,15 +146,15 @@ export type ClubFilters = {
 
 /** Campo de ordenação aceito pela API. */
 export type ClubSortField =
-  | "number"
-  | "weekday"
-  | "time"
-  | "createdAt"
-  | "updatedAt"
-  | "city"
-  | "state";
+  | 'number'
+  | 'weekday'
+  | 'time'
+  | 'createdAt'
+  | 'updatedAt'
+  | 'city'
+  | 'state';
 
-export type ClubSortOrder = "ASC" | "DESC";
+export type ClubSortOrder = 'ASC' | 'DESC';
 
 export type ClubSort = { id: ClubSortField; desc: boolean } | null;
 

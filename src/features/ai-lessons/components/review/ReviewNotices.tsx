@@ -48,8 +48,9 @@ export function ReviewNotices({
           icon={<CircularProgress size={20} />}
           sx={{ mb: 2, borderRadius: 2 }}
         >
-          Publicação do {kindLabel} em andamento em Materiais Semanais. Isso pode levar alguns minutos enquanto os
-          PDFs são gerados; envios duplicados estão bloqueados e esta tela será atualizada sozinha.
+          Publicação do {kindLabel} em andamento em Materiais Semanais. Isso pode levar alguns
+          minutos enquanto os PDFs são gerados; envios duplicados estão bloqueados e esta tela será
+          atualizada sozinha.
         </Alert>
       )}
 

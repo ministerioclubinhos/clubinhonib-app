@@ -1,22 +1,9 @@
-import {
-  Box,
-  LinearProgress,
-  Paper,
-  Stack,
-  Typography,
-  alpha,
-  useTheme,
-} from '@mui/material';
+import { Box, LinearProgress, Paper, Stack, Typography, alpha, useTheme } from '@mui/material';
 
 import { fmtBR, weekdayLabel } from '@/utils/dateUtils';
 
 import type { ClubRangeSummary } from '../types';
-import {
-  formatCount,
-  formatRate,
-  weekStatusDescription,
-  weekStatusLabel,
-} from '../utils';
+import { formatCount, formatRate, weekStatusDescription, weekStatusLabel } from '../utils';
 import { STATUS_ICONS, statusColor } from './statusVisuals';
 
 interface ClubBreakdownListProps {
@@ -48,7 +35,7 @@ export function ClubBreakdownList({ clubs, singleWeek }: ClubBreakdownListProps)
 
         const detail =
           singleWeek && club.status
-            ? club.exceptionReason ?? weekStatusDescription(club.status)
+            ? (club.exceptionReason ?? weekStatusDescription(club.status))
             : club.weeksWithPendency > 0
               ? `${formatCount(club.weeksWithPendency)} semana(s) devendo pagela`
               : 'nenhuma semana devendo pagela';
@@ -77,12 +64,7 @@ export function ClubBreakdownList({ clubs, singleWeek }: ClubBreakdownListProps)
               alignItems={{ xs: 'stretch', md: 'center' }}
             >
               {/* Identidade e situação: uma linha só, mesmo no celular. */}
-              <Stack
-                direction="row"
-                alignItems="center"
-                spacing={1}
-                sx={{ minWidth: { md: 210 } }}
-              >
+              <Stack direction="row" alignItems="center" spacing={1} sx={{ minWidth: { md: 210 } }}>
                 <Box sx={{ display: 'flex', fontSize: 22, color, flexShrink: 0 }}>
                   {club.status ? STATUS_ICONS[club.status] : null}
                 </Box>
@@ -107,13 +89,7 @@ export function ClubBreakdownList({ clubs, singleWeek }: ClubBreakdownListProps)
               </Stack>
 
               <Box sx={{ flex: 1, minWidth: 0 }}>
-                <Stack
-                  direction="row"
-                  alignItems="baseline"
-                  spacing={1}
-                  flexWrap="wrap"
-                  useFlexGap
-                >
+                <Stack direction="row" alignItems="baseline" spacing={1} flexWrap="wrap" useFlexGap>
                   <Typography variant="h6" fontWeight={700} sx={{ lineHeight: 1.2 }}>
                     {formatRate(club.counts.completionRate)}
                   </Typography>
@@ -140,9 +116,7 @@ export function ClubBreakdownList({ clubs, singleWeek }: ClubBreakdownListProps)
                 <Typography
                   variant="caption"
                   color={
-                    !singleWeek && club.weeksWithPendency > 0
-                      ? 'warning.main'
-                      : 'text.secondary'
+                    !singleWeek && club.weeksWithPendency > 0 ? 'warning.main' : 'text.secondary'
                   }
                   sx={{ display: 'block', lineHeight: 1.45 }}
                 >

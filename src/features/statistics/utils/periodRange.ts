@@ -18,7 +18,7 @@ export interface PartialDateRange {
 export function resolveRangeOnPeriodChange(
   period: PeriodShortcut,
   shortcutRange: PartialDateRange | null,
-  previous: PartialDateRange,
+  previous: PartialDateRange
 ): PartialDateRange {
   if (period === PeriodShortcut.CUSTOM || !shortcutRange) {
     return { startDate: previous.startDate, endDate: previous.endDate };

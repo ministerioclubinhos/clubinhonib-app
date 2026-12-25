@@ -3,7 +3,16 @@ import { expect, test } from '@playwright/test';
 import { ApiClient, uniqueSuffix } from '../support/api';
 import { cardOf, replaceText, searchListing, selectMuiOption } from '../support/ui';
 
-type User = { id: string; name: string; email: string; role: string; active: boolean; completed: boolean; commonUser: boolean; phone: string };
+type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  active: boolean;
+  completed: boolean;
+  commonUser: boolean;
+  phone: string;
+};
 
 /**
  * Edição de usuário pelo painel (`/adm/usuarios`).
@@ -53,11 +62,15 @@ test.describe('Usuários: edição', () => {
     await expect(dialog).toBeHidden();
 
     await expect
-      .poll(async () => api.get<User>(`/users/${user.id}`), { message: 'usuário não foi atualizado na API' })
+      .poll(async () => api.get<User>(`/users/${user.id}`), {
+        message: 'usuário não foi atualizado na API',
+      })
       .toMatchObject({ name: `E2E Editado ${suffix}`, role: 'coordinator', active: false });
 
     // O card da listagem passa a mostrar o nome novo.
-    await expect(cardOf(page, 'users', 'user-card', user.id)).toContainText(`E2E Editado ${suffix}`);
+    await expect(cardOf(page, 'users', 'user-card', user.id)).toContainText(
+      `E2E Editado ${suffix}`
+    );
   });
 
   test('troca a senha pelo formulário e o login passa a aceitar a nova', async ({ page }) => {
@@ -82,7 +95,9 @@ test.describe('Usuários: edição', () => {
   test('recusa e-mail inválido sem fechar o formulário', async ({ page }) => {
     await page.goto('/adm/usuarios');
     await searchListing(page, user.email);
-    await cardOf(page, 'users', 'user-card', user.id).getByRole('button', { name: 'Editar' }).click();
+    await cardOf(page, 'users', 'user-card', user.id)
+      .getByRole('button', { name: 'Editar' })
+      .click();
 
     const dialog = page.getByTestId('users-user-form-dialog');
     await replaceText(dialog.getByLabel('E-mail'), 'nao-e-email');

@@ -30,7 +30,12 @@ const GAP = 3;
  * escrita ao lado. Só para poucas categorias: com mais de cinco, a lista de
  * barras lê melhor.
  */
-export const DonutChart: React.FC<DonutChartProps> = ({ items, centerValue, centerLabel, emptyText }) => {
+export const DonutChart: React.FC<DonutChartProps> = ({
+  items,
+  centerValue,
+  centerLabel,
+  emptyText,
+}) => {
   const theme = useTheme();
   const [ref, seen] = useInView<HTMLDivElement>();
   const total = items.reduce((sum, item) => sum + item.value, 0);
@@ -63,11 +68,30 @@ export const DonutChart: React.FC<DonutChartProps> = ({ items, centerValue, cent
     <Box
       ref={ref}
       data-testid="statistics-plain-donut"
-      sx={{ display: 'flex', alignItems: 'center', gap: { xs: 2, md: 3 }, flexWrap: 'wrap', justifyContent: { xs: 'center', sm: 'flex-start' } }}
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: { xs: 2, md: 3 },
+        flexWrap: 'wrap',
+        justifyContent: { xs: 'center', sm: 'flex-start' },
+      }}
     >
       <Box sx={{ position: 'relative', width: SIZE, height: SIZE, flexShrink: 0 }}>
-        <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`${centerLabel}: ${items.map((i) => `${i.label} ${i.display}`).join(', ')}`}>
-          <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" stroke={alpha(theme.palette.text.primary, 0.07)} strokeWidth={STROKE} />
+        <svg
+          width={SIZE}
+          height={SIZE}
+          viewBox={`0 0 ${SIZE} ${SIZE}`}
+          role="img"
+          aria-label={`${centerLabel}: ${items.map((i) => `${i.label} ${i.display}`).join(', ')}`}
+        >
+          <circle
+            cx={SIZE / 2}
+            cy={SIZE / 2}
+            r={RADIUS}
+            fill="none"
+            stroke={alpha(theme.palette.text.primary, 0.07)}
+            strokeWidth={STROKE}
+          />
           <g transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}>
             {slices.map((slice, index) => (
               <circle
@@ -89,23 +113,56 @@ export const DonutChart: React.FC<DonutChartProps> = ({ items, centerValue, cent
             ))}
           </g>
         </svg>
-        <Box sx={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-          <Typography sx={{ fontSize: '1.9rem', fontWeight: 900, lineHeight: 1 }}>{centerValue}</Typography>
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Typography sx={{ fontSize: '1.9rem', fontWeight: 900, lineHeight: 1 }}>
+            {centerValue}
+          </Typography>
           <Typography variant="caption" color="text.secondary">
             {centerLabel}
           </Typography>
         </Box>
       </Box>
 
-      <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1, flex: 1, minWidth: 160 }}>
+      <Box
+        component="ul"
+        sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1, flex: 1, minWidth: 160 }}
+      >
         {slices.map((slice) => (
           <Box
             component="li"
             key={slice.key}
             data-testid="statistics-plain-donut-row"
-            sx={{ display: 'flex', alignItems: 'center', gap: 1, borderRadius: 2, px: 1, py: 0.5, transition: `background-color 200ms ${EASE}`, '&:hover': { bgcolor: alpha(slice.color, 0.1) } }}
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1,
+              borderRadius: 2,
+              px: 1,
+              py: 0.5,
+              transition: `background-color 200ms ${EASE}`,
+              '&:hover': { bgcolor: alpha(slice.color, 0.1) },
+            }}
           >
-            <Box aria-hidden sx={{ width: 12, height: 12, borderRadius: '50%', bgcolor: slice.color, flexShrink: 0, boxShadow: `0 0 6px ${alpha(slice.color, 0.6)}` }} />
+            <Box
+              aria-hidden
+              sx={{
+                width: 12,
+                height: 12,
+                borderRadius: '50%',
+                bgcolor: slice.color,
+                flexShrink: 0,
+                boxShadow: `0 0 6px ${alpha(slice.color, 0.6)}`,
+              }}
+            />
             <Typography variant="body2" fontWeight={700} sx={{ flex: 1, minWidth: 0 }}>
               {slice.label}
             </Typography>

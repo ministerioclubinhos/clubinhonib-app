@@ -23,8 +23,15 @@ interface Props {
  * As etapas do material, com a situação de cada uma num ponto colorido:
  * laranja para texto ainda não salvo, azul para etapa personalizada.
  */
-export const PromptStageTabs: React.FC<Props> = ({ category, stage, preferences, drafts, onChange }) => (
-  <Paper data-testid="ai-lessons-prompt-stage-tabs"
+export const PromptStageTabs: React.FC<Props> = ({
+  category,
+  stage,
+  preferences,
+  drafts,
+  onChange,
+}) => (
+  <Paper
+    data-testid="ai-lessons-prompt-stage-tabs"
     elevation={0}
     sx={{ borderRadius: 3, border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}
   >

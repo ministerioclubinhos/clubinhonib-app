@@ -6,7 +6,9 @@ import { RendererProps } from './types';
 export default function PptxRenderer({ bytes, onError }: RendererProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const onErrorRef = useRef(onError);
-  useEffect(() => { onErrorRef.current = onError; }, [onError]);
+  useEffect(() => {
+    onErrorRef.current = onError;
+  }, [onError]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -43,8 +45,14 @@ export default function PptxRenderer({ bytes, onError }: RendererProps) {
   }, [bytes]);
 
   return (
-    <Box data-testid="document-viewer-pptx" sx={{ height: '100%', overflow: 'auto', bgcolor: 'grey.200', p: 1.5 }}>
-      <div ref={hostRef} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }} />
+    <Box
+      data-testid="document-viewer-pptx"
+      sx={{ height: '100%', overflow: 'auto', bgcolor: 'grey.200', p: 1.5 }}
+    >
+      <div
+        ref={hostRef}
+        style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}
+      />
     </Box>
   );
 }

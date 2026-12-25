@@ -45,7 +45,12 @@ import type { NotificationPanelProps } from './types';
  * celular e na página `/notificacoes`. A lista continua montada (oculta)
  * durante o detalhe, preservando filtro e rolagem ao voltar.
  */
-export function NotificationPanel({ variant, onClose, selectedId, onSelect }: NotificationPanelProps) {
+export function NotificationPanel({
+  variant,
+  onClose,
+  selectedId,
+  onSelect,
+}: NotificationPanelProps) {
   const center = useNotificationCenter();
   const navigate = useNavigate();
   const online = useOnlineStatus();
@@ -93,7 +98,9 @@ export function NotificationPanel({ variant, onClose, selectedId, onSelect }: No
   // título, se o item saiu da lista filtrada).
   useEffect(() => {
     if (view === NotificationCenterView.DETAIL) {
-      root.current?.querySelector<HTMLElement>('[data-testid="notifications-detail-back"]')?.focus();
+      root.current
+        ?.querySelector<HTMLElement>('[data-testid="notifications-detail-back"]')
+        ?.focus();
       return;
     }
     if (view !== NotificationCenterView.LIST || !lastOpened.current) return;
@@ -187,7 +194,9 @@ export function NotificationPanel({ variant, onClose, selectedId, onSelect }: No
             '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main' },
           }}
         >
-          {view === NotificationCenterView.SETTINGS ? NOTIFICATION_COPY.settings : NOTIFICATION_COPY.title}
+          {view === NotificationCenterView.SETTINGS
+            ? NOTIFICATION_COPY.settings
+            : NOTIFICATION_COPY.title}
         </Typography>
         {view === NotificationCenterView.LIST && total > 0 && (
           <Chip data-testid="notifications-total" size="small" color="error" label={total} />
@@ -283,7 +292,11 @@ export function NotificationPanel({ variant, onClose, selectedId, onSelect }: No
             unavailable={detailUnavailable}
             error={detail.isError}
             readPending={markRead.isPending}
-            readError={markRead.error ? extractErrorMessage(markRead.error, NOTIFICATION_COPY.readError) : null}
+            readError={
+              markRead.error
+                ? extractErrorMessage(markRead.error, NOTIFICATION_COPY.readError)
+                : null
+            }
             onBack={back}
             onRetry={() => {
               void detail.refetch();
@@ -347,7 +360,9 @@ export function NotificationPanel({ variant, onClose, selectedId, onSelect }: No
               </Box>
             </Box>
           ) : (
-            <Box sx={{ display: 'flex', gap: 1, justifyContent: 'space-between', flexWrap: 'wrap' }}>
+            <Box
+              sx={{ display: 'flex', gap: 1, justifyContent: 'space-between', flexWrap: 'wrap' }}
+            >
               {!isPage ? (
                 <Button
                   data-testid="notifications-see-all"

@@ -3,7 +3,15 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAbortController, useDebouncedValue } from '@/hooks';
 import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
 
-import { apiCreateFeatureFlag, apiDeleteFeatureFlag, apiGetFeatureFlagStats, apiListFeatureFlags, apiSyncFeatureFlagCatalog, apiToggleFeatureFlag, apiUpdateFeatureFlag } from './api';
+import {
+  apiCreateFeatureFlag,
+  apiDeleteFeatureFlag,
+  apiGetFeatureFlagStats,
+  apiListFeatureFlags,
+  apiSyncFeatureFlagCatalog,
+  apiToggleFeatureFlag,
+  apiUpdateFeatureFlag,
+} from './api';
 import { FEATURE_FLAGS_DEFAULT_LIMIT } from './constants';
 import type {
   FeatureFlagAudience,
@@ -56,8 +64,7 @@ export function useFeatureFlagsList() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(FEATURE_FLAGS_DEFAULT_LIMIT);
   const [search, setSearch] = useState('');
-  const [filters, setFilters] =
-    useState<FeatureFlagListFilters>(INITIAL_FILTERS);
+  const [filters, setFilters] = useState<FeatureFlagListFilters>(INITIAL_FILTERS);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
@@ -84,16 +91,12 @@ export function useFeatureFlagsList() {
               page,
               limit: pageSize,
               searchString: debouncedSearch.trim() || undefined,
-              enabled:
-                filters.status === '' ? undefined : filters.status === 'true',
-              audience:
-                (filters.audience || undefined) as
-                  | FeatureFlagAudience
-                  | undefined,
+              enabled: filters.status === '' ? undefined : filters.status === 'true',
+              audience: (filters.audience || undefined) as FeatureFlagAudience | undefined,
               sort: filters.sort,
               order: filters.order,
             },
-            { signal: controller.signal },
+            { signal: controller.signal }
           ),
           apiGetFeatureFlagStats({ signal: controller.signal }),
         ]);
@@ -157,7 +160,7 @@ export function useFeatureFlagMutations(refresh: () => void) {
         setSaving(false);
       }
     },
-    [refresh],
+    [refresh]
   );
 
   const save = useCallback(
@@ -171,7 +174,7 @@ export function useFeatureFlagMutations(refresh: () => void) {
         await apiCreateFeatureFlag(toCreateRequest(values));
         return 'Feature flag criada.';
       }, 'Erro ao salvar a feature flag'),
-    [run],
+    [run]
   );
 
   const toggle = useCallback(
@@ -180,7 +183,7 @@ export function useFeatureFlagMutations(refresh: () => void) {
         const flag = await apiToggleFeatureFlag(key);
         return `"${flag.name}" ${flag.enabled ? 'ligada' : 'desligada'}.`;
       }, 'Erro ao alterar a situação da feature flag'),
-    [run],
+    [run]
   );
 
   const remove = useCallback(
@@ -189,7 +192,7 @@ export function useFeatureFlagMutations(refresh: () => void) {
         await apiDeleteFeatureFlag(key);
         return 'Feature flag removida.';
       }, 'Erro ao excluir a feature flag'),
-    [run],
+    [run]
   );
 
   const syncCatalog = useCallback(
@@ -205,7 +208,7 @@ export function useFeatureFlagMutations(refresh: () => void) {
           ? 'O catálogo já estava em dia.'
           : `Catálogo conferido: ${partes.join(' e ')}.`;
       }, 'Erro ao conferir o catálogo de flags'),
-    [run],
+    [run]
   );
 
   return {

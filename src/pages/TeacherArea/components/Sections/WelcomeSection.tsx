@@ -76,7 +76,10 @@ const Highlight: React.FC<HighlightProps> = ({
     </Box>
     <Typography variant="body2" sx={{ fontStyle: 'italic', color: '#334155', lineHeight: 1.5 }}>
       “{text}”{' '}
-      <Box component="span" sx={{ color, fontStyle: 'normal', fontWeight: 700, whiteSpace: 'nowrap' }}>
+      <Box
+        component="span"
+        sx={{ color, fontStyle: 'normal', fontWeight: 700, whiteSpace: 'nowrap' }}
+      >
         — {reference}
       </Box>
     </Typography>
@@ -133,7 +136,8 @@ const WelcomeSection: React.FC<WelcomeSectionProps> = ({ userName, user: userPro
             width: 220,
             height: 220,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%)',
+            background:
+              'radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%)',
             pointerEvents: 'none',
           }}
         />
@@ -159,7 +163,14 @@ const WelcomeSection: React.FC<WelcomeSectionProps> = ({ userName, user: userPro
           </Avatar>
 
           <Box sx={{ minWidth: 0 }}>
-            <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mb: 0.5 }}>
+            <Stack
+              direction="row"
+              spacing={0.75}
+              alignItems="center"
+              flexWrap="wrap"
+              useFlexGap
+              sx={{ mb: 0.5 }}
+            >
               <Chip
                 icon={<SchoolIcon sx={{ color: '#fff !important', fontSize: '0.9rem' }} />}
                 label="Área do Professor"
@@ -270,7 +281,11 @@ const WelcomeSection: React.FC<WelcomeSectionProps> = ({ userName, user: userPro
                 >
                   Meu Clubinho
                 </Typography>
-                <Typography variant="subtitle2" fontWeight={800} sx={{ color: '#fff', lineHeight: 1.25 }}>
+                <Typography
+                  variant="subtitle2"
+                  fontWeight={800}
+                  sx={{ color: '#fff', lineHeight: 1.25 }}
+                >
                   Clubinho Nº {club.number}
                 </Typography>
                 <Stack direction="row" spacing={0.5} alignItems="center">
@@ -297,11 +312,15 @@ const WelcomeSection: React.FC<WelcomeSectionProps> = ({ userName, user: userPro
             >
               <HomeOutlinedIcon sx={{ fontSize: 20, color: '#bae6fd' }} />
               <Box>
-                <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.75)', display: 'block', lineHeight: 1.1 }}>
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'rgba(255,255,255,0.75)', display: 'block', lineHeight: 1.1 }}
+                >
                   Coordenação
                 </Typography>
                 <Typography variant="subtitle2" fontWeight={800} sx={{ color: '#fff' }}>
-                  {coordinatorClubs.length} {coordinatorClubs.length === 1 ? 'Clubinho vinculado' : 'Clubinhos vinculados'}
+                  {coordinatorClubs.length}{' '}
+                  {coordinatorClubs.length === 1 ? 'Clubinho vinculado' : 'Clubinhos vinculados'}
                 </Typography>
               </Box>
             </Box>

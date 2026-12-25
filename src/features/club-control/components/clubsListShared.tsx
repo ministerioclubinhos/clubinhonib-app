@@ -16,9 +16,7 @@ import { clubStatusLabel, clubStatusSeverity } from '../utils';
 const ALERT_SEVERITIES: AlertColor[] = ['error', 'warning', 'info', 'success'];
 
 export const toAlertSeverity = (severity: string | undefined): AlertColor =>
-  ALERT_SEVERITIES.includes(severity as AlertColor)
-    ? (severity as AlertColor)
-    : 'info';
+  ALERT_SEVERITIES.includes(severity as AlertColor) ? (severity as AlertColor) : 'info';
 
 /** Nome do dia como a listagem o mostra. */
 export const weekdayNames: Record<string, string> = {

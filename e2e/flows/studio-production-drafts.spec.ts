@@ -1,9 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {
-  LessonStageStatus,
-  LessonStageType,
-  type Lesson,
-} from '@/features/ai-lessons/types';
+import { LessonStageStatus, LessonStageType, type Lesson } from '@/features/ai-lessons/types';
 import { ApiClient } from '../support/api';
 import {
   approvedBefore,
@@ -61,8 +57,7 @@ for (const width of [360, 1440]) {
             tiptapAstJson: studioDocument('Conteúdo inicial'),
             structuredDataJson: { title: 'Título inicial' },
           });
-        }
-        else {
+        } else {
           prepareStudioFixture(
             lesson,
             [scenario.stage, scenario.next],
@@ -127,10 +122,11 @@ for (const width of [360, 1440]) {
         await complete.click();
         // A tela avança sozinha para o próximo item: o que vale é o que persistiu.
         await expect
-          .poll(async () =>
-            (await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`)).stages.find(
-              (item) => item.type === scenario.stage
-            )?.status
+          .poll(
+            async () =>
+              (await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`)).stages.find(
+                (item) => item.type === scenario.stage
+              )?.status
           )
           .toBe(LessonStageStatus.PRODUCER_APPROVED);
         await expect(save).toBeDisabled();
@@ -138,7 +134,9 @@ for (const width of [360, 1440]) {
 
         await selectStudioStage(page, scenario.next, width);
         await expect(notice).toHaveCount(0);
-        await expect(page.getByText('Conclua a etapa anterior do fluxo antes de gerar esta.')).toHaveCount(0);
+        await expect(
+          page.getByText('Conclua a etapa anterior do fluxo antes de gerar esta.')
+        ).toHaveCount(0);
         // Os itens de imagem só concluem com artes; para eles, "liberar" é poder gerar.
         if (IMAGE_STAGES.includes(scenario.next)) return;
 
@@ -151,10 +149,11 @@ for (const width of [360, 1440]) {
           .click();
         await expect(notice).toHaveCount(0);
         await expect
-          .poll(async () =>
-            (await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`)).stages.find(
-              (item) => item.type === scenario.next
-            )?.status
+          .poll(
+            async () =>
+              (await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`)).stages.find(
+                (item) => item.type === scenario.next
+              )?.status
           )
           .toBe(LessonStageStatus.PRODUCER_APPROVED);
       } finally {
@@ -187,10 +186,14 @@ for (const width of [360, 1440]) {
       await page.goto(`/adm/estudio/licoes/${lesson.id}?stage=${stage}`);
       await page.getByTestId('ai-lesson-complete-stage').click();
 
-      await expect(page.getByRole('alert').filter({ hasText: /precisa ser concluída pelo produtor/ })).toBeVisible();
+      await expect(
+        page.getByRole('alert').filter({ hasText: /precisa ser concluída pelo produtor/ })
+      ).toBeVisible();
       await expect(page.getByText(/atualizada em outra sessão/)).toHaveCount(0);
       const after = await api.get<Lesson>(`/api/v1/lessons/${lesson.id}`);
-      expect(after.stages.find((item) => item.type === stage)?.status).toBe(LessonStageStatus.DRAFT);
+      expect(after.stages.find((item) => item.type === stage)?.status).toBe(
+        LessonStageStatus.DRAFT
+      );
     } finally {
       await api.delete(`/api/v1/lessons/${lesson.id}`);
       await api.dispose();

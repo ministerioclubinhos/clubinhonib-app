@@ -4,22 +4,21 @@ import { useNavigate } from 'react-router-dom';
 
 import { AppDispatch } from '@/store/slices';
 import { fetchRoutes } from '@/store/slices/route/routeSlice';
-import {
-  FORM_VALIDATION_MESSAGES,
-  GENERIC_ERROR_MESSAGES,
-} from '@/constants/errorMessages';
+import { FORM_VALIDATION_MESSAGES, GENERIC_ERROR_MESSAGES } from '@/constants/errorMessages';
 import { FEATURE_SUCCESS_MESSAGES } from '@/constants/successMessages';
 import { MediaUploadType } from '@/store/slices/types';
 
 import { useAbortController, useDebouncedValue } from '@/hooks';
 import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
 
-import { createMeditation, deleteMeditation, getMeditation, listMeditations, updateMeditation } from './api';
 import {
-  MEDITATIONS_DEFAULT_LIMIT,
-  MEDITATION_DAYS_COUNT,
-  MEDITATION_ROUTES,
-} from './constants';
+  createMeditation,
+  deleteMeditation,
+  getMeditation,
+  listMeditations,
+  updateMeditation,
+} from './api';
+import { MEDITATIONS_DEFAULT_LIMIT, MEDITATION_DAYS_COUNT, MEDITATION_ROUTES } from './constants';
 import {
   MeditationDayDraft,
   MeditationFormErrors,
@@ -29,13 +28,7 @@ import {
   MeditationSortField,
   MeditationSortOrder,
 } from './types';
-import {
-  buildMeditationFormData,
-  isFriday,
-  isMonday,
-  toDayDrafts,
-  toFormValues,
-} from './utils';
+import { buildMeditationFormData, isFriday, isMonday, toDayDrafts, toFormValues } from './utils';
 
 /** Filtros que a tela envia à API. */
 interface MeditationListFilters {
@@ -82,13 +75,11 @@ export function useMeditations() {
             page,
             limit: pageSize,
             searchString: debouncedSearch.trim() || undefined,
-            period: (filters.period || undefined) as
-              | MeditationPeriodFilter
-              | undefined,
+            period: (filters.period || undefined) as MeditationPeriodFilter | undefined,
             sort: filters.sort,
             order: filters.order,
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setItems(Array.isArray(data?.data) ? data.data : []);
         setTotal(Number(data?.total ?? 0));
@@ -148,7 +139,7 @@ export function useMeditationMutations(refresh: () => void) {
         setSaving(false);
       }
     },
-    [dispatch, refresh],
+    [dispatch, refresh]
   );
 
   return { saving, actionError, setActionError, remove };
@@ -202,8 +193,6 @@ export function useMeditationById(id: string | undefined) {
   return { meditation, loading, error, retry };
 }
 
-
-
 // O guarda de alterações não salvas é o mesmo em todos os formulários.
 export { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 
@@ -229,10 +218,7 @@ interface Feedback {
 
 interface UseMeditationFormResult {
   values: MeditationFormValues;
-  setValue: <K extends keyof MeditationFormValues>(
-    key: K,
-    value: MeditationFormValues[K],
-  ) => void;
+  setValue: <K extends keyof MeditationFormValues>(key: K, value: MeditationFormValues[K]) => void;
   days: MeditationDayDraft[];
   setDays: (days: MeditationDayDraft[]) => void;
   errors: MeditationFormErrors;
@@ -252,10 +238,10 @@ export function useMeditationForm({
   const navigate = useNavigate();
 
   const [values, setValues] = useState<MeditationFormValues>(() =>
-    toFormValues(isCreation ? null : meditation),
+    toFormValues(isCreation ? null : meditation)
   );
   const [days, setDaysState] = useState<MeditationDayDraft[]>(() =>
-    toDayDrafts(isCreation ? null : meditation),
+    toDayDrafts(isCreation ? null : meditation)
   );
   const [errors, setErrors] = useState<MeditationFormErrors>(NO_ERRORS);
   const [isDirty, setIsDirty] = useState(false);
@@ -271,10 +257,7 @@ export function useMeditationForm({
   }, [isCreation, meditation]);
 
   const setValue = useCallback(
-    <K extends keyof MeditationFormValues>(
-      key: K,
-      value: MeditationFormValues[K],
-    ) => {
+    <K extends keyof MeditationFormValues>(key: K, value: MeditationFormValues[K]) => {
       setValues((previous) => ({ ...previous, [key]: value }));
       setIsDirty(true);
       // O aviso do campo some assim que a pessoa mexe nele.
@@ -288,7 +271,7 @@ export function useMeditationForm({
         return previous;
       });
     },
-    [],
+    []
   );
 
   const setDays = useCallback((next: MeditationDayDraft[]) => {
@@ -372,7 +355,7 @@ export function useMeditationForm({
       const formData = buildMeditationFormData(
         values,
         days,
-        isCreation ? undefined : meditation?.id,
+        isCreation ? undefined : meditation?.id
       );
 
       if (isCreation) {

@@ -1,5 +1,5 @@
-import * as React from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import * as React from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   Box,
   Button,
@@ -13,29 +13,30 @@ import {
   useTheme,
   Avatar,
   Stack,
-} from "@mui/material";
-import MuiAlert from "@mui/material/Alert";
-import { ArrowBack, FamilyRestroom, Phone, Add } from "@mui/icons-material";
-import { useChildPagelas, usePagelaLaunchWindow } from "./hooks";
-import PagelaList from "./components/PagelaList";
-import PagelaEditorDialog from "./components/PagelaEditorDialog";
-import { apiFetchChild } from "../children/api";
-import type { ChildListItem, ChildResponse } from "../children/types";
-import { PagelaEditorMode, type Pagela, type PagelaEditorState } from "./types";
+} from '@mui/material';
+import MuiAlert from '@mui/material/Alert';
+import { ArrowBack, FamilyRestroom, Phone, Add } from '@mui/icons-material';
+import { useChildPagelas, usePagelaLaunchWindow } from './hooks';
+import PagelaList from './components/PagelaList';
+import PagelaEditorDialog from './components/PagelaEditorDialog';
+import { apiFetchChild } from '../children/api';
+import type { ChildListItem, ChildResponse } from '../children/types';
+import { PagelaEditorMode, type Pagela, type PagelaEditorState } from './types';
 import {
   INACTIVE_CHILD_PAGELA_TEXT,
   PAGELA_EDITOR_TEXTS,
   PAGELA_PERIOD_TEXTS,
   PAGELAS_PAGE_SIZE,
-} from "./constants";
-import { getErrorMessage } from "@/utils/apiError";
+} from './constants';
+import { getErrorMessage } from '@/utils/apiError';
 
 function genderPastel(seed: string, gender?: string) {
   const hash = Array.from(seed).reduce((a, ch) => (a * 33 + ch.charCodeAt(0)) % 1000, 7);
   const t = hash / 1000;
-  const g = (gender || "").toUpperCase();
-  const h = g === "F" ? (310 + t * 70) % 360 : 190 + t * 40;
-  const s = 70, l = 85;
+  const g = (gender || '').toUpperCase();
+  const h = g === 'F' ? (310 + t * 70) % 360 : 190 + t * 40;
+  const s = 70,
+    l = 85;
   return {
     solid: `hsl(${h} ${s}% ${l - 15}%)`,
     soft: `hsl(${(h + 12) % 360} ${s}% ${l}%)`,
@@ -43,20 +44,20 @@ function genderPastel(seed: string, gender?: string) {
 }
 
 export default function ChildPagelasPage() {
-  const { childId = "" } = useParams();
+  const { childId = '' } = useParams();
   const nav = useNavigate();
   const loc = useLocation() as { state?: { child?: ChildListItem } };
   const theme = useTheme();
-  const isXs = useMediaQuery(theme.breakpoints.down("sm"), { noSsr: true });
+  const isXs = useMediaQuery(theme.breakpoints.down('sm'), { noSsr: true });
 
   // A criança vem da navegação ou de uma busca só dela. Antes a tela carregava
   // a lista inteira de crianças apenas para procurar esta.
   const [directChild, setDirectChild] = React.useState<Omit<
     ChildListItem,
-    "acceptedChrists"
+    'acceptedChrists'
   > | null>(null);
   const [loadingChild, setLoadingChild] = React.useState(!loc.state?.child);
-  const [cError, setCErr] = React.useState("");
+  const [cError, setCErr] = React.useState('');
 
   React.useEffect(() => {
     if (!childId) return;
@@ -76,7 +77,7 @@ export default function ChildPagelasPage() {
         });
       })
       .catch((err: unknown) => {
-        if (!cancelled) setCErr(getErrorMessage(err, "Criança não encontrada"));
+        if (!cancelled) setCErr(getErrorMessage(err, 'Criança não encontrada'));
       })
       .finally(() => {
         if (!cancelled) setLoadingChild(false);
@@ -102,20 +103,19 @@ export default function ChildPagelasPage() {
 
   const [snack, setSnack] = React.useState({
     open: false,
-    message: "",
-    severity: "success" as "success" | "error" | "info" | "warning",
+    message: '',
+    severity: 'success' as 'success' | 'error' | 'info' | 'warning',
   });
-  const showSnack = (m: string, s: typeof snack.severity = "success") =>
+  const showSnack = (m: string, s: typeof snack.severity = 'success') =>
     setSnack({ open: true, message: m, severity: s });
   const closeSnack = (_?: unknown, r?: string) => {
-    if (r === "clickaway") return;
+    if (r === 'clickaway') return;
     setSnack((s) => ({ ...s, open: false }));
   };
 
   const [editor, setEditor] = React.useState<PagelaEditorState | null>(null);
   const openCreate = () => setEditor({ mode: PagelaEditorMode.CREATE });
-  const openEdit = (pagela: Pagela) =>
-    setEditor({ mode: PagelaEditorMode.EDIT, pagela });
+  const openEdit = (pagela: Pagela) => setEditor({ mode: PagelaEditorMode.EDIT, pagela });
   const closeEditor = () => setEditor(null);
 
   const findPagela = React.useCallback(
@@ -126,8 +126,8 @@ export default function ChildPagelasPage() {
   );
 
   const initials = React.useMemo(() => {
-    const parts = (child?.name || "").trim().split(/\s+/).slice(0, 2);
-    return parts.map((p: string) => p?.[0]?.toUpperCase() || "").join("");
+    const parts = (child?.name || '').trim().split(/\s+/).slice(0, 2);
+    return parts.map((p: string) => p?.[0]?.toUpperCase() || '').join('');
   }, [child?.name]);
 
   const canCreate = !childInactive && !launchClosed;
@@ -141,8 +141,8 @@ export default function ChildPagelasPage() {
         px: { xs: 2, md: 4 },
         pt: { xs: 2, md: 4 },
         pb: { xs: 4, md: 6 },
-        minHeight: "100vh",
-        bgcolor: "#f6f7f9",
+        minHeight: '100vh',
+        bgcolor: '#f6f7f9',
       }}
     >
       <Paper
@@ -151,8 +151,8 @@ export default function ChildPagelasPage() {
           p: 2,
           mb: 2,
           borderRadius: 4,
-          border: "1px solid",
-          borderColor: "divider",
+          border: '1px solid',
+          borderColor: 'divider',
           background: `linear-gradient(135deg, ${colors.soft} 0%, ${colors.solid} 100%)`,
         }}
       >
@@ -164,9 +164,9 @@ export default function ChildPagelasPage() {
               width: 44,
               height: 44,
               flexShrink: 0,
-              bgcolor: "background.paper",
+              bgcolor: 'background.paper',
               boxShadow: 2,
-              "&:hover": { bgcolor: "background.paper" },
+              '&:hover': { bgcolor: 'background.paper' },
             }}
           >
             <ArrowBack />
@@ -176,14 +176,14 @@ export default function ChildPagelasPage() {
             sx={{
               width: 52,
               height: 52,
-              border: "3px solid",
-              borderColor: "background.paper",
+              border: '3px solid',
+              borderColor: 'background.paper',
               bgcolor: colors.solid,
               fontWeight: 900,
               flexShrink: 0,
             }}
           >
-            {initials || "?"}
+            {initials || '?'}
           </Avatar>
 
           <Box sx={{ minWidth: 0, flex: 1 }}>
@@ -192,25 +192,25 @@ export default function ChildPagelasPage() {
               title={child?.name}
               data-testid="child-pagelas-child-name"
               sx={{
-                color: "#143a2b",
+                color: '#143a2b',
                 lineHeight: 1.2,
                 fontWeight: 900,
-                overflowWrap: "anywhere",
+                overflowWrap: 'anywhere',
               }}
             >
-              {child?.name || "Criança"}
+              {child?.name || 'Criança'}
             </Typography>
             <Stack
               direction="row"
               columnGap={1.5}
               flexWrap="wrap"
               alignItems="center"
-              sx={{ color: "rgba(0,0,0,.75)" }}
+              sx={{ color: 'rgba(0,0,0,.75)' }}
             >
               <Stack direction="row" spacing={0.5} alignItems="center" sx={{ minWidth: 0 }}>
                 <FamilyRestroom fontSize="small" />
                 <Typography variant="body2" noWrap>
-                  {child?.guardianName || "—"}
+                  {child?.guardianName || '—'}
                 </Typography>
               </Stack>
               {child?.guardianPhone && (
@@ -260,8 +260,8 @@ export default function ChildPagelasPage() {
           data-testid="child-pagelas-error"
           sx={{ mb: 2 }}
           onClose={() => {
-            list.setError("");
-            setCErr("");
+            list.setError('');
+            setCErr('');
           }}
         >
           {list.error || cError}
@@ -276,7 +276,7 @@ export default function ChildPagelasPage() {
 
       {launchClosed && !childInactive && (
         <Alert severity="warning" sx={{ mb: 2 }} data-testid="pagela-launch-closed-banner">
-          <strong>{PAGELA_PERIOD_TEXTS.closedTitle}.</strong>{" "}
+          <strong>{PAGELA_PERIOD_TEXTS.closedTitle}.</strong>{' '}
           {launch.window?.message || PAGELA_PERIOD_TEXTS.closedFallback}
         </Alert>
       )}
@@ -285,8 +285,8 @@ export default function ChildPagelasPage() {
         sx={{
           p: { xs: 1.5, md: 2 },
           borderRadius: 3,
-          border: "1px solid",
-          borderColor: "divider",
+          border: '1px solid',
+          borderColor: 'divider',
         }}
       >
         <Typography variant="subtitle1" fontWeight={900} sx={{ mb: 0.5 }}>
@@ -309,9 +309,9 @@ export default function ChildPagelasPage() {
             onDelete={async (row) => {
               try {
                 await actions.remove(row.id);
-                showSnack(PAGELA_EDITOR_TEXTS.deleted, "info");
+                showSnack(PAGELA_EDITOR_TEXTS.deleted, 'info');
               } catch (err: unknown) {
-                showSnack(getErrorMessage(err, PAGELA_EDITOR_TEXTS.deleteError), "error");
+                showSnack(getErrorMessage(err, PAGELA_EDITOR_TEXTS.deleteError), 'error');
               }
             }}
           />
@@ -344,7 +344,7 @@ export default function ChildPagelasPage() {
         open={snack.open}
         autoHideDuration={2800}
         onClose={closeSnack}
-        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
         sx={{ bottom: { xs: 16, md: 24 } }}
       >
         <MuiAlert elevation={6} variant="filled" severity={snack.severity} onClose={closeSnack}>

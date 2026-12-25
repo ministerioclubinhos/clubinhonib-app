@@ -17,49 +17,51 @@ type Props = {
  */
 export default function ImageZoomDialog({ open, imageUrl, onClose }: Props) {
   return (
-      <Dialog data-testid="profile-image-zoom-dialog"
-        open={open}
-        onClose={onClose}
-        maxWidth="md"
-        slotProps={{
-          paper: {
-            sx: {
-              bgcolor: 'transparent',
-              boxShadow: 'none',
-              overflow: 'visible',
-            },
+    <Dialog
+      data-testid="profile-image-zoom-dialog"
+      open={open}
+      onClose={onClose}
+      maxWidth="md"
+      slotProps={{
+        paper: {
+          sx: {
+            bgcolor: 'transparent',
+            boxShadow: 'none',
+            overflow: 'visible',
           },
-        }}
-      >
-        <Box sx={{ position: 'relative' }}>
-          <IconButton
-            onClick={onClose}
-            sx={{
-              position: 'absolute',
-              top: -20,
-              right: -20,
-              bgcolor: 'rgba(0,0,0,0.7)',
-              color: 'white',
-              '&:hover': {
-                bgcolor: 'rgba(0,0,0,0.85)',
-              },
-              zIndex: 1,
-            }}
-           aria-label="Fechar">
-            <CloseIcon />
-          </IconButton>
-          <Box
-            component="img"
-            src={imageUrl}
-            alt="Foto de perfil ampliada"
-            sx={{
-              maxWidth: '90vw',
-              maxHeight: '80vh',
-              borderRadius: 2,
-              objectFit: 'contain',
-            }}
-          />
-        </Box>
-      </Dialog>
+        },
+      }}
+    >
+      <Box sx={{ position: 'relative' }}>
+        <IconButton
+          onClick={onClose}
+          sx={{
+            position: 'absolute',
+            top: -20,
+            right: -20,
+            bgcolor: 'rgba(0,0,0,0.7)',
+            color: 'white',
+            '&:hover': {
+              bgcolor: 'rgba(0,0,0,0.85)',
+            },
+            zIndex: 1,
+          }}
+          aria-label="Fechar"
+        >
+          <CloseIcon />
+        </IconButton>
+        <Box
+          component="img"
+          src={imageUrl}
+          alt="Foto de perfil ampliada"
+          sx={{
+            maxWidth: '90vw',
+            maxHeight: '80vh',
+            borderRadius: 2,
+            objectFit: 'contain',
+          }}
+        />
+      </Box>
+    </Dialog>
   );
 }

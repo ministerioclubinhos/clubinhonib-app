@@ -1,9 +1,27 @@
 import { expect, test } from '@playwright/test';
 
 import { ApiClient, uniqueSuffix } from '../support/api';
-import { cardOf, confirmToggleActive, replaceText, searchListing, selectMuiOption } from '../support/ui';
+import {
+  cardOf,
+  confirmToggleActive,
+  replaceText,
+  searchListing,
+  selectMuiOption,
+} from '../support/ui';
 
-type Club = { id: string; number: number; weekday: string; time: string | null; isActive: boolean; address: { street: string | null; district: string | null; city: string | null; state: string | null } | null };
+type Club = {
+  id: string;
+  number: number;
+  weekday: string;
+  time: string | null;
+  isActive: boolean;
+  address: {
+    street: string | null;
+    district: string | null;
+    city: string | null;
+    state: string | null;
+  } | null;
+};
 
 /** Edição de clubinho pelo painel (`/adm/clubinhos`). */
 test.describe('Clubinhos: edição', () => {
@@ -14,7 +32,12 @@ test.describe('Clubinhos: edição', () => {
 
   test.beforeAll(async () => {
     api = await ApiClient.login();
-    club = await api.post<Club>('/clubs', { number, weekday: 'monday', time: '14:00', address: { street: 'Rua Original', district, city: 'Campinas', state: 'SP' } });
+    club = await api.post<Club>('/clubs', {
+      number,
+      weekday: 'monday',
+      time: '14:00',
+      address: { street: 'Rua Original', district, city: 'Campinas', state: 'SP' },
+    });
   });
 
   test.afterAll(async () => {
@@ -32,7 +55,11 @@ test.describe('Clubinhos: edição', () => {
 
     const dialog = page.getByTestId('clubs-club-form-dialog');
     await expect(dialog).toBeVisible();
-    await selectMuiOption(page, dialog.getByRole('combobox', { name: 'Dia da semana' }), /s[áa]bado/i);
+    await selectMuiOption(
+      page,
+      dialog.getByRole('combobox', { name: 'Dia da semana' }),
+      /s[áa]bado/i
+    );
     await dialog.getByLabel('Horário').fill('09:30');
     await replaceText(dialog.getByLabel('Rua'), 'Rua Editada');
     await replaceText(dialog.getByLabel('Cidade'), 'Sorocaba');
@@ -40,12 +67,14 @@ test.describe('Clubinhos: edição', () => {
     await dialog.getByRole('button', { name: 'Salvar' }).click();
     await expect(dialog).toBeHidden();
 
-    await expect.poll(async () => api.get<Club>(`/clubs/${club.id}`)).toMatchObject({
-      weekday: 'saturday',
-      time: '09:30',
-      isActive: false,
-      address: expect.objectContaining({ street: 'Rua Editada', city: 'Sorocaba' }),
-    });
+    await expect
+      .poll(async () => api.get<Club>(`/clubs/${club.id}`))
+      .toMatchObject({
+        weekday: 'saturday',
+        time: '09:30',
+        isActive: false,
+        address: expect.objectContaining({ street: 'Rua Editada', city: 'Sorocaba' }),
+      });
   });
 
   test('reativa pelo botão do card', async ({ page }) => {

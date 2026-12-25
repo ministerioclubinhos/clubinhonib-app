@@ -127,9 +127,7 @@ export const buildVideoPagePayload = (
   description: values.description.trim(),
   public: values.public,
   play: { scope: values.playScope, categoryId: values.playCategoryId },
-  videos: videos.map((video, index) =>
-    toVideoRequest(video, index, formData, values.playScope)
-  ),
+  videos: videos.map((video, index) => toVideoRequest(video, index, formData, values.playScope)),
 });
 
 /** Monta o corpo multipart de criação/edição. */

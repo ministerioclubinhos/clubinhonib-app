@@ -1,14 +1,14 @@
-import React from "react";
-import { Box, Paper, Skeleton, Typography, alpha } from "@mui/material";
-import BadgeIcon from "@mui/icons-material/Badge";
-import CakeIcon from "@mui/icons-material/Cake";
-import GroupsIcon from "@mui/icons-material/Groups";
-import PendingActionsIcon from "@mui/icons-material/PendingActions";
+import React from 'react';
+import { Box, Paper, Skeleton, Typography, alpha } from '@mui/material';
+import BadgeIcon from '@mui/icons-material/Badge';
+import CakeIcon from '@mui/icons-material/Cake';
+import GroupsIcon from '@mui/icons-material/Groups';
+import PendingActionsIcon from '@mui/icons-material/PendingActions';
 
-import { UserRole } from "@/types/shared";
+import { UserRole } from '@/types/shared';
 
-import type { ProfilesSummary } from "../types";
-import { roleConfig } from "./profileStyles";
+import type { ProfilesSummary } from '../types';
+import { roleConfig } from './profileStyles';
 
 interface StatCard {
   id: string;
@@ -46,53 +46,51 @@ const ProfilesStats: React.FC<ProfilesStatsProps> = ({
 
   const cards: StatCard[] = [
     {
-      id: "total",
-      label: "Pessoas",
+      id: 'total',
+      label: 'Pessoas',
       value: summary?.total ?? 0,
-      color: "#667eea",
+      color: '#667eea',
       icon: <GroupsIcon />,
       onClick: showRoleBreakdown ? () => onSelectRole(undefined) : undefined,
       active: showRoleBreakdown && !activeRole && !birthdayFilterActive,
     },
     ...(showRoleBreakdown
-      ? [UserRole.TEACHER, UserRole.COORDINATOR, UserRole.ADMIN].map(
-          (role): StatCard => {
-            const config = roleConfig[role];
-            const value =
-              role === UserRole.TEACHER
-                ? summary?.teachers
-                : role === UserRole.COORDINATOR
-                  ? summary?.coordinators
-                  : summary?.admins;
+      ? [UserRole.TEACHER, UserRole.COORDINATOR, UserRole.ADMIN].map((role): StatCard => {
+          const config = roleConfig[role];
+          const value =
+            role === UserRole.TEACHER
+              ? summary?.teachers
+              : role === UserRole.COORDINATOR
+                ? summary?.coordinators
+                : summary?.admins;
 
-            return {
-              id: role,
-              label: config.pluralLabel,
-              value: value ?? 0,
-              color: config.color,
-              icon: <BadgeIcon />,
-              onClick: () => onSelectRole(role),
-              active: activeRole === role,
-            };
-          },
-        )
+          return {
+            id: role,
+            label: config.pluralLabel,
+            value: value ?? 0,
+            color: config.color,
+            icon: <BadgeIcon />,
+            onClick: () => onSelectRole(role),
+            active: activeRole === role,
+          };
+        })
       : []),
     {
-      id: "birthdays",
-      label: "Aniversários do mês",
+      id: 'birthdays',
+      label: 'Aniversários do mês',
       value: summary?.birthdaysThisMonth ?? 0,
-      color: "#f6416c",
+      color: '#f6416c',
       icon: <CakeIcon />,
       onClick: onToggleBirthdays,
       active: birthdayFilterActive,
     },
     {
-      id: "incomplete",
-      label: "Perfis incompletos",
+      id: 'incomplete',
+      label: 'Perfis incompletos',
       value: summary?.incomplete ?? 0,
-      color: "#ed6c02",
+      color: '#ed6c02',
       icon: <PendingActionsIcon />,
-      hint: "Sem data de nascimento ou preferências",
+      hint: 'Sem data de nascimento ou preferências',
     },
   ];
 
@@ -100,11 +98,11 @@ const ProfilesStats: React.FC<ProfilesStatsProps> = ({
     <Box
       data-testid="profile-profiles-stats"
       sx={{
-        display: "grid",
+        display: 'grid',
         gap: { xs: 1, sm: 1.5 },
         mb: 2,
         gridTemplateColumns: {
-          xs: "repeat(2, minmax(0, 1fr))",
+          xs: 'repeat(2, minmax(0, 1fr))',
           md: `repeat(${cards.length}, minmax(0, 1fr))`,
         },
       }}
@@ -116,8 +114,8 @@ const ProfilesStats: React.FC<ProfilesStatsProps> = ({
           <Paper
             key={card.id}
             elevation={0}
-            component={interactive ? "button" : "div"}
-            type={interactive ? "button" : undefined}
+            component={interactive ? 'button' : 'div'}
+            type={interactive ? 'button' : undefined}
             onClick={card.onClick}
             aria-pressed={interactive ? card.active : undefined}
             title={card.hint}
@@ -125,24 +123,24 @@ const ProfilesStats: React.FC<ProfilesStatsProps> = ({
               p: { xs: 1.25, sm: 1.5 },
               borderRadius: 3,
               border: 1,
-              borderColor: card.active ? card.color : "divider",
-              bgcolor: card.active ? alpha(card.color, 0.08) : "background.paper",
-              display: "flex",
-              alignItems: "center",
+              borderColor: card.active ? card.color : 'divider',
+              bgcolor: card.active ? alpha(card.color, 0.08) : 'background.paper',
+              display: 'flex',
+              alignItems: 'center',
               gap: 1,
-              textAlign: "left",
-              font: "inherit",
-              color: "inherit",
-              cursor: interactive ? "pointer" : "default",
-              transition: "all .2s ease",
-              "&:hover": interactive
+              textAlign: 'left',
+              font: 'inherit',
+              color: 'inherit',
+              cursor: interactive ? 'pointer' : 'default',
+              transition: 'all .2s ease',
+              '&:hover': interactive
                 ? {
                     borderColor: card.color,
-                    transform: "translateY(-2px)",
+                    transform: 'translateY(-2px)',
                     boxShadow: `0 8px 20px ${alpha(card.color, 0.16)}`,
                   }
                 : undefined,
-              "&:focus-visible": {
+              '&:focus-visible': {
                 outline: `2px solid ${card.color}`,
                 outlineOffset: 2,
               },
@@ -154,9 +152,9 @@ const ProfilesStats: React.FC<ProfilesStatsProps> = ({
                 height: 36,
                 borderRadius: 2,
                 flexShrink: 0,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
                 color: card.color,
                 bgcolor: alpha(card.color, 0.12),
               }}
@@ -174,7 +172,7 @@ const ProfilesStats: React.FC<ProfilesStatsProps> = ({
               <Typography
                 variant="caption"
                 color="text.secondary"
-                sx={{ display: "block", lineHeight: 1.2, overflowWrap: "normal" }}
+                sx={{ display: 'block', lineHeight: 1.2, overflowWrap: 'normal' }}
               >
                 {card.label}
               </Typography>

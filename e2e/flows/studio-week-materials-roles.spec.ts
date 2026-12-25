@@ -74,7 +74,8 @@ test.describe('Estúdio e materiais semanais: papéis', () => {
       const adminCalls: string[] = [];
       page.on('request', (request) => {
         const url = new URL(request.url());
-        if (url.pathname.startsWith('/api/v1/lessons')) adminCalls.push(`${request.method()} ${url.pathname}`);
+        if (url.pathname.startsWith('/api/v1/lessons'))
+          adminCalls.push(`${request.method()} ${url.pathname}`);
       });
 
       const routes = [
@@ -115,7 +116,9 @@ test.describe('Estúdio e materiais semanais: papéis', () => {
 
       await page.reload();
       await page.getByTestId('week-material-gallery-search').locator('input').fill(suffix);
-      await expect(page.getByTestId(`week-material-gallery-card-${material.route.id}`)).toBeVisible();
+      await expect(
+        page.getByTestId(`week-material-gallery-card-${material.route.id}`)
+      ).toBeVisible();
       await page.setViewportSize({ width: 1440, height: 1000 });
       await expect(card).toBeVisible();
       if (role !== 'administrador') await page.context().close();

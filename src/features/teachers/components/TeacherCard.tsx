@@ -1,17 +1,13 @@
-import React from "react";
-import { Typography } from "@mui/material";
-import GroupsIcon from "@mui/icons-material/Groups";
-import LinkOffIcon from "@mui/icons-material/LinkOff";
-import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
-import SupervisorAccountIcon from "@mui/icons-material/SupervisorAccount";
-import SwapHorizIcon from "@mui/icons-material/SwapHoriz";
-import VisibilityIcon from "@mui/icons-material/Visibility";
+import React from 'react';
+import { Typography } from '@mui/material';
+import GroupsIcon from '@mui/icons-material/Groups';
+import LinkOffIcon from '@mui/icons-material/LinkOff';
+import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
+import SupervisorAccountIcon from '@mui/icons-material/SupervisorAccount';
+import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
-import {
-  CardActionButton,
-  ListingCard,
-  type ListingBadge,
-} from "@/components/common/listing";
+import { CardActionButton, ListingCard, type ListingBadge } from '@/components/common/listing';
 
 import {
   clubLabel,
@@ -19,8 +15,8 @@ import {
   teacherCoordinatorName,
   teacherInitials,
   teacherName,
-} from "../utils";
-import type { TeacherResponse } from "../types";
+} from '../utils';
+import type { TeacherResponse } from '../types';
 
 type Props = {
   teacher: TeacherResponse;
@@ -47,20 +43,19 @@ export default function TeacherCard({
   const name = teacherName(teacher);
 
   const badges: ListingBadge[] = [
-    teacher.active
-      ? { label: "Ativo", color: "success" }
-      : { label: "Inativo", color: "warning" },
+    teacher.active ? { label: 'Ativo', color: 'success' } : { label: 'Inativo', color: 'warning' },
     hasClub
-      ? { label: `Clubinho ${teacher.club?.number}`, color: "primary" }
-      : { label: "Sem clubinho", color: "default" },
+      ? { label: `Clubinho ${teacher.club?.number}`, color: 'primary' }
+      : { label: 'Sem clubinho', color: 'default' },
   ];
 
   return (
-    <ListingCard data-testid={`teachers-teacher-card-${teacher.id}`}
+    <ListingCard
+      data-testid={`teachers-teacher-card-${teacher.id}`}
       avatar={teacherInitials(name)}
       title={name}
       subtitle={teacher.user?.email}
-      accent={hasClub ? "primary" : "default"}
+      accent={hasClub ? 'primary' : 'default'}
       onClick={onView}
       badges={badges}
       meta={[
@@ -79,7 +74,7 @@ export default function TeacherCard({
       ]}
       footer={
         <Typography variant="caption" color="text.secondary" noWrap>
-          {hasClub ? "Atuando em turma" : "Aguardando vínculo"}
+          {hasClub ? 'Atuando em turma' : 'Aguardando vínculo'}
         </Typography>
       }
       actions={
@@ -91,7 +86,7 @@ export default function TeacherCard({
           {canManage ? (
             <>
               <CardActionButton
-                label={hasClub ? "Trocar clubinho" : "Vincular clubinho"}
+                label={hasClub ? 'Trocar clubinho' : 'Vincular clubinho'}
                 color="info"
                 disabled={disabled}
                 onClick={onEditClub}

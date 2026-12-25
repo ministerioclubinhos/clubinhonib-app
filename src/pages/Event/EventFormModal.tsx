@@ -40,9 +40,7 @@ const EVENT_AUDIENCES: EventAudience[] = ['all', 'teachers', 'coordinators'];
 
 /** Público do evento; valor desconhecido cai em "todos". */
 const toEventAudience = (value?: string): EventAudience =>
-  EVENT_AUDIENCES.includes(value as EventAudience)
-    ? (value as EventAudience)
-    : 'all';
+  EVENT_AUDIENCES.includes(value as EventAudience) ? (value as EventAudience) : 'all';
 
 const EventFormModal: React.FC<EventFormModalProps> = ({
   open,
@@ -182,9 +180,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
       onClose();
     } catch (error) {
       const errMessage =
-        error instanceof Error && error.message
-          ? error.message
-          : 'Erro ao salvar evento.';
+        error instanceof Error && error.message ? error.message : 'Erro ao salvar evento.';
       setSnackbar({ open: true, message: errMessage, severity: 'error' });
     } finally {
       setLoading(false);
@@ -197,7 +193,13 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 
   return (
     <Fragment>
-      <Dialog data-testid="event-event-form-modal" open={open} onClose={onClose} fullWidth maxWidth="sm">
+      <Dialog
+        data-testid="event-event-form-modal"
+        open={open}
+        onClose={onClose}
+        fullWidth
+        maxWidth="sm"
+      >
         <DialogTitle sx={{ fontFamily: 'Roboto, sans-serif' }}>
           {mode === 'add' ? 'Adicionar Evento' : 'Editar Evento'}
           <IconButton
@@ -276,13 +278,21 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
             <Box>
               {existingImageUrl && !removeImage && !imagePreview && (
                 <Box sx={{ mb: 2 }}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      mb: 1,
+                    }}
+                  >
                     <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>Imagem Atual:</span>
                     <IconButton
                       size="small"
                       onClick={() => setRemoveImage(true)}
                       sx={{ color: 'error.main' }}
-                     aria-label="Excluir">
+                      aria-label="Excluir"
+                    >
                       <DeleteIcon fontSize="small" />
                     </IconButton>
                   </Box>
@@ -301,8 +311,17 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 
               {imagePreview && (
                 <Box sx={{ mb: 2 }}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                    <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>Nova Imagem (Preview):</span>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      mb: 1,
+                    }}
+                  >
+                    <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                      Nova Imagem (Preview):
+                    </span>
                     <IconButton
                       size="small"
                       onClick={() => {
@@ -313,7 +332,8 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
                         }
                       }}
                       sx={{ color: 'error.main' }}
-                     aria-label="Excluir">
+                      aria-label="Excluir"
+                    >
                       <DeleteIcon fontSize="small" />
                     </IconButton>
                   </Box>
@@ -376,7 +396,8 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
           </Button>
         </DialogActions>
       </Dialog>
-      <Snackbar data-testid="event-event-form-modal"
+      <Snackbar
+        data-testid="event-event-form-modal"
         open={snackbar.open}
         autoHideDuration={5000}
         onClose={handleCloseSnackbar}

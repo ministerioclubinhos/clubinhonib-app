@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Alert,
   Box,
@@ -8,12 +8,12 @@ import {
   Stack,
   TablePagination,
   Typography,
-} from "@mui/material";
+} from '@mui/material';
 
-import BackHeader from "@/components/common/header/BackHeader";
-import type { TestIdProps } from "@/types/testIds";
+import BackHeader from '@/components/common/header/BackHeader';
+import type { TestIdProps } from '@/types/testIds';
 
-import type { ListingPagination } from "./types";
+import type { ListingPagination } from './types';
 
 interface Props extends TestIdProps {
   title: string;
@@ -46,7 +46,7 @@ const SKELETON_COUNT = 6;
  * pareçam a mesma família.
  */
 export default function ListingLayout({
-  "data-testid": testId = "listing-listing-layout",
+  'data-testid': testId = 'listing-listing-layout',
   title,
   summary,
   toolbar,
@@ -65,18 +65,19 @@ export default function ListingLayout({
   const showEmpty = !loading && !error && itemCount === 0;
 
   return (
-    <Box data-testid={testId}
+    <Box
+      data-testid={testId}
       sx={{
         px: { xs: 2, md: 0 },
         pb: 4,
-        display: "flex",
-        flexDirection: "column",
+        display: 'flex',
+        flexDirection: 'column',
         flexGrow: 1,
-        minHeight: "calc(100vh - var(--app-header-h, 64px) - var(--app-footer-h, 88px) - 80px)",
-        "@supports (min-height: 100dvh)": {
-          minHeight: "calc(100dvh - var(--app-header-h, 64px) - var(--app-footer-h, 88px) - 80px)",
+        minHeight: 'calc(100vh - var(--app-header-h, 64px) - var(--app-footer-h, 88px) - 80px)',
+        '@supports (min-height: 100dvh)': {
+          minHeight: 'calc(100dvh - var(--app-header-h, 64px) - var(--app-footer-h, 88px) - 80px)',
         },
-        bgcolor: "#f9fafb",
+        bgcolor: '#f9fafb',
       }}
     >
       <BackHeader title={title} mobileFontSize="1.05rem" />
@@ -84,12 +85,7 @@ export default function ListingLayout({
       {summary ? (
         // `div`, e não `p`: o resumo pode ser um texto simples ou um conjunto
         // de selos, e um `<p>` não pode conter `<div>`.
-        <Typography
-          component="div"
-          variant="body2"
-          color="text.secondary"
-          sx={{ mb: 1.5 }}
-        >
+        <Typography component="div" variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
           {summary}
         </Typography>
       ) : null}
@@ -118,11 +114,11 @@ export default function ListingLayout({
           elevation={0}
           sx={{
             p: { xs: 4, md: 6 },
-            textAlign: "center",
+            textAlign: 'center',
             borderRadius: 3,
             border: 1,
-            borderStyle: "dashed",
-            borderColor: "divider",
+            borderStyle: 'dashed',
+            borderColor: 'divider',
           }}
         >
           <Stack spacing={0.5}>
@@ -141,7 +137,7 @@ export default function ListingLayout({
           container
           spacing={{ xs: 1.5, md: 2 }}
           // Recarregar não deve apagar a grade; só esmaece enquanto vem.
-          sx={{ opacity: loading ? 0.6 : 1, transition: "opacity .2s" }}
+          sx={{ opacity: loading ? 0.6 : 1, transition: 'opacity .2s' }}
         >
           {children}
         </Grid2>
@@ -152,7 +148,7 @@ export default function ListingLayout({
       {pagination && pagination.total > 0 ? (
         <Paper
           elevation={0}
-          sx={{ mt: "auto", pt: 1, borderRadius: 3, border: 1, borderColor: "divider" }}
+          sx={{ mt: 'auto', pt: 1, borderRadius: 3, border: 1, borderColor: 'divider' }}
         >
           <TablePagination
             component="div"
@@ -160,33 +156,29 @@ export default function ListingLayout({
             page={Math.max(0, pagination.page - 1)}
             onPageChange={(_, nextPage) => pagination.onPageChange(nextPage + 1)}
             rowsPerPage={pagination.pageSize}
-            onRowsPerPageChange={(event) =>
-              pagination.onPageSizeChange(Number(event.target.value))
-            }
+            onRowsPerPageChange={(event) => pagination.onPageSizeChange(Number(event.target.value))}
             rowsPerPageOptions={pageSizeOptions}
             labelRowsPerPage="Por página:"
-            labelDisplayedRows={({ from, to, count }) =>
-              `${from}-${to} de ${count}`
-            }
+            labelDisplayedRows={({ from, to, count }) => `${from}-${to} de ${count}`}
             sx={{
-              ".MuiTablePagination-toolbar": {
+              '.MuiTablePagination-toolbar': {
                 px: { xs: 0.5, sm: 2 },
                 minHeight: { xs: 52, sm: 52 },
               },
               // "Por página:" não cabe em 320px junto do resto; o seletor
               // sozinho já diz o que faz.
-              ".MuiTablePagination-selectLabel": {
-                display: { xs: "none", sm: "block" },
+              '.MuiTablePagination-selectLabel': {
+                display: { xs: 'none', sm: 'block' },
                 margin: 0,
               },
-              ".MuiTablePagination-displayedRows": {
+              '.MuiTablePagination-displayedRows': {
                 margin: 0,
-                fontSize: { xs: "0.75rem", sm: "0.875rem" },
+                fontSize: { xs: '0.75rem', sm: '0.875rem' },
               },
-              ".MuiTablePagination-actions": { ml: { xs: 0.5, sm: 2 } },
-              ".MuiTablePagination-actions .MuiIconButton-root": {
-                minWidth: { xs: 44, sm: "auto" },
-                minHeight: { xs: 44, sm: "auto" },
+              '.MuiTablePagination-actions': { ml: { xs: 0.5, sm: 2 } },
+              '.MuiTablePagination-actions .MuiIconButton-root': {
+                minWidth: { xs: 44, sm: 'auto' },
+                minHeight: { xs: 44, sm: 'auto' },
               },
             }}
           />

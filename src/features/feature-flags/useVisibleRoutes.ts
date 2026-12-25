@@ -32,7 +32,7 @@ export const ROUTE_TYPE_FLAG: Partial<Record<MediaTargetType, FeatureKey>> = {
 /** True quando o tipo da rota não tem flag, ou a flag dela está ligada. */
 export function isRouteTypeVisible(
   entityType: string | undefined,
-  isEnabled: (key: string) => boolean,
+  isEnabled: (key: string) => boolean
 ): boolean {
   const flag = ROUTE_TYPE_FLAG[entityType as MediaTargetType];
   return !flag || isEnabled(flag);
@@ -50,6 +50,6 @@ export function useVisibleRoutes(): RouteData[] {
 
   return useMemo(
     () => routes.filter((route) => isRouteTypeVisible(route.entityType, isEnabled)),
-    [routes, isEnabled],
+    [routes, isEnabled]
   );
 }

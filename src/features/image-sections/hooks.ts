@@ -1,13 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from 'react';
 
-import { useAbortController, useDebouncedValue } from "@/hooks";
-import { extractErrorMessage, isCancelledRequest } from "@/utils/apiError";
+import { useAbortController, useDebouncedValue } from '@/hooks';
+import { extractErrorMessage, isCancelledRequest } from '@/utils/apiError';
 
-import { apiDeleteImageSection, apiFetchImageSections } from "./api";
-import {
-  IMAGE_SECTIONS_DEFAULT_LIMIT,
-} from "./constants";
-import type { ImageSectionFilters, ImageSectionResponse } from "./types";
+import { apiDeleteImageSection, apiFetchImageSections } from './api';
+import { IMAGE_SECTIONS_DEFAULT_LIMIT } from './constants';
+import type { ImageSectionFilters, ImageSectionResponse } from './types';
 
 /** Fila de fotos, com busca e filtros resolvidos pela API. */
 export function useImageSections() {
@@ -15,12 +13,10 @@ export function useImageSections() {
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(IMAGE_SECTIONS_DEFAULT_LIMIT);
-  const [search, setSearch] = useState("");
-  const [filters, setFilters] = useState<
-    Omit<ImageSectionFilters, "searchString">
-  >({});
+  const [search, setSearch] = useState('');
+  const [filters, setFilters] = useState<Omit<ImageSectionFilters, 'searchString'>>({});
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
 
   const debouncedSearch = useDebouncedValue(search);
@@ -33,7 +29,7 @@ export function useImageSections() {
 
     const run = async () => {
       setLoading(true);
-      setError("");
+      setError('');
       try {
         const data = await apiFetchImageSections(
           {
@@ -41,13 +37,13 @@ export function useImageSections() {
             limit: pageSize,
             filters: { ...filters, searchString: debouncedSearch || undefined },
           },
-          { signal: controller.signal },
+          { signal: controller.signal }
         );
         setItems(Array.isArray(data?.data) ? data.data : []);
         setTotal(Number(data?.total ?? 0));
       } catch (err: unknown) {
         if (isCancelledRequest(err)) return;
-        setError(extractErrorMessage(err, "Erro ao carregar as fotos"));
+        setError(extractErrorMessage(err, 'Erro ao carregar as fotos'));
         setItems([]);
         setTotal(0);
       } finally {
@@ -81,26 +77,24 @@ export function useImageSections() {
 /** Ações da fila. Cada uma devolve se deu certo. */
 export function useImageSectionMutations(refresh: () => void) {
   const [actionLoading, setActionLoading] = useState(false);
-  const [actionError, setActionError] = useState("");
+  const [actionError, setActionError] = useState('');
 
   const remove = useCallback(
     async (id: string) => {
       setActionLoading(true);
-      setActionError("");
+      setActionError('');
       try {
         await apiDeleteImageSection(id);
         refresh();
         return true;
       } catch (err: unknown) {
-        setActionError(
-          extractErrorMessage(err, "Erro ao excluir a publicação"),
-        );
+        setActionError(extractErrorMessage(err, 'Erro ao excluir a publicação'));
         return false;
       } finally {
         setActionLoading(false);
       }
     },
-    [refresh],
+    [refresh]
   );
 
   return { actionLoading, actionError, setActionError, remove };

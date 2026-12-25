@@ -1,16 +1,16 @@
-import React from "react";
-import { IconButton, Tooltip, Typography } from "@mui/material";
-import DeleteIcon from "@mui/icons-material/Delete";
-import MarkEmailReadIcon from "@mui/icons-material/MarkEmailRead";
-import MarkEmailUnreadIcon from "@mui/icons-material/MarkEmailUnread";
-import PhoneIcon from "@mui/icons-material/Phone";
-import ScheduleIcon from "@mui/icons-material/Schedule";
-import VisibilityIcon from "@mui/icons-material/Visibility";
+import React from 'react';
+import { IconButton, Tooltip, Typography } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
+import MarkEmailUnreadIcon from '@mui/icons-material/MarkEmailUnread';
+import PhoneIcon from '@mui/icons-material/Phone';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
-import { ListingCard } from "@/components/common/listing";
+import { ListingCard } from '@/components/common/listing';
 
-import { contactInitials, formatDateTime, formatPhone } from "../utils";
-import type { ContactResponse } from "../types";
+import { contactInitials, formatDateTime, formatPhone } from '../utils';
+import type { ContactResponse } from '../types';
 
 type Props = {
   contact: ContactResponse;
@@ -23,25 +23,20 @@ type Props = {
 const ICON_SX = { fontSize: 16 } as const;
 
 /** Uma mensagem de contato na grade. */
-export default function ContactCard({
-  contact,
-  onView,
-  onToggleRead,
-  onDelete,
-  disabled,
-}: Props) {
+export default function ContactCard({ contact, onView, onToggleRead, onDelete, disabled }: Props) {
   return (
-    <ListingCard data-testid={`contacts-contact-card-${contact.id}`}
+    <ListingCard
+      data-testid={`contacts-contact-card-${contact.id}`}
       avatar={contactInitials(contact.name)}
       title={contact.name}
       subtitle={contact.email}
       // Não lido chama atenção; lido descansa em cinza.
-      accent={contact.read ? "default" : "warning"}
+      accent={contact.read ? 'default' : 'warning'}
       onClick={onView}
       badges={[
         contact.read
-          ? { label: "Lido", color: "success" }
-          : { label: "Não lido", color: "warning" },
+          ? { label: 'Lido', color: 'success' }
+          : { label: 'Não lido', color: 'warning' },
       ]}
       excerpt={contact.message}
       meta={[
@@ -56,7 +51,7 @@ export default function ContactCard({
       ]}
       footer={
         <Typography variant="caption" color="text.secondary" noWrap>
-          {contact.read ? "Respondido ou arquivado" : "Aguardando resposta"}
+          {contact.read ? 'Respondido ou arquivado' : 'Aguardando resposta'}
         </Typography>
       }
       actions={
@@ -75,15 +70,13 @@ export default function ContactCard({
             </IconButton>
           </Tooltip>
 
-          <Tooltip title={contact.read ? "Marcar como não lido" : "Marcar como lido"}>
+          <Tooltip title={contact.read ? 'Marcar como não lido' : 'Marcar como lido'}>
             <span>
               <IconButton
                 size="small"
-                color={contact.read ? "default" : "success"}
+                color={contact.read ? 'default' : 'success'}
                 disabled={disabled}
-                aria-label={
-                  contact.read ? "Marcar como não lido" : "Marcar como lido"
-                }
+                aria-label={contact.read ? 'Marcar como não lido' : 'Marcar como lido'}
                 onClick={(event) => {
                   event.stopPropagation();
                   onToggleRead();

@@ -11,12 +11,12 @@ interface DownloadButtonProps {
   fullWidth?: boolean;
 }
 
-export default function DownloadButton({ 
-  url, 
-  filename, 
-  disabled = false, 
+export default function DownloadButton({
+  url,
+  filename,
+  disabled = false,
   size = 'medium',
-  fullWidth = false 
+  fullWidth = false,
 }: DownloadButtonProps) {
   const [loading, setLoading] = useState(false);
   const mountedRef = useRef(true);
@@ -93,7 +93,8 @@ export default function DownloadButton({
   };
 
   return (
-    <motion.div data-testid="page-view-week-material-view-page-download-button"
+    <motion.div
+      data-testid="page-view-week-material-view-page-download-button"
       whileHover={{ scale: disabled ? 1 : 1.02 }}
       whileTap={{ scale: disabled ? 1 : 0.98 }}
     >
@@ -101,7 +102,13 @@ export default function DownloadButton({
         data-testid="page-view-week-material-view-page-download-button-action"
         variant="contained"
         color="primary"
-        startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <DownloadIcon sx={{ fontSize: { xs: '1rem', md: '1.2rem' } }} />}
+        startIcon={
+          loading ? (
+            <CircularProgress size={16} color="inherit" />
+          ) : (
+            <DownloadIcon sx={{ fontSize: { xs: '1rem', md: '1.2rem' } }} />
+          )
+        }
         onClick={handleDownload}
         disabled={disabled || loading}
         fullWidth={fullWidth}
@@ -114,24 +121,18 @@ export default function DownloadButton({
             ? 'linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%)'
             : 'linear-gradient(135deg, #2196f3 0%, #1976d2 100%)',
           color: disabled ? 'grey.500' : 'white',
-          boxShadow: disabled
-            ? 'none'
-            : '0 4px 16px rgba(33, 150, 243, 0.3)',
+          boxShadow: disabled ? 'none' : '0 4px 16px rgba(33, 150, 243, 0.3)',
           transition: 'all 0.3s ease',
           '&:hover': {
             background: disabled
               ? 'linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%)'
               : 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
             transform: 'translateY(-2px)',
-            boxShadow: disabled
-              ? 'none'
-              : '0 6px 20px rgba(33, 150, 243, 0.4)',
+            boxShadow: disabled ? 'none' : '0 6px 20px rgba(33, 150, 243, 0.4)',
           },
           '&:active': {
             transform: 'translateY(0px)',
-            boxShadow: disabled
-              ? 'none'
-              : '0 2px 8px rgba(33, 150, 243, 0.3)',
+            boxShadow: disabled ? 'none' : '0 2px 8px rgba(33, 150, 243, 0.3)',
           },
           '&.Mui-disabled': {
             background: 'linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%)',

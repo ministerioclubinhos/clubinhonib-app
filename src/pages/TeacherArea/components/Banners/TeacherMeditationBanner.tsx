@@ -1,20 +1,10 @@
 import { useState } from 'react';
-import {
-  Box,
-  Typography,
-  Button,
-  CircularProgress,
-  Paper,
-  Chip,
-} from '@mui/material';
+import { Box, Typography, Button, CircularProgress, Paper, Chip } from '@mui/material';
 import MediaDocumentPreviewModal from 'utils/MediaDocumentPreviewModal';
 import { AppDispatch, RootState } from 'store/slices';
 import { useVisibleRoutes } from '@/features/feature-flags';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  setMeditationData,
-  WeekDayLabel,
-} from '@/store/slices/meditation/meditationSlice';
+import { setMeditationData, WeekDayLabel } from '@/store/slices/meditation/meditationSlice';
 import { getMeditation } from '@/features/meditations';
 import SelfImprovementIcon from '@mui/icons-material/SelfImprovement';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
@@ -25,9 +15,7 @@ export default function TeacherMeditationBanner() {
   const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
 
-  const currentMeditation = useSelector(
-    (state: RootState) => state.meditation.meditationData
-  );
+  const currentMeditation = useSelector((state: RootState) => state.meditation.meditationData);
 
   const routes = useVisibleRoutes();
 

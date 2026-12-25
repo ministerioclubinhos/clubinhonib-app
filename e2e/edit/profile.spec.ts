@@ -4,7 +4,13 @@ import { ApiClient } from '../support/api';
 import { ADMIN_EMAIL, ADMIN_PASSWORD } from '../support/env';
 import { replaceText } from '../support/ui';
 
-type MyProfile = { id: string; name: string; phone: string; personalData?: { gaLeaderName?: string }; preferences?: { favoriteColor?: string } };
+type MyProfile = {
+  id: string;
+  name: string;
+  phone: string;
+  personalData?: { gaLeaderName?: string };
+  preferences?: { favoriteColor?: string };
+};
 
 /**
  * Meu perfil (`/meu-perfil`): a conta, os dados pessoais, as preferências e
@@ -34,7 +40,9 @@ test.describe('Meu perfil: edição', () => {
     await replaceText(form.getByLabel('Telefone'), '(11) 98888-7777');
     await form.getByRole('button', { name: 'Salvar' }).click();
 
-    await expect.poll(async () => api.get<MyProfile>('/profile')).toMatchObject({ name: `${original.name.split(' (')[0]} (e2e)` });
+    await expect
+      .poll(async () => api.get<MyProfile>('/profile'))
+      .toMatchObject({ name: `${original.name.split(' (')[0]} (e2e)` });
     const after = await api.get<MyProfile>('/profile');
     expect(after.phone.replace(/\D/g, '')).toBe('11988887777');
   });
@@ -46,14 +54,18 @@ test.describe('Meu perfil: edição', () => {
     await expect(personal).toBeVisible();
     await replaceText(personal.getByLabel('Nome do Líder de GA'), 'Líder E2E');
     await personal.getByRole('button', { name: 'Salvar' }).click();
-    await expect.poll(async () => (await api.get<MyProfile>('/profiles/me')).personalData?.gaLeaderName).toBe('Líder E2E');
+    await expect
+      .poll(async () => (await api.get<MyProfile>('/profiles/me')).personalData?.gaLeaderName)
+      .toBe('Líder E2E');
 
     await page.getByRole('button', { name: 'Minhas Preferências' }).click();
     const prefs = page.getByTestId('profile-preferences-form');
     await expect(prefs).toBeVisible();
     await replaceText(prefs.getByLabel('Cor Favorita'), 'Azul E2E');
     await prefs.getByRole('button', { name: 'Salvar' }).click();
-    await expect.poll(async () => (await api.get<MyProfile>('/profiles/me')).preferences?.favoriteColor).toBe('Azul E2E');
+    await expect
+      .poll(async () => (await api.get<MyProfile>('/profiles/me')).preferences?.favoriteColor)
+      .toBe('Azul E2E');
   });
 
   test('troca a senha e a restaura', async ({ page }) => {
@@ -68,9 +80,17 @@ test.describe('Meu perfil: edição', () => {
     await inputs.nth(2).fill('NovaSenhaE2E@1');
     await form.getByRole('button', { name: /Salvar|Alterar/ }).click();
 
-    await expect.poll(async () => (await ApiClient.login(ADMIN_EMAIL, 'NovaSenhaE2E@1').catch(() => null)) !== null).toBe(true);
+    await expect
+      .poll(
+        async () =>
+          (await ApiClient.login(ADMIN_EMAIL, 'NovaSenhaE2E@1').catch(() => null)) !== null
+      )
+      .toBe(true);
     const session = await ApiClient.login(ADMIN_EMAIL, 'NovaSenhaE2E@1');
-    await session.patch('/profile/password', { currentPassword: 'NovaSenhaE2E@1', newPassword: ADMIN_PASSWORD });
+    await session.patch('/profile/password', {
+      currentPassword: 'NovaSenhaE2E@1',
+      newPassword: ADMIN_PASSWORD,
+    });
     await session.dispose();
   });
 });

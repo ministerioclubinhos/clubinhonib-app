@@ -1,19 +1,20 @@
-import React from "react";
-import { IconButton, Tooltip } from "@mui/material";
-import { ContentCopy } from "@mui/icons-material";
+import React from 'react';
+import { IconButton, Tooltip } from '@mui/material';
+import { ContentCopy } from '@mui/icons-material';
 
-export function CopyButton({ value, title = "Copiar" }: { value?: string; title?: string }) {
+export function CopyButton({ value, title = 'Copiar' }: { value?: string; title?: string }) {
   const copyToClipboard = (text?: string) => {
     if (!text) return;
     navigator.clipboard?.writeText(String(text)).catch(() => {});
   };
   return (
     <Tooltip data-testid="utils-copy-button" title={title}>
-      <IconButton 
-        size="small" 
+      <IconButton
+        size="small"
         onClick={() => copyToClipboard(value)}
         sx={{ p: 0.5 }}
-       aria-label="Copiar">
+        aria-label="Copiar"
+      >
         <ContentCopy fontSize="small" />
       </IconButton>
     </Tooltip>
@@ -21,10 +22,9 @@ export function CopyButton({ value, title = "Copiar" }: { value?: string; title?
 }
 
 export const initials = (name?: string) =>
-  (name || "")
+  (name || '')
     .trim()
     .split(/\s+/)
     .slice(0, 2)
-    .map(s => s[0]?.toUpperCase())
-    .join("") || "?";
-
+    .map((s) => s[0]?.toUpperCase())
+    .join('') || '?';

@@ -37,15 +37,23 @@ test('validateSubmission cobra título e a fonte do vídeo', () => {
   expect(validateSubmission(draft({ title: '  ' })).title).toBeTruthy();
   expect(validateSubmission(draft({ url: 'https://vimeo.com/1' })).url).toBeTruthy();
   expect(validateSubmission(draft({ mode: 'upload' })).file).toBeTruthy();
-  expect(validateSubmission(draft({ mode: 'upload', file: video(1000, 'image/png') })).file).toBeTruthy();
-  expect(validateSubmission(draft({ mode: 'upload', file: video(101 * 1024 * 1024) })).file).toBeTruthy();
+  expect(
+    validateSubmission(draft({ mode: 'upload', file: video(1000, 'image/png') })).file
+  ).toBeTruthy();
+  expect(
+    validateSubmission(draft({ mode: 'upload', file: video(101 * 1024 * 1024) })).file
+  ).toBeTruthy();
   expect(validateSubmission(draft({ mode: 'upload', file: video() }))).toEqual({});
 });
 
 test('buildSubmissionFormData de link leva só o JSON', () => {
   const formData = buildSubmissionFormData(draft({ url: ' https://youtu.be/dQw4w9WgXcQ ' }));
   const payload = JSON.parse(String(formData.get('submissionData')));
-  expect(payload).toMatchObject({ uploadType: 'link', url: 'https://youtu.be/dQw4w9WgXcQ', title: 'Meu vídeo' });
+  expect(payload).toMatchObject({
+    uploadType: 'link',
+    url: 'https://youtu.be/dQw4w9WgXcQ',
+    title: 'Meu vídeo',
+  });
   expect(formData.get('video')).toBeNull();
 });
 

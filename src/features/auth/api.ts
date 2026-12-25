@@ -17,8 +17,12 @@ export async function verifyEmail(body: VerifyEmailDto): Promise<VerifyEmailResp
 export async function resendEmailVerification(
   body: ResendVerificationDto
 ): Promise<ResendVerificationResponseDto> {
-  const { data } = await api.post<ResendVerificationResponseDto>('/auth/resend-verification', body, {
-    skipGlobalError: true,
-  });
+  const { data } = await api.post<ResendVerificationResponseDto>(
+    '/auth/resend-verification',
+    body,
+    {
+      skipGlobalError: true,
+    }
+  );
   return data;
 }

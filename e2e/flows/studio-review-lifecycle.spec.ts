@@ -14,7 +14,11 @@ import { ApiClient } from '../support/api';
 import { assertLocalApi } from '../support/emailFlags';
 import { TEACHER_EMAIL, TEACHER_PASSWORD } from '../support/env';
 import { loginAs } from '../support/session';
-import { createStudioReviewPackage, removeStudioLesson, selectStudioStage } from '../support/studio';
+import {
+  createStudioReviewPackage,
+  removeStudioLesson,
+  selectStudioStage,
+} from '../support/studio';
 import { cardOf, searchListing } from '../support/ui';
 
 /**
@@ -72,7 +76,9 @@ async function expectNoteInTimeline(panel: Locator, event: LessonReviewEvent, ac
   await expect(panel.getByTestId(`ai-lesson-review-history-note-${event.id}`)).toHaveText(
     event.note as string
   );
-  await expect(panel.getByTestId(`ai-lesson-review-history-actor-${event.id}`)).toHaveText(actorName);
+  await expect(panel.getByTestId(`ai-lesson-review-history-actor-${event.id}`)).toHaveText(
+    actorName
+  );
   await expect(panel.getByTestId(`ai-lesson-review-history-actor-role-${event.id}`)).toHaveText(
     'Administrador'
   );
@@ -124,7 +130,8 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
 
   test.afterAll(async () => {
     test.setTimeout(180_000);
-    for (const id of materialIds) await api.delete(`/week-material-pages/${id}`).catch(() => undefined);
+    for (const id of materialIds)
+      await api.delete(`/week-material-pages/${id}`).catch(() => undefined);
     if (lesson) await removeStudioLesson(api, lesson).catch(() => undefined);
     await secondAdmin?.dispose();
     if (secondAdminId) await api.delete(`/users/${secondAdminId}`).catch(() => undefined);
@@ -186,11 +193,13 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
     // Admin A recarrega: as duas rodadas, em ordem, com quem escreveu cada uma.
     await page.reload();
     const panel = page.getByTestId('ai-lesson-review-history');
-    await expect.poll(() => timelineActions(panel)).toEqual([
-      LessonReviewAction.SUBMIT_PACKAGE,
-      LessonReviewAction.REQUEST_CHANGES,
-      LessonReviewAction.REQUEST_CHANGES,
-    ]);
+    await expect
+      .poll(() => timelineActions(panel))
+      .toEqual([
+        LessonReviewAction.SUBMIT_PACKAGE,
+        LessonReviewAction.REQUEST_CHANGES,
+        LessonReviewAction.REQUEST_CHANGES,
+      ]);
     await expectNoteInTimeline(panel, returnA, adminName);
     await expectNoteInTimeline(panel, returnB, secondAdminName);
 
@@ -198,14 +207,18 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
     await page.goto(`/adm/estudio/licoes/${lesson.id}?stage=${LessonStageType.MANUAL_WORK}`);
     const comments = page.getByTestId('ai-lesson-stage-comments');
     const commentB = lesson.comments.find((item) => item.commentText === NOTE_B1)!;
-    await expect(comments.getByTestId(`ai-lesson-stage-comments-item-${commentB.id}`)).toContainText(NOTE_B1);
-    await expect(comments.getByTestId(`ai-lesson-stage-comments-meta-${commentB.id}`)).toContainText(
-      secondAdminName
-    );
+    await expect(
+      comments.getByTestId(`ai-lesson-stage-comments-item-${commentB.id}`)
+    ).toContainText(NOTE_B1);
+    await expect(
+      comments.getByTestId(`ai-lesson-stage-comments-meta-${commentB.id}`)
+    ).toContainText(secondAdminName);
     const draftHistory = page.getByTestId('ai-lesson-draft-history');
     await expect(draftHistory).toHaveAttribute('data-count', '3');
     await draftHistory.getByTestId('ai-lesson-draft-history-toggle').click();
-    await expect(draftHistory.getByTestId(`ai-lesson-draft-history-note-${returnB.id}`)).toHaveText(NOTE_B1);
+    await expect(draftHistory.getByTestId(`ai-lesson-draft-history-note-${returnB.id}`)).toHaveText(
+      NOTE_B1
+    );
   });
 
   test('transições inválidas são recusadas e não entram no histórico', async () => {
@@ -256,7 +269,9 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
     // concluído como está (o produtor responde que segue válido).
     await page.goto(`/adm/estudio/licoes/${lesson.id}`);
     await selectStudioStage(page, LessonStageType.LESSON, width);
-    const editor = page.getByTestId('ai-lesson-document-editor').locator('[contenteditable="true"]');
+    const editor = page
+      .getByTestId('ai-lesson-document-editor')
+      .locator('[contenteditable="true"]');
     await editor.press('ControlOrMeta+End');
     await editor.pressSequentially(ADJUSTMENT);
     await page.getByTestId('ai-lesson-save-edit').click();
@@ -305,7 +320,9 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
       versionId: history[4].versionId,
     });
     expect(
-      lesson.comments.filter((comment) => comment.sectionKey === LessonStageType.LESSON).map((c) => c.commentText)
+      lesson.comments
+        .filter((comment) => comment.sectionKey === LessonStageType.LESSON)
+        .map((c) => c.commentText)
     ).toEqual(expect.arrayContaining([NOTE_A1, NOTE_B2]));
 
     // A tela mostra os eventos em ordem, também depois de recarregar.
@@ -332,7 +349,9 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
     // Admin A aprova os 8 itens; cada aprovação avança para o próximo pendente.
     for (let approved = 0; approved < ITEM_COUNT; approved += 1) {
       const approve = page.getByTestId('ai-lesson-review-approve');
-      await expect(approve, `item ${approved + 1} sem aprovar habilitado`).toBeEnabled({ timeout: 60_000 });
+      await expect(approve, `item ${approved + 1} sem aprovar habilitado`).toBeEnabled({
+        timeout: 60_000,
+      });
       const response = page.waitForResponse(
         (res) =>
           res.request().method() === 'POST' &&
@@ -393,17 +412,25 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
 
     // Depois de recarregar, a tela mostra o ciclo inteiro em ordem.
     await page.reload();
-    await expect.poll(() => timelineActions(page.getByTestId('ai-lesson-review-history'))).toEqual(actions);
+    await expect
+      .poll(() => timelineActions(page.getByTestId('ai-lesson-review-history')))
+      .toEqual(actions);
 
     // Materiais Semanais (admin) e galeria do professor exibem a página publicada.
-    const material = await api.get<WeekMaterialResponse>(`/week-material-pages/${lesson.weekMaterialId}`);
+    const material = await api.get<WeekMaterialResponse>(
+      `/week-material-pages/${lesson.weekMaterialId}`
+    );
     await page.goto('/adm/paginas-materiais-semanais');
     await searchListing(page, lesson.theme);
-    await expect(cardOf(page, 'week-materials', 'week-material-list-card', material.id)).toBeVisible();
+    await expect(
+      cardOf(page, 'week-materials', 'week-material-list-card', material.id)
+    ).toBeVisible();
     const teacher = await loginAs(browser, TEACHER_EMAIL, TEACHER_PASSWORD);
     await teacher.goto('/lista-materias-semanais');
     await teacher.getByTestId('week-material-gallery-search').locator('input').fill(lesson.theme);
-    await expect(teacher.getByTestId(`week-material-gallery-card-${material.route.id}`)).toBeVisible();
+    await expect(
+      teacher.getByTestId(`week-material-gallery-card-${material.route.id}`)
+    ).toBeVisible();
     await teacher.context().close();
 
     // Publicada: devolver, aprovar ou submeter de novo é recusado, sem rastro no histórico.
@@ -443,7 +470,9 @@ test.describe('Estúdio: ciclo de revisão com dois administradores e histórico
       LessonReviewAction.ARCHIVE,
       LessonReviewAction.UNARCHIVE,
     ]);
-    expect(await api.get<WeekMaterialResponse>(`/week-material-pages/${material.id}`)).toMatchObject({
+    expect(
+      await api.get<WeekMaterialResponse>(`/week-material-pages/${material.id}`)
+    ).toMatchObject({
       id: material.id,
     });
   });

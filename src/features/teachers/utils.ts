@@ -1,11 +1,7 @@
-import { WEEKDAY_LABELS } from "@/features/clubs/constants";
-import { formatPhone } from "@/utils/phone";
+import { WEEKDAY_LABELS } from '@/features/clubs/constants';
+import { formatPhone } from '@/utils/phone';
 
-import {
-  EMPTY_VALUE,
-  TEACHERS_DEFAULT_ORDER,
-  TEACHERS_DEFAULT_SORT,
-} from "./constants";
+import { EMPTY_VALUE, TEACHERS_DEFAULT_ORDER, TEACHERS_DEFAULT_SORT } from './constants';
 import type {
   TeacherClub,
   TeacherFilters,
@@ -13,7 +9,7 @@ import type {
   TeacherSortField,
   TeacherSortOrder,
   TeachersQueryParams,
-} from "./types";
+} from './types';
 
 /** Nome de exibição do professor; sem nome, vale o e-mail. */
 export function teacherName(teacher: TeacherResponse): string {
@@ -23,24 +19,20 @@ export function teacherName(teacher: TeacherResponse): string {
 /** Iniciais do nome, para o avatar do card. */
 export function teacherInitials(name?: string | null): string {
   const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
-  if (!parts.length) return "?";
+  if (!parts.length) return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 
-  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
 }
 
 /** Nome do coordenador do clubinho do professor. */
 export function teacherCoordinatorName(club: TeacherClub | null): string {
-  return (
-    club?.coordinator?.user?.name ||
-    club?.coordinator?.user?.email ||
-    EMPTY_VALUE
-  );
+  return club?.coordinator?.user?.name || club?.coordinator?.user?.email || EMPTY_VALUE;
 }
 
 /** `Clubinho 12 · Sábado`, ou o aviso de que não há vínculo. */
 export function clubLabel(club: TeacherClub | null): string {
-  if (!club) return "Sem clubinho";
+  if (!club) return 'Sem clubinho';
 
   const weekday = WEEKDAY_LABELS[club.weekday];
   return weekday ? `Clubinho ${club.number} · ${weekday}` : `Clubinho ${club.number}`;
@@ -53,10 +45,10 @@ export function formatDate(value?: string | null): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
-  return date.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
+  return date.toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
   });
 }
 
