@@ -204,13 +204,16 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   }, [soundAllowed, setDeliverySoundBlocked]);
 
   const unlockSound = useCallback(async () => {
-    setDeliverySoundBlocked(!(await notificationAudioService.unlock()));
+    const unlocked = await notificationAudioService.unlock();
+    setDeliverySoundBlocked(!unlocked);
+    return unlocked;
   }, [setDeliverySoundBlocked]);
 
   const testSound = useCallback(async () => {
     // Amostra no gesto do clique, sem criar aviso nem alterar a preferência.
-    const result = await notificationAudioService.play(true);
-    setDeliverySoundBlocked(result !== SoundPlayResult.PLAYED);
+    const played = (await notificationAudioService.play(true)) === SoundPlayResult.PLAYED;
+    setDeliverySoundBlocked(!played);
+    return played;
   }, [setDeliverySoundBlocked]);
 
   const setBrowserEnabled = useCallback(
@@ -239,7 +242,6 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       unreadCount: historyEnabled ? (summary.data?.unreadCount ?? 0) : 0,
       pendingItems: enabled ? pendingItems : [],
       summaryError: historyEnabled && summary.isError,
-      summaryLoading: historyEnabled && summary.isPending,
       pulse,
       centerOpen: enabled && centerOpen,
       anchorEl,
@@ -264,7 +266,6 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       userId,
       summary.data?.unreadCount,
       summary.isError,
-      summary.isPending,
       pendingItems,
       pulse,
       centerOpen,

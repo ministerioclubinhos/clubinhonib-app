@@ -73,8 +73,8 @@ That is the rollout/rollback switch; history and read states are untouched.
   absences (> 5 min) and a fully new window are silent. A visible tab plays a
   short synthesized tone (Web Audio, no file) when `notification_sound` is on and
   the person enabled it in Settings — off by default, with a “Testar som”
-  sample button, 10 s cooldown, muted
-  immediately and across tabs, no sound while the center is open. A hidden tab
+  sample button, 10 s cooldown, muted immediately and across tabs, no sound
+  while the center is open. A hidden tab
   shows a generic browser notification (`browser_notifications` flag + preference
   + granted permission), without comment, reason or personal data; the click
   opens `/notificacoes?notification=<id>` through `public/notifications-sw.js`,

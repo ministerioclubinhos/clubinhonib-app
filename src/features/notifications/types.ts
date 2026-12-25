@@ -218,7 +218,6 @@ export interface NotificationContextValue {
   unreadCount: number;
   pendingItems: PendingItem[];
   summaryError: boolean;
-  summaryLoading: boolean;
   /** Animação breve de novidade (respeita redução de movimento). */
   pulse: boolean;
   centerOpen: boolean;
@@ -233,9 +232,10 @@ export interface NotificationContextValue {
   permission: BrowserPermissionState;
   soundBlocked: boolean;
   setSoundEnabled: (enabled: boolean) => Promise<void>;
-  unlockSound: () => Promise<void>;
+  /** Libera o áudio no gesto; resolve `true` se o som ficou disponível. */
+  unlockSound: () => Promise<boolean>;
   /** Toca uma amostra no clique; não cria aviso nem muda a preferência. */
-  testSound: () => Promise<void>;
+  testSound: () => Promise<boolean>;
   setBrowserEnabled: (enabled: boolean) => Promise<BrowserPermissionState>;
   testBrowser: () => Promise<boolean>;
 }

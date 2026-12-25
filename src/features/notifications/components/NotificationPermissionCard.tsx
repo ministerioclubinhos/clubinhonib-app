@@ -8,7 +8,7 @@ import { NotificationSettingRow } from './NotificationSettingRow';
 import type { NotificationPermissionCardProps } from './types';
 
 /** Permissão do navegador: pedida só no clique, com todos os estados tratados. */
-export function NotificationPermissionCard({ idPrefix }: NotificationPermissionCardProps) {
+export function NotificationPermissionCard({ idSuffix }: NotificationPermissionCardProps) {
   const { permission, preferences, setBrowserEnabled, testBrowser } = useNotificationCenter();
   const [failed, setFailed] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -30,7 +30,7 @@ export function NotificationPermissionCard({ idPrefix }: NotificationPermissionC
     <NotificationSettingRow
       data-testid="notifications-browser-card"
       icon={<NotificationsActiveOutlinedIcon />}
-      titleId={`notifications-browser-label-${idPrefix}`}
+      titleId={`notifications-browser-label-${idSuffix}`}
       title={NOTIFICATION_COPY.browserLabel}
       description={NOTIFICATION_COPY.browserHelp}
       control={
@@ -44,7 +44,7 @@ export function NotificationPermissionCard({ idPrefix }: NotificationPermissionC
           onChange={(event) => {
             void toggle(event.target.checked);
           }}
-          slotProps={{ input: { 'aria-labelledby': `notifications-browser-label-${idPrefix}` } }}
+          slotProps={{ input: { 'aria-labelledby': `notifications-browser-label-${idSuffix}` } }}
         />
       }
     >

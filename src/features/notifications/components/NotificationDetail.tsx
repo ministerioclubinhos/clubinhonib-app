@@ -9,7 +9,7 @@ import type { NotificationDetailProps } from './types';
  * marcam leitura: só “Entendi” persiste `readAt`.
  */
 export function NotificationDetail({
-  idPrefix,
+  idSuffix,
   notification,
   loading,
   unavailable,
@@ -57,7 +57,7 @@ export function NotificationDetail({
       {notification && (
         <>
           <Typography
-            id={`notifications-detail-title-${idPrefix}`}
+            id={`notifications-detail-title-${idSuffix}`}
             component="h3"
             variant="h6"
             sx={{ fontSize: '1.05rem', fontWeight: 700, overflowWrap: 'anywhere' }}

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Alert, Box, Button, CircularProgress, Switch } from '@mui/material';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import VolumeUpOutlinedIcon from '@mui/icons-material/VolumeUpOutlined';
@@ -5,14 +6,14 @@ import { NOTIFICATION_COPY, NOTIFICATIONS_TOUCH_TARGET } from '../constants';
 import { useEmailPreferences } from '../hooks/useEmailPreferences';
 import { useNotificationCenter } from './NotificationContext';
 import { NotificationPermissionCard } from './NotificationPermissionCard';
-import type { NotificationSettingsProps } from './types';
 import { NotificationSettingRow, NotificationSettingsSection } from './NotificationSettingRow';
+import type { NotificationSettingsProps } from './types';
 
 /**
  * Configurações de notificação. "Por e-mail" vale para a conta (servidor);
  * "Neste aparelho" vale só para este navegador.
  */
-export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
+export function NotificationSettings({ idSuffix }: NotificationSettingsProps) {
   const {
     userId,
     soundAvailable,
@@ -25,6 +26,7 @@ export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
   } = useNotificationCenter();
   const email = useEmailPreferences(userId);
   const emailLoading = email.query.isPending && email.query.fetchStatus !== 'idle';
+  const [soundTestFailed, setSoundTestFailed] = useState(false);
 
   return (
     <Box data-testid="notifications-settings" sx={{ p: 2 }}>
@@ -35,7 +37,7 @@ export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
         <NotificationSettingRow
           data-testid="notifications-email-card"
           icon={<MailOutlineIcon />}
-          titleId={`notifications-email-label-${idPrefix}`}
+          titleId={`notifications-email-label-${idSuffix}`}
           title={NOTIFICATION_COPY.emailLabel}
           description={NOTIFICATION_COPY.emailHelp}
           control={
@@ -58,7 +60,7 @@ export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
                 disabled={!email.query.data || email.update.isPending}
                 onChange={(event) => email.update.mutate(event.target.checked)}
                 slotProps={{
-                  input: { 'aria-labelledby': `notifications-email-label-${idPrefix}` },
+                  input: { 'aria-labelledby': `notifications-email-label-${idSuffix}` },
                 }}
               />
             )
@@ -100,7 +102,7 @@ export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
             <NotificationSettingRow
               data-testid="notifications-sound-card"
               icon={<VolumeUpOutlinedIcon />}
-              titleId={`notifications-sound-label-${idPrefix}`}
+              titleId={`notifications-sound-label-${idSuffix}`}
               title={NOTIFICATION_COPY.soundLabel}
               description={NOTIFICATION_COPY.soundHelp}
               control={
@@ -111,7 +113,7 @@ export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
                     void setSoundEnabled(event.target.checked);
                   }}
                   slotProps={{
-                    input: { 'aria-labelledby': `notifications-sound-label-${idPrefix}` },
+                    input: { 'aria-labelledby': `notifications-sound-label-${idSuffix}` },
                   }}
                 />
               }
@@ -120,13 +122,13 @@ export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
                 data-testid="notifications-sound-test"
                 size="small"
                 onClick={() => {
-                  void testSound();
+                  void testSound().then((played) => setSoundTestFailed(!played));
                 }}
                 sx={{ mt: 1, minHeight: NOTIFICATIONS_TOUCH_TARGET }}
               >
                 {NOTIFICATION_COPY.soundTest}
               </Button>
-              {soundBlocked && (
+              {((preferences.soundEnabled && soundBlocked) || soundTestFailed) && (
                 <Alert
                   data-testid="notifications-sound-blocked"
                   severity="warning"
@@ -136,7 +138,9 @@ export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
                       data-testid="notifications-sound-unlock"
                       color="inherit"
                       onClick={() => {
-                        void unlockSound();
+                        void unlockSound().then((unlocked) => {
+                          if (unlocked) setSoundTestFailed(false);
+                        });
                       }}
                       sx={{ minHeight: NOTIFICATIONS_TOUCH_TARGET }}
                     >
@@ -149,7 +153,7 @@ export function NotificationSettings({ idPrefix }: NotificationSettingsProps) {
               )}
             </NotificationSettingRow>
           )}
-          {browserAvailable && <NotificationPermissionCard idPrefix={idPrefix} />}
+          {browserAvailable && <NotificationPermissionCard idSuffix={idSuffix} />}
         </NotificationSettingsSection>
       )}
     </Box>

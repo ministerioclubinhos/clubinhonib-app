@@ -274,27 +274,30 @@ export function NotificationPanel({
           WebkitOverflowScrolling: 'touch',
         }}
       >
-        {view === NotificationCenterView.LIST && center.summaryError && !query.isError && (
-          <Alert
-            data-testid="notifications-summary-error"
-            severity="error"
-            sx={{ m: 1.5 }}
-            action={
-              <Button
-                color="inherit"
-                onClick={center.refresh}
-                sx={{ minHeight: NOTIFICATIONS_TOUCH_TARGET }}
-              >
-                {NOTIFICATION_COPY.retry}
-              </Button>
-            }
-          >
-            {NOTIFICATION_COPY.error}
-          </Alert>
-        )}
+        {view === NotificationCenterView.LIST &&
+          filter !== NotificationCenterFilter.PENDING &&
+          center.summaryError &&
+          !query.isError && (
+            <Alert
+              data-testid="notifications-summary-error"
+              severity="error"
+              sx={{ m: 1.5 }}
+              action={
+                <Button
+                  color="inherit"
+                  onClick={center.refresh}
+                  sx={{ minHeight: NOTIFICATIONS_TOUCH_TARGET }}
+                >
+                  {NOTIFICATION_COPY.retry}
+                </Button>
+              }
+            >
+              {NOTIFICATION_COPY.error}
+            </Alert>
+          )}
         <Box sx={{ display: view === NotificationCenterView.LIST ? 'block' : 'none' }}>
           <NotificationList
-            idPrefix={variant}
+            idSuffix={variant}
             filter={filter}
             pendingItems={center.pendingItems}
             items={items}
@@ -317,7 +320,7 @@ export function NotificationPanel({
         </Box>
         {view === NotificationCenterView.DETAIL && (
           <NotificationDetail
-            idPrefix={variant}
+            idSuffix={variant}
             notification={detailUnavailable ? undefined : detail.data}
             loading={!detailUnavailable && detail.isPending && detail.fetchStatus !== 'idle'}
             unavailable={detailUnavailable}
@@ -335,7 +338,7 @@ export function NotificationPanel({
             onRead={read}
           />
         )}
-        {view === NotificationCenterView.SETTINGS && <NotificationSettings idPrefix={variant} />}
+        {view === NotificationCenterView.SETTINGS && <NotificationSettings idSuffix={variant} />}
       </Box>
 
       {view === NotificationCenterView.LIST && (

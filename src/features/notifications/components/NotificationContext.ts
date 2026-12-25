@@ -12,7 +12,6 @@ export const INERT_NOTIFICATION_CONTEXT: NotificationContextValue = {
   unreadCount: 0,
   pendingItems: [],
   summaryError: false,
-  summaryLoading: false,
   pulse: false,
   centerOpen: false,
   anchorEl: null,
@@ -26,8 +25,8 @@ export const INERT_NOTIFICATION_CONTEXT: NotificationContextValue = {
   permission: BrowserPermissionState.UNSUPPORTED,
   soundBlocked: false,
   setSoundEnabled: async () => undefined,
-  unlockSound: async () => undefined,
-  testSound: async () => undefined,
+  unlockSound: async () => false,
+  testSound: async () => false,
   setBrowserEnabled: async () => BrowserPermissionState.UNSUPPORTED,
   testBrowser: async () => false,
 };
