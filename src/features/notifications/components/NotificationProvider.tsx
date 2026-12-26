@@ -1,3 +1,4 @@
+import { useWebPush } from '../hooks/useWebPush';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useSelector } from 'react-redux';
@@ -67,6 +68,11 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     preferences.browserNotificationsEnabled &&
     permission === BrowserPermissionState.GRANTED;
 
+  const push = useWebPush(
+    userId,
+    initialized && (!userId || !flagsLoading),
+    historyEnabled && browserAllowed
+  );
   const openLinkClub = useCallback(() => setLinkClubOpen(true), []);
   const pendingItems = usePendingItems({
     alerts: profileAlerts,
@@ -77,7 +83,11 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   });
 
   const [leaderState, setLeaderState] = useState(false);
-  const summary = useNotificationSummary(userId, historyEnabled, browserAllowed && leaderState);
+  const summary = useNotificationSummary(
+    userId,
+    historyEnabled,
+    browserAllowed && !push.active && leaderState
+  );
 
   const refetchSummary = summary.refetch;
   const delivery = useNotificationDelivery({
@@ -85,8 +95,8 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     enabled: historyEnabled,
     summary: summary.data,
     centerOpen,
-    soundAllowed,
-    browserAllowed,
+    soundAllowed: soundAllowed && !push.active,
+    browserAllowed: browserAllowed && !push.active,
     onRemoteRevision: () => {
       void refetchSummary();
     },
@@ -251,6 +261,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       refresh,
       soundAvailable,
       browserAvailable,
+      push,
       preferences,
       permission,
       soundBlocked: delivery.soundBlocked,
@@ -276,6 +287,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       refresh,
       soundAvailable,
       browserAvailable,
+      push,
       preferences,
       permission,
       delivery.soundBlocked,

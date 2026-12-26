@@ -40,6 +40,12 @@ With the `notification_center_v2` flag on, `NavbarNotifications` renders the new
 fallback is `false`), the previous bell described in the next section is used.
 That is the rollout/rollback switch; history and read states are untouched.
 
+- **Categories** use server counts across pages. The bell groups repeated
+  unread categories and links to filtered results. The native mobile selector
+  avoids horizontal scrolling. Silent items count toward unread totals and
+  skip local alerts. The detail uses internal routes from `routes.ts`.
+  Real feedback from three roles exercises administrative grouping, actor
+  exclusion and private access in the role suite.
 - **Provider:** `NotificationProvider` is mounted once in `App.tsx`, inside
   `BrowserRouter`, above the navbar and the routes. It is inert without an
   authenticated session, while auth or flags are loading, and when the flag is
@@ -70,7 +76,7 @@ That is the rollout/rollback switch; history and read states are untouched.
   opens `LinkClubModal` after closing the center). Bulk read never resolves them.
 - **Novelty, sound and browser notifications:** `detectNovelty` compares unread
   ids from the summary with the ids already seen; the first response, long
-  absences (> 5 min) and a fully new window are silent. A visible tab plays a
+  absences (> 5 min) and a fully new window are silent. An older notice exposed by reading from a full ten-item window is silent too. Equal timestamps still use identity. A visible tab plays a
   short synthesized tone (Web Audio, no file) when `notification_sound` is on and
   the person enabled it in Settings — off by default, with a “Testar som”
   sample button, 10 s cooldown, muted immediately and across tabs, no sound
@@ -78,7 +84,7 @@ That is the rollout/rollback switch; history and read states are untouched.
   shows a generic browser notification (`browser_notifications` flag + preference
   + granted permission), without comment, reason or personal data; the click
   opens `/notificacoes?notification=<id>` through `public/notifications-sw.js`,
-  which handles only clicks (no fetch handler, no cache). Permission is requested
+  which handles clicks and Web Push without intercepting fetches. Permission is requested
   only from the “Permitir notificações” click.
 - **Tabs:** `BroadcastChannel` asks other tabs to refresh; Web Locks guard the
   “already alerted” marks in `localStorage` (opaque ids, 100 max, 7-day expiry),
@@ -93,12 +99,40 @@ That is the rollout/rollback switch; history and read states are untouched.
 - **Login return:** `resolvePostLoginDestination` (auth routes) sends the person
   back to `/notificacoes` (optionally with a valid notice id) after password or
   Google login; any other `state.from` keeps the role's default home.
-- **Limits:** before Web Push (plan phase F7, not implemented), nothing is
-  delivered while the page is closed or suspended by the browser; the center
-  updates when the person returns. Browser timers may slow hidden polling.
+- **Web Push:** with browser permission granted and notifications enabled, a separate
+  “Receber também com o site fechado” action appears if the API offers a public key,
+  a secure worker, PushManager, Cache Storage and Web Locks are available.
+  On iOS, install from the share menu to the Home Screen and open the installed app.
+  Push delivery depends on browser and OS policy. Without a subscription, hidden
+  polling works only while the page runs.
+- **Installation:** the worker checks an opaque installation id and expiry in
+  `clubinho-push-v1` before displaying generic copy. The association also records the
+  account id for local cleanup. No JWT, message content or subscription keys are cached.
+  Reload, reconnect and a 12-hour timer renew existing subscriptions. Expiration
+  or application-key rotation requires another click. Disconnect clears local state
+  before attempting browser unsubscribe and server removal, even offline. The server
+  lease limits stale registrations. While active, push replaces automatic sounds
+  and hidden polling on this installation. The center remains available.
+- **Rollback:** disable sending on the API first. Serve the updated worker at the
+  original root scope and URL with JavaScript MIME and revalidation, including
+  during rollback. Verify the next activation and remove obsolete bindings before
+  retiring the worker. Changing the React bundle alone does not uninstall a worker.
 - **Tests:** `e2e/unit/notifications.spec.ts` (pure rules) and
   `e2e/flows/notifications-center.spec.ts` (real API: desktop, mobile, login
-  return, single tone on a new notice). Manual checks on Firefox, Safari macOS,
+  return, single tone on a new notice). Each case uses an isolated account. All three
+  profiles exercise sound, email settings, browser opt-in and push. The role suite
+  in `e2e/flows/notifications-roles.spec.ts` creates the first notice through real
+  moderation, then uses `e2e/support/notificationFixture.mjs` against the sibling
+  API's local database for historical rows. The helper checks the exact temporary
+  recipient, comment and real notice before inserting. It bypasses no application
+  quota for live requests. Admin gets 112 rows, other roles 12 each. These are
+  synthetic rejection volumes. Only the author receives a rejection, and admins
+  have no global read privilege. The 320 and 390 px tests check internal overflow,
+  touch targets of at least 44 px, pagination and filters. The Web Push flow uses simulated permission,
+  PushManager and push endpoints with the registered worker. It exercises opt-in,
+  disconnect and offline sign-out at mobile and desktop widths. The worker
+  harness in `e2e/unit/notification-push.spec.ts` checks payload privacy and
+  expired or missing associations. Manual checks on Firefox, Safari macOS,
   Android and iOS are still required for audio and browser notifications.
 
 ### Private rejection inbox (previous bell)
@@ -108,7 +142,7 @@ renders the bell in desktop navigation and the mobile top bar. Photo notices
 come from `GET /feed-photo-comments/notifications`, with owner-scoped query
 keys, paginated history and a total unread count. Polling runs every 30 seconds
 while the application is foregrounded; focus and opening the menu refresh it.
-The list supports loading, empty, failure/retry, read/unread and more pages.
+The list supports loading, empty, failure/retry, read/unread and more pages. It displays generic copy and reserves the rejection reason for the detail dialog.
 
 Opening a notice displays the full comment and rejection reason in a mobile-first
 dialog. “Entendi” calls `PATCH /feed-photo-comments/notifications/:id/read` and

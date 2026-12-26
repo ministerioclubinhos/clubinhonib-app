@@ -9,6 +9,43 @@ export interface Paginated<T> {
 
 /** Tipos de aviso persistido devolvidos pela API (`NotificationType`). */
 export enum NotificationType {
+  CONTACT_RECEIVED = 'CONTACT_RECEIVED',
+  USER_REGISTRATION_PENDING = 'USER_REGISTRATION_PENDING',
+  FEED_PHOTO_PENDING = 'FEED_PHOTO_PENDING',
+  FEED_COMMENT_PENDING = 'FEED_COMMENT_PENDING',
+  IDEA_PENDING = 'IDEA_PENDING',
+  PLAY_SUBMISSION_PENDING = 'PLAY_SUBMISSION_PENDING',
+  COMMENT_RECEIVED = 'COMMENT_RECEIVED',
+  FEEDBACK_RECEIVED = 'FEEDBACK_RECEIVED',
+  TEACHER_SELF_LINKED_CLUB = 'TEACHER_SELF_LINKED_CLUB',
+  LESSON_GENERATION_COMPLETED = 'LESSON_GENERATION_COMPLETED',
+  LESSON_GENERATION_FAILED = 'LESSON_GENERATION_FAILED',
+  LESSON_SUBMITTED_FOR_REVIEW = 'LESSON_SUBMITTED_FOR_REVIEW',
+  LESSON_STAGE_APPROVED = 'LESSON_STAGE_APPROVED',
+  LESSON_CHANGES_REQUESTED = 'LESSON_CHANGES_REQUESTED',
+  LESSON_PUBLISHED = 'LESSON_PUBLISHED',
+  ACCOUNT_APPROVED = 'ACCOUNT_APPROVED',
+  ROLE_CHANGED = 'ROLE_CHANGED',
+  FEED_PHOTO_APPROVED = 'FEED_PHOTO_APPROVED',
+  FEED_PHOTO_REJECTED = 'FEED_PHOTO_REJECTED',
+  FEED_COMMENT_APPROVED = 'FEED_COMMENT_APPROVED',
+  PLAY_SUBMISSION_APPROVED = 'PLAY_SUBMISSION_APPROVED',
+  PLAY_SUBMISSION_REJECTED = 'PLAY_SUBMISSION_REJECTED',
+  TEACHER_CLUB_ASSIGNED = 'TEACHER_CLUB_ASSIGNED',
+  TEACHER_CLUB_UNASSIGNED = 'TEACHER_CLUB_UNASSIGNED',
+  COORDINATOR_CLUB_ASSIGNED = 'COORDINATOR_CLUB_ASSIGNED',
+  COORDINATOR_CLUB_UNASSIGNED = 'COORDINATOR_CLUB_UNASSIGNED',
+  ACCEPTED_CHRIST_REGISTERED = 'ACCEPTED_CHRIST_REGISTERED',
+  WEEK_MATERIAL_PUBLISHED = 'WEEK_MATERIAL_PUBLISHED',
+  DOCUMENT_PUBLISHED = 'DOCUMENT_PUBLISHED',
+  INFORMATIVE_PUBLISHED = 'INFORMATIVE_PUBLISHED',
+  EVENT_CREATED = 'EVENT_CREATED',
+  EVENT_UPDATED = 'EVENT_UPDATED',
+  EVENT_CANCELLED = 'EVENT_CANCELLED',
+  CLUB_DAY_CANCELLED = 'CLUB_DAY_CANCELLED',
+  MISSING_PAGELA_REMINDER = 'MISSING_PAGELA_REMINDER',
+  COORDINATOR_WEEKLY_SUMMARY = 'COORDINATOR_WEEKLY_SUMMARY',
+
   FEED_COMMENT_REJECTED = 'FEED_COMMENT_REJECTED',
 }
 
@@ -20,6 +57,7 @@ export enum NotificationStatusFilter {
 
 /** Destinos internos conhecidos; a API nunca envia URL. */
 export enum NotificationTargetKind {
+  INBOX = 'INBOX',
   FEED_COMMENT = 'FEED_COMMENT',
 }
 
@@ -79,7 +117,9 @@ export enum PendingItemId {
 
 export interface NotificationTarget {
   kind: NotificationTargetKind;
-  commentId: string;
+  commentId?: string;
+  targetId?: string;
+  stage?: string;
 }
 
 /** Saída: item da lista (sem comentário nem motivo). */
@@ -101,15 +141,19 @@ export interface FeedCommentRejectedDetails {
 
 /** Saída: detalhe autorizado. */
 export interface NotificationDetailDto extends NotificationItemDto {
-  details: FeedCommentRejectedDetails;
+  details:
+    | FeedCommentRejectedDetails
+    | { type: Exclude<NotificationType, NotificationType.FEED_COMMENT_REJECTED>; message?: string };
 }
 
 /** Saída: página da lista. */
 export interface NotificationsPageDto extends Paginated<NotificationItemDto> {
+  groups?: NotificationGroup[];
   unreadCount: number;
 }
 
 export interface NotificationRecentDto {
+  silent?: boolean;
   id: string;
   type: NotificationType;
   createdAt: string;
@@ -165,8 +209,10 @@ export interface StoredNotificationPreferences extends NotificationPreferences {
   version: number;
 }
 
-/** Estado do detector de novidades (somente IDs opacos). */
+/** Estado do detector de novidades (IDs opacos e tempos). */
 export interface NoveltyState {
+  /** Limite da janela cheia anterior para ignorar históricos revelados por leitura. */
+  oldestInFullWindow: number | null;
   baselineReady: boolean;
   seen: string[];
   lastCheckedAt: number | null;
@@ -228,6 +274,7 @@ export interface NotificationContextValue {
   refresh: () => void;
   soundAvailable: boolean;
   browserAvailable: boolean;
+  push: { available: boolean; active: boolean; toggle: () => Promise<void> };
   preferences: NotificationPreferences;
   permission: BrowserPermissionState;
   soundBlocked: boolean;
@@ -238,4 +285,10 @@ export interface NotificationContextValue {
   testSound: () => Promise<boolean>;
   setBrowserEnabled: (enabled: boolean) => Promise<BrowserPermissionState>;
   testBrowser: () => Promise<boolean>;
+}
+
+export interface NotificationGroup {
+  type: NotificationType;
+  total: number;
+  unreadCount: number;
 }

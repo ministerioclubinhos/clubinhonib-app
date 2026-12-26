@@ -21,6 +21,7 @@ export const INERT_NOTIFICATION_CONTEXT: NotificationContextValue = {
   refresh: noop,
   soundAvailable: false,
   browserAvailable: false,
+  push: { available: false, active: false, toggle: async () => undefined },
   preferences: { ...DEFAULT_NOTIFICATION_PREFERENCES },
   permission: BrowserPermissionState.UNSUPPORTED,
   soundBlocked: false,

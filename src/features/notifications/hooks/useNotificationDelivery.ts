@@ -63,15 +63,21 @@ export function useNotificationDelivery(input: DeliveryInput) {
   }, [input.userId, input.enabled]);
 
   const alertFresh = useCallback(async (owner: string, ids: string[]) => {
+    const instance = coordinator.current;
+    if (!instance) return;
     const startedVisible = isVisible();
     // A aba visível tem preferência: a oculta espera antes de reivindicar.
     if (!startedVisible) await wait(NOTIFICATIONS_HIDDEN_ALERT_DELAY_MS);
-    if (latest.current.userId !== owner || !coordinator.current) return;
+    if (latest.current.userId !== owner || coordinator.current !== instance) return;
     const locks = hasWebLocks();
     if (!locks && !(isVisible() && document.hasFocus())) return;
-    const claimed = await coordinator.current.claim(ids);
+    const claimed = await instance.claim(ids).catch(() => []);
+    const unread = claimed.find((id) =>
+      latest.current.summary?.recentUnread.some((item) => item.id === id)
+    );
     const current = latest.current;
-    if (!claimed.length || current.userId !== owner) return;
+    if (!current.enabled || coordinator.current !== instance || !unread || current.userId !== owner)
+      return;
     const visible = isVisible();
     if (visible) current.onAnnounce();
     const channel = chooseAlertChannel({
@@ -85,7 +91,7 @@ export function useNotificationDelivery(input: DeliveryInput) {
       if (result === SoundPlayResult.BLOCKED) setSoundBlocked(true);
       if (result === SoundPlayResult.PLAYED) setSoundBlocked(false);
     } else if (channel === NotificationAlertChannel.BROWSER) {
-      await browserNotificationService.showNotice(claimed[0]);
+      await browserNotificationService.showNotice(unread);
     }
   }, []);
 

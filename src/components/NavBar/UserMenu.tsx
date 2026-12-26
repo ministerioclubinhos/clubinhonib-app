@@ -1,3 +1,4 @@
+import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
 import React, { useState } from 'react';
 import {
   Avatar,
@@ -116,6 +117,25 @@ const UserMenu: React.FC<UserMenuProps> = ({ user, onCloseMobile, isMobile }) =>
         >
           Meu Perfil
         </Button>
+        {flags[FEATURE.NOTIFICATION_CENTER_V2] && (
+          <Button
+            data-testid="nav-bar-user-menu-notifications-mobile"
+            fullWidth
+            onClick={() => handleNavigate('/notificacoes')}
+            startIcon={<NotificationsOutlinedIcon />}
+            sx={{
+              minHeight: 44,
+              justifyContent: 'flex-start',
+              color: 'common.white',
+              textTransform: 'none',
+              fontWeight: 'bold',
+              mb: 1,
+              px: 0,
+            }}
+          >
+            Notificações
+          </Button>
+        )}
 
         <Button
           onClick={() => handleNavigate('/area-do-professor')}
@@ -291,6 +311,18 @@ const UserMenu: React.FC<UserMenuProps> = ({ user, onCloseMobile, isMobile }) =>
           </ListItemIcon>
           Meu Perfil
         </MenuItem>
+        {flags[FEATURE.NOTIFICATION_CENTER_V2] && (
+          <MenuItem
+            data-testid="nav-bar-user-menu-notifications"
+            onClick={() => handleNavigate('/notificacoes')}
+            sx={{ minHeight: 44 }}
+          >
+            <ListItemIcon>
+              <NotificationsOutlinedIcon fontSize="small" />
+            </ListItemIcon>
+            Notificações
+          </MenuItem>
+        )}
 
         <Divider />
 

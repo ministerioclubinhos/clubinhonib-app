@@ -48,7 +48,7 @@ export function bellCount(unread: number, pending: number): number {
 /* ---------- Detector de novidades ---------- */
 
 export function emptyNoveltyState(): NoveltyState {
-  return { baselineReady: false, seen: [], lastCheckedAt: null };
+  return { oldestInFullWindow: null, baselineReady: false, seen: [], lastCheckedAt: null };
 }
 
 function rememberIds(seen: string[], ids: string[]): string[] {
@@ -71,6 +71,10 @@ export function detectNovelty(
 ): NoveltyResult {
   const ids = recent.map((item) => item.id);
   const next: NoveltyState = {
+    oldestInFullWindow:
+      recent.length >= NOTIFICATIONS_RECENT_WINDOW
+        ? Date.parse(recent[recent.length - 1].createdAt)
+        : null,
     baselineReady: true,
     seen: rememberIds(state.seen, ids),
     lastCheckedAt: now,
@@ -78,7 +82,14 @@ export function detectNovelty(
   if (!state.baselineReady) return { state: next, fresh: [] };
   const longAbsence =
     state.lastCheckedAt !== null && now - state.lastCheckedAt > NOTIFICATIONS_LONG_ABSENCE_MS;
-  const fresh = recent.filter((item) => !state.seen.includes(item.id));
+  // Ler uma das dez primeiras pode trazer o 11º aviso antigo para o resumo.
+  // Empates de data continuam decididos pelo ID, nunca pela ordem do UUID.
+  const fresh = recent.filter(
+    (item) =>
+      !item.silent &&
+      !state.seen.includes(item.id) &&
+      !(state.oldestInFullWindow !== null && Date.parse(item.createdAt) < state.oldestInFullWindow)
+  );
   const wholeWindowIsNew = fresh.length >= NOTIFICATIONS_RECENT_WINDOW && state.seen.length > 0;
   if (longAbsence || wholeWindowIsNew) return { state: next, fresh: [] };
   return { state: next, fresh };
@@ -295,4 +306,36 @@ export function formatFullDate(iso: string): string {
     dateStyle: 'long',
     timeStyle: 'short',
   }).format(time);
+}
+
+/** Faixa de data de um aviso na página: “Hoje”, “Ontem”, “Últimos 7 dias”… */
+export function dayGroupLabel(iso: string, now: number): string {
+  const startOfDay = (time: number) => {
+    const date = new Date(time);
+    date.setHours(0, 0, 0, 0);
+    return date.getTime();
+  };
+  const created = new Date(iso).getTime();
+  if (Number.isNaN(created)) return 'Anteriores';
+  const days = Math.round((startOfDay(now) - startOfDay(created)) / 86_400_000);
+  if (days <= 0) return 'Hoje';
+  if (days === 1) return 'Ontem';
+  if (days < 7) return 'Últimos 7 dias';
+  if (days < 30) return 'Últimos 30 dias';
+  return 'Anteriores';
+}
+
+/** Agrupa itens já ordenados (mais recente primeiro) por faixa de data. */
+export function groupByDay<T extends { createdAt: string }>(
+  items: T[],
+  now: number
+): { label: string; items: T[] }[] {
+  const groups: { label: string; items: T[] }[] = [];
+  for (const item of items) {
+    const label = dayGroupLabel(item.createdAt, now);
+    const last = groups[groups.length - 1];
+    if (last && last.label === label) last.items.push(item);
+    else groups.push({ label, items: [item] });
+  }
+  return groups;
 }

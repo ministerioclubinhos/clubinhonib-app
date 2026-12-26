@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
 import apiAxios from '@/config/axiosConfig';
+import { revokePushOnSignOut } from '@/features/notifications/services/pushSubscription';
 
 import type { MyProfile } from '@/features/profile/types';
 import { getErrorMessage } from '@/utils/apiError';
@@ -95,7 +96,8 @@ export const linkTeacherClub = createAsyncThunk<User, number, { rejectValue: str
 export const signOut = createAsyncThunk<void, void, { state: { auth: AuthState } }>(
   'auth/signOut',
   async (_, { dispatch, getState }) => {
-    const { accessToken, refreshToken } = getState().auth;
+    const { accessToken, refreshToken, user } = getState().auth;
+    if (user && accessToken) void revokePushOnSignOut(user.id, accessToken).catch(() => undefined);
     dispatch(logout());
 
     try {

@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
 import type {
   NotificationCenterFilter,
+  NotificationGroup,
   NotificationDetailDto,
   NotificationItemDto,
   NotificationPanelVariant,
+  NotificationType,
   PendingItem,
 } from '../types';
 
@@ -16,6 +18,7 @@ export interface NotificationPanelProps {
 }
 
 export interface NotificationListProps {
+  hasGroups: boolean;
   /** Sufixo dos IDs do DOM: painel e página podem coexistir na tela. */
   idSuffix: string;
   filter: NotificationCenterFilter;
@@ -26,18 +29,23 @@ export interface NotificationListProps {
   error: boolean;
   fetching: boolean;
   offline: boolean;
-  hasNextPage: boolean;
-  fetchingNextPage: boolean;
+  /** Paginação do backend: página atual (1-based) e total de páginas. */
+  page: number;
+  pageCount: number;
+  total: number;
   onRetry: () => void;
-  onLoadMore: () => void;
+  onPageChange: (page: number) => void;
   onOpen: (id: string) => void;
   onResolvePending: (item: PendingItem) => void;
+  /** Página `/notificacoes`: itens em cartões, com mais respiro. */
+  spacious?: boolean;
 }
 
 export interface NotificationItemProps {
   item: NotificationItemDto;
   now: number;
   onOpen: (id: string) => void;
+  spacious?: boolean;
 }
 
 export interface NotificationDetailProps {
@@ -86,4 +94,14 @@ export interface NotificationSettingsSectionProps {
   help?: string;
   children: ReactNode;
   'data-testid'?: string;
+}
+
+export interface NotificationPageSidebarProps {
+  groups: NotificationGroup[];
+  filter: NotificationCenterFilter;
+  onFilter: (filter: NotificationCenterFilter) => void;
+  typeFilter: NotificationType | null;
+  onTypeFilter: (type: NotificationType | null) => void;
+  unreadCount: number;
+  pendingCount: number;
 }

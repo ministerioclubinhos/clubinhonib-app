@@ -1,3 +1,8 @@
+import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import type { RootState } from '@/store/slices';
+import { notificationRoute } from '../routes';
+import { useNotificationCenter } from './NotificationContext';
 import { Alert, Box, Button, CircularProgress, Typography } from '@mui/material';
 import { NOTIFICATION_COPY, NOTIFICATIONS_TOUCH_TARGET } from '../constants';
 import { NotificationType } from '../types';
@@ -20,6 +25,11 @@ export function NotificationDetail({
   onRetry,
   onRead,
 }: NotificationDetailProps) {
+  const navigate = useNavigate();
+  const center = useNotificationCenter();
+  const role = useSelector((state: RootState) => state.auth.user?.role);
+  const route = notification ? notificationRoute(notification, role) : null;
+
   return (
     <Box data-testid="notifications-detail" sx={{ p: 2 }}>
       {loading && (
@@ -95,6 +105,32 @@ export function NotificationDetail({
                 {notification.details.reason}
               </Alert>
             </>
+          )}
+          {notification.details.type !== NotificationType.FEED_COMMENT_REJECTED && (
+            <Box data-testid="notifications-event-detail" sx={{ my: 2, overflowWrap: 'anywhere' }}>
+              <Typography>{notification.preview}</Typography>
+              {notification.details.message && (
+                <Typography
+                  data-testid="notifications-event-message"
+                  sx={{ mt: 1, fontWeight: 600, whiteSpace: 'pre-wrap' }}
+                >
+                  {notification.details.message}
+                </Typography>
+              )}
+              {route && (
+                <Button
+                  data-testid="notifications-open-target"
+                  variant="outlined"
+                  sx={{ mt: 2, minHeight: NOTIFICATIONS_TOUCH_TARGET }}
+                  onClick={() => {
+                    center.closeCenter();
+                    navigate(route);
+                  }}
+                >
+                  Abrir destino
+                </Button>
+              )}
+            </Box>
           )}
           {readError && (
             <Alert data-testid="notifications-detail-read-error" severity="error" sx={{ mt: 2 }}>
