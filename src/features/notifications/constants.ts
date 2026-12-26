@@ -7,6 +7,7 @@ import {
 export const NOTIFICATIONS_ENDPOINT = '/notifications/me';
 /** Preferência de avisos por e-mail da pessoa logada (mesma do link de descadastro). */
 export const EMAIL_PREFERENCES_ENDPOINT = '/email-preferences/me';
+export const NOTIFICATIONS_PREVIEW_LIMIT = 4;
 export const NOTIFICATIONS_PAGE_SIZE = 10;
 export const NOTIFICATIONS_INITIAL_PAGE = 1;
 
@@ -143,6 +144,7 @@ export const NOTIFICATION_COPY = {
   soundHelp: 'Um toque curto quando chega um aviso com o site aberto.',
   soundBlocked: 'O navegador bloqueou o som. Toque em “Ativar som”.',
   soundUnlock: 'Ativar som',
+  soundTest: 'Testar som',
   browserLabel: 'Alertas do navegador',
   browserHelp: 'Um alerta discreto quando o site está aberto em outra aba.',
   browserAllow: 'Permitir notificações',
@@ -154,6 +156,10 @@ export const NOTIFICATION_COPY = {
   browserUnsupported:
     'Este navegador não oferece notificações para o site. No iPhone/iPad, adicione o site à Tela de Início para essa opção.',
   browserFailed: 'Não foi possível ativar as notificações. Tente novamente.',
+  pushEnable: 'Receber também com o site fechado',
+  pushDisable: 'Desativar avisos com o site fechado',
+  pushActive:
+    'Avisos do sistema ativos neste dispositivo. O som do site fica pausado para evitar alertas duplicados.',
   browserLimit:
     'Com o site fechado ou suspenso pelo navegador, o aviso aparece quando você voltar.',
   bellLabel: (unread: number, pending: number) => {

@@ -1,3 +1,4 @@
+import { notificationRoute } from '@/features/notifications/routes';
 import { expect, test } from '@playwright/test';
 import {
   addProcessedMarks,
@@ -39,6 +40,7 @@ import {
   BrowserPermissionState,
   NotificationAlertChannel,
   NotificationType,
+  NotificationTargetKind,
   PendingItemId,
   TabMessageKind,
   type NotificationRecentDto,
@@ -70,6 +72,15 @@ test.describe('detector de novidades', () => {
     expect(next.fresh.map((item) => item.id)).toEqual([ID_B]);
   });
 
+  test('histórico revelado pela leitura não dispara som junto de uma novidade', () => {
+    const window = recent(...Array.from({ length: 10 }, (_, i) => String(i)));
+    const state = detectNovelty(emptyNoveltyState(), window, 1000).state;
+    const older = { ...recent(ID_C)[0], createdAt: '2026-11-11T09:00:00Z' };
+    expect(detectNovelty(state, [...window.slice(1), older], 2000).fresh).toEqual([]);
+    expect(detectNovelty(state, [...recent(ID_B), ...window.slice(2), older], 2000).fresh).toEqual(
+      recent(ID_B)
+    );
+  });
   test('ler, recarregar ou repetir o mesmo resumo não gera novidade', () => {
     const base = detectNovelty(emptyNoveltyState(), recent(ID_A, ID_B), 1_000).state;
     expect(detectNovelty(base, recent(ID_A), 2_000).fresh).toEqual([]);
@@ -393,4 +404,22 @@ test.describe('retorno pós-login', () => {
       resolvePostLoginDestination(UserRole.TEACHER, { pathname: '/notificacoes', search: 5 })
     ).toBe('/area-do-professor');
   });
+});
+
+test('avisos silenciosos entram no histórico sem novo alerta', () => {
+  const base = detectNovelty(emptyNoveltyState(), recent(ID_A), 1000).state;
+  const result = detectNovelty(base, [{ ...recent(ID_B)[0], silent: true }, ...recent(ID_A)], 2000);
+  expect(result.fresh).toEqual([]);
+  expect(detectNovelty(result.state, recent(ID_B, ID_A), 3000).fresh).toEqual([]);
+});
+test('destinos respeitam o perfil e recusam identificadores inválidos', () => {
+  const target = { kind: NotificationTargetKind.INBOX };
+  const reminder = { type: NotificationType.MISSING_PAGELA_REMINDER, target };
+  expect(notificationRoute(reminder, UserRole.TEACHER)).toBe('/area-das-criancas');
+  expect(notificationRoute(reminder, UserRole.COORDINATOR)).toBe('/adm/pagelas');
+  const type = NotificationType.LESSON_GENERATION_COMPLETED;
+  expect(notificationRoute({ type, target: { ...target, targetId: '-'.repeat(36) } })).toBeNull();
+  expect(notificationRoute({ type, target: { ...target, targetId: ID_A, stage: 'a&b' } })).toBe(
+    '/adm/estudio/licoes/' + ID_A + '?stage=a%26b'
+  );
 });

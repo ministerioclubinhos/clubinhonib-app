@@ -1,11 +1,13 @@
 import { Box, ButtonBase, Typography } from '@mui/material';
-import FeedbackOutlinedIcon from '@mui/icons-material/FeedbackOutlined';
 import { NOTIFICATION_COPY, NOTIFICATIONS_TOUCH_TARGET } from '../constants';
 import { formatFullDate, formatRelativeTime } from '../utils';
+import { getNotificationTypeMeta } from './notificationTypeMeta';
 import type { NotificationItemProps } from './types';
 
-export function NotificationItem({ item, now, onOpen }: NotificationItemProps) {
+export function NotificationItem({ item, now, onOpen, spacious }: NotificationItemProps) {
   const unread = !item.readAt;
+  const meta = getNotificationTypeMeta(item.type);
+  const { Icon } = meta;
   return (
     <Box component="li" data-testid={`notifications-item-${item.id}`} sx={{ listStyle: 'none' }}>
       <ButtonBase
@@ -18,13 +20,22 @@ export function NotificationItem({ item, now, onOpen }: NotificationItemProps) {
           display: 'flex',
           alignItems: 'flex-start',
           gap: 1.5,
-          px: 2,
-          py: 1.5,
+          px: spacious ? 2.5 : 2,
+          py: spacious ? 2 : 1.5,
           textAlign: 'left',
-          borderBottom: 1,
-          borderColor: 'divider',
-          bgcolor: unread ? 'action.selected' : 'transparent',
-          '&:hover': { bgcolor: 'action.hover' },
+          ...(spacious
+            ? {
+                borderBottom: 1,
+                borderColor: 'divider',
+                bgcolor: unread ? 'rgba(46, 125, 50, 0.045)' : 'background.paper',
+                '&:hover': { bgcolor: 'action.hover' },
+              }
+            : {
+                borderBottom: 1,
+                borderColor: 'divider',
+                bgcolor: unread ? 'action.selected' : 'transparent',
+                '&:hover': { bgcolor: 'action.hover' },
+              }),
           '&.Mui-focusVisible': {
             outline: '2px solid',
             outlineColor: 'primary.main',
@@ -32,11 +43,23 @@ export function NotificationItem({ item, now, onOpen }: NotificationItemProps) {
           },
         }}
       >
-        <FeedbackOutlinedIcon
+        <Box
           aria-hidden
-          color={unread ? 'warning' : 'disabled'}
-          sx={{ mt: 0.25, flexShrink: 0 }}
-        />
+          sx={{
+            width: spacious ? 40 : 32,
+            height: spacious ? 40 : 32,
+            borderRadius: '50%',
+            flexShrink: 0,
+            display: 'grid',
+            placeItems: 'center',
+            color: unread ? `${meta.color}.main` : 'text.disabled',
+            bgcolor: unread ? `${meta.color}.light` : 'action.hover',
+            opacity: unread ? 1 : 0.8,
+            '& svg': { color: unread ? `${meta.color}.dark` : 'text.disabled' },
+          }}
+        >
+          <Icon fontSize="small" />
+        </Box>
         <Box sx={{ minWidth: 0, flex: 1 }}>
           <Typography
             component="span"
@@ -88,6 +111,10 @@ export function NotificationItem({ item, now, onOpen }: NotificationItemProps) {
             title={formatFullDate(item.createdAt)}
             sx={{ display: 'flex', gap: 0.5, mt: 0.5 }}
           >
+            <Box component="span" sx={{ fontWeight: 600, color: `${meta.color}.dark` }}>
+              {meta.label}
+            </Box>
+            {' · '}
             {formatRelativeTime(item.createdAt, now)}
             {unread ? ` · ${NOTIFICATION_COPY.unread}` : ''}
           </Typography>

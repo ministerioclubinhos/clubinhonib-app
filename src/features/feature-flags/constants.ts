@@ -128,6 +128,9 @@ export const FEATURE_PROFILE_RULES: Readonly<Record<string, FeatureProfileRule>>
   public_videos: { kind: FeatureProfileRuleKind.Public },
 
   // `ProtectedRoute` sem perfil exigido: qualquer sessão.
+  notification_center_v2: { kind: FeatureProfileRuleKind.Roles, roles: PROFILE_ALL_ROLES },
+  notification_sound: { kind: FeatureProfileRuleKind.Roles, roles: PROFILE_ALL_ROLES },
+  browser_notifications: { kind: FeatureProfileRuleKind.Roles, roles: PROFILE_ALL_ROLES },
   children_area: { kind: FeatureProfileRuleKind.Roles, roles: PROFILE_ALL_ROLES },
   club_photo_upload: { kind: FeatureProfileRuleKind.Roles, roles: PROFILE_ALL_ROLES },
   weekly_materials: { kind: FeatureProfileRuleKind.Roles, roles: PROFILE_ALL_ROLES },

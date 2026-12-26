@@ -86,3 +86,41 @@ export async function updateMyEmailPreferences(
   });
   return data;
 }
+
+const pushUrl = NOTIFICATIONS_ENDPOINT + '/push';
+export async function getPushKey(signal: AbortSignal) {
+  const { data } = await api.get<{ publicKey: string | null }>(pushUrl + '/config', {
+    timeout: 10000,
+    signal,
+    skipGlobalError: true,
+  });
+  return data.publicKey;
+}
+export async function registerPush(
+  owner: string,
+  applicationKey: string,
+  subscription: PushSubscription
+) {
+  const { endpoint, keys } = subscription.toJSON();
+  const { data } = await api.put<{ id: string; expiresAt: string }>(
+    pushUrl,
+    {
+      owner,
+      applicationKey,
+      endpoint,
+      auth: keys?.auth,
+      p256dh: keys?.p256dh,
+      expirationTime: subscription.expirationTime,
+    },
+    { skipGlobalError: true, timeout: 10000 }
+  );
+  return { id: data.id, expires: Date.parse(data.expiresAt), owner };
+}
+export async function removePush(id: string, token?: string) {
+  await api.delete(pushUrl + '/' + encodeURIComponent(id), {
+    skipGlobalError: true,
+    skipAuthRefresh: true,
+    timeout: 5000,
+    headers: token ? { Authorization: 'Bearer ' + token } : undefined,
+  });
+}

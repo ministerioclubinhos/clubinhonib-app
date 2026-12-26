@@ -1,3 +1,4 @@
+import { useWebPush } from '../hooks/useWebPush';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useSelector } from 'react-redux';
@@ -22,7 +23,12 @@ import { useNotificationSummary } from '../hooks/useNotificationSummary';
 import { browserNotificationService } from '../services/browserNotificationService';
 import { notificationAudioService } from '../services/notificationAudioService';
 import { clearProcessedMarks } from '../services/notificationTabCoordinator';
-import { BrowserPermissionState, type NotificationContextValue, type PendingItem } from '../types';
+import {
+  BrowserPermissionState,
+  SoundPlayResult,
+  type NotificationContextValue,
+  type PendingItem,
+} from '../types';
 import { isWorkerOpenMessage } from '../utils';
 import { NotificationContext } from './NotificationContext';
 
@@ -62,6 +68,11 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     preferences.browserNotificationsEnabled &&
     permission === BrowserPermissionState.GRANTED;
 
+  const push = useWebPush(
+    userId,
+    initialized && (!userId || !flagsLoading),
+    historyEnabled && browserAllowed
+  );
   const openLinkClub = useCallback(() => setLinkClubOpen(true), []);
   const pendingItems = usePendingItems({
     alerts: profileAlerts,
@@ -72,7 +83,11 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   });
 
   const [leaderState, setLeaderState] = useState(false);
-  const summary = useNotificationSummary(userId, historyEnabled, browserAllowed && leaderState);
+  const summary = useNotificationSummary(
+    userId,
+    historyEnabled,
+    browserAllowed && !push.active && leaderState
+  );
 
   const refetchSummary = summary.refetch;
   const delivery = useNotificationDelivery({
@@ -80,8 +95,8 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     enabled: historyEnabled,
     summary: summary.data,
     centerOpen,
-    soundAllowed,
-    browserAllowed,
+    soundAllowed: soundAllowed && !push.active,
+    browserAllowed: browserAllowed && !push.active,
     onRemoteRevision: () => {
       void refetchSummary();
     },
@@ -192,8 +207,23 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     [update, setDeliverySoundBlocked]
   );
 
+  // Preferência salva não libera o áudio após recarregar (nem nesta aba,
+  // quando o som foi ligado em outra): mostra o caminho de ativação.
+  useEffect(() => {
+    if (soundAllowed && !notificationAudioService.isUnlocked()) setDeliverySoundBlocked(true);
+  }, [soundAllowed, setDeliverySoundBlocked]);
+
   const unlockSound = useCallback(async () => {
-    setDeliverySoundBlocked(!(await notificationAudioService.unlock()));
+    const unlocked = await notificationAudioService.unlock();
+    setDeliverySoundBlocked(!unlocked);
+    return unlocked;
+  }, [setDeliverySoundBlocked]);
+
+  const testSound = useCallback(async () => {
+    // Amostra no gesto do clique, sem criar aviso nem alterar a preferência.
+    const played = (await notificationAudioService.play(true)) === SoundPlayResult.PLAYED;
+    setDeliverySoundBlocked(!played);
+    return played;
   }, [setDeliverySoundBlocked]);
 
   const setBrowserEnabled = useCallback(
@@ -222,7 +252,6 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       unreadCount: historyEnabled ? (summary.data?.unreadCount ?? 0) : 0,
       pendingItems: enabled ? pendingItems : [],
       summaryError: historyEnabled && summary.isError,
-      summaryLoading: historyEnabled && summary.isPending,
       pulse,
       centerOpen: enabled && centerOpen,
       anchorEl,
@@ -232,11 +261,13 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       refresh,
       soundAvailable,
       browserAvailable,
+      push,
       preferences,
       permission,
       soundBlocked: delivery.soundBlocked,
       setSoundEnabled,
       unlockSound,
+      testSound,
       setBrowserEnabled,
       testBrowser,
     }),
@@ -246,7 +277,6 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       userId,
       summary.data?.unreadCount,
       summary.isError,
-      summary.isPending,
       pendingItems,
       pulse,
       centerOpen,
@@ -257,11 +287,13 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       refresh,
       soundAvailable,
       browserAvailable,
+      push,
       preferences,
       permission,
       delivery.soundBlocked,
       setSoundEnabled,
       unlockSound,
+      testSound,
       setBrowserEnabled,
       testBrowser,
     ]

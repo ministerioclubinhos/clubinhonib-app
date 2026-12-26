@@ -5,10 +5,12 @@ import { NOTIFICATION_COPY, NOTIFICATIONS_TOUCH_TARGET, PERMISSION_LABELS } from
 import { BrowserPermissionState } from '../types';
 import { useNotificationCenter } from './NotificationContext';
 import { NotificationSettingRow } from './NotificationSettingRow';
+import type { NotificationPermissionCardProps } from './types';
 
 /** Permissão do navegador: pedida só no clique, com todos os estados tratados. */
-export function NotificationPermissionCard() {
-  const { permission, preferences, setBrowserEnabled, testBrowser } = useNotificationCenter();
+export function NotificationPermissionCard({ idSuffix }: NotificationPermissionCardProps) {
+  const { permission, preferences, push, setBrowserEnabled, testBrowser } = useNotificationCenter();
+  const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const enabled =
@@ -29,7 +31,7 @@ export function NotificationPermissionCard() {
     <NotificationSettingRow
       data-testid="notifications-browser-card"
       icon={<NotificationsActiveOutlinedIcon />}
-      titleId="notifications-browser-label"
+      titleId={`notifications-browser-label-${idSuffix}`}
       title={NOTIFICATION_COPY.browserLabel}
       description={NOTIFICATION_COPY.browserHelp}
       control={
@@ -43,7 +45,7 @@ export function NotificationPermissionCard() {
           onChange={(event) => {
             void toggle(event.target.checked);
           }}
-          slotProps={{ input: { 'aria-labelledby': 'notifications-browser-label' } }}
+          slotProps={{ input: { 'aria-labelledby': `notifications-browser-label-${idSuffix}` } }}
         />
       }
     >
@@ -104,6 +106,24 @@ export function NotificationPermissionCard() {
       )}
       {enabled && (
         <>
+          {push.available && (
+            <Button
+              data-testid="notifications-push-toggle"
+              disabled={saving}
+              aria-pressed={push.active}
+              onClick={() => {
+                setFailed(false);
+                setSaving(true);
+                void push
+                  .toggle()
+                  .catch(() => setFailed(true))
+                  .finally(() => setSaving(false));
+              }}
+              sx={{ minHeight: NOTIFICATIONS_TOUCH_TARGET }}
+            >
+              {push.active ? NOTIFICATION_COPY.pushDisable : NOTIFICATION_COPY.pushEnable}
+            </Button>
+          )}
           <Button
             data-testid="notifications-browser-test"
             size="small"
@@ -115,7 +135,7 @@ export function NotificationPermissionCard() {
             {NOTIFICATION_COPY.browserTest}
           </Button>
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
-            {NOTIFICATION_COPY.browserLimit}
+            {push.active ? NOTIFICATION_COPY.pushActive : NOTIFICATION_COPY.browserLimit}
           </Typography>
         </>
       )}

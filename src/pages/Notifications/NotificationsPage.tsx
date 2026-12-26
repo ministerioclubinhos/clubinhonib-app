@@ -18,13 +18,34 @@ export default function NotificationsPage() {
   const selectedId = params.get(NOTIFICATIONS_QUERY_PARAM);
 
   return (
-    <Container
-      data-testid="notifications-page"
-      maxWidth="sm"
-      sx={{ py: { xs: 2, md: 4 }, px: { xs: 0, sm: 2 } }}
+    <Box
+      data-testid="notifications-page-root"
+      sx={{
+        bgcolor: 'grey.50',
+        // Ocupa a tela entre navbar e rodapé, mesmo com poucos avisos.
+        minHeight: 'calc(100dvh - 72px)',
+        py: { xs: 1, md: 4 },
+      }}
     >
-      <Paper variant="outlined" sx={{ borderRadius: { xs: 0, sm: 2 }, overflow: 'hidden' }}>
-        <Box>
+      <Container
+        data-testid="notifications-page"
+        maxWidth={false}
+        disableGutters
+        // 98% da largura no celular, 90% no desktop.
+        sx={{ width: { xs: '98%', md: '90%' }, mx: 'auto' }}
+      >
+        <Paper
+          elevation={0}
+          sx={{
+            borderRadius: { xs: 2, md: 3 },
+            overflow: 'hidden',
+            border: 1,
+            borderColor: 'divider',
+            boxShadow: '0 4px 24px rgba(0,0,0,0.06)',
+            minHeight: { xs: 'calc(100dvh - 88px)', md: 480 },
+            pb: 2,
+          }}
+        >
           <NotificationPanel
             variant={NotificationPanelVariant.PAGE}
             selectedId={selectedId}
@@ -35,8 +56,8 @@ export default function NotificationsPage() {
               setParams(next);
             }}
           />
-        </Box>
-      </Paper>
-    </Container>
+        </Paper>
+      </Container>
+    </Box>
   );
 }

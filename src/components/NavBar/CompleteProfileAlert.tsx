@@ -213,7 +213,7 @@ export default function CompleteProfileAlert({
                       mt: 0.5,
                     }}
                   >
-                    Motivo: {notice.reason}
+                    Abra para consultar o comentário e o motivo.
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
                     {formatPhotoCommentDate(notice.createdAt)}

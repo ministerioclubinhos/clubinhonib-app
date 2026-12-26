@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Alert, Box, Button, ButtonBase, Skeleton, Typography } from '@mui/material';
+import type { SxProps, Theme } from '@mui/material';
+import { Alert, Box, Button, ButtonBase, Pagination, Skeleton, Typography } from '@mui/material';
 import AssignmentLateOutlinedIcon from '@mui/icons-material/AssignmentLateOutlined';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import WifiOffIcon from '@mui/icons-material/WifiOff';
@@ -10,6 +11,7 @@ import {
   NOTIFICATIONS_TOUCH_TARGET,
 } from '../constants';
 import { NotificationCenterFilter } from '../types';
+import { groupByDay } from '../utils';
 import { NotificationItem } from './NotificationItem';
 import type { NotificationListProps } from './types';
 
@@ -32,6 +34,7 @@ const sectionTitleSx = {
 
 export function NotificationList(props: NotificationListProps) {
   const {
+    idSuffix,
     filter,
     pendingItems,
     items,
@@ -40,20 +43,41 @@ export function NotificationList(props: NotificationListProps) {
     error,
     fetching,
     offline,
-    hasNextPage,
-    fetchingNextPage,
+    page,
+    pageCount,
+    total,
+    spacious = false,
   } = props;
+  const titleSx = spacious
+    ? { ...sectionTitleSx, px: { xs: 2, md: 0.5 }, pt: 2.5, pb: 1 }
+    : sectionTitleSx;
+  // Página: cada seção é um único cartão com linhas divididas.
+  const ulSx: SxProps<Theme> = spacious
+    ? {
+        m: 0,
+        p: 0,
+        mx: { xs: 1.5, md: 0 },
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: 3,
+        overflow: 'hidden',
+        bgcolor: 'background.paper',
+        '& > li:last-of-type > *': { borderBottom: 0 },
+      }
+    : { m: 0, p: 0 };
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), NOTIFICATIONS_NOW_TICK_MS);
     return () => window.clearInterval(timer);
   }, []);
+  const groups = spacious ? groupByDay(items, now) : [{ label: '', items }];
 
   const showPending = filter !== NotificationCenterFilter.UNREAD && pendingItems.length > 0;
   const noticesVisible = filter !== NotificationCenterFilter.PENDING && showNotices;
   // Sem avisos, a seção some inteira: nada de título "Avisos" sobre um vazio.
-  const noticesHaveContent = loading || error || items.length > 0 || hasNextPage;
+  const noticesHaveContent = loading || error || items.length > 0;
   const isEmpty =
+    !props.hasGroups &&
     !showPending &&
     (filter === NotificationCenterFilter.PENDING ||
       !noticesVisible ||
@@ -73,11 +97,11 @@ export function NotificationList(props: NotificationListProps) {
       )}
 
       {showPending && (
-        <Box component="section" aria-labelledby="notifications-pending-title">
-          <Typography id="notifications-pending-title" component="h3" sx={sectionTitleSx}>
+        <Box component="section" aria-labelledby={`notifications-pending-title-${idSuffix}`}>
+          <Typography id={`notifications-pending-title-${idSuffix}`} component="h3" sx={titleSx}>
             {NOTIFICATION_COPY.pendingSection}
           </Typography>
-          <Box component="ul" sx={{ m: 0, p: 0 }}>
+          <Box component="ul" sx={ulSx}>
             {pendingItems.map((item) => (
               <Box component="li" key={item.id} sx={{ listStyle: 'none' }}>
                 <ButtonBase
@@ -89,12 +113,20 @@ export function NotificationList(props: NotificationListProps) {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 1.5,
-                    px: 2,
-                    py: 1.25,
+                    px: spacious ? 2.5 : 2,
+                    py: spacious ? 1.75 : 1.25,
                     textAlign: 'left',
-                    borderBottom: 1,
-                    borderColor: 'divider',
-                    '&:hover': { bgcolor: 'action.hover' },
+                    ...(spacious
+                      ? {
+                          borderBottom: 1,
+                          borderColor: 'divider',
+                          '&:hover': { bgcolor: 'rgba(237, 108, 2, 0.06)' },
+                        }
+                      : {
+                          borderBottom: 1,
+                          borderColor: 'divider',
+                          '&:hover': { bgcolor: 'action.hover' },
+                        }),
                     '&.Mui-focusVisible': {
                       outline: '2px solid',
                       outlineColor: 'primary.main',
@@ -102,7 +134,7 @@ export function NotificationList(props: NotificationListProps) {
                     },
                   }}
                 >
-                  <AssignmentLateOutlinedIcon aria-hidden color="action" />
+                  <AssignmentLateOutlinedIcon aria-hidden color={spacious ? 'warning' : 'action'} />
                   <Typography variant="body2" sx={{ flex: 1, overflowWrap: 'anywhere' }}>
                     {item.message}
                   </Typography>
@@ -115,9 +147,14 @@ export function NotificationList(props: NotificationListProps) {
       )}
 
       {noticesVisible && noticesHaveContent && (
-        <Box component="section" aria-labelledby="notifications-notices-title">
-          {(showPending || items.length > 0) && (
-            <Typography id="notifications-notices-title" component="h3" sx={sectionTitleSx}>
+        <Box
+          component="section"
+          aria-labelledby={
+            showPending || items.length > 0 ? `notifications-notices-title-${idSuffix}` : undefined
+          }
+        >
+          {(showPending || items.length > 0) && !spacious && (
+            <Typography id={`notifications-notices-title-${idSuffix}`} component="h3" sx={titleSx}>
               {NOTIFICATION_COPY.noticesSection}
             </Typography>
           )}
@@ -150,23 +187,89 @@ export function NotificationList(props: NotificationListProps) {
               </Button>
             </Box>
           )}
-          {items.length > 0 && (
-            <Box component="ul" sx={{ m: 0, p: 0 }}>
-              {items.map((item) => (
-                <NotificationItem key={item.id} item={item} now={now} onOpen={props.onOpen} />
-              ))}
-            </Box>
-          )}
-          {hasNextPage && (
-            <Box sx={{ display: 'flex', justifyContent: 'center', py: 1 }}>
-              <Button
-                data-testid="notifications-load-more"
-                disabled={fetchingNextPage}
-                onClick={props.onLoadMore}
-                sx={{ minHeight: NOTIFICATIONS_TOUCH_TARGET }}
-              >
-                {fetchingNextPage ? NOTIFICATION_COPY.loadingMore : NOTIFICATION_COPY.loadMore}
-              </Button>
+          {items.length > 0 &&
+            groups.map((group) => (
+              <Box key={group.label || 'all'} sx={{ mb: spacious ? 1 : 0 }}>
+                {spacious && (
+                  <Typography
+                    component="h4"
+                    sx={{
+                      ...titleSx,
+                      pt: 1.5,
+                      fontSize: '0.8rem',
+                      textTransform: 'none',
+                      letterSpacing: 0,
+                    }}
+                  >
+                    {group.label}
+                  </Typography>
+                )}
+                <Box component="ul" sx={ulSx}>
+                  {group.items.map((item) => (
+                    <NotificationItem
+                      key={item.id}
+                      item={item}
+                      now={now}
+                      onOpen={props.onOpen}
+                      spacious={spacious}
+                    />
+                  ))}
+                </Box>
+              </Box>
+            ))}
+          {pageCount > 1 && (
+            <Box
+              data-testid="notifications-pagination"
+              sx={{
+                display: 'flex',
+                flexDirection: spacious ? { xs: 'column', sm: 'row' } : 'column',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 1,
+                px: { xs: 0.5, sm: spacious ? 0.5 : 1.5 },
+                py: 1.5,
+              }}
+            >
+              <Typography variant="caption" color="text.secondary">
+                {`Página ${page} de ${pageCount} · ${total} aviso${total === 1 ? '' : 's'}`}
+              </Typography>
+              <Pagination
+                page={page}
+                count={pageCount}
+                onChange={(_, next) => props.onPageChange(next)}
+                color="primary"
+                sx={{
+                  maxWidth: '100%',
+                  '& .MuiPagination-ul': { justifyContent: 'center' },
+                  '& .MuiPaginationItem-ellipsis': { minWidth: 16, m: 0 },
+                  '& button.MuiPaginationItem-root': {
+                    minWidth: NOTIFICATIONS_TOUCH_TARGET,
+                    minHeight: NOTIFICATIONS_TOUCH_TARGET,
+                    m: 0,
+                  },
+                  ...(spacious && {
+                    '& .MuiPaginationItem-root.Mui-selected': {
+                      bgcolor: 'success.main !important',
+                      color: 'common.white',
+                    },
+                  }),
+                }}
+                shape="rounded"
+                size={spacious ? 'medium' : 'small'}
+                siblingCount={0}
+                disabled={fetching}
+                getItemAriaLabel={(type, value) =>
+                  type === 'page'
+                    ? `Ir para a página ${value}`
+                    : type === 'next'
+                      ? 'Próxima página'
+                      : type === 'previous'
+                        ? 'Página anterior'
+                        : type === 'first'
+                          ? 'Primeira página'
+                          : 'Última página'
+                }
+              />
             </Box>
           )}
         </Box>
@@ -176,7 +279,7 @@ export function NotificationList(props: NotificationListProps) {
         <Typography
           data-testid="notifications-empty"
           role="status"
-          sx={{ p: 3, textAlign: 'center', color: 'text.secondary' }}
+          sx={{ p: spacious ? 6 : 3, textAlign: 'center', color: 'text.secondary' }}
         >
           {emptyCopy(filter)}
         </Typography>

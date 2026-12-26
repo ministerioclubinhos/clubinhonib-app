@@ -1,33 +1,45 @@
-import { useMemo } from 'react';
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { fetchNotifications } from '../api';
-import { NOTIFICATIONS_INITIAL_PAGE, NOTIFICATIONS_PAGE_SIZE } from '../constants';
+import { NOTIFICATIONS_PAGE_SIZE } from '../constants';
 import { notificationKeys } from '../queryKeys';
-import type { NotificationStatusFilter } from '../types';
-import { dedupeById } from '../utils';
+import type { NotificationStatusFilter, NotificationType } from '../types';
 import { notificationRetry, notificationRetryDelay } from './queryOptions';
 
-/** Histórico sob demanda: só busca com a central aberta. */
+/**
+ * Histórico paginado no backend (`page`/`limit`): só a página pedida trafega.
+ * Sem scroll infinito — a troca de página mantém a anterior na tela até a
+ * nova chegar, evitando “pulo” da lista.
+ */
 export function useNotifications(
   userId: string | null,
   status: NotificationStatusFilter,
-  enabled: boolean
+  enabled: boolean,
+  type: NotificationType | null = null,
+  page = 1
 ) {
-  const query = useInfiniteQuery({
-    queryKey: notificationKeys.list(userId ?? '', status),
+  const query = useQuery({
+    queryKey: notificationKeys.list(userId ?? '', status, type, page),
     enabled: enabled && Boolean(userId),
-    initialPageParam: NOTIFICATIONS_INITIAL_PAGE,
-    queryFn: ({ pageParam, signal }) =>
-      fetchNotifications({ page: pageParam, limit: NOTIFICATIONS_PAGE_SIZE, status }, signal),
-    getNextPageParam: (last) => (last.page < last.pageCount ? last.page + 1 : undefined),
+    queryFn: ({ signal }) =>
+      fetchNotifications(
+        {
+          page,
+          limit: NOTIFICATIONS_PAGE_SIZE,
+          status,
+          ...(type ? { type } : {}),
+        },
+        signal
+      ),
+    placeholderData: (previous, query) => (query?.queryKey[1] === userId ? previous : undefined),
     refetchOnWindowFocus: true,
     retry: notificationRetry,
     retryDelay: notificationRetryDelay,
   });
-  // Inserções entre páginas deslocam o offset: o mesmo aviso pode vir duas vezes.
-  const items = useMemo(
-    () => dedupeById(query.data?.pages.flatMap((page) => page.data) ?? []),
-    [query.data]
-  );
-  return { query, items };
+  return {
+    query,
+    items: query.data?.data ?? [],
+    page: query.data?.page ?? page,
+    pageCount: query.data?.pageCount ?? 0,
+    total: query.data?.total ?? 0,
+  };
 }

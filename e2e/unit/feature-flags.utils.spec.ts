@@ -207,6 +207,12 @@ test.describe('apresentação', () => {
 
 test.describe('regra de perfil × feature flag', () => {
   test('identifica a regra de perfil de cada flag', () => {
+    for (const key of ['notification_center_v2', 'notification_sound', 'browser_notifications']) {
+      expect(profileRuleOf(key)).toEqual({
+        kind: FeatureProfileRuleKind.Roles,
+        roles: expect.arrayContaining(Object.values(UserRole)),
+      });
+    }
     expect(profileRuleOf('statistics')).toEqual({
       kind: FeatureProfileRuleKind.Roles,
       roles: [UserRole.ADMIN],
